@@ -310,6 +310,14 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
     });
     assert.equal(catalogChecksum(current.snapshot), revision.checksum);
   });
+  it("can revalidate a restored publication with the same revision ID", async () => {
+    const cached = await readPublishedCatalog(db);
+    assert.equal(await readPublishedCatalog(db), cached);
+    const restored = await readPublishedCatalog(db, { refresh: true });
+    assert.notEqual(restored, cached);
+    assert.deepEqual(restored, cached);
+    assert.equal(await readPublishedCatalog(db), restored);
+  });
   it("denies unauthorized writers before creating records", async () => {
     const count = await db.catalogRevision.count();
     await assert.rejects(

@@ -84,7 +84,12 @@ export function EducationPathwayExplorer({
           </p>
         </div>
       </div>
-      <form className={styles.controls} method="get" action="/programs">
+      <form
+        key={pathwaySearch(track, query)}
+        className={styles.controls}
+        method="get"
+        action="/programs"
+      >
         <input type="hidden" name="track" value={track} />
         <label>
           Название или код программы
@@ -172,7 +177,7 @@ export function EducationPathwayExplorer({
             type="number"
             name="maxTuition"
             min="0"
-            step="10000"
+            step="1"
             defaultValue={query.maxTuition ?? ""}
             placeholder="Без ограничения"
           />

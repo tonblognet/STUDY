@@ -27,7 +27,21 @@ assert.ok(live, "snapshot preview must be live before browser checks");
 mkdirSync("tmp", { recursive: true });
 mkdirSync("output/playwright", { recursive: true });
 const codeFile = resolve("tmp/catalog-browser-code.js");
-writeFileSync(codeFile, `(${checkCatalog.toString()})\n`);
+const catalog = JSON.parse(
+  readFileSync("generated/catalog/catalog.json", "utf8"),
+);
+const rudn = catalog.directoryDetails.find(
+  (row) => row.universitySlug === "rudn",
+);
+const rudnCount = rudn?.offeringSet?.count ?? rudn?.offerings.length;
+assert.ok(
+  Number.isInteger(rudnCount) && rudnCount >= 24,
+  "RUDN fixture needs at least two pages of listings",
+);
+writeFileSync(
+  codeFile,
+  `(page) => (${checkCatalog.toString()})(page, ${rudnCount})\n`,
+);
 const session = `catalog-ci-${process.pid}`;
 const call = (args) =>
   execFileSync(process.execPath, [cli, `-s=${session}`, ...args], {

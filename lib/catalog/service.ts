@@ -69,6 +69,7 @@ function deepFreeze<T>(value: T): T {
  */
 export async function readPublishedCatalog(
   db: PrismaClient,
+  { refresh = false }: { refresh?: boolean } = {},
 ): Promise<PublishedCatalog> {
   const head = await db.catalogHead.findUnique({
     where: { id: "public" },
@@ -78,7 +79,8 @@ export async function readPublishedCatalog(
   });
   if (!head?.revision || head.revision.status !== "PUBLISHED")
     throw new CatalogError("Каталог ещё не опубликован", 503);
-  if (publishedCache?.revisionId === head.revision.id) return publishedCache;
+  if (!refresh && publishedCache?.revisionId === head.revision.id)
+    return publishedCache;
   const revision = await db.catalogRevision.findUniqueOrThrow({
     where: { id: head.revision.id },
     select: { checksum: true, payload: true },

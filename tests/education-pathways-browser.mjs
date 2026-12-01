@@ -22,6 +22,23 @@ export default async function checkEducationPathways(page) {
       if (response.url().startsWith(origin) && response.status() >= 500)
         errors.push("5xx");
     });
+    const selectFilter = async (label, param, value) => {
+      await tab.getByLabel(label, { exact: true }).selectOption(value);
+      await tab.waitForURL((url) => url.searchParams.get(param) === value);
+    };
+    const submitFilter = async (label, param, value) => {
+      await tab.getByLabel(label, { exact: true }).fill(value);
+      await tab.getByRole("button", { name: "Найти", exact: true }).click();
+      await tab.waitForURL((url) => url.searchParams.get(param) === value);
+    };
+    const resetFilters = async () => {
+      const reset = tab.getByRole("link", {
+        name: "Сбросить фильтры",
+        exact: true,
+      });
+      await reset.click();
+      await reset.waitFor({ state: "hidden" });
+    };
     try {
       await tab.goto(`${origin}/programs`, { waitUntil: "domcontentloaded" });
       await tab
@@ -31,15 +48,9 @@ export default async function checkEducationPathways(page) {
       await tab
         .getByRole("heading", { name: "Магистратура", level: 1, exact: true })
         .waitFor();
-      await tab
-        .getByLabel("Учебное заведение", { exact: true })
-        .selectOption("hse");
-      await tab
-        .getByLabel("Город или кампус", { exact: true })
-        .selectOption("Пермь");
-      await tab
-        .getByLabel("Название или код программы", { exact: true })
-        .fill("ИТ-юрист");
+      await selectFilter("Учебное заведение", "university", "hse");
+      await selectFilter("Город или кампус", "campus", "Пермь");
+      await submitFilter("Название или код программы", "q", "ИТ-юрист");
       const law = tab.getByRole("article").filter({
         has: tab.getByRole("heading", { name: "ИТ-юрист", exact: true }),
       });
@@ -48,22 +59,16 @@ export default async function checkEducationPathways(page) {
         (await law.innerText()).includes("480"),
         "Known annual master tuition missing",
       );
-      await tab
-        .getByLabel("Стоимость года до, ₽", { exact: true })
-        .fill("479999");
+      await submitFilter("Стоимость года до, ₽", "maxTuition", "479999");
       await tab
         .getByText(
           "По выбранным фильтрам записей нет. Попробуйте расширить поиск.",
           { exact: true },
         )
         .waitFor();
-      await tab
-        .getByLabel("Стоимость года до, ₽", { exact: true })
-        .fill("480000");
+      await submitFilter("Стоимость года до, ₽", "maxTuition", "480000");
       await law.waitFor();
-      await tab
-        .getByRole("button", { name: "Сбросить фильтры", exact: true })
-        .click();
+      await resetFilters();
       confirm(
         (await tab
           .getByLabel("Учебное заведение", { exact: true })
@@ -87,13 +92,14 @@ export default async function checkEducationPathways(page) {
       await tab
         .getByRole("heading", { name: "Аспирантура", level: 1, exact: true })
         .waitFor();
-      await tab.getByLabel("Год набора", { exact: true }).selectOption("2026");
-      await tab
-        .getByLabel("Город или кампус", { exact: true })
-        .selectOption("Москва");
-      await tab
-        .getByLabel("Название или код программы", { exact: true })
-        .fill("Математика и механика");
+      await selectFilter("Учебное заведение", "university", "hse");
+      await selectFilter("Год набора", "year", "2026");
+      await selectFilter("Город или кампус", "campus", "Москва");
+      await submitFilter(
+        "Название или код программы",
+        "q",
+        "Математика и механика",
+      );
       const math = tab.getByRole("article").filter({
         has: tab.getByRole("heading", {
           name: "Математика и механика",
@@ -109,18 +115,14 @@ export default async function checkEducationPathways(page) {
         !(await math.innerText()).includes("386"),
         "University-wide quota must not become programme quota",
       );
-      await tab
-        .getByLabel("Финансирование", { exact: true })
-        .selectOption("paid");
+      await selectFilter("Финансирование", "funding", "paid");
       await tab
         .getByText(
           "По выбранным фильтрам записей нет. Попробуйте расширить поиск.",
           { exact: true },
         )
         .waitFor();
-      await tab
-        .getByRole("button", { name: "Сбросить фильтры", exact: true })
-        .click();
+      await resetFilters();
       await tab.screenshot({
         path: `output/playwright/pathway-aspirantura-${width}.png`,
         fullPage: true,
@@ -161,12 +163,8 @@ export default async function checkEducationPathways(page) {
       await tab
         .getByRole("heading", { name: "Колледжи · СПО", level: 1, exact: true })
         .waitFor();
-      await tab
-        .getByLabel("Образование до колледжа", { exact: true })
-        .selectOption("9");
-      await tab
-        .getByLabel("Название или код программы", { exact: true })
-        .fill("Дизайн");
+      await selectFilter("Образование до колледжа", "school", "9");
+      await submitFilter("Название или код программы", "q", "Дизайн");
       const design = tab
         .getByRole("article")
         .filter({ has: tab.getByRole("heading", { name: /Дизайн/ }) });
@@ -179,9 +177,7 @@ export default async function checkEducationPathways(page) {
         (await design.first().innerText()).includes("Рисунок"),
         "College creative exam missing",
       );
-      await tab
-        .getByRole("button", { name: "Сбросить фильтры", exact: true })
-        .click();
+      await resetFilters();
       await tab.screenshot({
         path: `output/playwright/pathway-college-${width}.png`,
         fullPage: true,

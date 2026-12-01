@@ -70,9 +70,27 @@ function fingerprint(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
-async function seed(db, { baselineCatalog, stageCatalog, reviewCatalog }) {
+async function seed(
+  db,
+  { baselineCatalog, stageCatalog, reviewCatalog, keepsInlineOfferings },
+) {
   const source = baselineCatalog();
-  const program = source.programs[0];
+  const slugs = new Set(
+    source.programs.map((program) => program.universitySlug),
+  );
+  const directory = source.directoryDetails.find(
+    (row) =>
+      slugs.has(row.universitySlug) &&
+      !keepsInlineOfferings(row) &&
+      row.offerings.length >= 2,
+  );
+  requireCheck(
+    directory,
+    "Restore fixture needs a program with an external listing set",
+  );
+  const program = source.programs.find(
+    (row) => row.universitySlug === directory.universitySlug,
+  );
   const forUniversity = (row) => row.universitySlug === program.universitySlug;
   const snapshot = {
     schemaVersion: source.schemaVersion,
@@ -81,7 +99,9 @@ async function seed(db, { baselineCatalog, stageCatalog, reviewCatalog }) {
       (row) => row.slug === program.universitySlug,
     ),
     universityFacts: source.universityFacts.filter(forUniversity),
-    directoryDetails: source.directoryDetails.filter(forUniversity),
+    directoryDetails: [
+      { ...directory, offerings: directory.offerings.slice(0, 2) },
+    ],
     admissionCampaigns: source.admissionCampaigns.filter(forUniversity),
   };
   const actor = { id: "restore-editor", role: "ADMIN" };
@@ -166,10 +186,29 @@ async function seed(db, { baselineCatalog, stageCatalog, reviewCatalog }) {
 
 async function snapshotFingerprint(
   db,
-  { readPublishedCatalog, catalogChecksum },
+  { readPublishedCatalog, catalogChecksum, assertOfferingSet },
   migrationNames,
 ) {
-  const publication = await readPublishedCatalog(db);
+  const publication = await readPublishedCatalog(db, { refresh: true });
+  const [directory] = publication.snapshot.directoryDetails;
+  const ref = directory?.offeringSet;
+  requireCheck(
+    ref?.count === 2,
+    "Published fixture must reference both listing rows",
+  );
+  const storedSet = await db.catalogOfferingSet.findUniqueOrThrow({
+    where: { digest: ref.digest },
+    include: { offerings: { orderBy: { position: "asc" } } },
+  });
+  requireCheck(
+    storedSet.count === ref.count &&
+      storedSet.universitySlug === directory.universitySlug,
+    "Listing set metadata differs from the publication",
+  );
+  assertOfferingSet(
+    ref,
+    storedSet.offerings.map((row) => row.data),
+  );
   const tracker = await db.accountTrackerItem.findUniqueOrThrow({
     where: { id: "restore-tracker" },
     include: { user: { select: { authVersion: true } } },
@@ -214,7 +253,9 @@ async function snapshotFingerprint(
     "Restored catalog, tracker or payment relationships failed verification",
   );
   return catalogChecksum(
-    JSON.parse(JSON.stringify({ publication, tracker, payment, migrations })),
+    JSON.parse(
+      JSON.stringify({ publication, storedSet, tracker, payment, migrations }),
+    ),
   );
 }
 
@@ -302,13 +343,25 @@ async function drill() {
     await control.$executeRawUnsafe(`CREATE SCHEMA "${scope}"`);
     ownsSchema = true;
     migrate();
-    const [{ baselineCatalog }, service, { catalogChecksum }] =
-      await Promise.all([
-        import("../lib/catalog/baseline.ts"),
-        import("../lib/catalog/service.ts"),
-        import("../lib/catalog/diff.ts"),
-      ]);
-    const catalog = { baselineCatalog, catalogChecksum, ...service };
+    await import("../lib/catalog/repository-sources.ts");
+    const [
+      { baselineCatalog },
+      service,
+      { catalogChecksum },
+      { assertOfferingSet, keepsInlineOfferings },
+    ] = await Promise.all([
+      import("../lib/catalog/baseline.ts"),
+      import("../lib/catalog/service.ts"),
+      import("../lib/catalog/diff.ts"),
+      import("../lib/catalog/offering-sets.ts"),
+    ]);
+    const catalog = {
+      baselineCatalog,
+      catalogChecksum,
+      assertOfferingSet,
+      keepsInlineOfferings,
+      ...service,
+    };
     phase = "preparing and verifying the fixture";
     await seed(db, catalog);
     const before = await snapshotFingerprint(db, catalog, migrationNames);

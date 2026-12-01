@@ -1,4 +1,4 @@
-export default async function checkCatalog(page) {
+export default async function checkCatalog(page, rudnCount) {
   const origin = new URL(page.url()).origin;
   if (!["http://127.0.0.1:3100", "http://127.0.0.1:3101"].includes(origin)) {
     throw new Error(
@@ -126,7 +126,10 @@ export default async function checkCatalog(page) {
         '[aria-labelledby="offerings-heading"]:visible',
       );
       await visible(
-        offerings.getByText("Найдено направлений и профилей: 165 из 165"),
+        offerings.getByText(
+          `Найдено направлений и профилей: ${rudnCount} из ${rudnCount}`,
+          { exact: true },
+        ),
       );
       await visible(
         offerings
