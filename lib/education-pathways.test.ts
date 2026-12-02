@@ -8,6 +8,7 @@ import {
 import { filterHseExplorerRows } from "./hse-explorer-data";
 
 describe("education pathways from the selected catalog publication", () => {
+  const baseline = baselineCatalog();
   it("accepts the five explicit routes and resets untrusted query values", () => {
     expect(educationTrack("master")).toBe("master");
     expect(educationTrack("college")).toBe("college");
@@ -58,8 +59,7 @@ describe("education pathways from the selected catalog publication", () => {
   });
 
   it("keeps a generic program's unknown campus unknown even when the institution's city is known", () => {
-    const catalog = baselineCatalog();
-    const rows = educationPathwayRows(catalog, "master");
+    const rows = educationPathwayRows(baseline, "master");
     const withoutCampus = rows.find(
       (row) => row.universitySlug !== "hse" && !row.offering?.campus,
     );
@@ -72,7 +72,7 @@ describe("education pathways from the selected catalog publication", () => {
   });
 
   it("retains program-specific admission conditions from the selected generic offering", () => {
-    const catalog = baselineCatalog();
+    const catalog = { ...baseline };
     const directory = catalog.directoryDetails.find(
       (row) => row.universitySlug !== "hse" && row.offerings.length > 0,
     )!;
@@ -105,8 +105,7 @@ describe("education pathways from the selected catalog publication", () => {
   });
 
   it("preserves specific master prices, exams and campuses without inventing a current intake for generic offerings", () => {
-    const catalog = baselineCatalog();
-    const rows = educationPathwayRows(catalog, "master");
+    const rows = educationPathwayRows(baseline, "master");
     const hse = rows.filter((row) => row.universitySlug === "hse");
     expect(hse.length).toBeGreaterThan(200);
     expect(new Set(hse.map((row) => row.campus)).size).toBe(4);
@@ -129,7 +128,7 @@ describe("education pathways from the selected catalog publication", () => {
   });
 
   it("does not project HSE resources or offerings from another revision", () => {
-    const catalog = baselineCatalog();
+    const catalog = { ...baseline };
     catalog.directoryDetails = catalog.directoryDetails.map((row) =>
       row.universitySlug === "hse"
         ? { ...row, offerings: [], admissionResources: undefined }
@@ -148,7 +147,12 @@ describe("education pathways from the selected catalog publication", () => {
   });
 
   it("keeps Russian doctoral preparation separate from HSE postgraduate and DPO offerings", () => {
-    const catalog = baselineCatalog();
+    const catalog = {
+      ...baseline,
+      directoryDetails: baseline.directoryDetails.filter(
+        (row) => row.universitySlug === "hse",
+      ),
+    };
     expect(
       educationPathwayRows(catalog, "doctorate").filter(
         (row) => row.universitySlug === "hse",

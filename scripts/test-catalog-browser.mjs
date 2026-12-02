@@ -35,6 +35,22 @@ const rudn = catalog.directoryDetails.find(
 );
 const rudnCount = rudn?.offeringSet?.count ?? rudn?.offerings.length;
 const rudnFaculties = rudn?.faculties.length;
+const math = catalog.programs.find((program) => program.slug === "hse-math");
+const verifiedScores = (points) =>
+  points
+    .filter((point) => point.status === "verified" && point.value !== null)
+    .map(({ year, value, sourceUrl }) => ({ year, value, sourceUrl }))
+    .sort((a, b) => b.year - a.year);
+const mathHistory = {
+  budget: verifiedScores(math.passingHistory),
+  paid: verifiedScores(math.paidPassingHistory),
+};
+assert.ok(
+  [mathHistory.budget, mathHistory.paid].every(
+    (history) => history.length >= 2,
+  ),
+  "HSE math fixture needs budget and paid results from multiple years",
+);
 assert.ok(
   Number.isInteger(rudnFaculties) && rudnFaculties > 0,
   "RUDN fixture needs published faculties",
@@ -45,7 +61,7 @@ assert.ok(
 );
 writeFileSync(
   codeFile,
-  `(page) => (${checkCatalog.toString()})(page, ${rudnCount}, ${rudnFaculties})\n`,
+  `(page) => (${checkCatalog.toString()})(page, ${JSON.stringify({ rudnCount, rudnFaculties, mathHistory })})\n`,
 );
 const session = `catalog-ci-${process.pid}`;
 const call = (args) =>

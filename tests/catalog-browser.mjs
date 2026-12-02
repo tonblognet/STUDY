@@ -1,4 +1,7 @@
-export default async function checkCatalog(page, rudnCount, rudnFaculties) {
+export default async function checkCatalog(
+  page,
+  { rudnCount, rudnFaculties, mathHistory },
+) {
   const origin = new URL(page.url()).origin;
   if (!["http://127.0.0.1:3100", "http://127.0.0.1:3101"].includes(origin)) {
     throw new Error(
@@ -407,8 +410,28 @@ export default async function checkCatalog(page, rudnCount, rudnFaculties) {
           exact: true,
         }),
       });
-      await visible(mathCard.getByRole("link", { name: "282", exact: true }));
-      await visible(mathCard.getByRole("link", { name: "250", exact: true }));
+      for (const [label, latest] of [
+        ["Проходной на бюджет", mathHistory.budget[0]],
+        ["Проходной на платное", mathHistory.paid[0]],
+      ]) {
+        const metric = mathCard
+          .locator("dl > div")
+          .filter({ has: tab.getByText(label, { exact: true }) });
+        const score = metric.getByRole("link", {
+          name: String(latest.value),
+          exact: true,
+        });
+        await visible(score);
+        await visible(
+          metric.getByText(`${latest.year} · официальный источник ↗`, {
+            exact: true,
+          }),
+        );
+        confirm(
+          (await score.getAttribute("href")) === latest.sourceUrl,
+          "HSE latest score source changed",
+        );
+      }
       confirm(
         (await hseMath.getAttribute("href")) === "/programs/hse-math",
         "HSE contest link missing",
@@ -435,17 +458,25 @@ export default async function checkCatalog(page, rudnCount, rudnFaculties) {
           exact: true,
         }),
       });
-      await visible(budget.getByText("2025 · 282", { exact: true }));
-      await visible(paid.getByText("2025 · 250", { exact: true }));
-      for (const figure of [budget, paid]) {
-        const source = figure.getByRole("link", {
-          name: "Официальный источник ↗",
-        });
-        confirm(
-          (await source.getAttribute("href")) ===
-            "https://ba.hse.ru/result2025",
-          "HSE results source missing",
-        );
+      for (const [figure, history] of [
+        [budget, mathHistory.budget],
+        [paid, mathHistory.paid],
+      ]) {
+        for (const point of history) {
+          const entry = figure.locator(".mgu-point-history > div").filter({
+            has: tab.getByText(`${point.year} · ${point.value}`, {
+              exact: true,
+            }),
+          });
+          const source = entry.getByRole("link", {
+            name: "Официальный источник ↗",
+          });
+          await visible(source);
+          confirm(
+            (await source.getAttribute("href")) === point.sourceUrl,
+            "HSE results source missing",
+          );
+        }
       }
       await visible(
         tab
