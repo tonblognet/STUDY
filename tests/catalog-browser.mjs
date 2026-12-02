@@ -1,4 +1,4 @@
-export default async function checkCatalog(page, rudnCount) {
+export default async function checkCatalog(page, rudnCount, rudnFaculties) {
   const origin = new URL(page.url()).origin;
   if (!["http://127.0.0.1:3100", "http://127.0.0.1:3101"].includes(origin)) {
     throw new Error(
@@ -120,7 +120,10 @@ export default async function checkCatalog(page, rudnCount) {
       await navigate(university);
       const faculties = tab.locator("#faculties:visible");
       await visible(
-        faculties.getByRole("heading", { name: "Факультеты и институты · 12" }),
+        faculties.getByRole("heading", {
+          name: `Факультеты и институты · ${rudnFaculties}`,
+          exact: true,
+        }),
       );
       const offerings = tab.locator(
         '[aria-labelledby="offerings-heading"]:visible',

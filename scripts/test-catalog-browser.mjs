@@ -34,13 +34,18 @@ const rudn = catalog.directoryDetails.find(
   (row) => row.universitySlug === "rudn",
 );
 const rudnCount = rudn?.offeringSet?.count ?? rudn?.offerings.length;
+const rudnFaculties = rudn?.faculties.length;
+assert.ok(
+  Number.isInteger(rudnFaculties) && rudnFaculties > 0,
+  "RUDN fixture needs published faculties",
+);
 assert.ok(
   Number.isInteger(rudnCount) && rudnCount >= 24,
   "RUDN fixture needs at least two pages of listings",
 );
 writeFileSync(
   codeFile,
-  `(page) => (${checkCatalog.toString()})(page, ${rudnCount})\n`,
+  `(page) => (${checkCatalog.toString()})(page, ${rudnCount}, ${rudnFaculties})\n`,
 );
 const session = `catalog-ci-${process.pid}`;
 const call = (args) =>
