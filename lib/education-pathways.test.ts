@@ -26,6 +26,10 @@ describe("education pathways from the selected catalog publication", () => {
         "Высшее образование — подготовка научно-педагогических кадров высшей квалификации",
       ),
     ).toBe("aspirantura");
+    const rudnLevel =
+      "Высшее образование — подготовка кадров высшей квалификации";
+    expect(offeringTrack(rudnLevel, "49.06.01")).toBe("aspirantura");
+    expect(offeringTrack(rudnLevel, "31.08.01")).toBeNull();
     expect(offeringTrack("Докторантура")).toBe("doctorate");
     expect(offeringTrack("Среднее профессиональное образование")).toBe(
       "college",

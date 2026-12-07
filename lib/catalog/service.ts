@@ -138,7 +138,7 @@ export async function storeOfferingSets(
             setDigest: set.digest,
             position,
             offeringId: offering.id,
-            track: offeringTrack(offering.level),
+            track: offeringTrack(offering.level, offering.code),
             data: json(offering),
           })),
         }),

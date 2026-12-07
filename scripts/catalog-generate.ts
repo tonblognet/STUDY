@@ -51,7 +51,7 @@ async function main() {
   const tracks = new Map<string, TrackListing[]>();
   for (const set of sets)
     for (const offering of set.offerings) {
-      const track = offeringTrack(offering.level);
+      const track = offeringTrack(offering.level, offering.code);
       if (!track) continue;
       tracks.set(track, [
         ...(tracks.get(track) ?? []),

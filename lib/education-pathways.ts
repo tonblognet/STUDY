@@ -24,7 +24,10 @@ export function educationTrack(raw: unknown): EducationTrack {
 }
 
 /** Professional-development Master/MBA/Doctor titles are not academic degrees. */
-export function offeringTrack(level: string): AdvancedEducationTrack | null {
+export function offeringTrack(
+  level: string,
+  code?: string | null,
+): AdvancedEducationTrack | null {
   const value = level
     .toLocaleLowerCase("ru")
     .replaceAll("ё", "е")
@@ -42,9 +45,16 @@ export function offeringTrack(level: string): AdvancedEducationTrack | null {
   const masterQualification = /(^|[^а-я])магистр(?=$|[^а-я])/.test(value);
   const otherQualification =
     /(^|[^а-я])(?:бакалавр|специалист)(?=$|[^а-я])/.test(value);
-  const aspirantura = /аспирантур|подготовк.*научн.*педагогическ.*кадр/.test(
-    value,
-  );
+  // The broad statutory label also occurs on residency and assistantship rows.
+  if (
+    /ординатур|ассистентур/.test(value) ||
+    /^\d{2}\.(?:08|09)\./.test(code ?? "")
+  )
+    return null;
+  const aspirantura =
+    /аспирантур|подготовк.*научн.*педагогическ.*кадр|подготовка кадров высшей квалификации/.test(
+      value,
+    );
   const doctorate = /докторантур/.test(value);
   const college =
     /среднее профессиональное|среднего профессионального|среднего звена|^спо$/.test(
@@ -110,7 +120,7 @@ export function educationPathwayRows(
         data.offerings,
         data.masterTuition,
       )) {
-        if (offeringTrack(row.level) !== track) continue;
+        if (offeringTrack(row.level, row.code) !== track) continue;
         result.push({
           ...row,
           id: `${university.slug}:${row.id}`,
@@ -129,7 +139,7 @@ export function educationPathwayRows(
       ? (external.get(directory.universitySlug) ?? [])
       : directory.offerings;
     for (const offering of offerings) {
-      if (offeringTrack(offering.level) !== track) continue;
+      if (offeringTrack(offering.level, offering.code) !== track) continue;
       const title =
         track === "college"
           ? offering.title
