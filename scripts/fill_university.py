@@ -63,12 +63,24 @@ class VisibleText(HTMLParser):
             self.parts.append(value)
 
 
+HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:[a-z]{2,}|xn--[a-z0-9-]+)")
+
+
+def ascii_host(host):
+    """Compare hosts in their ASCII (IDNA) form: а.мвд.рф and xn--80a.xn--b1aew.xn--p1ai are one host."""
+    host = (host or "").strip().lower().rstrip(".")
+    try:
+        return host.encode("idna").decode("ascii")
+    except UnicodeError:
+        return ""
+
+
 def official_url(url, hosts):
     parsed = urlparse(url)
     if parsed.scheme not in {"https", "http"} or parsed.username or parsed.password:
         raise ValueError("Expected an official HTTP(S) URL: " + url)
-    host = (parsed.hostname or "").lower()
-    if not any(host == domain or host.endswith("." + domain) for domain in hosts):
+    host = ascii_host(parsed.hostname)
+    if not host or not any(host == domain or host.endswith("." + domain) for domain in hosts):
         raise ValueError("URL is outside reviewed official hosts: " + url)
     return url
 
@@ -138,8 +150,8 @@ def load_source(slug, source, hosts, review_dir):
 def build_profile(slug, review, review_dir):
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError("Invalid university slug")
-    hosts = set(review["officialHosts"])
-    if not hosts or any(not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", host) for host in hosts):
+    hosts = {ascii_host(host) for host in review["officialHosts"]}
+    if not hosts or any(not HOST.fullmatch(host) for host in hosts):
         raise ValueError("Explicit officialHosts are required")
     sources = {}
     for source in review["sources"]:
