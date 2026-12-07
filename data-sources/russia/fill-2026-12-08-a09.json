@@ -7017,9 +7017,7 @@
       "kind": "field_additional_values",
       "field": "email",
       "kept": "inupb@mail.ru",
-      "others": [
-        "inupb@mail.ru; inupb_1@mail.ru"
-      ],
+      "others": ["inupb@mail.ru; inupb_1@mail.ru"],
       "sourceUrl": "https://www.тиуб.рф/sveden/common/",
       "universitySlug": "russia-1975"
     },
@@ -7086,9 +7084,7 @@
       "kind": "field_additional_values",
       "field": "email",
       "kept": "priem.bf@lengu.ru",
-      "others": [
-        "priem.bf@lengu.ru;priemspo.bf@lengu.ru;"
-      ],
+      "others": ["priem.bf@lengu.ru;priemspo.bf@lengu.ru;"],
       "sourceUrl": "https://www.билгу.рф/sveden/common/",
       "universitySlug": "russia-12013219"
     },
@@ -7219,9 +7215,7 @@
       "kind": "field_additional_values",
       "field": "email",
       "kept": "evv@rsuj.ru",
-      "others": [
-        "evv@rsuj.ru, raj_@mail.ru, pr@rsuj.ru"
-      ],
+      "others": ["evv@rsuj.ru, raj_@mail.ru, pr@rsuj.ru"],
       "sourceUrl": "https://rgup.ru/sveden/common/",
       "universitySlug": "rgup"
     },

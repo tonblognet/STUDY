@@ -2567,9 +2567,7 @@
       "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "telephone"
-      ]
+      "missing": ["telephone"]
     },
     {
       "slug": "mipt",
@@ -2702,10 +2700,7 @@
       "admissionPrograms": 85,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "email",
-        "overview"
-      ]
+      "missing": ["email", "overview"]
     },
     {
       "slug": "rea",
@@ -2724,10 +2719,7 @@
       "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsEmail",
-        "overview"
-      ]
+      "missing": ["admissionsEmail", "overview"]
     },
     {
       "slug": "bmstu",
@@ -2765,10 +2757,7 @@
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "telephone",
-        "email"
-      ]
+      "missing": ["telephone", "email"]
     },
     {
       "slug": "pirogov",
@@ -2825,9 +2814,7 @@
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo"
-      ]
+      "missing": ["hostelInfo"]
     },
     {
       "slug": "msal",
@@ -3565,10 +3552,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "umc",
@@ -3854,11 +3838,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsEmail",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
     },
     {
       "slug": "mguu",
@@ -3911,11 +3891,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "mgusit",
@@ -4140,9 +4116,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionPrograms"
-      ]
+      "missing": ["admissionPrograms"]
     },
     {
       "slug": "moscow-1973",
@@ -4339,11 +4313,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "faculties",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "faculties", "admissionPrograms"]
     },
     {
       "slug": "shaninka",
@@ -4597,10 +4567,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "sretenskaya",
@@ -4796,11 +4763,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "miit",
@@ -4894,11 +4857,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsEmail",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
     },
     {
       "slug": "shepkin",
@@ -4942,10 +4901,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "guu",
@@ -4964,10 +4920,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "litinstitut",
@@ -5120,10 +5073,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "mpgu",
@@ -5166,11 +5116,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "glazunov",
@@ -5290,11 +5236,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "rosunimed",
@@ -5339,10 +5281,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "shchukin",
@@ -5361,11 +5300,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "mhatschool",
@@ -5409,11 +5344,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "rpa",
@@ -5458,10 +5389,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "pushkin",
@@ -5480,10 +5408,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "ippolitovka",
@@ -5526,10 +5451,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "mgavm",
@@ -5548,11 +5470,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "balletacademy",
@@ -5597,10 +5515,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "mstuca",
@@ -5643,11 +5558,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "mgutm",
@@ -5692,12 +5603,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "regDate",
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["regDate", "hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "rosbiotech",
@@ -5899,10 +5805,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "moscow-110186",
@@ -5921,12 +5824,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "faculties", "admissionPrograms"]
     },
     {
       "slug": "moscow-110229",
@@ -6012,11 +5910,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "miu",
@@ -6117,11 +6011,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "mmu-reaviz",
@@ -6140,10 +6030,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "admissionPrograms"]
     },
     {
       "slug": "itpi",
@@ -7475,11 +7362,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "russia-12012827",
@@ -9524,10 +9407,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-10006747",
@@ -10233,11 +10113,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "educationalListings", "admissionPrograms"]
     },
     {
       "slug": "russia-111233",
@@ -13372,9 +13248,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionPrograms"
-      ]
+      "missing": ["admissionPrograms"]
     },
     {
       "slug": "russia-110421",
@@ -14340,10 +14214,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-1991",
@@ -14440,11 +14311,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "russia-1757",
@@ -15499,10 +15366,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-12012800",
@@ -18671,11 +18535,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsEmail",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
     },
     {
       "slug": "russia-12012733",
@@ -22108,10 +21968,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-10000487",
@@ -22216,10 +22073,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-270",
@@ -22263,10 +22117,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-1719",
@@ -22801,11 +22652,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsEmail",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
     },
     {
       "slug": "russia-1576",
@@ -29149,11 +28996,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "educationalListings", "admissionPrograms"]
     },
     {
       "slug": "russia-10006657",
@@ -32301,10 +32144,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-1854",
@@ -32374,10 +32214,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-293",
@@ -33512,10 +33349,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-306",
@@ -33534,11 +33368,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "russia-1760",
@@ -34431,10 +34261,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["overview", "admissionPrograms"]
     },
     {
       "slug": "russia-1704",
@@ -36564,11 +36391,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "russia-342",
@@ -36587,11 +36410,7 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview", "admissionPrograms"]
     },
     {
       "slug": "russia-12012922",
