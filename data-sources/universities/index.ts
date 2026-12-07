@@ -1,3 +1,4 @@
+import academyGps from "./academy-gps/adapter";
 import hse from "./hse/adapter";
 import mai from "./mai/adapter";
 import mipt from "./mipt/adapter";
@@ -50,6 +51,7 @@ const programAdapters = [
   rsuh,
   fa,
   mospolytech,
+  academyGps,
 ];
 const directoryRecords = completeRussiaDirectory(
   directory.universities as University[],

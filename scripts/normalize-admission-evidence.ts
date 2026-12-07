@@ -79,6 +79,61 @@ function base(
 }
 
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  "academy-gps"(pkg) {
+    const out: Draft[] = [];
+    const scope = { campus: "Москва", year: 2026 };
+    for (const row of pkg.paidPlan)
+      out.push(
+        base({
+          ...scope,
+          kind: "places",
+          funding: "paid",
+          stage: "план приёма",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.places,
+          sourceId: "paid",
+          section: `Количество мест, строка ${row.row}`,
+        }),
+      );
+    for (const row of pkg.pricesRows)
+      out.push(
+        base({
+          ...scope,
+          kind: "tuition",
+          funding: "paid",
+          stage: "первый курс",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.rub,
+          period: "year",
+          sourceId: "prices",
+          section: `Приложение 1, строка ${row.row}`,
+          note: "Для набора 2026 года. Возможна индексация по условиям приказа.",
+        }),
+      );
+    for (const [category, rows] of Object.entries<Array<[string, number]>>(
+      pkg.examMinimums,
+    ))
+      for (const [subject, value] of rows)
+        out.push(
+          base({
+            campus: "Москва",
+            year: 2027,
+            kind: "minimum_to_apply",
+            stage: "вступительные испытания",
+            competition: category,
+            label: subject,
+            value,
+            sourceId: "rules",
+            section: category === "ЕГЭ" ? "П. 6.21" : "П. 6.22",
+            note: "Минимум по предмету для соответствующих конкурсов бакалавриата и специалитета. Шкала 0–100.",
+          }),
+        );
+    return out;
+  },
   rea(pkg) {
     const out: Draft[] = [];
     const campus = "Москва";
@@ -1059,6 +1114,7 @@ const PACKAGES: Record<string, string> = {
   ranepa: "2026-11-23-ranepa-admissions.json",
   rudn: "2026-11-23-rudn-admissions.json",
   rea: "2026-12-08-rea-admissions.json",
+  "academy-gps": "2026-12-08-academy-gps-admissions.json",
 };
 
 async function main() {

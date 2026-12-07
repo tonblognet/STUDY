@@ -37,6 +37,17 @@ describe("reviewed contest groups", () => {
       46,
     );
   });
+  it("links paid places and annual rates only to the reviewed academy group and form", () => {
+    const fullTime = get("academy-gps-20-05-01-full-time");
+    const partTime = get("academy-gps-20-05-01-part-time");
+    expect(fullTime.paidPlacesValue).toMatchObject({ value: 50, year: 2026 });
+    expect(fullTime.tuitionValue).toMatchObject({ value: 251173, year: 2026 });
+    expect(partTime.paidPlacesValue).toMatchObject({ value: 200, year: 2026 });
+    expect(partTime.tuitionValue).toMatchObject({ value: 114167, year: 2026 });
+    expect(fullTime.budgetPlaces).toBeNull();
+    expect(fullTime.passingHistory).toEqual([]);
+    expect(fullTime.paidPassingHistory).toEqual([]);
+  });
   it("preserves the main-stage order without folding in the additional stage", () => {
     const p = get("muctr-09-03-04-5");
     expect(p.passingHistory[0]).toMatchObject({ value: 237, year: 2026 });

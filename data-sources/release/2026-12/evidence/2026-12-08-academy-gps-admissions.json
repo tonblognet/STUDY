@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "universitySlug": "academy-gps",
+  "scope": "Москва. Объявленные группы 2027, платный план и первый курс 2026 года, опубликованные минимумы и архивные ограничения.",
+  "sources": {
+    "rules": {
+      "sourceUrl": "https://academygps.ru/upload/files/%D0%9F%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%B8%D1%81%D1%81%D0%B8%D1%8F/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%8E%202027.pdf",
+      "sourceYear": 2027,
+      "locator": "Таблицы 1–3, 4–16, пп. 5.2.2, 6.21–6.22 и раздел 7",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам extractFields в алфавитном порядке, без пробелов)",
+      "extractFields": ["campaign2027", "examMinimums"],
+      "sourceSha256": "9104810656177809675144c81f3a6db5c0eb6810dbc9237bf5f69187ccddb082"
+    },
+    "prices": {
+      "sourceUrl": "https://academygps.ru/upload/files/IUIKB/%D0%A1%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D0%B8%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%D0%B5%20%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%BD%D0%BE%D0%B9%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BD%D0%B0%202026-2027%20%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%BE%D0%B4.pdf",
+      "sourceYear": 2026,
+      "locator": "Приказ № 261 от 15 апреля 2026, приложения № 1–7",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам extractFields в алфавитном порядке, без пробелов)",
+      "extractFields": ["pricesRows", "otherRates2026"],
+      "sourceSha256": "7a9c044afbc133e97c9bca4cdf86fa77272b4f687f4aeb3b7efa1a86380b9d71"
+    },
+    "paid": {
+      "sourceUrl": "https://academygps.ru/admission-committee/platnaya-osnova/",
+      "sourceYear": 2026,
+      "locator": "Раздел о местах и сроках, начало приёма 20 июня 2026",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам extractFields в алфавитном порядке, без пробелов)",
+      "extractFields": ["paidPlan"],
+      "sourceSha256": "e198f0b0630a031b379098293af6765d213258eacc960bcbcb32c706d479f3aa"
+    },
+    "budget": {
+      "sourceUrl": "https://academygps.ru/admission-committee/federalnyy-byudzhet/",
+      "sourceYear": null,
+      "locator": "Таблица КЦП без указания года",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам extractFields в алфавитном порядке, без пробелов)",
+      "extractFields": ["budgetPlan"],
+      "sourceSha256": "8de6e868b4f81c2439d60d5bccccf36af7daacdc9680b7c50723ba940802056d"
+    },
+    "results": {
+      "sourceUrl": "https://academygps.ru/admission-committee/rezultaty-vstupitelnykh-ispytaniy/",
+      "sourceYear": null,
+      "locator": "Списки рекомендованных к зачислению",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам extractFields в алфавитном порядке, без пробелов)",
+      "extractFields": ["recommended"],
+      "sourceSha256": "91ad952937f72a6f26b2ac2f07137dfcf47d273622441f831be38aa6a20308a8"
+    },
+    "turn7view3": {
+      "sourceUrl": "https://academygps.ru/upload/iblock/bdd/26or2trweqm3bc9k2ol61z0oews0cth8/%D0%A0%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%20%D0%B7%D0%B0%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8E%20%D0%98%D0%A1%D0%B8%D0%A2%202026.pdf",
+      "sourceYear": 2026,
+      "locator": "Список рекомендованных по итогам сборов 6–24 июля 2026",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "raw PDF bytes",
+      "sourceSha256": "81d962156d8fc098558a56e3c3b694e83f31ba91ecd662770ae79d908be91acd"
+    },
+    "turn7view4": {
+      "sourceUrl": "https://academygps.ru/upload/iblock/a12/qokbgyvidwsllwo3saw2hglf6akm4z2u/%D0%A0%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%20%D0%B7%D0%B0%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8E%20%D0%9F%D0%91%202026.pdf",
+      "sourceYear": 2026,
+      "locator": "Список рекомендованных по итогам сборов 6–24 июля 2026",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам extractFields в алфавитном порядке, без пробелов)",
+      "extractFields": ["recommended: turn7view4"],
+      "sourceSha256": "6c4e5a718375336a31225cdca2cc783d023ca63199a050e777eba7dfd6b5cc25"
+    },
+    "turn7view5": {
+      "sourceUrl": "https://academygps.ru/upload/iblock/972/5od7fcb59663cpqd43lcwkrmfebwfyju/%D0%A0%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%20%D0%B7%D0%B0%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8E%20%D0%A2%D0%91%D0%94%202026.pdf",
+      "sourceYear": 2026,
+      "locator": "Список рекомендованных по итогам сборов 6–24 июля 2026",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам extractFields в алфавитном порядке, без пробелов)",
+      "extractFields": ["recommended: turn7view5"],
+      "sourceSha256": "d27d1969ec58c26baed32d3b865a300f65ec7cb025d7ba15291128f705d953b1"
+    },
+    "turn7view6": {
+      "sourceUrl": "https://academygps.ru/upload/iblock/aec/jc57ivy7li0ieh7ux9dfon5692ug01vd/%D0%A0%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%20%D0%B7%D0%B0%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8E%20%D0%A2%D0%91%D0%9C%202026.pdf",
+      "sourceYear": 2026,
+      "locator": "Список рекомендованных по итогам сборов 6–24 июля 2026",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам extractFields в алфавитном порядке, без пробелов)",
+      "extractFields": ["recommended: turn7view6"],
+      "sourceSha256": "eb2a806cbb7780ad1174bc95db0c3ba490e3fc04df8e658a58eb5c41550189a8"
+    },
+    "adjunct": {
+      "sourceUrl": "https://academygps.ru/about/structure/fakultety/scientific-pedagogical-staff/adjunct/",
+      "sourceYear": null,
+      "locator": "Ведомственный конкурс; ежегодные цифры уточняются расчётом комплектования",
+      "checkedAt": "2026-12-07T23:30:25+00:00",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам extractFields в алфавитном порядке, без пробелов)",
+      "extractFields": ["source.locator"],
+      "sourceSha256": "d08fc8db4a4a236dede4bf6aaf585c535700e7a9b89a59063f3cbb46106332eb"
+    }
+  },
+  "campaign2027": {
+    "source": "rules",
+    "groupsPaid": [
+      {
+        "code": "38.03.04",
+        "label": "Государственное и муниципальное управление",
+        "profile": "Управление пожарной безопасностью",
+        "form": "Очная",
+        "durationYears": 4
+      },
+      {
+        "code": "38.04.04",
+        "label": "Государственное и муниципальное управление",
+        "profile": "Управление пожарной безопасностью",
+        "form": "Заочная",
+        "durationYears": 2.5
+      },
+      {
+        "code": "20.05.01",
+        "label": "Пожарная безопасность",
+        "profile": "Пожарная безопасность государства",
+        "form": "Очная",
+        "durationYears": 5
+      },
+      {
+        "code": "20.05.01",
+        "label": "Пожарная безопасность",
+        "profile": "Пожарная безопасность государства",
+        "form": "Заочная",
+        "durationYears": 6
+      },
+      {
+        "code": "40.05.03",
+        "label": "Судебная экспертиза",
+        "profile": "Инженерно-технические экспертизы",
+        "form": "Очная",
+        "durationYears": 5
+      },
+      {
+        "code": "20.03.01",
+        "label": "Техносферная безопасность",
+        "profile": "Пожарная безопасность",
+        "form": "Очная",
+        "durationYears": 4
+      },
+      {
+        "code": "20.03.01",
+        "label": "Техносферная безопасность",
+        "profile": "Пожарная безопасность",
+        "form": "Заочная",
+        "durationYears": 5
+      },
+      {
+        "code": "20.04.01",
+        "label": "Техносферная безопасность",
+        "profile": "Пожарная безопасность",
+        "form": "Заочная",
+        "durationYears": 2.5
+      }
+    ],
+    "groupsTarget": [
+      {
+        "code": "20.05.01",
+        "label": "Пожарная безопасность",
+        "profile": "Пожарная безопасность государства",
+        "form": "Очная"
+      },
+      {
+        "code": "20.03.01",
+        "label": "Техносферная безопасность",
+        "profile": "Пожарная безопасность",
+        "form": "Очная"
+      },
+      {
+        "code": "09.03.02",
+        "label": "Информационные системы и технологии",
+        "profile": null,
+        "form": "Очная"
+      },
+      {
+        "code": "20.05.01",
+        "label": "Пожарная безопасность",
+        "profile": "Пожарная безопасность государства",
+        "form": "Заочная"
+      },
+      {
+        "code": "20.03.01",
+        "label": "Техносферная безопасность",
+        "profile": "Пожарная безопасность",
+        "form": "Заочная"
+      }
+    ],
+    "dates": {
+      "paidFullTimeApplicationsOpen": "2027-06-20",
+      "paidFullTimeInternalExamApplicationsClose": "2027-08-06",
+      "paidFullTimeEgeApplicationsClose": "2027-08-20",
+      "sourceSection": "П. 5.2.2"
+    }
+  },
+  "examMinimums": {
+    "ЕГЭ": [
+      ["Русский язык", 36],
+      ["Математика (профильная)", 27],
+      ["Физика", 36],
+      ["Информатика", 40],
+      ["Обществознание", 42],
+      ["История", 32]
+    ],
+    "Внутренние испытания на базе СПО": [
+      ["Русский язык", 36],
+      ["Пожарно-спасательная техника и оборудование", 27],
+      ["Пожарная тактика", 36],
+      ["Статистика", 27],
+      ["Экономика организаций", 42],
+      ["Правоведение", 32],
+      ["История государства и права", 42],
+      ["Прикладная математика", 27],
+      ["Информационные технологии", 36]
+    ]
+  },
+  "pricesRows": [
+    {
+      "code": "38.03.04",
+      "label": "Государственное и муниципальное управление",
+      "form": "Очная",
+      "rub": 228339,
+      "row": 1
+    },
+    {
+      "code": "38.04.04",
+      "label": "Государственное и муниципальное управление",
+      "form": "Заочная",
+      "rub": 121780,
+      "row": 2
+    },
+    {
+      "code": "20.05.01",
+      "label": "Пожарная безопасность",
+      "form": "Очная",
+      "rub": 251173,
+      "row": 3
+    },
+    {
+      "code": "20.05.01",
+      "label": "Пожарная безопасность",
+      "form": "Заочная",
+      "rub": 114167,
+      "row": 4
+    },
+    {
+      "code": "40.05.03",
+      "label": "Судебная экспертиза",
+      "form": "Очная",
+      "rub": 251173,
+      "row": 5
+    },
+    {
+      "code": "20.03.01",
+      "label": "Техносферная безопасность",
+      "form": "Очная",
+      "rub": 228339,
+      "row": 6
+    },
+    {
+      "code": "20.03.01",
+      "label": "Техносферная безопасность",
+      "form": "Заочная",
+      "rub": 106557,
+      "row": 7
+    },
+    {
+      "code": "20.04.01",
+      "label": "Техносферная безопасность",
+      "form": "Заочная",
+      "rub": 152226,
+      "row": 8
+    }
+  ],
+  "otherRates2026": {
+    "source": "prices",
+    "reason": "Приложения 2–6 применяются с сентября 2026 к наборам прошлых лет. Приложение 7 зависит от курса и дистанционной технологии. Карточка конкурса не может представить эти тарифы как стоимость поступления.",
+    "previousIntakes": [
+      {
+        "intake": 2025,
+        "rates": [182671, 97424, 200938, 91333, 200938, 182671, 85245, 121780]
+      },
+      {
+        "intake": 2024,
+        "rates": [182671, 97424, 200938, 91333, 200938, 182671, 85245, 121780]
+      },
+      {
+        "intake": 2023,
+        "rows": [1, 3, 4, 5, 6, 7],
+        "rates": [182671, 200938, 91333, 200938, 182671, 85245]
+      },
+      {
+        "intake": 2022,
+        "rows": [1, 3, 4, 5, 7],
+        "rates": [73068, 200938, 91333, 200938, 85245],
+        "note": "Для 38.03.04 указана заочная форма."
+      },
+      {
+        "intake": 2021,
+        "rows": [4],
+        "rates": [90464]
+      }
+    ],
+    "distanceRates": [
+      ["20.05.01", 74883, 59907, 59907, 59907, 59907, 75387],
+      ["20.03.01", 74883, 59907, 59907, 59907, 59907, null],
+      ["20.04.01", 98848, 79078, 79078, null, null, null],
+      ["38.04.04", 98848, 79078, 79078, null, null, null],
+      ["38.03.04", null, null, null, null, 50321, null]
+    ]
+  },
+  "paidPlan": [
+    {
+      "code": "20.05.01",
+      "label": "Пожарная безопасность",
+      "form": "Очная",
+      "places": 50,
+      "durationYears": 5,
+      "row": 1
+    },
+    {
+      "code": "20.03.01",
+      "label": "Техносферная безопасность",
+      "form": "Очная",
+      "places": 50,
+      "durationYears": 4,
+      "row": 2
+    },
+    {
+      "code": "40.05.03",
+      "label": "Судебная экспертиза · Инженерно-технические экспертизы",
+      "form": "Очная",
+      "places": 50,
+      "durationYears": 5,
+      "row": 3
+    },
+    {
+      "code": "38.03.04",
+      "label": "Государственное и муниципальное управление",
+      "form": "Очная",
+      "places": 50,
+      "durationYears": 4,
+      "row": 4
+    },
+    {
+      "code": "20.05.01",
+      "label": "Пожарная безопасность",
+      "form": "Заочная",
+      "places": 200,
+      "durationYears": 6,
+      "row": 5
+    },
+    {
+      "code": "20.03.01",
+      "label": "Техносферная безопасность",
+      "form": "Заочная",
+      "places": 75,
+      "durationYears": 5,
+      "row": 6
+    },
+    {
+      "code": "20.04.01",
+      "label": "Техносферная безопасность",
+      "form": "Заочная",
+      "places": 75,
+      "durationYears": 2.5,
+      "row": 7
+    },
+    {
+      "code": "38.04.04",
+      "label": "Государственное и муниципальное управление",
+      "form": "Заочная",
+      "places": 50,
+      "durationYears": 2.5,
+      "row": 8
+    }
+  ],
+  "budgetPlan": {
+    "source": "budget",
+    "year": null,
+    "rows": [
+      {
+        "code": "20.05.01",
+        "label": "Пожарная безопасность",
+        "form": "Очная",
+        "category": "юноши",
+        "target": 75,
+        "withinSeparate": 8
+      },
+      {
+        "code": "20.03.01",
+        "label": "Техносферная безопасность",
+        "form": "Очная",
+        "category": "юноши",
+        "target": 75,
+        "withinSeparate": 8
+      },
+      {
+        "code": "20.03.01",
+        "label": "Техносферная безопасность",
+        "form": "Очная",
+        "category": "девушки",
+        "target": 25,
+        "withinSeparate": 3
+      },
+      {
+        "code": "09.03.02",
+        "label": "Информационные системы и технологии",
+        "form": "Очная",
+        "category": "юноши",
+        "target": 25,
+        "withinSeparate": null,
+        "ambiguousFootnote": "25*(3*), второй знак * вместо **"
+      },
+      {
+        "code": "20.04.01",
+        "label": "Техносферная безопасность",
+        "form": "Очная",
+        "category": "сотрудники МЧС (на базе высшего образования)",
+        "target": 20,
+        "withinSeparate": 2
+      },
+      {
+        "code": "38.04.04",
+        "label": "Государственное и муниципальное управление",
+        "form": "Очная",
+        "category": "сотрудники МЧС (на базе высшего образования)",
+        "target": 20,
+        "withinSeparate": 2
+      },
+      {
+        "code": "20.05.01",
+        "label": "Пожарная безопасность",
+        "form": "Заочная",
+        "category": "сотрудники МЧС (на базе СОО/СПО)",
+        "target": 30,
+        "withinSeparate": 3
+      },
+      {
+        "code": "20.03.01",
+        "label": "Техносферная безопасность",
+        "form": "Заочная",
+        "category": "сотрудники МЧС (на базе СОО/СПО)",
+        "target": 30,
+        "withinSeparate": 3
+      },
+      {
+        "code": "20.04.01",
+        "label": "Техносферная безопасность",
+        "form": "Заочная",
+        "category": "сотрудники МЧС (на базе высшего образования)",
+        "target": 25,
+        "withinSeparate": 3
+      },
+      {
+        "code": "38.04.04",
+        "label": "Государственное и муниципальное управление",
+        "form": "Заочная",
+        "category": "сотрудники МЧС (на базе высшего образования)",
+        "target": 25,
+        "withinSeparate": 3
+      }
+    ],
+    "note": "Ссылки на программы испытаний подписаны 2026 годом, в самой таблице мест год не указан. Для 09.03.02 запись 25*(3*) не позволяет подтвердить категорию числа 3."
+  },
+  "recommended": [
+    {
+      "sourceId": "turn7view3",
+      "code": "09.03.02",
+      "rows": 25,
+      "category": null,
+      "year": 2026,
+      "stage": "рекомендация к зачислению по итогам абитуриентских сборов"
+    },
+    {
+      "sourceId": "turn7view4",
+      "code": "20.05.01",
+      "rows": 75,
+      "category": null,
+      "year": 2026,
+      "stage": "рекомендация к зачислению по итогам абитуриентских сборов"
+    },
+    {
+      "sourceId": "turn7view5",
+      "code": "20.03.01",
+      "rows": 30,
+      "category": "девушки",
+      "year": 2026,
+      "stage": "рекомендация к зачислению по итогам абитуриентских сборов"
+    },
+    {
+      "sourceId": "turn7view6",
+      "code": "20.03.01",
+      "rows": 70,
+      "category": "категория в заголовке PDF не указана",
+      "year": 2026,
+      "stage": "рекомендация к зачислению по итогам абитуриентских сборов"
+    }
+  ],
+  "limitations": [
+    "Опубликованные списки рекомендаций предшествуют приказам. Минимумы из списков не считаются итоговыми проходными. В разделе результатов образования опубликованы средние баллы, которые нельзя переносить в проходные.",
+    "У недатированных списков рекомендации по платному набору год и этап не подтверждены.",
+    "Подтверждённая стоимость набора 2027 и датированный числовой план федерального бюджета не найдены.",
+    "Правила определяют бюджетные группы с ведомственным отбором, дополнительными испытаниями и категориями. Вывод в ЕГЭ-подбор как обычного общего конкурса исказил бы условия.",
+    "По адъюнктуре найден ведомственный порядок, а для приёма 2026/2027 числовой план и итоги не подтверждены. По докторантуре найдены сведения о подготовке, по СПО конкурсные документы не найдены."
+  ],
+  "reviewedAtUtc": "2026-12-07T23:30:25+00:00"
+}

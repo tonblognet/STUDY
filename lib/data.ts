@@ -2389,6 +2389,171 @@ programsBase.push(
   }),
 );
 
+const gpsPaidSource =
+  "https://academygps.ru/admission-committee/platnaya-osnova/";
+const gpsName = "Академия ГПС МЧС России";
+const gpsReview = {
+  checkedAt: "2026-12-07T23:30:25+00:00",
+  retrievedAt: "2026-12-07T23:30:25+00:00",
+  nextReviewAt: "2027-01-08",
+};
+const gpsPaidContests = [
+  ["20.05.01", "Пожарная безопасность государства", "Очная", "5 лет", 1],
+  ["20.05.01", "Пожарная безопасность государства", "Заочная", "6 лет", 2],
+  [
+    "20.03.01",
+    "Техносферная безопасность · Пожарная безопасность",
+    "Очная",
+    "4 года",
+    3,
+  ],
+  [
+    "20.03.01",
+    "Техносферная безопасность · Пожарная безопасность",
+    "Заочная",
+    "5 лет",
+    4,
+  ],
+  [
+    "40.05.03",
+    "Судебная экспертиза · Инженерно-технические экспертизы",
+    "Очная",
+    "5 лет",
+    6,
+  ],
+  ["38.03.04", "Управление пожарной безопасностью", "Очная", "4 года", 7],
+] as const;
+
+for (const [code, title, form, duration, examsRow] of gpsPaidContests) {
+  const id = `academy-gps-${code.replaceAll(".", "-")}-${form === "Очная" ? "full-time" : "part-time"}`;
+  const sourceSection = `Перечень вступительных испытаний, строка ${examsRow}, приём на платной основе`;
+  const meta = { ...gpsReview, sourceSection };
+  const unknown = sourced<number>(
+    null,
+    2026,
+    "not_published",
+    gpsPaidSource,
+    gpsName,
+    meta,
+  );
+  const outsideContest = sourced<number>(
+    null,
+    2026,
+    "not_applicable",
+    gpsPaidSource,
+    gpsName,
+    {
+      ...meta,
+      note: "Конкурс на места по договору. Условия ведомственного бюджета публикуются отдельно.",
+    },
+  );
+  const ege: [string, number][][] =
+    code === "40.05.03"
+      ? [[["История", 32]], [["Обществознание", 42]], [["Русский язык", 36]]]
+      : code === "38.03.04"
+        ? [
+            [["Обществознание", 42]],
+            [["Математика", 27]],
+            [["Русский язык", 36]],
+          ]
+        : [
+            [["Математика", 27]],
+            [
+              ["Физика", 36],
+              ["Информатика", 40],
+            ],
+            [["Русский язык", 36]],
+          ];
+  const examRequirements: ExamRequirement[] = ege.map((options, index) => ({
+    id: `ege-${index + 1}`,
+    label:
+      options.length > 1 ? "Один предмет по выбору" : "Обязательный предмет",
+    required: true,
+    subjects: options.map(([subject]) => subject),
+    minimum: outsideContest,
+    subjectMinimums: {},
+    paidSubjectMinimums: Object.fromEntries(
+      options.map(([subject, minimum]) => [
+        subject,
+        sourced(minimum, 2026, "verified", gpsPaidSource, gpsName, meta),
+      ]),
+    ),
+  }));
+  programsBase.push(
+    program({
+      id,
+      slug: id,
+      universitySlug: "academy-gps",
+      code,
+      title,
+      level: code.includes(".05.") ? "Специалитет" : "Бакалавриат",
+      form,
+      duration,
+      faculty: "Институт управления и комплексной безопасности",
+      campus: "Москва",
+      language: "Русский",
+      subjects: examRequirements.map((group) => group.subjects.join(" / ")),
+      examRequirements,
+      passingScore: null,
+      passingScoreValue: outsideContest,
+      passingHistory: [],
+      paidPassingHistory: [],
+      placesHistory: [],
+      tuitionHistory: [],
+      competitionHistory: [],
+      minScore: null,
+      budgetPlaces: null,
+      budgetPlacesValue: outsideContest,
+      paidPlaces: null,
+      paidPlacesValue: unknown,
+      tuition: null,
+      tuitionValue: unknown,
+      dvi: null,
+      dviValue: sourced<string>(
+        null,
+        2026,
+        "not_applicable",
+        gpsPaidSource,
+        gpsName,
+        meta,
+      ),
+      dviMax: outsideContest,
+      individualAchievementsMax: unknown,
+      quotas: {
+        special: outsideContest,
+        separate: outsideContest,
+        target: outsideContest,
+        general: outsideContest,
+      },
+      hostel: sourced(false, 2026, "verified", gpsPaidSource, gpsName, {
+        ...gpsReview,
+        sourceSection: "Информация о наличии общежития для платного обучения",
+      }),
+      militaryCenter: sourced<boolean>(
+        null,
+        2026,
+        "not_published",
+        gpsPaidSource,
+        gpsName,
+        meta,
+      ),
+      sourceUrl: gpsPaidSource,
+      admissionsUrl: "https://academygps.ru/admission-committee/",
+      trust: {
+        ...gpsReview,
+        dataYear: 2026,
+        status: "pending_review",
+        completeness: 0,
+        checkedBy: "Редакция Поступай",
+        sourceName: gpsName,
+        sourceSection,
+        note: "Платный конкурс 2026 года. Для поступающих на базе СПО действуют отдельные профильные испытания. Правила 2027 опубликованы на сайте Академии.",
+      },
+      tags: ["Платный приём"],
+    }),
+  );
+}
+
 for (const seed of expandedPrograms) {
   const university = universities.find(
     (item) => item.slug === seed.universitySlug,
