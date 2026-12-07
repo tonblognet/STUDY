@@ -1748,6 +1748,11 @@ const ranepaMinima = (value: number) =>
     checkedAt: "2026-11-22T21:34:18Z",
     retrievedAt: "2026-11-22T21:34:18Z",
   });
+const ranepaPaidMinimum = (value: number) => ({
+  ...ranepaMinima(value),
+  sourceSection:
+    "Очная форма, места по договорам об оказании платных образовательных услуг",
+});
 const ranepaQuotaSource =
   "https://www.ranepa.ru/upload/doc/pk/2026/%D0%A6%D0%B8%D1%84%D1%80%D1%8B_%D0%91%D0%AE%D0%94%D0%96%D0%95%D0%A2_%D0%91%D0%90%D0%9A%20%D0%9C%D0%9E%D0%A1%D0%9A%D0%9E%D0%92%D0%A1%D0%9A%D0%98%D0%99_%D0%9A%D0%90%D0%9C%D0%9F%D0%A3%D0%A1%20%D1%81%20%D0%BA%D0%B2%D0%BE%D1%82%D0%B0%D0%BC%D0%B8.pdf";
 const ranepaSeat = (value: number, sourceSection: string) =>
@@ -1804,6 +1809,7 @@ programsBase.push(
     examRequirements: [
       {
         id: "ranepa-digital-math",
+        paidSubjectMinimums: { Математика: ranepaPaidMinimum(40) },
         label: "Обязательный предмет",
         subjects: ["Математика"],
         minimum: ranepaMinima(60),
@@ -1811,6 +1817,7 @@ programsBase.push(
       },
       {
         id: "ranepa-digital-russian",
+        paidSubjectMinimums: { "Русский язык": ranepaPaidMinimum(40) },
         label: "Обязательный предмет",
         subjects: ["Русский язык"],
         minimum: ranepaMinima(70),
@@ -1818,6 +1825,10 @@ programsBase.push(
       },
       {
         id: "ranepa-digital-alternative",
+        paidSubjectMinimums: {
+          Физика: ranepaPaidMinimum(41),
+          Информатика: ranepaPaidMinimum(46),
+        },
         label: "Один предмет на выбор",
         subjects: ["Физика", "Информатика"],
         minimum: ranepaMinima(60),

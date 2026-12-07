@@ -1,4 +1,6 @@
 "use client";
+import { FundingSelect } from "./funding-select";
+import type { Funding } from "@/lib/admissions/types";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -12,6 +14,7 @@ import {
   DataStatusBadge,
   SourcedMetric,
 } from "@/components/data-status";
+import { scoreHistory } from "@/lib/admissions/score-history";
 import { HistoryChart } from "@/components/history-chart";
 import { SavedProgramActions } from "@/components/saved-program-actions";
 import { ProgramRequirement } from "./program-requirement";
@@ -22,6 +25,7 @@ import { ProgramContacts } from "./program-contacts";
 import { updateScoreInput } from "@/lib/admissions/score-input";
 
 export function ProgramDecisionPage({ program }: { program: Program }) {
+  const [funding, setFunding] = useState<Funding>("budget");
   const [scores, setScores] = useState<Record<string, number>>({});
   const [achievements, setAchievements] = useState(0);
   const [additionalExamScores, setAdditionalExamScores] = useState<
@@ -35,9 +39,9 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
     additionalExamScores,
     updatedAt: new Date().toISOString(),
   };
-  const match = matchProgram(program, profile);
+  const match = matchProgram(program, profile, funding);
   const completeness = calculateCompleteness(program);
-  const paidHistory = program.paidPassingHistory;
+
   const archiveDescription = "Итоги зачисления прошлых кампаний.";
   const distinctSubjects = [
     ...new Set(
@@ -99,6 +103,7 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
                 </p>
               </div>
             </header>
+            <FundingSelect value={funding} onChange={setFunding} />
             {distinctSubjects.length ? (
               <div className="inline-score-form">
                 {distinctSubjects.map((subject) => (
@@ -159,23 +164,17 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
               <MatchExplanation match={match} />
             </div>
             <HistoryChart
-              title={
-                paidHistory
-                  ? "Проходной балл на бюджет"
-                  : "Проходной балл общего конкурса"
-              }
-              points={program.passingHistory}
-              comparable={!paidHistory && program.universitySlug !== "mgu"}
-              archiveDescription={paidHistory ? archiveDescription : undefined}
+              title="Проходной балл на бюджет"
+              points={scoreHistory(program, "budget")}
+              comparable={false}
+              archiveDescription={archiveDescription}
             />
-            {paidHistory && (
-              <HistoryChart
-                title="Проходной балл на платное обучение"
-                points={paidHistory}
-                comparable={false}
-                archiveDescription={archiveDescription}
-              />
-            )}
+            <HistoryChart
+              title="Проходной балл на платное обучение"
+              points={scoreHistory(program, "paid")}
+              comparable={false}
+              archiveDescription={archiveDescription}
+            />
           </section>
 
           {program.admissionsContact && (

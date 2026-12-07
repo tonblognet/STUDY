@@ -45,6 +45,7 @@ export const sourcedSchema = <T extends z.ZodType>(value: T) =>
       sourcePage: z.number().int().positive().optional(),
       sourceSheet: z.string().optional(),
       sourceRange: z.string().optional(),
+      examScale: z.number().int().positive().max(500).optional(),
       sourceSection: z.string().optional(),
       retrievedAt: date,
       checkedAt: date,
@@ -133,6 +134,7 @@ const program = z
           subjects: z.array(text).min(1),
           minimum: numberFact,
           subjectMinimums: z.record(z.string(), numberFact).optional(),
+          paidSubjectMinimums: z.record(z.string(), numberFact).optional(),
           required: z.boolean(),
           label: text,
         })
@@ -559,9 +561,11 @@ export function parseCatalog(input: unknown): CatalogSnapshot {
     )
       errors.push(`Сумма квот превышает места: ${row.slug}`);
     for (const requirement of row.examRequirements) {
-      for (const minimum of Object.values(
-        requirement.subjectMinimums ?? { all: requirement.minimum },
-      ))
+      for (const minimum of [
+        requirement.minimum,
+        ...Object.values(requirement.subjectMinimums ?? {}),
+        ...Object.values(requirement.paidSubjectMinimums ?? {}),
+      ])
         if (minimum.value !== null && minimum.value > 100)
           errors.push(`Минимум экзамена выше 100: ${row.slug}`);
     }

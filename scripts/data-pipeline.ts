@@ -12,7 +12,7 @@ import {
   getUniversityAdapter,
   universityAdapters,
 } from "../data-sources/universities";
-import { programs, universities, type Program } from "../lib/data";
+import { universities, type Program } from "../lib/data";
 import {
   getAdmissionCampaign,
   validateAdmissionCampaign,
@@ -122,6 +122,15 @@ function sourcedFields(
               SourcedValue<unknown>,
             ],
           ],
+    ),
+    ...program.examRequirements.flatMap((item) =>
+      Object.entries(item.paidSubjectMinimums ?? {}).map(
+        ([subject, field]) =>
+          [`exam_minimum_paid:${subject}`, field] as [
+            string,
+            SourcedValue<unknown>,
+          ],
+      ),
     ),
     ...program.passingHistory.map(
       (item) =>
@@ -358,7 +367,7 @@ async function validate() {
     import("../lib/catalog/schema"),
   ]);
   // Directory fields and faculties must pass the same boundary as a publication.
-  parseCatalog(baselineCatalog());
+  const { programs } = parseCatalog(baselineCatalog());
   let critical = 0;
   for (const adapter of selected) {
     const campaign = getAdmissionCampaign(adapter.slug);
@@ -406,6 +415,8 @@ async function importPrograms() {
 }
 
 async function report() {
+  const { repositoryPrograms } = await import("../lib/catalog/baseline");
+  const programs = repositoryPrograms();
   const rows = selected.map((adapter) => {
     const items = programs.filter(
       (program) => program.universitySlug === adapter.slug,

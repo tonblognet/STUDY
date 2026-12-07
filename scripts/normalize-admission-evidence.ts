@@ -390,6 +390,62 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
             section: `стр. ${row.page}, табл. ${row.table}, строка ${row.row}`,
           }),
         );
+    for (const group of pkg.exactExistingDirectionMatches) {
+      const common = {
+        year: 2026,
+        code: group.code,
+        label: `${group.direction}: ${group.profiles.join("; ")}`,
+        form: group.form,
+        campus: group.campus,
+      };
+      const plan = group.plan2026,
+        quotas = group.quotas2026,
+        tuition = group.tuition2026;
+      for (const [funding, value] of [
+        ["budget", plan.budget],
+        ["paid", plan.paid],
+      ] as const) {
+        out.push(
+          base({
+            ...common,
+            kind: "places",
+            funding,
+            value,
+            sourceId: plan.sourceId,
+            section: `стр. ${plan.page}`,
+          }),
+        );
+      }
+      for (const [key, competition] of [
+        ["special", "особая квота"],
+        ["separate", "отдельная квота"],
+        ["target", "целевая квота"],
+      ]) {
+        out.push(
+          base({
+            ...common,
+            kind: "places",
+            funding: "budget",
+            competition,
+            value: quotas[key],
+            sourceId: quotas.sourceId,
+            section: `стр. ${quotas.page}`,
+          }),
+        );
+      }
+      out.push(
+        base({
+          ...common,
+          kind: "tuition",
+          funding: "paid",
+          value: tuition.amountRubles,
+          period: "year",
+          sourceId: tuition.sourceId,
+          section: `стр. ${tuition.page}`,
+          note: tuition.period,
+        }),
+      );
+    }
     const paid = pkg.observedPaidResults2026;
     for (const row of paid.rows)
       if (number(row.paidMinimum) !== null)
@@ -403,6 +459,8 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
             form: row.form,
             campus: paid.campus,
             value: number(row.paidMinimum)!,
+            stage: `Приказ от ${paid.orderDate}`,
+            section: `стр. ${row.pages.join(", ")}`,
             note: paid.method ?? null,
             sourceId: paid.source,
           }),

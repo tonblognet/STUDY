@@ -56,6 +56,9 @@ export function programListItem(program: Program): ProgramListItem {
     passingScore: program.passingScore,
     passingScoreValue: fact(program.passingScoreValue),
     passingScoreExamScale: program.passingScoreExamScale,
+    paidPassingHistory: program.paidPassingHistory
+      ?.filter((p) => p.year === program.trust.dataYear - 1)
+      .map((p) => ({ ...fact(p), examScale: p.examScale })),
     budgetPlaces: program.budgetPlaces,
     budgetPlacesValue: fact(program.budgetPlacesValue),
     paidPlacesValue: fact(program.paidPlacesValue),
@@ -77,6 +80,13 @@ export function programListItem(program: Program): ProgramListItem {
       subjects: requirement.subjects,
       required: requirement.required,
       minimum: fact(requirement.minimum),
+      paidSubjectMinimums:
+        requirement.paidSubjectMinimums &&
+        Object.fromEntries(
+          Object.entries(requirement.paidSubjectMinimums).map(
+            ([key, value]) => [key, fact(value)],
+          ),
+        ),
       subjectMinimums:
         requirement.subjectMinimums &&
         Object.fromEntries(

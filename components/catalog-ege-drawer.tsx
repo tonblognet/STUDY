@@ -1,4 +1,6 @@
 "use client";
+import { FundingSelect } from "./funding-select";
+import type { Funding } from "@/lib/admissions/types";
 
 import { AdditionalExamInputs } from "./additional-exam-inputs";
 import Link from "next/link";
@@ -23,6 +25,7 @@ const initialScores: Record<string, number> = {
 };
 
 export function CatalogEgeDrawer({ programs, onApply, onClose }: Props) {
+  const [funding, setFunding] = useState<Funding>("budget");
   const [selected, setSelected] = useState(Object.keys(initialScores));
   const [scores, setScores] = useState(initialScores);
   const [achievements, setAchievements] = useState(0);
@@ -50,8 +53,8 @@ export function CatalogEgeDrawer({ programs, onApply, onClose }: Props) {
     [achievements, additionalExamScores, scores, selected],
   );
   const results = useMemo(
-    () => groupMatches(programs, profile),
-    [profile, programs],
+    () => groupMatches(programs, profile, funding),
+    [profile, programs, funding],
   );
   const eligible = results.filter(
     ({ match }) => match.eligibility === "eligible",
@@ -102,6 +105,7 @@ export function CatalogEgeDrawer({ programs, onApply, onClose }: Props) {
         </header>
 
         <div className="ege-drawer-content">
+          <FundingSelect value={funding} onChange={setFunding} />
           <fieldset className="ege-subject-selector">
             <legend>1. Выберите предметы ЕГЭ</legend>
             <div>
@@ -207,8 +211,9 @@ export function CatalogEgeDrawer({ programs, onApply, onClose }: Props) {
                     </Link>
                     <small>
                       {program.universityShort} · ваши{" "}
-                      {match.consideredScore ?? "—"} · ориентир{" "}
-                      {match.passingScore ?? "—"}
+                      {match.consideredScore ?? "—"} ·{" "}
+                      {match.funding === "paid" ? "договор" : "бюджет"}{" "}
+                      {match.referenceYear} {match.passingScore ?? "—"}
                     </small>
                   </article>
                 ))}

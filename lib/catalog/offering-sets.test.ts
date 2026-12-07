@@ -123,7 +123,9 @@ describe("listing sets outside the catalog payload (ADR 0006)", () => {
       new Set([rudn.digest]),
     );
     expect(rows.data.map((row) => row.track)).toEqual(
-      rudn.offerings.map((offering) => offeringTrack(offering.level)),
+      rudn.offerings.map((offering) =>
+        offeringTrack(offering.level, offering.code),
+      ),
     );
   });
 

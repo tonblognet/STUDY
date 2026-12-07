@@ -1,4 +1,5 @@
 "use client";
+import { FundingSelect } from "./funding-select";
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -64,7 +65,7 @@ export function EgeMatcherWorkspace({
     "",
     initialView,
   );
-  const { category, eligibility } = filters;
+  const { category, eligibility, referenceFunding } = filters;
   const setCategory = (value: MatchCategory | "all") =>
     setFilters((current) => ({ ...current, category: value }));
   const setEligibility = (value: string) =>
@@ -88,8 +89,8 @@ export function EgeMatcherWorkspace({
   );
 
   const matches = useMemo(
-    () => groupMatches(filteredPrograms, profile),
-    [filteredPrograms, profile],
+    () => groupMatches(filteredPrograms, profile, referenceFunding),
+    [filteredPrograms, profile, referenceFunding],
   );
   const visible = matches.filter(
     ({ match }) =>
@@ -176,6 +177,12 @@ export function EgeMatcherWorkspace({
       {saveError && <p role="alert">{saveError}</p>}
       <div className="match-workspace-grid">
         <aside className="match-profile-rail" aria-label="Профиль ЕГЭ">
+          <FundingSelect
+            value={referenceFunding}
+            onChange={(value) =>
+              setFilters((current) => ({ ...current, referenceFunding: value }))
+            }
+          />
           <div className="match-rail-title">
             <span>01</span>
             <div>
@@ -373,8 +380,8 @@ export function EgeMatcherWorkspace({
                         Ваши <b>{match.consideredScore ?? "—"}</b>
                       </span>
                       <span>
-                        Ориентир {program.passingScoreValue.year}{" "}
-                        <b>{match.passingScore ?? "—"}</b>
+                        {match.funding === "paid" ? "Договор" : "Бюджет"}{" "}
+                        {match.referenceYear} <b>{match.passingScore ?? "—"}</b>
                       </span>
                       <strong>
                         {match.margin === null
@@ -484,7 +491,12 @@ export function EgeMatcherWorkspace({
             <select
               value={filters.funding}
               onChange={(e) =>
-                filter("funding", e.target.value as AdmissionFilters["funding"])
+                setFilters((current) => ({
+                  ...current,
+                  funding: e.target.value as AdmissionFilters["funding"],
+                  referenceFunding:
+                    e.target.value === "paid" ? "paid" : "budget",
+                }))
               }
             >
               <option value="all">Бюджет и платно</option>

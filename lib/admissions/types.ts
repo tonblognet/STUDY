@@ -34,11 +34,13 @@ export type ExamRequirement = {
   subjects: string[];
   minimum: SourcedValue<number>;
   subjectMinimums?: Record<string, SourcedValue<number>>;
+  paidSubjectMinimums?: Record<string, SourcedValue<number>>;
   required: boolean;
   label: string;
 };
 
-export type HistoricalPoint = SourcedValue<number>;
+export type HistoricalPoint = SourcedValue<number> & { examScale?: number };
+export type Funding = "budget" | "paid";
 
 export type AdditionalExam = {
   id: string;
@@ -86,6 +88,8 @@ export type MatchResult = {
   comparisonMissing: string[];
   category: MatchCategory;
   consideredScore: number | null;
+  funding: Funding;
+  referenceYear: number | null;
   passingScore: number | null;
   margin: number | null;
   trend: number | null;

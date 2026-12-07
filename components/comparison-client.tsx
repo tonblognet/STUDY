@@ -6,6 +6,7 @@ import { PageLoading, PageState } from "./page-state";
 import { DataStatusBadge } from "@/components/data-status";
 import { useUserState } from "@/components/user-state-provider";
 import type { Program } from "@/lib/data";
+import { scoreHistory } from "@/lib/admissions/score-history";
 import { formatPrice } from "@/lib/catalog/format";
 
 const rows: Array<{
@@ -23,23 +24,43 @@ const rows: Array<{
     ),
     difference: (p) => `${p.form}-${p.duration}`,
   },
-  {
-    label: "Проходной балл",
-    render: (p) => (
-      <>
-        <b>{p.passingScore ?? "Нет данных"}</b>
-        <small>{p.passingScoreValue.year}</small>
-        <DataStatusBadge status={p.passingScoreValue.status} />
-      </>
-    ),
-    difference: (p) => p.passingScore,
-  },
+  ...(["budget", "paid"] as const).map((funding) => ({
+    label:
+      funding === "budget" ? "Проходной на бюджет" : "Проходной на платное",
+    render: (p: Program) => {
+      const points = scoreHistory(p, funding);
+      return points.length
+        ? points.map((point) => (
+            <div key={point.year}>
+              <a href={point.sourceUrl} target="_blank" rel="noreferrer">
+                {point.year} · {point.value ?? "Нет данных"}
+              </a>
+              <small>{point.note}</small>
+              <DataStatusBadge status={point.status} />
+            </div>
+          ))
+        : "Нет подтверждённых данных";
+    },
+    difference: (p: Program) =>
+      JSON.stringify(
+        scoreHistory(p, funding).map((point) => [
+          point.year,
+          point.value,
+          point.status,
+          point.note,
+        ]),
+      ),
+  })),
   {
     label: "Бюджетные места",
     render: (p) => (
       <>
         <b>{p.budgetPlaces ?? "Нет данных"}</b>
-        <small>{p.budgetPlacesValue.year}</small>
+        <small>
+          <a href={p.budgetPlacesValue.sourceUrl}>
+            {p.budgetPlacesValue.year} · источник
+          </a>
+        </small>
         <DataStatusBadge status={p.budgetPlacesValue.status} />
       </>
     ),
@@ -50,7 +71,11 @@ const rows: Array<{
     render: (p) => (
       <>
         <b>{p.paidPlaces ?? "Нет данных"}</b>
-        <small>{p.paidPlacesValue.year}</small>
+        <small>
+          <a href={p.paidPlacesValue.sourceUrl}>
+            {p.paidPlacesValue.year} · источник
+          </a>
+        </small>
         <DataStatusBadge status={p.paidPlacesValue.status} />
       </>
     ),
@@ -61,7 +86,11 @@ const rows: Array<{
     render: (p) => (
       <>
         <b>{formatPrice(p.tuition)}</b>
-        <small>{p.tuitionValue.year}</small>
+        <small>
+          <a href={p.tuitionValue.sourceUrl}>
+            {p.tuitionValue.year} · источник
+          </a>
+        </small>
         <DataStatusBadge status={p.tuitionValue.status} />
       </>
     ),
@@ -74,6 +103,48 @@ const rows: Array<{
     ),
     difference: (p) => p.subjects.join("|"),
   },
+  ...(["budget", "paid"] as const).map((funding) => ({
+    label:
+      funding === "budget"
+        ? "Минимумы для подачи на бюджет"
+        : "Минимумы для подачи на платное",
+    render: (p: Program) =>
+      p.examRequirements.length
+        ? p.examRequirements.map((group) => (
+            <div key={group.id}>
+              {group.subjects.map((subject) => {
+                const point =
+                  funding === "paid"
+                    ? group.paidSubjectMinimums?.[subject]
+                    : group.subjectMinimums
+                      ? group.subjectMinimums[subject]
+                      : group.minimum;
+                return (
+                  <small key={subject}>
+                    {subject} ·{" "}
+                    {point?.status === "verified" ? (
+                      <a href={point.sourceUrl}>
+                        {point.value} ({point.year})
+                      </a>
+                    ) : (
+                      "Уточняется"
+                    )}
+                  </small>
+                );
+              })}
+            </div>
+          ))
+        : "Уточняется",
+    difference: (p: Program) =>
+      JSON.stringify(
+        p.examRequirements.map((group) => [
+          group.subjects,
+          funding === "paid"
+            ? group.paidSubjectMinimums
+            : (group.subjectMinimums ?? group.minimum),
+        ]),
+      ),
+  })),
   {
     label: "ДВИ",
     render: (p) => (

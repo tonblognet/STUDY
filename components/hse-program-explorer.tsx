@@ -18,6 +18,7 @@ import {
   hseHasKnownConditions,
   hseStudyModes,
 } from "@/lib/hse-explorer-data";
+import { scoreHistory } from "@/lib/admissions/score-history";
 import { formatPrice } from "@/lib/catalog/format";
 import styles from "./hse-program-explorer.module.css";
 
@@ -349,14 +350,11 @@ export function HseProgramExplorer({
                   />
                   <Metric
                     label="Проходной на бюджет"
-                    field={latestScore([
-                      ...row.program.passingHistory,
-                      row.program.passingScoreValue,
-                    ])}
+                    field={latestScore(scoreHistory(row.program, "budget"))}
                   />
                   <Metric
                     label="Проходной на платное"
-                    field={latestScore(row.program.paidPassingHistory ?? [])}
+                    field={latestScore(scoreHistory(row.program, "paid"))}
                   />
                 </dl>
                 <Link

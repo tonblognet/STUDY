@@ -260,5 +260,28 @@
   "rsuh-45-03-04-8": {
     "passingHistory": ["3433d99d682e2fa7", "01fa28bd96be572e"],
     "paidPassingHistory": ["f67183490be9ffc1", "247cabb89aed7be0"]
+  },
+  "mospolytech-29-03-03-6": {
+    "passingHistory": ["28463b2d66692c6b", "2bc5033cf1034cc5"],
+    "budgetPlaces": ["8f8a85d2f834fced"],
+    "paidPlaces": ["1464d4b83cd8875d"],
+    "special": ["3581bf477b3063c3"],
+    "separate": ["0b0daa48bcce5a34"],
+    "target": ["108f8f0bf6df10aa"],
+    "tuition": ["db608d68d1241c60"],
+    "paidPassingHistory": ["20ac343b429d609c"]
+  },
+  "mospolytech-42-03-03-7": {
+    "passingHistory": ["83234fb26f60a23c", "48c0613ba67e5e56"],
+    "budgetPlaces": ["6057efd908812340"],
+    "paidPlaces": ["554622b6f29cfa90"],
+    "special": ["13317bcbb6fd04eb"],
+    "separate": ["31f642698ef19667"],
+    "target": ["c3cc00e32a259fc5"],
+    "tuition": ["54cf2d882ec7fb16"],
+    "paidPassingHistory": ["e042703a3a83fb3c"]
+  },
+  "mipt-applied-math": {
+    "tuition": ["194a370fa06a0316"]
   }
 }

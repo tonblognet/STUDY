@@ -4,6 +4,7 @@ const text = z.string().max(200);
 export const programViewSchema = z.object({
   query: text.catch(""),
   subjects: z.array(z.string().max(80)).max(15).catch([]),
+  scoreFunding: z.enum(["budget", "paid"]).catch("budget"),
   onlyBudget: z.boolean().catch(false),
   maxScore: z.number().int().min(150).max(1000).nullable().catch(null),
   maxPrice: z.number().int().min(100000).max(1200000).catch(1200000),
@@ -39,6 +40,7 @@ export const matchViewSchema = z.object({
   level: z.enum(["all", "Бакалавриат", "Специалитет"]).catch("all"),
   form: z.enum(["all", "Очная", "Очно-заочная", "Заочная"]).catch("all"),
   funding: z.enum(["all", "budget", "paid"]).catch("all"),
+  referenceFunding: z.enum(["budget", "paid"]).catch("budget"),
   maxPrice: z
     .string()
     .regex(/^\d{0,8}$/)

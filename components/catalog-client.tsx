@@ -1,5 +1,7 @@
 "use client";
 
+import { FundingSelect } from "./funding-select";
+import type { Funding } from "@/lib/admissions/types";
 import { isCurrentFact } from "@/lib/admissions/exams";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useRef } from "react";
@@ -17,6 +19,14 @@ import { formatPrice } from "@/lib/catalog/format";
 
 type Sort = "quality" | "score" | "price" | "places";
 const MAX_CATALOG_PRICE = 1_200_000;
+
+function reference(item: ProgramListItem, funding: Funding) {
+  const point =
+    funding === "paid"
+      ? item.paidPassingHistory?.find((p) => p.year === item.trust.dataYear - 1)
+      : item.passingScoreValue;
+  return point?.status === "verified" ? point : undefined;
+}
 
 export function CatalogClient({
   items,
@@ -39,6 +49,7 @@ export function CatalogClient({
     query,
     subjects,
     onlyBudget,
+    scoreFunding,
     maxScore,
     maxPrice,
     form,
@@ -62,7 +73,9 @@ export function CatalogClient({
   }
   const scoreLimit = Math.max(
     300,
-    ...items.map((item) => Math.ceil((item.passingScore ?? 0) / 5) * 5),
+    ...items.map(
+      (item) => Math.ceil((reference(item, scoreFunding)?.value ?? 0) / 5) * 5,
+    ),
   );
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
@@ -134,6 +147,7 @@ export function CatalogClient({
     const needle = query.trim().toLocaleLowerCase("ru");
     return items
       .filter((item) => {
+        const score = reference(item, scoreFunding);
         const itemSubjects = item.examRequirements
           .flatMap((requirement) => requirement.subjects)
           .concat(item.subjects);
@@ -149,8 +163,8 @@ export function CatalogClient({
             (isCurrentFact(item.budgetPlacesValue, item.trust.dataYear) &&
               item.budgetPlacesValue.value > 0)) &&
           (maxScore === null ||
-            (isCurrentFact(item.passingScoreValue, item.trust.dataYear - 1) &&
-              item.passingScoreValue.value <= maxScore)) &&
+            (isCurrentFact(score, item.trust.dataYear - 1) &&
+              score.value <= maxScore)) &&
           (maxPrice === MAX_CATALOG_PRICE ||
             (isCurrentFact(item.tuitionValue, item.trust.dataYear) &&
               item.tuitionValue.value <= maxPrice &&
@@ -171,7 +185,10 @@ export function CatalogClient({
       })
       .sort((a, b) => {
         if (sort === "score")
-          return (a.passingScore ?? 999) - (b.passingScore ?? 999);
+          return (
+            (reference(a, scoreFunding)?.value ?? 999) -
+            (reference(b, scoreFunding)?.value ?? 999)
+          );
         if (sort === "price")
           return (
             (a.tuition ?? Number.MAX_SAFE_INTEGER) -
@@ -191,6 +208,7 @@ export function CatalogClient({
     matchedIds,
     items,
     maxPrice,
+    scoreFunding,
     maxScore,
     onlyBudget,
     query,
@@ -324,6 +342,10 @@ export function CatalogClient({
             </label>
           </FilterGroup>
           <FilterGroup title="Проходной балл">
+            <FundingSelect
+              value={scoreFunding}
+              onChange={(value) => update("scoreFunding", value)}
+            />
             <label className="range-control">
               <span>
                 {maxScore === null ? "Без ограничения балла" : `до ${maxScore}`}
@@ -490,7 +512,9 @@ export function CatalogClient({
             <span>Программа / вуз</span>
             <span>Предметы ЕГЭ</span>
             <span>Бюджетные места</span>
-            <span>Проходной балл</span>
+            <span>
+              Проходной на {scoreFunding === "paid" ? "платное" : "бюджет"}
+            </span>
             <span>Стоимость</span>
             <span className="sr-only">Действия</span>
           </div>
@@ -499,6 +523,7 @@ export function CatalogClient({
               {filtered.slice(0, limit).map((program) => {
                 const isFavorite = favoriteIds.includes(program.id);
                 const inComparison = comparisonIds.includes(program.id);
+                const score = reference(program, scoreFunding);
                 const itemSubjects = [
                   ...new Set(
                     program.examRequirements
@@ -568,9 +593,9 @@ export function CatalogClient({
                       year={program.budgetPlacesValue.year}
                     />
                     <ProgramMetric
-                      value={program.passingScore}
+                      value={score?.value ?? null}
                       suffix=""
-                      year={program.passingScoreValue.year}
+                      year={score?.year ?? program.trust.dataYear - 1}
                     />
                     <div className="program-metric">
                       <b>{formatPrice(program.tuition)}</b>

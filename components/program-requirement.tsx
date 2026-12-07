@@ -15,6 +15,7 @@ export function ProgramRequirement({
         </span>
         <h3>{requirement.subjects.join(" / ")}</h3>
       </div>
+      {requirement.paidSubjectMinimums && <b>Минимумы на бюджет</b>}
       {requirement.subjectMinimums ? (
         <div className="subject-minimums">
           {requirement.subjects.map((subject) => {
@@ -34,6 +35,21 @@ export function ProgramRequirement({
           <strong>минимум {requirement.minimum.value ?? "—"}</strong>
           <DataSourceLink field={requirement.minimum} />
         </>
+      )}
+      {requirement.paidSubjectMinimums && (
+        <div className="subject-minimums">
+          <b>Минимумы на платное обучение</b>
+          {Object.entries(requirement.paidSubjectMinimums).map(
+            ([subject, field]) => (
+              <div key={subject}>
+                <strong>
+                  {subject}: минимум {field.value ?? "—"}
+                </strong>
+                <DataSourceLink field={field} compact />
+              </div>
+            ),
+          )}
+        </div>
       )}
     </article>
   );

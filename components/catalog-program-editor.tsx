@@ -2,9 +2,19 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Program } from "@/lib/data";
-import type { DataStatus, SourceKind } from "@/lib/admissions/types";
+import type {
+  DataStatus,
+  HistoricalPoint,
+  SourceKind,
+} from "@/lib/admissions/types";
 
 const fields = {
+  passingHistory: "Проходной на бюджет",
+  paidPassingHistory: "Проходной на платное",
+  special: "Особая квота",
+  separate: "Отдельная квота",
+  target: "Целевая квота",
+  general: "Общий конкурс",
   tuition: "Стоимость в год",
   budgetPlaces: "Бюджетные места",
   paidPlaces: "Платные места",
@@ -24,13 +34,43 @@ export function CatalogProgramEditor({
     budgetPlaces: "budgetPlacesValue",
     paidPlaces: "paidPlacesValue",
   } as const;
-  const [fact, setFact] = useState(program.tuitionValue);
+  const [fact, setFact] = useState<HistoricalPoint>(program.tuitionValue);
+  const [generalCompetition, setGeneralCompetition] = useState(false);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const isHistory =
+    field === "passingHistory" || field === "paidPassingHistory";
+  function selectYear(
+    next: "passingHistory" | "paidPassingHistory",
+    year: number,
+  ) {
+    setGeneralCompetition(false);
+    const point = program[next]?.find((item) => item.year === year);
+    setFact(
+      point ?? {
+        year,
+        value: null,
+        status: "pending_review",
+        sourceUrl: program.admissionsUrl,
+        sourceName: program.universityShort,
+        retrievedAt: program.trust.checkedAt,
+        checkedAt: program.trust.checkedAt,
+        checkedBy: "Редакция Поступай",
+      },
+    );
+  }
   function selectField(next: Field) {
     setField(next);
-    setFact(program[keys[next]]);
+    if (next === "passingHistory" || next === "paidPassingHistory")
+      selectYear(next, program.trust.dataYear - 1);
+    else if (
+      next === "tuition" ||
+      next === "budgetPlaces" ||
+      next === "paidPlaces"
+    )
+      setFact(program[keys[next]]);
+    else setFact(program.quotas[next]);
   }
   return (
     <form
@@ -47,6 +87,8 @@ export function CatalogProgramEditor({
               baseRevisionId: revisionId,
               field,
               fact: { ...fact, sourceKind: fact.sourceKind ?? "html" },
+              generalCompetition:
+                field === "passingHistory" && generalCompetition,
               reason,
             }),
           });
@@ -120,9 +162,41 @@ export function CatalogProgramEditor({
         required
         value={fact.year}
         onChange={(event) =>
-          setFact({ ...fact, year: Number(event.target.value) })
+          isHistory
+            ? selectYear(field, Number(event.target.value))
+            : setFact({ ...fact, year: Number(event.target.value) })
         }
       />
+      {field === "passingHistory" && (
+        <label>
+          <input
+            type="checkbox"
+            checked={generalCompetition}
+            onChange={(event) => setGeneralCompetition(event.target.checked)}
+          />
+          Источник подтверждает проходной общего конкурса на бюджет
+        </label>
+      )}
+      {isHistory && (
+        <label>
+          Шкала испытаний по источнику
+          <input
+            type="number"
+            min="1"
+            max="500"
+            step="1"
+            value={fact.examScale ?? ""}
+            onChange={(event) =>
+              setFact({
+                ...fact,
+                examScale: event.target.value
+                  ? Number(event.target.value)
+                  : undefined,
+              })
+            }
+          />
+        </label>
+      )}
       <label htmlFor="edit-source">Официальный источник</label>
       <input
         id="edit-source"
@@ -181,7 +255,11 @@ export function CatalogProgramEditor({
           setFact({ ...fact, checkedAt: event.target.value })
         }
       />
-      <label htmlFor="edit-note">Оговорки и ограничения факта</label>
+      <label htmlFor="edit-note">
+        {isHistory
+          ? "Категория и этап зачисления (укажите, если неизвестны)"
+          : "Оговорки и ограничения факта"}
+      </label>
       <textarea
         id="edit-note"
         value={fact.note ?? ""}

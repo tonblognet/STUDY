@@ -280,6 +280,29 @@ describe("catalog publication boundaries", () => {
       }),
     ).toThrow(/Год/);
   });
+  it("edits one year and funding basis without changing the other archive", () => {
+    const original = scopedCatalog("hse");
+    const program = original.programs[0];
+    const edited = {
+      ...program.passingScoreValue,
+      year: 2024,
+      value: 225,
+      status: "verified" as const,
+      note: "Договор, итог зачисления",
+    };
+    const next = applyProgramEdit(original, program.slug, {
+      baseRevisionId: "base",
+      field: "paidPassingHistory",
+      fact: edited,
+      reason: "Архив зачисления",
+    });
+    const row = parseCatalog(next).programs[0];
+    expect(row.paidPassingHistory?.find((p) => p.year === 2024)).toEqual(
+      edited,
+    );
+    expect(row.passingHistory).toEqual(program.passingHistory);
+    expect(row.passingScoreValue).toEqual(program.passingScoreValue);
+  });
   it("keeps other universities' approved edits during a scoped import", () => {
     const current = scopedCatalog("hse", "mgu"),
       incoming = scopedCatalog("hse", "mgu");

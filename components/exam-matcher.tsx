@@ -1,4 +1,6 @@
 "use client";
+import { FundingSelect } from "./funding-select";
+import type { Funding } from "@/lib/admissions/types";
 
 import { AdditionalExamInputs } from "./additional-exam-inputs";
 import { MatchExplanation } from "./match-explanation";
@@ -30,6 +32,7 @@ export function ExamMatcher({
   programs: Program[];
   compact?: boolean;
 }) {
+  const [funding, setFunding] = useState<Funding>("budget");
   const [profile, setProfile] = useState<ScoreSet>(makeInitial);
   const [selected, setSelected] = useState<string[]>([
     "Русский язык",
@@ -50,8 +53,8 @@ export function ExamMatcher({
   const [saveError, setSaveError] = useState("");
   const [showResults, setShowResults] = useState(false);
   const results = useMemo(
-    () => groupMatches(programs, profile),
-    [programs, profile],
+    () => groupMatches(programs, profile, funding),
+    [programs, profile, funding],
   );
 
   function toggleSubject(subject: string) {
@@ -146,6 +149,7 @@ export function ExamMatcher({
           </div>
         )}
       </div>
+      <FundingSelect value={funding} onChange={setFunding} />
       <div className="subject-picker" aria-label="Выберите предметы">
         {EXAM_SUBJECTS.map((subject) => (
           <label
@@ -262,8 +266,8 @@ export function ExamMatcher({
                   Ваши баллы <b>{match.consideredScore ?? "—"}</b>
                 </span>
                 <span>
-                  Проходной {program.passingScoreValue.year}{" "}
-                  <b>{match.passingScore ?? "—"}</b>
+                  {match.funding === "paid" ? "Договор" : "Бюджет"}{" "}
+                  {match.referenceYear} <b>{match.passingScore ?? "—"}</b>
                 </span>
                 <span>
                   Запас / дефицит{" "}

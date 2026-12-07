@@ -1,0 +1,67 @@
+import { describe, expect, it } from "vitest";
+import { baselineCatalog } from "@/lib/catalog/baseline";
+import { programListItem } from "@/lib/catalog/program-list";
+import { matchProgram } from "./matching";
+
+const catalog = baselineCatalog();
+const get = (slug: string) => catalog.programs.find((p) => p.slug === slug)!;
+describe("reviewed contest groups", () => {
+  it("keeps the Moscow full-time medicine profile and domestic tuition", () => {
+    const p = get("sechenov-31-05-01-1");
+    expect(p.tuitionValue).toMatchObject({ value: 1100000, year: 2026 });
+    expect(p.tuitionValue.note).toContain("Российской Федерации");
+    expect(p.quotas.target.value).toBe(230);
+    expect(p.paidPassingHistory?.[0]).toMatchObject({ value: 168, year: 2025 });
+    expect(p.passingHistory[0].value).toBe(252);
+    expect(p.passingScore).toBeNull();
+    expect(get("rudn-applied-math").passingHistory).toEqual([]);
+  });
+  it("keeps the Moscow Poly profiles and the Russian-language MIPT rate scoped", () => {
+    const publishing = get("mospolytech-42-03-03-7");
+    expect(publishing.paidPassingHistory?.[0]).toMatchObject({
+      year: 2026,
+      value: 146,
+    });
+    expect(publishing.tuitionValue.value).toBe(415000);
+    expect(publishing.quotas.target.value).toBe(0);
+    expect(get("mipt-applied-math").tuitionValue.value).toBe(1014000);
+    expect(get("mipt-applied-math").paidPassingHistory ?? []).toEqual([]);
+  });
+  it("preserves the main-stage order without folding in the additional stage", () => {
+    const p = get("muctr-09-03-04-5");
+    expect(p.passingHistory[0]).toMatchObject({ value: 237, year: 2026 });
+    expect(p.passingHistory[0].note).toContain("Основной этап");
+    expect(p.passingHistory[0].sourceSection).toContain("1445");
+    expect(p.paidPassingHistory?.[0].note).toContain("граждане РФ");
+  });
+  it("checks the funding-specific minimum and refuses an unverified historical scale", () => {
+    const p = get("ranepa-digital-systems");
+    const profile = {
+      id: "test",
+      name: "test",
+      updatedAt: "2026-01-01",
+      individualAchievements: 0,
+      scores: { Математика: 50, "Русский язык": 50, Информатика: 50 },
+    };
+    expect(matchProgram(p, profile).eligibility).toBe("ineligible");
+    const paid = matchProgram(p, profile, "paid");
+    expect(paid).toMatchObject({
+      eligibility: "eligible",
+      passingScore: 177,
+      margin: null,
+      referenceYear: 2025,
+    });
+    expect(matchProgram(programListItem(p), profile, "paid")).toEqual(paid);
+    const withScale = {
+      ...p,
+      paidPassingHistory: [
+        { ...p.paidPassingHistory![0], year: 2025, value: 177, examScale: 300 },
+      ],
+    };
+    expect(matchProgram(withScale, profile, "paid").margin).toBe(-27);
+    expect(
+      matchProgram({ ...p, paidPassingHistory: undefined }, profile, "paid")
+        .passingScore,
+    ).toBeNull();
+  });
+});

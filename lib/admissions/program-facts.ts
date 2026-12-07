@@ -27,7 +27,10 @@ function sourcedPoint(fact: AdmissionFact, program: Program): HistoricalPoint {
     retrievedAt: fact.source.checkedAt,
     checkedBy: "Редакция Поступай",
     note: [
-      fact.competition,
+      fact.competition ??
+        (fact.kind === "passing_score"
+          ? "Категория в сводке не указана"
+          : null),
       fact.stage ?? (fact.kind === "passing_score" ? "Этап не указан" : null),
       fact.note,
     ]
@@ -45,6 +48,7 @@ export function applyProgramFacts(
   const fields = reviewed[program.slug];
   if (!fields) return program;
   const result = { ...program, quotas: { ...program.quotas } };
+  let reference: HistoricalPoint | undefined;
   for (const [field, ids] of Object.entries(fields) as [Field, string[]][]) {
     for (const id of ids) {
       const row = facts.get(id);
@@ -63,6 +67,14 @@ export function applyProgramFacts(
           row.funding !== (field === "passingHistory" ? "budget" : "paid")
         )
           throw new Error(`Основа проходного: ${id}`);
+        // An unqualified budget total (e.g. КЦП) can include more than
+        // general competition. Preserve it in the labelled archive only.
+        if (
+          field === "passingHistory" &&
+          row.year === program.trust.dataYear - 1 &&
+          row.competition === "общий конкурс"
+        )
+          reference = point;
         const history = result[field] ?? [];
         const existing = history.find(
           (p) => p.year === point.year && p.value !== null,
@@ -78,6 +90,8 @@ export function applyProgramFacts(
       }
       if (
         row.year !== program.trust.dataYear ||
+        row.funding !==
+          (field === "tuition" || field === "paidPlaces" ? "paid" : "budget") ||
         (field === "tuition"
           ? row.kind !== "tuition" || row.period !== "year"
           : row.kind !== "places")
@@ -100,9 +114,6 @@ export function applyProgramFacts(
       }
     }
   }
-  const reference = result.passingHistory.find(
-    (p) => p.year === program.trust.dataYear - 1 && p.status === "verified",
-  );
   if (
     reference &&
     result.passingScoreValue.value === null &&
@@ -167,5 +178,8 @@ export function applyProgramFacts(
   )
     result.trust.note =
       "Подтверждённые условия приведены с годом и источником. Часть условий конкурса требует проверки.";
+  if (result.slug === "mipt-applied-math")
+    result.trust.note =
+      "Места относятся к плану направления ФПМИ. Стоимость подтверждена для обучения на русском языке. Состав конкурсных групп и испытания требуют сверки.";
   return result;
 }

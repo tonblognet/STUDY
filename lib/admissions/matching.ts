@@ -6,7 +6,7 @@ import {
   isCurrentFact,
   type AdditionalExamProgram,
 } from "./exams";
-import type { FactValue, MatchResult, ScoreSet } from "./types";
+import type { FactValue, Funding, MatchResult, ScoreSet } from "./types";
 
 export type MatchProgramInput = AdditionalExamProgram &
   Pick<Program, "slug" | "universityShort" | "passingScoreExamScale"> & {
@@ -16,9 +16,11 @@ export type MatchProgramInput = AdditionalExamProgram &
       required: boolean;
       minimum: FactValue<number>;
       subjectMinimums?: Record<string, FactValue<number>>;
+      paidSubjectMinimums?: Record<string, FactValue<number>>;
     }[];
     individualAchievementsMax: FactValue<number>;
     passingScoreValue: FactValue<number>;
+    paidPassingHistory?: (FactValue<number> & { examScale?: number })[];
   };
 
 const validScore = (value: unknown): value is number =>
@@ -58,6 +60,7 @@ function bestAssignment(groups: Candidate[][]): Candidate[] | null {
 export function matchProgram<T extends MatchProgramInput>(
   program: T,
   scoreSet: ScoreSet,
+  funding: Funding = "budget",
 ): MatchResult {
   const year = program.trust.dataYear;
   const blockers: string[] = [];
@@ -87,9 +90,12 @@ export function matchProgram<T extends MatchProgramInput>(
     const failed: string[] = [];
     for (const subject of entered) {
       const score = scoreSet.scores[subject];
-      const minimum = requirement.subjectMinimums
-        ? requirement.subjectMinimums[subject]
-        : requirement.minimum;
+      const minimum =
+        funding === "paid"
+          ? requirement.paidSubjectMinimums?.[subject]
+          : requirement.subjectMinimums
+            ? requirement.subjectMinimums[subject]
+            : requirement.minimum;
       if (!validScore(score))
         unknown.push(`${subject}: введите целое число от 0 до 100`);
       else if (!isCurrentFact(minimum, year) || !validScore(minimum.value))
@@ -235,21 +241,26 @@ export function matchProgram<T extends MatchProgramInput>(
     eligibility === "eligible" && !scoreMissing.length
       ? examTotal + achievements
       : null;
-  const historical = program.passingScoreValue;
+  const paidReference = program.paidPassingHistory?.find(
+    (p) => p.year === year - 1,
+  );
+  const historical =
+    funding === "paid" ? paidReference : program.passingScoreValue;
+  const scale =
+    funding === "paid"
+      ? paidReference?.examScale
+      : program.passingScoreExamScale;
   const passingScore =
-    historical.status === "verified" && historical.value !== null
+    historical?.status === "verified" && historical.value !== null
       ? historical.value
       : null;
   if (passingScore === null)
     comparisonMissing.push("проверенный проходной балл не опубликован");
-  else if (historical.year !== year - 1)
+  else if (historical && historical.year !== year - 1)
     comparisonMissing.push(
       `проходной балл относится к ${historical.year} году; нужен ориентир кампании ${year - 1}`,
     );
-  if (
-    program.passingScoreExamScale == null ||
-    program.passingScoreExamScale !== examScale
-  )
+  if (scale == null || scale !== examScale)
     comparisonMissing.push(
       `шкала проходного балла не сопоставима с набором испытаний ${year} года или не проверена`,
     );
@@ -261,7 +272,7 @@ export function matchProgram<T extends MatchProgramInput>(
       : null;
   if (consideredScore !== null)
     reasons.push(`сумма учитываемых баллов: ${consideredScore}`);
-  if (margin !== null)
+  if (margin !== null && historical)
     reasons.push(
       `ориентир — проходной балл ${passingScore} за ${historical.year} год`,
     );
@@ -283,6 +294,8 @@ export function matchProgram<T extends MatchProgramInput>(
             ? "competitive"
             : "ambitious",
     consideredScore,
+    funding,
+    referenceYear: historical?.year ?? null,
     passingScore,
     margin,
     // Historical records do not carry per-year comparable exam structures.
@@ -300,10 +313,14 @@ export function matchProgram<T extends MatchProgramInput>(
 export function groupMatches<T extends MatchProgramInput>(
   programs: T[],
   scoreSet: ScoreSet,
+  funding: Funding = "budget",
 ) {
   const order = { eligible: 0, unknown: 1, ineligible: 2 };
   return programs
-    .map((program) => ({ program, match: matchProgram(program, scoreSet) }))
+    .map((program) => ({
+      program,
+      match: matchProgram(program, scoreSet, funding),
+    }))
     .sort(
       (a, b) =>
         order[a.match.eligibility] - order[b.match.eligibility] ||

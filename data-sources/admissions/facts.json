@@ -29,7 +29,7 @@
       "universitySlug": "mospolytech",
       "file": "2026-11-21-mospolytech-admissions.json",
       "sha256": "be6758dcdcbf0c23e26f2950bfc782389918b09b3ca3c438c5c038c0bc3e34c9",
-      "facts": 220
+      "facts": 232
     },
     {
       "universitySlug": "muctr",
@@ -23928,13 +23928,289 @@
       }
     },
     {
-      "id": "bc78593da4721492",
+      "id": "8f8a85d2f834fced",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "budget",
+      "competition": null,
+      "stage": null,
+      "code": "29.03.03",
+      "label": "Технология полиграфического и упаковочного производства: Дизайн и технологии создания визуального контента; Бизнес-процессы упаковочного производства",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 50,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/9bb/9hx4ugbd5qhzw41bkvqivbvu62vi5f4d/2.4-Moskva.pdf",
+        "checkedAt": "2026-11-20T00:57:59.230770Z",
+        "sha256": "ce6bad6290c206a036a7a840e19508bb4f2f93e48d803591b9e8b877abe60bd6",
+        "section": "стр. 3"
+      }
+    },
+    {
+      "id": "1464d4b83cd8875d",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "paid",
+      "competition": null,
+      "stage": null,
+      "code": "29.03.03",
+      "label": "Технология полиграфического и упаковочного производства: Дизайн и технологии создания визуального контента; Бизнес-процессы упаковочного производства",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 30,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/9bb/9hx4ugbd5qhzw41bkvqivbvu62vi5f4d/2.4-Moskva.pdf",
+        "checkedAt": "2026-11-20T00:57:59.230770Z",
+        "sha256": "ce6bad6290c206a036a7a840e19508bb4f2f93e48d803591b9e8b877abe60bd6",
+        "section": "стр. 3"
+      }
+    },
+    {
+      "id": "3581bf477b3063c3",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "budget",
+      "competition": "особая квота",
+      "stage": null,
+      "code": "29.03.03",
+      "label": "Технология полиграфического и упаковочного производства: Дизайн и технологии создания визуального контента; Бизнес-процессы упаковочного производства",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 5,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/dd8/8552d9ehsgh22tng3sefmwtroj2lmbg6/Pril_2.6_Moskva.pdf",
+        "checkedAt": "2026-11-20T00:56:58.477977Z",
+        "sha256": "d1f6d6fe9ffa88f06320d28c43c56a8338bf3e0254072345880a576ce03de7a7",
+        "section": "стр. 7"
+      }
+    },
+    {
+      "id": "0b0daa48bcce5a34",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "budget",
+      "competition": "отдельная квота",
+      "stage": null,
+      "code": "29.03.03",
+      "label": "Технология полиграфического и упаковочного производства: Дизайн и технологии создания визуального контента; Бизнес-процессы упаковочного производства",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 5,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/dd8/8552d9ehsgh22tng3sefmwtroj2lmbg6/Pril_2.6_Moskva.pdf",
+        "checkedAt": "2026-11-20T00:56:58.477977Z",
+        "sha256": "d1f6d6fe9ffa88f06320d28c43c56a8338bf3e0254072345880a576ce03de7a7",
+        "section": "стр. 7"
+      }
+    },
+    {
+      "id": "108f8f0bf6df10aa",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "budget",
+      "competition": "целевая квота",
+      "stage": null,
+      "code": "29.03.03",
+      "label": "Технология полиграфического и упаковочного производства: Дизайн и технологии создания визуального контента; Бизнес-процессы упаковочного производства",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 0,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/dd8/8552d9ehsgh22tng3sefmwtroj2lmbg6/Pril_2.6_Moskva.pdf",
+        "checkedAt": "2026-11-20T00:56:58.477977Z",
+        "sha256": "d1f6d6fe9ffa88f06320d28c43c56a8338bf3e0254072345880a576ce03de7a7",
+        "section": "стр. 7"
+      }
+    },
+    {
+      "id": "db608d68d1241c60",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "tuition",
+      "funding": "paid",
+      "competition": null,
+      "stage": null,
+      "code": "29.03.03",
+      "label": "Технология полиграфического и упаковочного производства: Дизайн и технологии создания визуального контента; Бизнес-процессы упаковочного производства",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 427000,
+      "unit": "rub",
+      "period": "year",
+      "note": "2026/2027 учебный год",
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/723/ulnr3qi856e5ltwg90556f23vcbwz1be/Prikaz_392_OD.pdf",
+        "checkedAt": "2026-11-20T00:54:10.896605Z",
+        "sha256": "54f7cfb4b0e8d1384032c64ba10be5d6729c5855324154559146af10a93b66d0",
+        "section": "стр. 2"
+      }
+    },
+    {
+      "id": "6057efd908812340",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "budget",
+      "competition": null,
+      "stage": null,
+      "code": "42.03.03",
+      "label": "Издательское дело: Книгоиздательское дело; Газетно-журнальное издательское дело",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 28,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/9bb/9hx4ugbd5qhzw41bkvqivbvu62vi5f4d/2.4-Moskva.pdf",
+        "checkedAt": "2026-11-20T00:57:59.230770Z",
+        "sha256": "ce6bad6290c206a036a7a840e19508bb4f2f93e48d803591b9e8b877abe60bd6",
+        "section": "стр. 4"
+      }
+    },
+    {
+      "id": "554622b6f29cfa90",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "paid",
+      "competition": null,
+      "stage": null,
+      "code": "42.03.03",
+      "label": "Издательское дело: Книгоиздательское дело; Газетно-журнальное издательское дело",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 54,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/9bb/9hx4ugbd5qhzw41bkvqivbvu62vi5f4d/2.4-Moskva.pdf",
+        "checkedAt": "2026-11-20T00:57:59.230770Z",
+        "sha256": "ce6bad6290c206a036a7a840e19508bb4f2f93e48d803591b9e8b877abe60bd6",
+        "section": "стр. 4"
+      }
+    },
+    {
+      "id": "13317bcbb6fd04eb",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "budget",
+      "competition": "особая квота",
+      "stage": null,
+      "code": "42.03.03",
+      "label": "Издательское дело: Книгоиздательское дело; Газетно-журнальное издательское дело",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 3,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/dd8/8552d9ehsgh22tng3sefmwtroj2lmbg6/Pril_2.6_Moskva.pdf",
+        "checkedAt": "2026-11-20T00:56:58.477977Z",
+        "sha256": "d1f6d6fe9ffa88f06320d28c43c56a8338bf3e0254072345880a576ce03de7a7",
+        "section": "стр. 8"
+      }
+    },
+    {
+      "id": "31f642698ef19667",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "budget",
+      "competition": "отдельная квота",
+      "stage": null,
+      "code": "42.03.03",
+      "label": "Издательское дело: Книгоиздательское дело; Газетно-журнальное издательское дело",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 3,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/dd8/8552d9ehsgh22tng3sefmwtroj2lmbg6/Pril_2.6_Moskva.pdf",
+        "checkedAt": "2026-11-20T00:56:58.477977Z",
+        "sha256": "d1f6d6fe9ffa88f06320d28c43c56a8338bf3e0254072345880a576ce03de7a7",
+        "section": "стр. 8"
+      }
+    },
+    {
+      "id": "c3cc00e32a259fc5",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "places",
+      "funding": "budget",
+      "competition": "целевая квота",
+      "stage": null,
+      "code": "42.03.03",
+      "label": "Издательское дело: Книгоиздательское дело; Газетно-журнальное издательское дело",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 0,
+      "unit": "places",
+      "period": null,
+      "note": null,
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/dd8/8552d9ehsgh22tng3sefmwtroj2lmbg6/Pril_2.6_Moskva.pdf",
+        "checkedAt": "2026-11-20T00:56:58.477977Z",
+        "sha256": "d1f6d6fe9ffa88f06320d28c43c56a8338bf3e0254072345880a576ce03de7a7",
+        "section": "стр. 8"
+      }
+    },
+    {
+      "id": "54cf2d882ec7fb16",
+      "universitySlug": "mospolytech",
+      "year": 2026,
+      "kind": "tuition",
+      "funding": "paid",
+      "competition": null,
+      "stage": null,
+      "code": "42.03.03",
+      "label": "Издательское дело: Книгоиздательское дело; Газетно-журнальное издательское дело",
+      "form": "очная",
+      "campus": "Москва",
+      "value": 415000,
+      "unit": "rub",
+      "period": "year",
+      "note": "2026/2027 учебный год",
+      "source": {
+        "url": "https://mospolytech.ru/upload/medialibrary/723/ulnr3qi856e5ltwg90556f23vcbwz1be/Prikaz_392_OD.pdf",
+        "checkedAt": "2026-11-20T00:54:10.896605Z",
+        "sha256": "54f7cfb4b0e8d1384032c64ba10be5d6729c5855324154559146af10a93b66d0",
+        "section": "стр. 2"
+      }
+    },
+    {
+      "id": "999552e4672bfe30",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.01.01",
       "label": "Информатика и вычислительная техника: Веб-разработка и нейросетевые технологии; Веб-технологии и продуктовый дизайн",
       "form": "Заочная",
@@ -23947,17 +24223,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 1, 2"
       }
     },
     {
-      "id": "e4e4ba2470d528f7",
+      "id": "3798b7c9acafcdc9",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.02.02",
       "label": "Информационные системы и технологии: Автоматизированные системы обработки информации и управления",
       "form": "Заочная",
@@ -23970,17 +24246,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 2, 3"
       }
     },
     {
-      "id": "3a26ef332384fbe6",
+      "id": "ec03d9dedeca06d7",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.03.02",
       "label": "Прикладная информатика: Большие и открытые данные",
       "form": "Заочная",
@@ -23993,17 +24269,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 3, 4"
       }
     },
     {
-      "id": "c079e8283d6a59f0",
+      "id": "0b015988cb399f07",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "13.03.02.02",
       "label": "Электроэнергетика и электротехника: Электроснабжение",
       "form": "Заочная",
@@ -24016,17 +24292,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 4"
       }
     },
     {
-      "id": "54d5b92a6e73ded1",
+      "id": "93f3c98c0633539a",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "15.03.01.02",
       "label": "Машиностроение: Комплексные технологические процессы и оборудование машиностроения",
       "form": "Заочная",
@@ -24039,17 +24315,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 4, 5"
       }
     },
     {
-      "id": "5583e5395aaa7809",
+      "id": "3b375ed01d36b39d",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "22.03.02",
       "label": "Металлургия: Инновации в металлургии",
       "form": "Заочная",
@@ -24062,17 +24338,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 5"
       }
     },
     {
-      "id": "e039f01f317fa398",
+      "id": "404d275095fa33fa",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "23.03.03.02",
       "label": "Эксплуатация транспортно-технологических машин и комплексов: Инжиниринг и эксплуатация транспортных систем",
       "form": "Заочная",
@@ -24085,17 +24361,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 5"
       }
     },
     {
-      "id": "8c688cfea615f1a2",
+      "id": "2e4dba133c64fe74",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "23.05.01.03",
       "label": "Наземные транспортно-технологические средства: Автомобили и автомобильный сервис",
       "form": "Заочная",
@@ -24108,17 +24384,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 5"
       }
     },
     {
-      "id": "19562e0e86d45140",
+      "id": "30dc1b5103a27a7d",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "27.03.05.01",
       "label": "Инноватика: Управление инновационной деятельностью",
       "form": "Заочная",
@@ -24131,17 +24407,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 5"
       }
     },
     {
-      "id": "618e197f0f1a22b1",
+      "id": "3a5f66903e199216",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "42.03.03",
       "label": "Издательское дело: Книгоиздательское дело; Газетно-журнальное издательское дело",
       "form": "Заочная",
@@ -24154,17 +24430,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 6, 7"
       }
     },
     {
-      "id": "114a3b369ff0be72",
+      "id": "1c3872da701d839e",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "01.03.02",
       "label": "Прикладная математика и информатика: Программирование и интеллектуальные системы управления транспортом",
       "form": "Очная",
@@ -24177,17 +24453,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 7"
       }
     },
     {
-      "id": "68747f5380eeb06d",
+      "id": "911eeb9b1cf5ff39",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "08.03.01.01",
       "label": "Строительство: Промышленное и гражданское строительство",
       "form": "Очная",
@@ -24200,17 +24476,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 7, 8"
       }
     },
     {
-      "id": "89c00f942b504a5e",
+      "id": "374ee8afa24de5e6",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.01.01",
       "label": "Информатика и вычислительная техника: Веб-разработка и нейросетевые технологии; Веб-технологии и продуктовый дизайн",
       "form": "Очная",
@@ -24223,17 +24499,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 8"
       }
     },
     {
-      "id": "a5d63cd016282ec3",
+      "id": "123cdd9173a10ad3",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.01.07",
       "label": "Информатика и вычислительная техника: Искусственный интеллект и машинное обучение",
       "form": "Очная",
@@ -24246,17 +24522,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 8"
       }
     },
     {
-      "id": "689ca6dd3af73b5b",
+      "id": "366f0aaad50c7a17",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.01.06",
       "label": "Информатика и вычислительная техника: Программирование электронных устройств и систем; Информационные системы умных пространств",
       "form": "Очная",
@@ -24269,17 +24545,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 8"
       }
     },
     {
-      "id": "ba1f6dcc661df684",
+      "id": "8bd869fc3d9f8cf1",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.01.02",
       "label": "Информатика и вычислительная техника: Разработка инженерного программного обеспечения",
       "form": "Очная",
@@ -24292,17 +24568,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 8"
       }
     },
     {
-      "id": "6526ef729c0b2996",
+      "id": "c690fdba4da8b98c",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.01.05",
       "label": "Информатика и вычислительная техника: Системная и программная инженерия",
       "form": "Очная",
@@ -24315,17 +24591,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 8, 9"
       }
     },
     {
-      "id": "ffd5d04cc2bf88f7",
+      "id": "8fd4dc4d3ec1e15a",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.02.03",
       "label": "Информационные системы и технологии: Интеллектуальные информационно-измерительные системы",
       "form": "Очная",
@@ -24338,17 +24614,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 11"
       }
     },
     {
-      "id": "3d26fedfd974c5e6",
+      "id": "28cecbb44ac07a17",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.03.02",
       "label": "Прикладная информатика: Большие и открытые данные",
       "form": "Очная",
@@ -24361,17 +24637,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 11"
       }
     },
     {
-      "id": "7dce33d4ed419213",
+      "id": "238efe8ba65b15a9",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.03.03",
       "label": "Прикладная информатика: Информационные технологии управления бизнесом",
       "form": "Очная",
@@ -24384,17 +24660,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 11"
       }
     },
     {
-      "id": "b8b65e04946e7995",
+      "id": "129b3420c04f7d38",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.03.04",
       "label": "Прикладная информатика: Корпоративные решения на платформе 1С",
       "form": "Очная",
@@ -24407,17 +24683,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 11"
       }
     },
     {
-      "id": "62b837002e7fdc1e",
+      "id": "2ac1ae13f5f6fddf",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.03.01",
       "label": "Прикладная информатика: Разработка и интеграция бизнес-приложений",
       "form": "Очная",
@@ -24430,17 +24706,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 11"
       }
     },
     {
-      "id": "651e7a892dd06ff8",
+      "id": "c5f9969d12f2cb37",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "10.03.01",
       "label": "Информационная безопасность:",
       "form": "Очная",
@@ -24453,17 +24729,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 11, 12"
       }
     },
     {
-      "id": "66a79c80e2993a37",
+      "id": "b5f2913747fc86cd",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "10.05.03",
       "label": "Информационная безопасность автоматизированных систем:",
       "form": "Очная",
@@ -24476,17 +24752,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 12"
       }
     },
     {
-      "id": "b29724489668cbc0",
+      "id": "eff7a09be0ddc42c",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "11.03.01",
       "label": "Радиотехника: Интеллектуальная радиоэлектроника и промышленный Интернет вещей",
       "form": "Очная",
@@ -24499,17 +24775,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 12"
       }
     },
     {
-      "id": "1db708a178c18f05",
+      "id": "ac244458ec5a1bd3",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "13.03.01",
       "label": "Теплоэнергетика и теплотехника: Интеллектуальные тепловые энергосистемы",
       "form": "Очная",
@@ -24522,17 +24798,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 12"
       }
     },
     {
-      "id": "3b212b67a2854a3c",
+      "id": "37eddcf6e56166ca",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "13.03.02.03",
       "label": "Электроэнергетика и электротехника: Электроника и технологии сенсорики",
       "form": "Очная",
@@ -24545,17 +24821,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 12"
       }
     },
     {
-      "id": "a9e87a4a1b99c765",
+      "id": "dd98485216201d0d",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "13.03.02.01",
       "label": "Электроэнергетика и электротехника: Электрооборудование и промышленная электроника",
       "form": "Очная",
@@ -24568,17 +24844,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 12"
       }
     },
     {
-      "id": "783cd6d745c398a4",
+      "id": "86b28511041ff0cf",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "15.03.01.03",
       "label": "Машиностроение: Оборудование и технологии аддитивного производства",
       "form": "Очная",
@@ -24591,17 +24867,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 13"
       }
     },
     {
-      "id": "520a18b4625de44e",
+      "id": "137bc4a5b2e64eb7",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "15.03.02",
       "label": "Технологические машины и оборудование: Реверс-инжиниринг процессов и оборудования",
       "form": "Очная",
@@ -24614,17 +24890,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 13"
       }
     },
     {
-      "id": "6f4923c1a063e133",
+      "id": "ce946263a771edd4",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "15.03.03",
       "label": "Прикладная механика: Программирование и цифровые технологии в динамике и прочности",
       "form": "Очная",
@@ -24637,17 +24913,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 13"
       }
     },
     {
-      "id": "d9abfef03fd1c82d",
+      "id": "cf1ff5055c793ee3",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "15.03.04.02",
       "label": "Автоматизация технологических процессов и производств: Автоматизация технологических производств",
       "form": "Очная",
@@ -24660,17 +24936,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 13"
       }
     },
     {
-      "id": "ac30d99508bd9166",
+      "id": "227d17a77d9c1b47",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "15.03.04.01",
       "label": "Автоматизация технологических процессов и производств: Роботы и робототехнические комплексы",
       "form": "Очная",
@@ -24683,17 +24959,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 13, 14"
       }
     },
     {
-      "id": "561ee7e05d22d9ee",
+      "id": "bfa5aa56508f85a6",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "15.03.06",
       "label": "Мехатроника и робототехника: Мехатронные системы в автоматизированном производстве",
       "form": "Очная",
@@ -24706,17 +24982,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 14"
       }
     },
     {
-      "id": "bdc842ff3e5168c5",
+      "id": "490d26eb10b1c4c5",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "19.03.01",
       "label": "Биотехнология: Биотехнология",
       "form": "Очная",
@@ -24729,17 +25005,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 14"
       }
     },
     {
-      "id": "1af7c10a69b45f6c",
+      "id": "8756685bb9fe91c7",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "20.03.01",
       "label": "Техносферная безопасность: Экологическая безопасность и охрана труда",
       "form": "Очная",
@@ -24752,17 +25028,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 14"
       }
     },
     {
-      "id": "390a61118f565156",
+      "id": "7b6e216e0021dfc0",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "22.03.01.02",
       "label": "Материаловедение и технологии материалов: Инженерия полимерных материалов",
       "form": "Очная",
@@ -24775,17 +25051,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 14, 15"
       }
     },
     {
-      "id": "d3c1aa919f3f2828",
+      "id": "1a570ebdc1d723dc",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "22.03.01.01",
       "label": "Материаловедение и технологии материалов: Перспективные материалы и технологии",
       "form": "Очная",
@@ -24798,17 +25074,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 15"
       }
     },
     {
-      "id": "50e7f0ec1adb5d61",
+      "id": "13fc8cf86a5e3c6c",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "23.03.02",
       "label": "Наземные транспортно-технологические комплексы: Гоночные автомобили и мотоциклы",
       "form": "Очная",
@@ -24821,17 +25097,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 15"
       }
     },
     {
-      "id": "509f60adc8beb5e4",
+      "id": "bf1f859fa3c076d6",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "23.03.03.01",
       "label": "Эксплуатация транспортно-технологических машин и комплексов: Автомобили и транспортно-логистические системы",
       "form": "Очная",
@@ -24844,17 +25120,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 15"
       }
     },
     {
-      "id": "3e39c9bd0e428fde",
+      "id": "fab19c61af732d81",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "23.05.01.03",
       "label": "Наземные транспортно-технологические средства: Автомобили и автомобильный сервис",
       "form": "Очная",
@@ -24867,17 +25143,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 15"
       }
     },
     {
-      "id": "24691d47aff61a51",
+      "id": "518d7e2e5ca5ef3d",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "23.05.01.04",
       "label": "Наземные транспортно-технологические средства: Компьютерный инжиниринг в автомобилестроении",
       "form": "Очная",
@@ -24890,17 +25166,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 15"
       }
     },
     {
-      "id": "f78ed3513bed08a7",
+      "id": "13b34e02e5f40a92",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "23.05.01.02",
       "label": "Наземные транспортно-технологические средства: Перспективные автомобили",
       "form": "Очная",
@@ -24913,17 +25189,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 15"
       }
     },
     {
-      "id": "60ccf60ffd0a551c",
+      "id": "ebcf7011c36d5d4f",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "23.05.01.01",
       "label": "Наземные транспортно-технологические средства: Спортивные транспортные средства",
       "form": "Очная",
@@ -24936,17 +25212,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 15, 16"
       }
     },
     {
-      "id": "24383643e44ccb04",
+      "id": "af60139fc5c5af8e",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "27.03.02",
       "label": "Управление качеством: Управление качеством на производстве",
       "form": "Очная",
@@ -24959,17 +25235,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 16"
       }
     },
     {
-      "id": "a821170abf1da0d7",
+      "id": "125e05666a3448cb",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "27.03.04",
       "label": "Управление в технических системах: Электронные системы управления",
       "form": "Очная",
@@ -24982,17 +25258,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 16"
       }
     },
     {
-      "id": "bc6c5bc5eb19ed35",
+      "id": "19766c4d24dfae11",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "27.03.05.02",
       "label": "Инноватика: Аддитивные технологии",
       "form": "Очная",
@@ -25005,17 +25281,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 16"
       }
     },
     {
-      "id": "1a54553089c7c285",
+      "id": "9950937caa14db35",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "27.03.05.01",
       "label": "Инноватика: Управление инновационной деятельностью",
       "form": "Очная",
@@ -25028,17 +25304,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 16"
       }
     },
     {
-      "id": "fe799bd29eca9129",
+      "id": "20ac343b429d609c",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "29.03.03",
       "label": "Технология полиграфического и упаковочного производства: Дизайн и технологии создания визуального контента; Бизнес-процессы упаковочного производства",
       "form": "Очная",
@@ -25051,17 +25327,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 16"
       }
     },
     {
-      "id": "4578bb97be6208bf",
+      "id": "9919bed62d7a48f6",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "29.03.04.01",
       "label": "Технология художественной обработки материалов: Разработка и производство изделий промышленного дизайна; Художественное проектирование и цифровые технологии в ювелирном производстве",
       "form": "Очная",
@@ -25074,17 +25350,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 17"
       }
     },
     {
-      "id": "794150c7d18ffd70",
+      "id": "cd059eca0ec7ad34",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "38.03.01.01",
       "label": "Экономика: Экономика предприятий и организаций",
       "form": "Очная",
@@ -25097,17 +25373,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 18, 19"
       }
     },
     {
-      "id": "7161c8a889e3217d",
+      "id": "170fcfc53d59163d",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "38.03.02.01",
       "label": "Менеджмент: Управление бизнес-процессами",
       "form": "Очная",
@@ -25120,17 +25396,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 19, 20, 21"
       }
     },
     {
-      "id": "0abeed2aaf1313a4",
+      "id": "9977d5885ad22c0e",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "42.03.01",
       "label": "Реклама и связи с общественностью: Реклама и связи с общественностью в цифровых медиа; Интегрированные бренд- коммуникации",
       "form": "Очная",
@@ -25143,17 +25419,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 21, 22"
       }
     },
     {
-      "id": "b765275ef0790636",
+      "id": "9ff4306e18b68565",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "42.03.02",
       "label": "Журналистика: Мультимедийная журналистика и цифровое продюсирование; Корпоративные медиа и бренд-журналистика",
       "form": "Очная",
@@ -25166,17 +25442,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 22, 23"
       }
     },
     {
-      "id": "1972083967dd3db9",
+      "id": "e042703a3a83fb3c",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "42.03.03",
       "label": "Издательское дело: Книгоиздательское дело; Газетно-журнальное издательское дело",
       "form": "Очная",
@@ -25189,17 +25465,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 23"
       }
     },
     {
-      "id": "b439bda42b8add21",
+      "id": "c1549ee5bba0a6c9",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "54.03.01.02",
       "label": "Дизайн: Графический дизайн мультимедиа",
       "form": "Очная",
@@ -25212,17 +25488,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 23"
       }
     },
     {
-      "id": "d94197dcd0f66484",
+      "id": "48e1a3b48fbd2ec9",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "54.03.01.01",
       "label": "Дизайн: Транспортный и промышленный дизайн",
       "form": "Очная",
@@ -25235,17 +25511,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 23"
       }
     },
     {
-      "id": "1ff2f80400301825",
+      "id": "5cc60310fff98a4b",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "54.03.01.03",
       "label": "Дизайн: Цифровой дизайн",
       "form": "Очная",
@@ -25258,17 +25534,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 23"
       }
     },
     {
-      "id": "bf8d5eae6dad7b5e",
+      "id": "1b2e2c0bbf7c6907",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "54.05.03",
       "label": "Графика: Художник анимации и компьютерной графики; Художник-график (Оформление печатной продукции)",
       "form": "Очная",
@@ -25281,17 +25557,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 23, 24"
       }
     },
     {
-      "id": "4c8d5dd82f232014",
+      "id": "960fd23e6b41079d",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "08.03.01.02",
       "label": "Строительство: Урбанистика и строительство",
       "form": "Очно-заочная",
@@ -25304,17 +25580,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 24"
       }
     },
     {
-      "id": "40c31b4878c1ea76",
+      "id": "014d14006be06035",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "09.03.03.03",
       "label": "Прикладная информатика: Информационные технологии управления бизнесом",
       "form": "Очно-заочная",
@@ -25327,17 +25603,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 24, 25"
       }
     },
     {
-      "id": "c5f4d6b365fd6f66",
+      "id": "b5810f4b9a7f24a2",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "15.03.05.02",
       "label": "Конструкторско-технологическое обеспечение машиностроительных производств: Средства автоматизации и базы данных для проектирования технологических производств",
       "form": "Очно-заочная",
@@ -25350,17 +25626,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 25"
       }
     },
     {
-      "id": "10f05778a1de0594",
+      "id": "1ceeb9c6b4869ea7",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "38.03.01.01",
       "label": "Экономика: Экономика предприятий и организаций",
       "form": "Очно-заочная",
@@ -25373,17 +25649,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 26"
       }
     },
     {
-      "id": "0c18a7f710fc30e5",
+      "id": "683ec568683e8fc0",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "38.03.02.02",
       "label": "Менеджмент: Business process Management (study in English)",
       "form": "Очно-заочная",
@@ -25396,17 +25672,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 26, 27"
       }
     },
     {
-      "id": "5ee4b9a49bbc5813",
+      "id": "9f28bd88e06b0d63",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "38.03.02.01",
       "label": "Менеджмент: Управление бизнес-процессами",
       "form": "Очно-заочная",
@@ -25419,17 +25695,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 27"
       }
     },
     {
-      "id": "d78f87f3c5280623",
+      "id": "94afc6a941313aa8",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "38.03.03",
       "label": "Управление персоналом: Экономико-правовое обеспечение трудовых процессов",
       "form": "Очно-заочная",
@@ -25442,17 +25718,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 27, 28"
       }
     },
     {
-      "id": "e25dc16c25be12d8",
+      "id": "47430a0530a0c095",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "42.03.01",
       "label": "Реклама и связи с общественностью: Реклама и связи с общественностью в цифровых медиа; Интегрированные бренд- коммуникации",
       "form": "Очно-заочная",
@@ -25465,17 +25741,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 28"
       }
     },
     {
-      "id": "67582b8d430b6338",
+      "id": "913efbb17896692a",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "54.03.01.02",
       "label": "Дизайн: Графический дизайн мультимедиа",
       "form": "Очно-заочная",
@@ -25488,17 +25764,17 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 28, 29"
       }
     },
     {
-      "id": "fc2d49e8dfac414f",
+      "id": "02fd2e1d7ad62f95",
       "universitySlug": "mospolytech",
       "year": 2026,
       "kind": "passing_score",
       "funding": "paid",
       "competition": null,
-      "stage": null,
+      "stage": "Приказ от 2026-09-04",
       "code": "54.03.01.01",
       "label": "Дизайн: Транспортный и промышленный дизайн",
       "form": "Очно-заочная",
@@ -25511,7 +25787,7 @@
         "url": "https://mospolytech.ru/upload/medialibrary/ca9/d4s5cafjgqxtq3nhomvab5eynvcgjytk/spisok_zachislennih_platnoe_BS_05092026.pdf",
         "checkedAt": "2026-11-20T00:57:59.329608Z",
         "sha256": "193457d698388649a1e937190a6a4fa173cc3fd1c657b8df739a600722327aec",
-        "section": null
+        "section": "стр. 29"
       }
     },
     {
