@@ -204,7 +204,7 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
     );
     assert.deepEqual(
       rows.map((row) => row.track),
-      expected.map((offering) => offeringTrack(offering.level)),
+      expected.map((offering) => offeringTrack(offering.level, offering.code)),
     );
     assert.equal(
       await db.catalogOfferingSet.count(),
