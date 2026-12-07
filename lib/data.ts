@@ -2540,7 +2540,8 @@ for (const [code, title, form, duration, examsRow] of gpsPaidContests) {
       sourceUrl: gpsPaidSource,
       admissionsUrl: "https://academygps.ru/admission-committee/",
       trust: {
-        ...gpsReview,
+        checkedAt: gpsReview.checkedAt,
+        nextReviewAt: gpsReview.nextReviewAt,
         dataYear: 2026,
         status: "pending_review",
         completeness: 0,
@@ -2631,127 +2632,231 @@ const glazunovContests = [
   },
 ];
 
-for (const group of glazunovContests) {
-  const id = `glazunov-${group.key}`;
-  const sourceSection = `Перечень вступительных испытаний 2026, ${group.code} · ${group.title}`;
-  const meta = { ...glazunovReview, sourceSection };
-  const unknown = sourced<number>(
-    null,
-    2026,
-    "not_published",
-    glazunovSource,
-    glazunovName,
-    meta,
-  );
-  const individualAchievementsMax = sourced<number>(
-    null,
-    2026,
-    "pending_review",
-    glazunovSource,
-    glazunovName,
-    meta,
-  );
-  const minimum = sourced(
-    40,
-    2026,
-    "verified",
-    glazunovSource,
-    glazunovName,
-    meta,
-  );
-  const additionalExams = group.exams.map((title, index) => ({
-    id: `academy-exam-${index + 1}`,
-    title: sourced(title, 2026, "verified", glazunovSource, glazunovName, meta),
-    minimum: sourced(31, 2026, "verified", glazunovSource, glazunovName, meta),
-    maximum: sourced(100, 2026, "verified", glazunovSource, glazunovName, meta),
-  }));
-  programsBase.push(
-    program({
-      id,
-      slug: id,
-      universitySlug: "glazunov",
-      code: group.code,
-      title: group.title,
-      level: group.code.includes(".05.") ? "Специалитет" : "Бакалавриат",
-      form: "Очная",
-      duration: group.duration,
-      faculty: group.faculty,
-      campus: "Москва",
-      language: "Русский",
-      subjects: group.subjects,
-      examRequirements: group.subjects.map((subject, index) => ({
+type ReviewedContestGroup = {
+  key: string;
+  code: string;
+  title: string;
+  duration: string;
+  faculty: string | null;
+  subjects: string[];
+  egeOptions?: [string, number][][];
+  exams: string[];
+  scope: string;
+};
+
+const reviewedContestSources: {
+  universitySlug: string;
+  sourceUrl: string;
+  admissionsUrl: string;
+  sourceName: string;
+  review: { checkedAt: string; retrievedAt: string; nextReviewAt: string };
+  creativeMinimum: number | null;
+  paidOnly?: boolean;
+  groups: ReviewedContestGroup[];
+}[] = [
+  {
+    universitySlug: "glazunov",
+    sourceUrl: glazunovSource,
+    admissionsUrl: glazunovSource,
+    sourceName: glazunovName,
+    review: glazunovReview,
+    creativeMinimum: 31,
+    groups: glazunovContests,
+  },
+  {
+    universitySlug: "andriaka",
+    sourceUrl:
+      "https://academy-andriaka.ru/abitur/spetsialitet/vstupitelnye-ispytaniya-dopolnitelnye-vstupitelnye-ispytaniya/",
+    admissionsUrl:
+      "https://academy-andriaka.ru/abitur/spetsialitet/obshhaya-informatsiya-dlya-abiturientov/",
+    sourceName: "Академия Сергея Андрияки",
+    review: {
+      checkedAt: "2026-12-07T23:44:17+00:00",
+      retrievedAt: "2026-12-07T23:44:17+00:00",
+      nextReviewAt: "2027-01-08",
+    },
+    creativeMinimum: 58,
+    groups: [
+      {
+        key: "fine-arts",
+        code: "54.05.05",
+        title: "Живопись и изящные искусства",
+        duration: "6 лет",
+        faculty: "Департамент высшего образования",
+        subjects: ["Литература", "Русский язык"],
+        exams: ["Рисунок", "Живопись", "Композиция на заданную тему"],
+        scope:
+          "Очный конкурс 2026 года. Для поступающих на базе профильного СПО предусмотрены внутренние испытания.",
+      },
+    ],
+  },
+];
+
+for (const {
+  universitySlug,
+  sourceUrl,
+  admissionsUrl,
+  sourceName,
+  review,
+  creativeMinimum,
+  paidOnly,
+  groups,
+} of reviewedContestSources) {
+  for (const group of groups) {
+    const id = `${universitySlug}-${group.key}`;
+    const sourceSection = `Перечень вступительных испытаний 2026, ${group.code} · ${group.title}`;
+    const meta = { ...review, sourceSection };
+    const unknown = sourced<number>(
+      null,
+      2026,
+      "not_published",
+      sourceUrl,
+      sourceName,
+      meta,
+    );
+    const individualAchievementsMax = sourced<number>(
+      null,
+      2026,
+      "pending_review",
+      sourceUrl,
+      sourceName,
+      meta,
+    );
+    const minimum = sourced(40, 2026, "verified", sourceUrl, sourceName, meta);
+    const additionalExams =
+      creativeMinimum === null
+        ? []
+        : group.exams.map((title, index) => ({
+            id: `academy-exam-${index + 1}`,
+            title: sourced(
+              title,
+              2026,
+              "verified",
+              sourceUrl,
+              sourceName,
+              meta,
+            ),
+            minimum: sourced(
+              creativeMinimum,
+              2026,
+              "verified",
+              sourceUrl,
+              sourceName,
+              meta,
+            ),
+            maximum: sourced(
+              100,
+              2026,
+              "verified",
+              sourceUrl,
+              sourceName,
+              meta,
+            ),
+          }));
+
+    const egeOptions =
+      group.egeOptions ??
+      group.subjects.map((subject): [string, number][] => [[subject, 40]]);
+    const examRequirements: ExamRequirement[] = egeOptions.map(
+      (options, index) => ({
         id: `ege-${index + 1}`,
-        label: "Обязательный предмет",
+        label:
+          options.length > 1
+            ? "Один предмет по выбору"
+            : "Обязательный предмет",
         required: true,
-        subjects: [subject],
-        minimum,
-        paidSubjectMinimums: { [subject]: minimum },
-      })),
-      passingScore: null,
-      passingScoreValue: unknown,
-      passingHistory: [],
-      paidPassingHistory: [],
-      placesHistory: [],
-      tuitionHistory: [],
-      competitionHistory: [],
-      minScore: null,
-      budgetPlaces: null,
-      budgetPlacesValue: unknown,
-      paidPlaces: null,
-      paidPlacesValue: unknown,
-      tuition: null,
-      tuitionValue: unknown,
-      dvi: additionalExams[0]?.title.value ?? null,
-      dviValue:
-        additionalExams[0]?.title ??
-        sourced<string>(
+        subjects: options.map(([subject]) => subject),
+        minimum: paidOnly ? unknown : minimum,
+        paidSubjectMinimums: Object.fromEntries(
+          options.map(([subject, value]) => [
+            subject,
+            sourced(value, 2026, "verified", sourceUrl, sourceName, meta),
+          ]),
+        ),
+      }),
+    );
+    programsBase.push(
+      program({
+        id,
+        slug: id,
+        universitySlug,
+        code: group.code,
+        title: group.title,
+        level: group.code.includes(".05.") ? "Специалитет" : "Бакалавриат",
+        form: "Очная",
+        duration: group.duration,
+        faculty: group.faculty,
+        campus: "Москва",
+        language: "Русский",
+        subjects: examRequirements.map((group) => group.subjects.join(" / ")),
+        examRequirements,
+        passingScore: null,
+        passingScoreValue: unknown,
+        passingHistory: [],
+        paidPassingHistory: [],
+        placesHistory: [],
+        tuitionHistory: [],
+        competitionHistory: [],
+        minScore: null,
+        budgetPlaces: null,
+        budgetPlacesValue: unknown,
+        paidPlaces: null,
+        paidPlacesValue: unknown,
+        tuition: null,
+        tuitionValue: unknown,
+        dvi: additionalExams[0]?.title.value ?? null,
+        dviValue:
+          additionalExams[0]?.title ??
+          sourced<string>(
+            null,
+            2026,
+            "not_applicable",
+            sourceUrl,
+            sourceName,
+            meta,
+          ),
+        dviMax: additionalExams[0]?.maximum ?? unknown,
+        additionalExams: additionalExams.length ? additionalExams : undefined,
+        individualAchievementsMax,
+        quotas: {
+          special: unknown,
+          separate: unknown,
+          target: unknown,
+          general: unknown,
+        },
+        hostel: sourced<boolean>(
           null,
           2026,
-          "not_applicable",
-          glazunovSource,
-          glazunovName,
+          "not_published",
+          sourceUrl,
+          sourceName,
           meta,
         ),
-      dviMax: additionalExams[0]?.maximum ?? unknown,
-      additionalExams,
-      individualAchievementsMax,
-      quotas: {
-        special: unknown,
-        separate: unknown,
-        target: unknown,
-        general: unknown,
-      },
-      hostel: sourced<boolean>(
-        null,
-        2026,
-        "not_published",
-        glazunovSource,
-        glazunovName,
-        meta,
-      ),
-      militaryCenter: sourced<boolean>(
-        null,
-        2026,
-        "not_published",
-        glazunovSource,
-        glazunovName,
-        meta,
-      ),
-      sourceUrl: glazunovSource,
-      admissionsUrl: glazunovSource,
-      trust: {
-        ...glazunovReview,
-        dataYear: 2026,
-        status: "pending_review",
-        completeness: 0,
-        checkedBy: "Редакция Поступай",
-        sourceName: glazunovName,
-        sourceSection,
-        note: group.scope,
-      },
-      tags: ["Искусство"],
-    }),
-  );
+        militaryCenter: sourced<boolean>(
+          null,
+          2026,
+          "not_published",
+          sourceUrl,
+          sourceName,
+          meta,
+        ),
+        sourceUrl,
+        admissionsUrl,
+        trust: {
+          checkedAt: review.checkedAt,
+          nextReviewAt: review.nextReviewAt,
+          dataYear: 2026,
+          status: "pending_review",
+          completeness: 0,
+          checkedBy: "Редакция Поступай",
+          sourceName,
+          sourceSection,
+          note: group.scope,
+        },
+        tags: ["Искусство"],
+      }),
+    );
+  }
 }
 
 for (const seed of expandedPrograms) {

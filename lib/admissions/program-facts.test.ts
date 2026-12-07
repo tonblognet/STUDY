@@ -68,6 +68,23 @@ describe("reviewed contest groups", () => {
     ]);
     expect(architecture.additionalExams).toHaveLength(3);
   });
+  it("uses Andriaka's general and contract orders independently of quota results", () => {
+    const fineArts = get("andriaka-fine-arts");
+    expect(fineArts.passingHistory[0]).toMatchObject({
+      year: 2026,
+      value: 398,
+    });
+    expect(fineArts.paidPassingHistory?.[0]).toMatchObject({
+      year: 2026,
+      value: 374,
+    });
+    expect(fineArts.budgetPlaces).toBe(32);
+    expect(fineArts.paidPlaces).toBe(4);
+    expect(fineArts.tuition).toBe(471000);
+    expect(fineArts.additionalExams?.map((exam) => exam.minimum.value)).toEqual(
+      [58, 58, 58],
+    );
+  });
   it("preserves the main-stage order without folding in the additional stage", () => {
     const p = get("muctr-09-03-04-5");
     expect(p.passingHistory[0]).toMatchObject({ value: 237, year: 2026 });

@@ -356,5 +356,15 @@
     "paidPlaces": ["12cb09b16dd8f984"],
     "tuition": ["222818017fba91fe"],
     "passingHistory": ["69ad0d3b65d036a7", "7b519ef08b142790"]
+  },
+  "andriaka-fine-arts": {
+    "budgetPlaces": ["9617bb1a23f8278b"],
+    "special": ["67a9f1767c0e20f7"],
+    "separate": ["ac4bacde122d0785"],
+    "target": ["ea1aae0b1db35242"],
+    "paidPlaces": ["2cce36265aebfd12"],
+    "tuition": ["e4e8ff8fb0c56ea8"],
+    "passingHistory": ["6b8a8716aa3f5b53"],
+    "paidPassingHistory": ["67b9cfd7f56bb4e1"]
   }
 }

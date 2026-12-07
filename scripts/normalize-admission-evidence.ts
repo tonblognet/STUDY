@@ -79,6 +79,87 @@ function base(
 }
 
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  andriaka(pkg) {
+    const out: Draft[] = [];
+    const scope = { campus: "Москва", form: "Очная" };
+    const title = "Живопись и изящные искусства";
+    for (const row of pkg.plan)
+      for (const [field, competition] of [
+        ["budget", "контрольные цифры приёма"],
+        ["special", "особая квота"],
+        ["separate", "отдельная квота"],
+        ["target", "целевая квота"],
+        ["paid", "договор"],
+      ] as const)
+        if (row[field] !== null)
+          out.push(
+            base({
+              ...scope,
+              year: row.year,
+              kind: "places",
+              funding: field === "paid" ? "paid" : "budget",
+              competition,
+              stage: "план приёма",
+              code: row.code,
+              label: row.label,
+              value: row[field],
+              sourceId: row.source,
+            }),
+          );
+    for (const { source, ...row } of pkg.prices)
+      out.push(
+        base({
+          ...scope,
+          ...row,
+          kind: "tuition",
+          funding: "paid",
+          competition: "договор",
+          sourceId: source,
+          period: "year",
+          note: "Годовой тариф без проживания в общежитии.",
+        }),
+      );
+    for (const row of pkg.scores)
+      out.push(
+        base({
+          ...scope,
+          year: row.year,
+          kind: "passing_score",
+          funding: row.funding,
+          competition: row.competition,
+          stage: row.stage,
+          code: "54.05.05",
+          label: title,
+          value: Math.min(...row.ratings),
+          sourceId: row.source,
+          note:
+            row.year === 2026
+              ? "Сумма за пять испытаний по 100 баллов плюс индивидуальные достижения."
+              : "Сумма конкурсных баллов по указанному приказу.",
+        }),
+      );
+    for (const [competition, rows] of [
+      ["общеобразовательное испытание", pkg.exams.common],
+      ["творческое испытание", pkg.exams.creative],
+    ] as const)
+      for (const [exam, value] of rows)
+        out.push(
+          base({
+            ...scope,
+            year: pkg.exams.year,
+            code: "54.05.05",
+            label: title,
+            kind: "minimum_to_apply",
+            stage: "вступительные испытания",
+            competition,
+            value,
+            sourceId: pkg.exams.source,
+            section: exam,
+            note: "Шкала испытания до 100 баллов.",
+          }),
+        );
+    return out;
+  },
   glazunov(pkg) {
     const out: Draft[] = [];
     for (const row of pkg.plan) {
@@ -1177,6 +1258,7 @@ const PACKAGES: Record<string, string> = {
   rea: "2026-12-08-rea-admissions.json",
   "academy-gps": "2026-12-08-academy-gps-admissions.json",
   glazunov: "2026-12-08-glazunov-admissions.json",
+  andriaka: "2026-12-08-andriaka-admissions.json",
 };
 
 async function main() {

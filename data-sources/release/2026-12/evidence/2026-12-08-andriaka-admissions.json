@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "universitySlug": "andriaka",
+  "scope": "Москва, специалитет и ассистентура-стажировка. Кампания 2026, отдельная квота 2025, архив тарифа 2024.",
+  "sources": {
+    "plan": {
+      "sourceUrl": "https://academy-andriaka.ru/abitur/spetsialitet/obshhaya-informatsiya-dlya-abiturientov/",
+      "sourceYear": 2026,
+      "locator": "Количество мест, специалитет 54.05.05",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "79d7f97788104661e8490c436a2a9c6bc65e01dd195fe5bfe0c39b90f079b6f6",
+      "sourceSha256Basis": "raw HTML bytes"
+    },
+    "exams": {
+      "sourceUrl": "https://academy-andriaka.ru/abitur/spetsialitet/vstupitelnye-ispytaniya-dopolnitelnye-vstupitelnye-ispytaniya/",
+      "sourceYear": 2026,
+      "locator": "Перечень вступительных испытаний",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "0ad11f1da80e916f19925308479794a9eab914e58b3d4b5464298dd3818f3d67",
+      "sourceSha256Basis": "raw HTML bytes"
+    },
+    "rules": {
+      "sourceUrl": "https://academy-andriaka.ru/sveden/files/ziu/Pravila_priema_Akademii_akvareli_2026-2027_%28po_Poryadku_priema_821_s_izm._ot_26.11.2025%29.pdf",
+      "sourceYear": 2026,
+      "locator": "Правила приёма 54.05.05 на 2026/27",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "b4ab9e91853a7799e1c4e4de8da22f638344ca0b99a640377410b683b451e83e",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "price": {
+      "sourceUrl": "https://academy-andriaka.ru/wp-content/uploads/2026/02/Ob-ustanovlenii-stoimosti-obucheniya-po-obrazovatelnoj-programme-vysshego-obrazovaniya-programme-spetsialiteta.pdf",
+      "sourceYear": 2026,
+      "locator": "Приказ от 21.01.2026 № 11, п. 1",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "aa01248b31d3405f11723e981df9afad34adfdfc17942a60b9e4d21189cb8ce2",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "discount": {
+      "sourceUrl": "https://academy-andriaka.ru/wp-content/uploads/2026/02/Ob-ustanovlenii-skidki-spetsialitet.pdf",
+      "sourceYear": 2026,
+      "locator": "Приказ от 21.01.2026 № 10, п. 1",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "10d4109b21078ce11aeb9bef605e4803f3577e8ed65f125c20bba70bbe5fb9a9",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "assistantPlan": {
+      "sourceUrl": "https://academy-andriaka.ru/abitur/assistentura-stazhirovka/obshhaya-informatsiya/",
+      "sourceYear": 2026,
+      "locator": "Количество мест, ассистентура-стажировка 54.09.04",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "8f426e8d9b3e710585d6443e42c576dd277b1fce2203b15676f1ca68b0030294",
+      "sourceSha256Basis": "raw HTML bytes"
+    },
+    "assistantRules": {
+      "sourceUrl": "https://academy-andriaka.ru/sveden/files/zid/Pravila_priema_2026-2027_%28assistentura%29.pdf",
+      "sourceYear": 2026,
+      "locator": "Правила приёма в ассистентуру-стажировку 2026/27",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "8f795aaf5be92176a56909e55251b252180f0e1c7138f1ab2f0b6eeed841de05",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "assistantPrice": {
+      "sourceUrl": "https://academy-andriaka.ru/sveden/files/ziy/Prikaz_27_ot_12.02.2026_ob_utverghdenii_stoimosti_programmy_assistentury-staghirovki_na_2026-2027_god.pdf",
+      "sourceYear": 2026,
+      "locator": "Приказ от 12.02.2026 № 27, п. 1",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "2fea6a57a99d33da484982d1774342ac0604e759c93c08566e19c5717ccbc25b",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "price24": {
+      "sourceUrl": "https://academy-andriaka.ru/wp-content/uploads/2024/02/Prikaz-41-ot-19.02.2024_ob-ustanovlenii-stoimosti-obucheniya-na-2024-2025-uchebnyj-god.pdf",
+      "sourceYear": 2024,
+      "locator": "Приказ от 19.02.2024 № 41, п. 1",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "4aca39934c950e338cdeaa59290c0bad383357407ea4d8b6af4fc22a22c1e8c0",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "separate25": {
+      "sourceUrl": "https://academy-andriaka.ru/wp-content/uploads/2025/08/Svedeniya-o-zachislennyh-po-otdelnoj-kvote.pdf",
+      "sourceYear": 2025,
+      "locator": "Сумма конкурсных баллов. Приказ 48-С от 02.08.2025",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "e1356144ef7e4f3bfe3c04fbab6f9dda6d614322c0694e177440551bb04a0464",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "dates": {
+      "sourceUrl": "https://academy-andriaka.ru/abitur/spetsialitet/pravila-priema-kolichestvo-mest/sroki-provedeniya-priema/",
+      "sourceYear": 2026,
+      "locator": "Документы, испытания и зачисление 2026",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "801a586baf6faf9822936a7819bec18e58d9087061a4b3c3c3c6fb0de66245a8",
+      "sourceSha256Basis": "raw HTML bytes"
+    },
+    "target": {
+      "sourceUrl": "https://academy-andriaka.ru/wp-content/uploads/2026/08/zachislenie-tselevoe.pdf",
+      "sourceYear": 2026,
+      "locator": "Сумма конкурсных баллов. Приказ 47-С от 03.08.2026",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "68b878c3b60ff9885532179192e72cc5d8f6f6eded4c50027b61d170e935c947",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "special": {
+      "sourceUrl": "https://academy-andriaka.ru/wp-content/uploads/2026/08/zachislenie-osobaya-1.pdf",
+      "sourceYear": 2026,
+      "locator": "Сумма конкурсных баллов. Приказ 48-С от 03.08.2026",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "7992fdc24653c1372cbbc8deef9bc7036fcf8597bbe0202d0de263a79a868d84",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "separate": {
+      "sourceUrl": "https://academy-andriaka.ru/wp-content/uploads/2026/08/zachislenie-otdelnaya-1.pdf",
+      "sourceYear": 2026,
+      "locator": "Сумма конкурсных баллов. Приказ 49-С от 03.08.2026",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "fe4862ad5fd367570992f56b7882505b138528e94f39bacdaa287dc604ee1cd5",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "budget": {
+      "sourceUrl": "https://academy-andriaka.ru/wp-content/uploads/2026/08/PRIKAZ-BYUDZHET-1.pdf",
+      "sourceYear": 2026,
+      "locator": "Сумма конкурсных баллов. Приказ 51-С от 07.08.2026",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "a4856444db91ed556cc72bd2f706e2083e528303555e2904e77d44f368802b98",
+      "sourceSha256Basis": "raw PDF bytes"
+    },
+    "paid": {
+      "sourceUrl": "https://academy-andriaka.ru/wp-content/uploads/2026/08/zachislenie-KONTRAKT-1.pdf",
+      "sourceYear": 2026,
+      "locator": "Сумма конкурсных баллов. Приказ 52-С от 11.08.2026",
+      "checkedAt": "2026-12-07T23:44:17+00:00",
+      "sourceSha256": "0affef2a07fa2cb3e11ac593bd7f046b3e48649ebcbb7e8d5dbb53458fa119a5",
+      "sourceSha256Basis": "raw PDF bytes"
+    }
+  },
+  "plan": [
+    {
+      "code": "54.05.05",
+      "label": "Живопись и изящные искусства",
+      "year": 2026,
+      "source": "plan",
+      "budget": 32,
+      "paid": 4,
+      "special": 4,
+      "separate": 4,
+      "target": 1
+    },
+    {
+      "code": "54.09.04",
+      "label": "Искусство живописи (станковая живопись)",
+      "year": 2026,
+      "source": "assistantPlan",
+      "budget": 2,
+      "paid": 2,
+      "special": null,
+      "separate": null,
+      "target": null
+    }
+  ],
+  "prices": [
+    {
+      "code": "54.05.05",
+      "label": "Живопись и изящные искусства",
+      "year": 2026,
+      "value": 471000,
+      "source": "price"
+    },
+    {
+      "code": "54.05.05",
+      "label": "Живопись и изящные искусства",
+      "year": 2024,
+      "value": 471000,
+      "source": "price24"
+    },
+    {
+      "code": "54.09.04",
+      "label": "Искусство живописи (станковая живопись)",
+      "year": 2026,
+      "value": 455000,
+      "source": "assistantPrice"
+    }
+  ],
+  "exams": {
+    "source": "exams",
+    "year": 2026,
+    "maximumEach": 100,
+    "common": [
+      ["Русский язык", 40],
+      ["Литература", 40]
+    ],
+    "creative": [
+      ["Рисунок", 58],
+      ["Живопись", 58],
+      ["Композиция на заданную тему", 58]
+    ]
+  },
+  "scores": [
+    {
+      "source": "target",
+      "year": 2026,
+      "competition": "целевая квота",
+      "stage": "приоритетный этап",
+      "order": "47-С от 03.08.2026",
+      "ratings": [483],
+      "funding": "budget"
+    },
+    {
+      "source": "special",
+      "year": 2026,
+      "competition": "особая квота",
+      "stage": "приоритетный этап",
+      "order": "48-С от 03.08.2026",
+      "ratings": [352, 467, 431],
+      "funding": "budget"
+    },
+    {
+      "source": "separate",
+      "year": 2026,
+      "competition": "отдельная квота",
+      "stage": "приоритетный этап",
+      "order": "49-С от 03.08.2026",
+      "ratings": [342],
+      "funding": "budget"
+    },
+    {
+      "source": "budget",
+      "year": 2026,
+      "competition": "общий конкурс",
+      "stage": "основной этап",
+      "order": "51-С от 07.08.2026",
+      "ratings": [
+        438, 463, 419, 456, 451, 407, 473, 418, 420, 449, 409, 432, 398, 434,
+        424, 440, 413, 412, 443, 422, 461, 415, 417, 408, 442, 482, 410
+      ],
+      "funding": "budget"
+    },
+    {
+      "source": "paid",
+      "year": 2026,
+      "competition": "договор",
+      "stage": "зачисление 11.08.2026",
+      "order": "52-С от 11.08.2026",
+      "ratings": [374, 391, 378, 395],
+      "funding": "paid"
+    },
+    {
+      "source": "separate25",
+      "year": 2025,
+      "competition": "отдельная квота",
+      "stage": "зачисление 02.08.2025",
+      "order": "48-С от 02.08.2025",
+      "ratings": [435, 472],
+      "funding": "budget"
+    }
+  ],
+  "dates": {
+    "source": "dates",
+    "applicationOpen": "2026-06-20",
+    "applicationClose": "2026-07-10",
+    "quotaEnrollment": "2026-08-03",
+    "generalEnrollment": "2026-08-07",
+    "paidEnrollment": "2026-08-11"
+  },
+  "discount": {
+    "year": 2026,
+    "percent": 25,
+    "source": "discount",
+    "reason": "Условная скидка по творческим испытаниям. Модель конкурса хранит базовую годовую цену."
+  },
+  "limitations": [
+    "Приказ основного этапа 2026 включает 27 зачисленных. Это итог этапа, численность плана общего конкурса из КЦП и квот не рассчитана.",
+    "По ассистентуре-стажировке подтверждены план и цена, итоги не подтверждены. По 2025 найден первичный итог отдельной квоты, остальные архивные приказы и правила/план 2027 требуют поиска. Конкурсные документы СПО и докторантуры не найдены."
+  ],
+  "reviewedAtUtc": "2026-12-07T23:44:17+00:00"
+}

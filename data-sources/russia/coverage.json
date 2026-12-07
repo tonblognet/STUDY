@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:52:39.926Z",
+  "generatedAt": "2026-12-07T23:48:32.896Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
@@ -12,10 +12,10 @@
     "universitiesWithEducationalListings": 648,
     "educationalListings": 75782,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 305,
+    "admissionPrograms": 317,
     "verifiedAdmissionPrograms": 12,
     "universitiesWithoutFaculties": 729,
-    "universitiesWithoutAdmissionPrograms": 1205
+    "universitiesWithoutAdmissionPrograms": 1202
   },
   "cities": [
     {
@@ -958,7 +958,7 @@
       "city": "Москва",
       "universities": 160,
       "universitiesWithFaculties": 91,
-      "admissionPrograms": 304
+      "admissionPrograms": 316
     },
     {
       "city": "Мурманск",
@@ -4841,15 +4841,14 @@
       "faculties": 1,
       "educationalListings": 2,
       "historicalEducationAreas": 1,
-      "admissionPrograms": 0,
+      "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
-        "overview",
-        "admissionPrograms"
+        "overview"
       ]
     },
     {
@@ -5186,15 +5185,14 @@
       "faculties": 5,
       "educationalListings": 15,
       "historicalEducationAreas": 3,
-      "admissionPrograms": 0,
+      "admissionPrograms": 5,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
-        "overview",
-        "admissionPrograms"
+        "overview"
       ]
     },
     {
@@ -6282,14 +6280,13 @@
       "faculties": 5,
       "educationalListings": 19,
       "historicalEducationAreas": 0,
-      "admissionPrograms": 0,
+      "admissionPrograms": 6,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
-        "overview",
-        "admissionPrograms"
+        "overview"
       ]
     },
     {
