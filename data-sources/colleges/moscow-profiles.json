@@ -1,0 +1,2553 @@
+{
+  "profiles": [
+    {
+      "slug": "college-108819",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (499) 653-87-41",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:44.369874Z",
+          "sourceSha256": "fd7ecf54a8888095d9cabeff7ed709a2aaa0aae333e2127940c96b55935f9d69"
+        },
+        "email": {
+          "value": "priem@nou-ksu.ru",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:44.369874Z",
+          "sourceSha256": "fd7ecf54a8888095d9cabeff7ed709a2aaa0aae333e2127940c96b55935f9d69"
+        }
+      },
+      "programs": [
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очная заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очная заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "38.02.04",
+          "title": "Коммерция(по отраслям)",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очная заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очная заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очное заочное",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "40.02.01",
+          "title": "Право и организация социального обеспечения",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очное заочное",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очное заочное",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "43.02.16",
+          "title": "Туризм и гостеприимство",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очное заочное",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очное очно-заочное",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "43.02.10",
+          "title": "Туризм",
+          "profile": "программа подготовки специалистов среднего звена",
+          "forms": "очное заочное",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "09.01.04",
+          "title": "Наладчик аппаратных и программных средств инфокоммуникационных сетей",
+          "profile": "программа подготовки квалифицированных рабочих, служащих",
+          "forms": "очное очно-заочное",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование (квалификации: разработчик веб и мультимедийных приложений, специалист по информационным системам)",
+          "forms": "очная, очно-заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "09.01.04",
+          "title": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+          "profile": null,
+          "forms": "очная, очно-заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "38.02.04",
+          "title": "Коммерция (по отраслям)",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "40.02.01",
+          "title": "Право и организация социального обеспечения",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "43.02.10",
+          "title": "Туризм",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        },
+        {
+          "code": "43.02.16",
+          "title": "Туризм и гостеприимство",
+          "profile": "Туризм и гостеприимство (направленности: гостиничные услуги, туроператорские/турагентские услуги)",
+          "forms": "очная, заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.916635Z",
+          "sourceSha256": "a15e82b8a84dbd08858cc9c33eb006ea67dbd571721e7bc63bd4fab577900c31"
+        }
+      ]
+    },
+    {
+      "slug": "college-109606",
+      "contacts": {
+        "telephone": {
+          "value": "(495) 953-08-32; (495) 951-65-14",
+          "sourceUrl": "https://college-mid.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:44.435187Z",
+          "sourceSha256": "c23bcdd813b29534751fee6b767bff11ed17ed64ce5abd75497808d9ff45134c"
+        },
+        "email": {
+          "value": "info@kmid.ru",
+          "sourceUrl": "https://college-mid.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:44.435187Z",
+          "sourceSha256": "c23bcdd813b29534751fee6b767bff11ed17ed64ce5abd75497808d9ff45134c"
+        }
+      },
+      "programs": [
+        {
+          "code": "46.02.01",
+          "title": "Документационное обеспечение управления и архивоведение",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://college-mid.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.120902Z",
+          "sourceSha256": "2f926451358bf4a9c6516e2016ae906a56dee4ee8fd48b267af36e31bf448061"
+        },
+        {
+          "code": "46.02.01",
+          "title": "Документационное обеспечение управления и архивоведение",
+          "profile": null,
+          "forms": "очно-заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://college-mid.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.120902Z",
+          "sourceSha256": "2f926451358bf4a9c6516e2016ae906a56dee4ee8fd48b267af36e31bf448061"
+        },
+        {
+          "code": "46.02.02",
+          "title": "Обеспечение технологического сопровождения цифровой трансформации документированных сфер деятельности",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://college-mid.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.120902Z",
+          "sourceSha256": "2f926451358bf4a9c6516e2016ae906a56dee4ee8fd48b267af36e31bf448061"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://college-mid.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.120902Z",
+          "sourceSha256": "2f926451358bf4a9c6516e2016ae906a56dee4ee8fd48b267af36e31bf448061"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "очно-заочная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://college-mid.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:47.120902Z",
+          "sourceSha256": "2f926451358bf4a9c6516e2016ae906a56dee4ee8fd48b267af36e31bf448061"
+        }
+      ]
+    },
+    {
+      "slug": "college-120305",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (499) 131-91-88",
+          "sourceUrl": "https://aistco.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:53.918751Z",
+          "sourceSha256": "64e6c34be8ac01ad495b538890bab3a1ec6bc2b5163e83307f0971416e562c1c"
+        },
+        "email": {
+          "value": "info@aistco.ru",
+          "sourceUrl": "https://aistco.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:53.918751Z",
+          "sourceSha256": "64e6c34be8ac01ad495b538890bab3a1ec6bc2b5163e83307f0971416e562c1c"
+        }
+      },
+      "programs": [
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.04",
+          "title": "Коммерция (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.04",
+          "title": "Коммерция (по отраслям)",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "40.02.01",
+          "title": "Право и организация социального обеспечения",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "40.02.01",
+          "title": "Право и организация социального обеспечения",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "44.02.01",
+          "title": "Дошкольное образование",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "44.02.01",
+          "title": "Дошкольное образование",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образовательные программы (аккредитация)",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:03:55.934752Z",
+          "sourceSha256": "9845cef398a003e7dede26a5645934b16ee11acbfeb4b04b603297038fcae5bc"
+        }
+      ]
+    },
+    {
+      "slug": "college-113240",
+      "contacts": {
+        "telephone": {
+          "value": "8 (800) 600-70-45",
+          "sourceUrl": "https://galaxycollege.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:00.852885Z",
+          "sourceSha256": "df7fd0af15c1767bb5b1ff162371c1898ee38f3b7443819c991fa118470e1ad4"
+        },
+        "email": {
+          "value": "info@galaxycollege.ru",
+          "sourceUrl": "https://galaxycollege.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:00.852885Z",
+          "sourceSha256": "df7fd0af15c1767bb5b1ff162371c1898ee38f3b7443819c991fa118470e1ad4"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-666669044",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (499) 490-75-58",
+          "sourceUrl": "https://kmept.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:47.334988Z",
+          "sourceSha256": "92787d3287e895f0a58b0b2b41035aa2bbe85692209a9b3204dcdf062fc80c02"
+        },
+        "email": {
+          "value": "info@kmept.ru",
+          "sourceUrl": "https://kmept.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:47.334988Z",
+          "sourceSha256": "92787d3287e895f0a58b0b2b41035aa2bbe85692209a9b3204dcdf062fc80c02"
+        }
+      },
+      "programs": [
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "40.02.01",
+          "title": "Право и организация социального обеспечения",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "38.02.04",
+          "title": "Коммерция (по отраслям)",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "42.02.01",
+          "title": "Реклама",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:52.859673Z",
+          "sourceSha256": "25a40d9a8ef25e1155eed67b3a2b02df8a53df521a8f7a0cc87a4be1606bb7d2"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": null,
+          "forms": "Очная Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:56.388349Z",
+          "sourceSha256": "48b8697888d9699e2220e129b07216ddc4ff4a7c3845a25829e0780aaf6bf521"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "Очная Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:56.388349Z",
+          "sourceSha256": "48b8697888d9699e2220e129b07216ddc4ff4a7c3845a25829e0780aaf6bf521"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": null,
+          "forms": "Очная Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:56.388349Z",
+          "sourceSha256": "48b8697888d9699e2220e129b07216ddc4ff4a7c3845a25829e0780aaf6bf521"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "Очная Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:56.388349Z",
+          "sourceSha256": "48b8697888d9699e2220e129b07216ddc4ff4a7c3845a25829e0780aaf6bf521"
+        },
+        {
+          "code": "38.01.02",
+          "title": "Продавец",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки квалифицированных рабочих, служащих",
+          "sourceUrl": "https://kmept.ru/sveden/education/license/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:03.045135Z",
+          "sourceSha256": "fd5e9e54e4dc02a68c627bc67796dacf205a4bf828bb0f8c4fc0517c2dd3949c"
+        },
+        {
+          "code": "46.02.02",
+          "title": "Обеспечение технологического сопровождения цифровой трансформации документированных сфер деятельности",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/license/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:03.045135Z",
+          "sourceSha256": "fd5e9e54e4dc02a68c627bc67796dacf205a4bf828bb0f8c4fc0517c2dd3949c"
+        },
+        {
+          "code": "46.02.01",
+          "title": "Документационное обеспечение управления и архивоведение",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/license/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:03.045135Z",
+          "sourceSha256": "fd5e9e54e4dc02a68c627bc67796dacf205a4bf828bb0f8c4fc0517c2dd3949c"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://kmept.ru/sveden/education/license/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:03.045135Z",
+          "sourceSha256": "fd5e9e54e4dc02a68c627bc67796dacf205a4bf828bb0f8c4fc0517c2dd3949c"
+        }
+      ]
+    },
+    {
+      "slug": "college-110920",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (495)-703-25-90",
+          "sourceUrl": "https://kmti.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:40.890732Z",
+          "sourceSha256": "25deacb14dd92a123dde1334051249755d6891576fd95a26b1130267eef0836c"
+        },
+        "email": {
+          "value": "collegemusteatriskustv@culture.mos.ru",
+          "sourceUrl": "https://kmti.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:04:40.890732Z",
+          "sourceSha256": "25deacb14dd92a123dde1334051249755d6891576fd95a26b1130267eef0836c"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-666666804",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (499) 584-45-20 +7 (920) 950-15-91",
+          "sourceUrl": "https://kepiit.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:04.774197Z",
+          "sourceSha256": "d5abe8c45aa29dfeb67482dfb7d254e4eecd6edb8d3ff1e2d5506f254e1b1e2e"
+        },
+        "email": {
+          "value": "kepiit@yandex.ru",
+          "sourceUrl": "https://kepiit.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:04.774197Z",
+          "sourceSha256": "d5abe8c45aa29dfeb67482dfb7d254e4eecd6edb8d3ff1e2d5506f254e1b1e2e"
+        }
+      },
+      "programs": [
+        {
+          "code": "09.01.04",
+          "title": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+          "profile": "Наладчик компьютерных сетей (основное общее образования)",
+          "forms": "Очная",
+          "sourceSection": "Реализуемые образовательные программы",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.01.04",
+          "title": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+          "profile": "Наладчик компьютерных сетей (основное общее образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Дополнительные документы",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.01.04",
+          "title": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+          "profile": "Наладчик компьютерных сетей(на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Дополнительные документы",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.01.04",
+          "title": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+          "profile": "Наладчик компьютерных сетей(на базе среднего общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "09.01.04 · Наладчик компьютерных сетей(на базе среднего общего образования) · Наладчик аппаратных и программных средств инфокоммуникационных систем · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.01.02",
+          "title": "Продавец, контролер кассир",
+          "profile": "Продавец, контролер кассир(на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "09.01.04 · Наладчик компьютерных сетей(на базе среднего общего образования) · Наладчик аппаратных и программных средств инфокоммуникационных систем · Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.08",
+          "title": "Интеллектуальные интегрированные системы",
+          "profile": "Интеллектуальные интегрированные системы (Техник по интеллектуальным интегрированным системам)(основное общее образование)(Не реализуется)",
+          "forms": "Очная",
+          "sourceSection": "Рабочие программы дисциплин и модулей",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.08",
+          "title": "Интеллектуальные интегрированные системы",
+          "profile": "Интеллектуальные интегрированные системы (Техник по интеллектуальным интегрированным системам)(основное общее образование)(Не реализуется)",
+          "forms": "Очно-заочная",
+          "sourceSection": "09.02.08 · Интеллектуальные интегрированные системы (Техник по интеллектуальным интегрированным системам)(основное общее образование)(Не реализуется) · Интеллектуальные интегрированные системы · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.08",
+          "title": "Интеллектуальные интегрированные системы",
+          "profile": "Интеллектуальные интегрированные системы (Техник по интеллектуальным интегрированным системам)(среднее общее образование)(Не реализуется)",
+          "forms": "Очная",
+          "sourceSection": "09.02.08 · Интеллектуальные интегрированные системы (Техник по интеллектуальным интегрированным системам)(основное общее образование)(Не реализуется) · Интеллектуальные интегрированные системы · Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.08",
+          "title": "Интеллектуальные интегрированные системы",
+          "profile": "Интеллектуальные интегрированные системы (Техник по интеллектуальным интегрированным системам)(среднее общее образование)(Не реализуется)",
+          "forms": "Очно-заочная",
+          "sourceSection": "09.02.08 · Интеллектуальные интегрированные системы (Техник по интеллектуальным интегрированным системам)(среднее общее образование)(Не реализуется) · Интеллектуальные интегрированные системы · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (Разработчик веб-приложений)(основного общее образование)",
+          "forms": "Очная",
+          "sourceSection": "09.02.08 · Интеллектуальные интегрированные системы (Техник по интеллектуальным интегрированным системам)(среднее общее образование)(Не реализуется) · Интеллектуальные интегрированные системы · Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (Разработчик веб-приложений)(основного общее образование)",
+          "forms": "Очно-заочная",
+          "sourceSection": "09.02.09 · Веб-разработка (Разработчик веб-приложений)(основного общее образование) · Веб-разработка · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Разработка и управление программным обеспечением (Программист)(на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "09.02.09 · Веб-разработка (Разработчик веб-приложений)(основного общее образование) · Веб-разработка · Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Разработка и управление программным обеспечением (Программист)(на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "09.02.11 · Разработка и управление программным обеспечением (Программист)(на базе основного общего образования) · Разработка и управление программным обеспечением · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Календарный учебный график",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением искусственного интеллекта",
+          "profile": "Интеграция решений с применением искусственного интеллекта (Специалист по работе с искусственным интеллектом) (основное общее образование)",
+          "forms": "Очная",
+          "sourceSection": "Методические документы, рабочая программа воспитания и календарный план воспитательной работы",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением искусственного интеллекта",
+          "profile": "Интеграция решений с применением искусственного интеллекта (Специалист по работе с искусственным интеллектом) (среднее общее образование)",
+          "forms": "Очная",
+          "sourceSection": "Календарный учебный график",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": "Экономика и бухгалтерский учет (по отраслям) (Бухгалтер) (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "09.02.13 · Интеграция решений с применением искусственного интеллекта (Специалист по работе с искусственным интеллектом) (среднее общее образование) · Интеграция решений с применением искусственного интеллекта · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": "Финансы (Финансист) (на базе основного общего образования)(Не реализуется)",
+          "forms": "Очная",
+          "sourceSection": "38.02.01 · Экономика и бухгалтерский учет (по отраслям) (Бухгалтер) (на базе основного общего образования) · Экономика и бухгалтерский учет (по отраслям) · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "profile": "Банковское дело (Специалист банковского дела)(на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "38.02.06 · Финансы (Финансист) (на базе основного общего образования)(Не реализуется) · Финансы · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "39.02.01",
+          "title": "Социальная работа",
+          "profile": "Социальная работа (Специалист по социальной работе) (на базе основного общего образования)(Не реализуется)",
+          "forms": "Очная",
+          "sourceSection": "38.02.07 · Банковское дело (Специалист банковского дела)(на базе основного общего образования) · Банковское дело · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "39.02.01",
+          "title": "Социальная работа",
+          "profile": "Социальная работа (Специалист по социальной работе) (на базе основного общего образования)(Не реализуется)",
+          "forms": "Очно-заочная",
+          "sourceSection": "39.02.01 · Социальная работа (Специалист по социальной работе) (на базе основного общего образования)(Не реализуется) · Социальная работа · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "39.02.01",
+          "title": "Социальная работа",
+          "profile": "Социальная работа (Специалист по социальной работе) (на базе основного общего образования)(Не реализуется)",
+          "forms": "Заочная",
+          "sourceSection": "39.02.01 · Социальная работа (Специалист по социальной работе) (на базе основного общего образования)(Не реализуется) · Социальная работа · Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "profile": "Банковское дело (на базе основного общего образования)",
+          "forms": "Очная; Заочная; Очно-заочная",
+          "sourceSection": "Документы по каждой образовательной программе",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "profile": "Банковское дело (на базе среднего общего образования)",
+          "forms": "Очная; Заочная; Очно-заочная",
+          "sourceSection": "Банковское дело (на базе основного общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (среднее общее образование)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Банковское дело (на базе среднего общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка(основное общее образование)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Веб-разработка (среднее общее образование)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением искусственного интелекта",
+          "profile": "Интеграция решений с применением искусственного интелекта (основное общее образование)",
+          "forms": "Очная",
+          "sourceSection": "Веб-разработка(основное общее образование)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением искусственного интелекта",
+          "profile": "Интеграция решений с применением искусственного интеллекта (среднее общее образование)",
+          "forms": "Очная",
+          "sourceSection": "Интеграция решений с применением искусственного интелекта (основное общее образование)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.08",
+          "title": "Интеллектуальные интегрированные системы",
+          "profile": "Интеллектуальные интегрированные системы (среднее общее образование)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Интеграция решений с применением искусственного интеллекта (среднее общее образование)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование (Разработчик веб и мультимедийных приложений) (на базе основного общего образования)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Информационные системы и программирование (Программист) (на базе основного общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование (Разработчик веб и мультимедийных приложений) (на базе среднего общего образования)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Информационные системы и программирование (Разработчик веб и мультимедийных приложений) (на базе основного общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование Программист (на базе среднего общего образования)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Информационные системы и программирование (Разработчик веб и мультимедийных приложений) (на базе среднего общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.01.04",
+          "title": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+          "profile": "Наладчик компьютерных сетей (основное общее образования)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Наладчик аппаратных и программных средств инфокоммуникационных систем (на базе среднее основное образование)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "40.02.01",
+          "title": "Право и организация социального обеспечения (на базе основного общего образования)",
+          "profile": null,
+          "forms": "Очная; Заочная; Очно-заочная",
+          "sourceSection": "Наладчик аппаратных и программных средств инфокоммуникационных систем (на базе основное общее образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.01.02",
+          "title": "Продавец, контролер кассир",
+          "profile": "Продавец, контролер кассир(на базе основного общего образования)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Право и организация социального обеспечения (на базе среднего общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.01.02",
+          "title": "Продавец, контролер кассир",
+          "profile": "Продавец, контролёр-кассир",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "[Не реализуется] Продавец, контролер кассир (на базе основного общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Разработка и управление программным обеспечением (основного общее образование)",
+          "forms": "Очная",
+          "sourceSection": "Продавец, контролёр-кассир (на базе среднего общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Разработка и управление программным обеспечением (среднее общее образование)",
+          "forms": "Очная",
+          "sourceSection": "Разработка и управление программным обеспечением (основного общее образование)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.10",
+          "title": "Разработка компьютерных игр, дополненной и виртуальной реальности",
+          "profile": "Разработка компьютерных игр, дополненной и виртуальной реальности (основное общее образование)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Разработка и управление программным обеспечением (среднее общее образование)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.10",
+          "title": "Разработка компьютерных игр, дополненной и виртуальной реальности",
+          "profile": "Разработка компьютерных игр, дополненной и виртуальной реальности (среднее общее образование)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Разработка компьютерных игр, дополненной и виртуальной реальности (основное общее образование)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.06",
+          "title": "Сетевое и системное администрирование",
+          "profile": "Сетевое и системное администрирование (на базе основного общего образования)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Разработка компьютерных игр, дополненной и виртуальной реальности (среднее общее образование)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.06",
+          "title": "Сетевое и системное администрирование",
+          "profile": "Сетевое и системное администрирование (на базе среднего общего образования)",
+          "forms": "Очная; Очно-заочная",
+          "sourceSection": "Сетевое и системное администрирование (на базе основного общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "39.02.01",
+          "title": "Социальная работа",
+          "profile": "Социальная работа (на базе среднего общего образования)",
+          "forms": "Очная; Заочная; Очно-заочная",
+          "sourceSection": "Сетевое и системное администрирование (на базе среднего общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": "Финансы (на базе основного общего образования)",
+          "forms": "Очная; Заочная; Очно-заочная",
+          "sourceSection": "Техническая эксплуатация и сопровождение информационных систем",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": "Финансы (на базе среднего общего образования)",
+          "forms": "Очная; Заочная; Очно-заочная",
+          "sourceSection": "Финансы (на базе основного общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": "Экономика и бухгалтерский учет (по отраслям) (на базе основного общего образования)",
+          "forms": "Очная; Заочная; Очно-заочная",
+          "sourceSection": "Финансы (на базе среднего общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": "Экономика и бухгалтерский учет (по отраслям) (на базе среднего общего образования)",
+          "forms": "Очная; Заочная; Очно-заочная",
+          "sourceSection": "Экономика и бухгалтерский учет (по отраслям) (на базе основного общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": "Юриспруденция (на базе основного общего образования)",
+          "forms": "Очная; Заочная;",
+          "sourceSection": "Экономика и бухгалтерский учет (по отраслям) (на базе среднего общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": "Юриспруденция (на базе среднего общего образования)",
+          "forms": "Очная; Заочная;",
+          "sourceSection": "Юриспруденция (на базе основного общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.01.04",
+          "title": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+          "profile": "Наладчик компьютерных сетей (среднее общее образования) Наладчик компьютерных сетей (основное общее образования) Наладчик компьютерных сетей",
+          "forms": "Очная; Очно-заочная Очная Очно-заочная",
+          "sourceSection": "Юриспруденция (на базе среднего общего образования)",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование (Разработчик веб и мультимедийных приложений) (на базе основного общего образования)",
+          "forms": "Очная; Очно-заочная Очная Очно-заочная",
+          "sourceSection": "09.01.04 · Наладчик компьютерных сетей (среднее общее образования) Наладчик компьютерных сетей (основное общее образования) Наладчик компьютерных сетей · Наладчик аппаратных и программных средств инфокоммуникационных систем · Очная; Очно-заочная Очная Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.08",
+          "title": "Интеллектуальные интегрированные системы",
+          "profile": "Интеллектуальные интегрированные системы (среднее общее образование)",
+          "forms": "Очная; Очно-заочная Очная Очно-заочная",
+          "sourceSection": "09.02.07 · Информационные системы и программирование (Разработчик веб и мультимедийных приложений) (на базе основного общего образования) · Информационные системы и программирование · Очная; Очно-заочная Очная Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (среднее общее образование) Веб-разработка (основное общее образование)",
+          "forms": "Очная; Очно-заочная Очная Очно-заочная",
+          "sourceSection": "09.02.08 · Интеллектуальные интегрированные системы (среднее общее образование) · Интеллектуальные интегрированные системы · Очная; Очно-заочная Очная Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "09.02.10",
+          "title": "Разработка компьютерных игр, дополненной и виртуальной реальности",
+          "profile": "Разработка компьютерных игр, дополненной и виртуальной реальности (среднее общее образование) Разработка компьютерных игр, дополненной и виртуальной реальности (основное общее образование)",
+          "forms": "Очная; Очно-заочная Очная Очно-заочная",
+          "sourceSection": "09.02.09 · Веб-разработка (среднее общее образование) Веб-разработка (основное общее образование) · Веб-разработка · Очная; Очно-заочная Очная Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.01.02",
+          "title": "Продавец, контролер кассир",
+          "profile": "Продавец, контролер кассир (среднее общее образование) Продавец, контролер кассир (основное общее образование) Продавец, контролер кассир",
+          "forms": "Очная; Очно-заочная Очная Очно-заочная",
+          "sourceSection": "09.02.10 · Разработка компьютерных игр, дополненной и виртуальной реальности (среднее общее образование) Разработка компьютерных игр, дополненной и виртуальной реальности (основное общее образование) · Разработка компьютерных игр, дополненной и виртуальной реальности · Очная; Очно-заочная Очная Очно",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": "Экономика и бухгалтерский учет (по отраслям) (на базе основного общего образования)",
+          "forms": "Очная; Заочная; Очно-заочная Очная Заочная Очно-заочная",
+          "sourceSection": "38.01.02 · Продавец, контролер кассир (среднее общее образование) Продавец, контролер кассир (основное общее образование) Продавец, контролер кассир · Продавец, контролер кассир · Очная; Очно-заочная Очная Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": "Юриспруденция (на базе среднего общего образования)",
+          "forms": "Очная; Заочная; Очно-заочная Очная Заочная Очно-заочная",
+          "sourceSection": "38.02.01 · Экономика и бухгалтерский учет (по отраслям) (на базе основного общего образования) · Экономика и бухгалтерский учет (по отраслям) · Очная; Заочная; Очно-заочная Очная Заочная Очно-заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:10.554007Z",
+          "sourceSha256": "2caa38675299512a6c37257e637f8832599c3aa461dcdd566af2467ebb66684d"
+        },
+        {
+          "code": "38.01.02",
+          "title": "Продавец, контролер кассир",
+          "profile": "Продавец, контролер кассир(на базе основного общего образования)",
+          "forms": "3",
+          "sourceSection": "38.01.02 · Продавец, контролер кассир(на базе основного общего образования)(Не реализуется) · Продавец, контролер кассир · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:15.474610Z",
+          "sourceSha256": "553d61a08a1af7a84553d215e50591e1a86542b19a28583c6cb594d9c0a8e2fa"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": null,
+          "forms": "9",
+          "sourceSection": "09.02.12 · Техническая эксплуатация и сопровождение информационных систем (Специалист по технической эксплуатации и сопровождению информационных систем)(на базе основного общего образования) · Техническая эксплуатация и сопровождение информационных систем · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:15.474610Z",
+          "sourceSha256": "553d61a08a1af7a84553d215e50591e1a86542b19a28583c6cb594d9c0a8e2fa"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": "Экономика и бухгалтерский учет (по отраслям) (Бухгалтер) (на базе основного общего образования)",
+          "forms": "11",
+          "sourceSection": "38.02.01 · Экономика и бухгалтерский учет (по отраслям) (Бухгалтер) (на базе основного общего образования) · Экономика и бухгалтерский учет (по отраслям) · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:15.474610Z",
+          "sourceSha256": "553d61a08a1af7a84553d215e50591e1a86542b19a28583c6cb594d9c0a8e2fa"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": "Финансы (Финансист) (на базе основного общего образования)(Не реализуется)",
+          "forms": "12",
+          "sourceSection": "38.02.06 · Финансы (Финансист) (на базе основного общего образования)(Не реализуется) · Финансы · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:15.474610Z",
+          "sourceSha256": "553d61a08a1af7a84553d215e50591e1a86542b19a28583c6cb594d9c0a8e2fa"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "profile": "Банковское дело (Специалист банковского дела)(на базе основного общего образования)",
+          "forms": "13",
+          "sourceSection": "38.02.07 · Банковское дело (Специалист банковского дела)(на базе основного общего образования) · Банковское дело · Очная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:15.474610Z",
+          "sourceSha256": "553d61a08a1af7a84553d215e50591e1a86542b19a28583c6cb594d9c0a8e2fa"
+        },
+        {
+          "code": "39.02.01",
+          "title": "Социальная работа",
+          "profile": "Очно-заочная",
+          "forms": "2 года 10 месяцев",
+          "sourceSection": "39.02.01 · Социальная работа (Специалист по социальной работе) (на базе основного общего образования)(Не реализуется) · Социальная работа · Заочная",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:15.474610Z",
+          "sourceSha256": "553d61a08a1af7a84553d215e50591e1a86542b19a28583c6cb594d9c0a8e2fa"
+        },
+        {
+          "code": "39.02.01",
+          "title": "Социальная работа",
+          "profile": "Заочная",
+          "forms": "2 года 10 месяцев",
+          "sourceSection": "39.02.01 · Очно-заочная · Социальная работа · 2 года 10 месяцев",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:15.474610Z",
+          "sourceSha256": "553d61a08a1af7a84553d215e50591e1a86542b19a28583c6cb594d9c0a8e2fa"
+        },
+        {
+          "code": "39.02.01",
+          "title": "Социальная работа",
+          "profile": "15",
+          "forms": "40.02.01",
+          "sourceSection": "39.02.01 · Заочная · Социальная работа · 2 года 10 месяцев",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:15.474610Z",
+          "sourceSha256": "553d61a08a1af7a84553d215e50591e1a86542b19a28583c6cb594d9c0a8e2fa"
+        }
+      ]
+    },
+    {
+      "slug": "college-110757",
+      "contacts": {
+        "telephone": {
+          "value": "8 (495) 416-9964",
+          "sourceUrl": "https://mcud.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:19.804205Z",
+          "sourceSha256": "99316df9087a56702eb87f2ecd19ccb693ba0b96bbeedb0fe57e6ba53c92e9bc"
+        },
+        "email": {
+          "value": "medcolledge@mail.ru",
+          "sourceUrl": "https://mcud.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:19.804205Z",
+          "sourceSha256": "99316df9087a56702eb87f2ecd19ccb693ba0b96bbeedb0fe57e6ba53c92e9bc"
+        }
+      },
+      "programs": [
+        {
+          "code": "34.02.01",
+          "title": "Сестринское дело",
+          "profile": "Сестринское дело 2026",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "31.02.01",
+          "title": "Лечебное дело",
+          "profile": "Лечебное дело 2026",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "31.02.03",
+          "title": "Лабораторная диагностика",
+          "profile": "Лабораторная диагностика 2026",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "34.02.01",
+          "title": "Сестринское дело",
+          "profile": "Сестринское дело 2024",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "31.02.01",
+          "title": "Лечебное дело",
+          "profile": "Лечебное дело 2024",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "31.02.03",
+          "title": "Лабораторная диагностика",
+          "profile": "Лабораторная диагностика 2024",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "34.02.01",
+          "title": "Сестринское дело",
+          "profile": "Сестринское дело 2023",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "31.02.01",
+          "title": "Лечебное дело",
+          "profile": "Лечебное дело 2023",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "31.02.03",
+          "title": "Лабораторная диагностика",
+          "profile": "Лабораторная диагностика 2023",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "34.02.01",
+          "title": "Сестринское дело",
+          "profile": "Сестринское дело 2022",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        },
+        {
+          "code": "31.02.01",
+          "title": "Лечебное дело",
+          "profile": "Лечебное дело 2022",
+          "forms": "Очная",
+          "sourceSection": "Информация об образовательной программе",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:05:21.962030Z",
+          "sourceSha256": "0053d733556841c91b8d2975086f50e62cf29738578f9d2e5a186de566382bb9"
+        }
+      ]
+    },
+    {
+      "slug": "college-120121",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (495) 603-85-77",
+          "sourceUrl": "https://igumo.ru/collej/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:12:08.535428Z",
+          "sourceSha256": "fed8a4c899e3e11bbab12991a4caac30e229b831c8ca8581e1690c6a1569f0e7"
+        },
+        "email": {
+          "value": "collej@igumo.ru",
+          "sourceUrl": "https://igumo.ru/collej/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:12:08.535428Z",
+          "sourceSha256": "fed8a4c899e3e11bbab12991a4caac30e229b831c8ca8581e1690c6a1569f0e7"
+        }
+      },
+      "programs": [
+        {
+          "code": "44.02.02",
+          "title": "Преподавание в начальных классах",
+          "profile": "Преподавание в начальных классах с углубленным изучением китайского языка",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:12:10.860797Z",
+          "sourceSha256": "f2021631613d45046abe9187093639ffcd1c094acea569d4b70bb16bdb1db757"
+        },
+        {
+          "code": "44.02.02",
+          "title": "Преподавание в начальных классах",
+          "profile": "Преподавание в начальных классах с углубленным изучением корейского языка",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:12:10.860797Z",
+          "sourceSha256": "f2021631613d45046abe9187093639ffcd1c094acea569d4b70bb16bdb1db757"
+        }
+      ]
+    },
+    {
+      "slug": "college-666671157",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (499) 584-45-20",
+          "sourceUrl": "https://mcseandit.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:47.973565Z",
+          "sourceSha256": "dabfcbe19e6feee60e7dad647188b59329ffb2e8f46c2f3bdc7d3f11163c187d"
+        },
+        "email": {
+          "value": "mcseandit@yandex.ru",
+          "sourceUrl": "https://mcseandit.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:47.973565Z",
+          "sourceSha256": "dabfcbe19e6feee60e7dad647188b59329ffb2e8f46c2f3bdc7d3f11163c187d"
+        }
+      },
+      "programs": [
+        {
+          "code": "07.02.01",
+          "title": "Архитектура",
+          "profile": "Архитектура (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование (на базе основного общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование (на базе среднего общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (на базе основного общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (на базе основного общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (на базе среднего общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (на базе среднего общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.10",
+          "title": "Разработка компьютерных игр, дополненной и виртуальной реальности",
+          "profile": "Разработка компьютерных игр, дополненной и виртуальной реальности (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.10",
+          "title": "Разработка компьютерных игр, дополненной и виртуальной реальности",
+          "profile": "Разработка компьютерных игр, дополненной и виртуальной реальности (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Разработка и управление программным обеспечением (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Разработка и управление программным обеспечением (на базе основного общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Разработка и управление программным обеспечением (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Разработка и управление программным обеспечением (на базе среднего общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": "Техническая эксплуатация и сопровождение информационных систем (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": "Техническая эксплуатация и сопровождение информационных систем (на базе основного общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": "Техническая эксплуатация и сопровождение информационных систем (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": "Техническая эксплуатация и сопровождение информационных систем (на базе среднего общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением искусственного интеллекта",
+          "profile": "Интеграция решений с применением искусственного интеллекта (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением искусственного интеллекта",
+          "profile": "Интеграция решений с применением искусственного интеллекта (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": "Эксплуатация беспилотных авиационных систем (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": "Эксплуатация беспилотных авиационных систем (на базе основного общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": "Эксплуатация беспилотных авиационных систем (на базе основного общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": "Эксплуатация беспилотных авиационных систем (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": "Эксплуатация беспилотных авиационных систем (на базе среднего общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": "Эксплуатация беспилотных авиационных систем (на базе среднего общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "42.02.01",
+          "title": "Реклама",
+          "profile": "Реклама (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "42.02.01",
+          "title": "Реклама",
+          "profile": "Реклама (на базе основного общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "42.02.01",
+          "title": "Реклама",
+          "profile": "Реклама (на базе основного общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "42.02.01",
+          "title": "Реклама",
+          "profile": "Реклама (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "42.02.01",
+          "title": "Реклама",
+          "profile": "Реклама (на базе среднего общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "42.02.01",
+          "title": "Реклама",
+          "profile": "Реклама (на базе среднего общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технология индустрии красоты",
+          "profile": "Технология индустрии красоты (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технология индустрии красоты",
+          "profile": "Технология индустрии красоты (на базе основного общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технология индустрии красоты",
+          "profile": "Технология индустрии красоты (на базе основного общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технология индустрии красоты",
+          "profile": "Технология индустрии красоты (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технология индустрии красоты",
+          "profile": "Технология индустрии красоты (на базе среднего общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технология индустрии красоты",
+          "profile": "Технология индустрии красоты (на базе среднего общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "46.02.01",
+          "title": "Документационное обеспечение управления и архивоведение",
+          "profile": "Документационное обеспечение управления и архивоведение (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": "Дизайн (по отраслям) (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": "Дизайн (по отраслям) (на базе основного общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": "Дизайн (по отраслям) (на базе основного общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": "(Не реализуется) Дизайн (по отраслям) (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": "(Не реализуется) Дизайн (по отраслям) (на базе среднего общего образования)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": "(Не реализуется) Дизайн (по отраслям) (на базе среднего общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.604851Z",
+          "sourceSha256": "97c0a65f62beb7cc76306d0a5fef22dd8c635ea32557024b8144341fda0664af"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": "Информационные системы и программирование (на базе среднего общего образования)",
+          "forms": "Очная Очно-заочная",
+          "sourceSection": "Об отдельных компонентах образовательных программ",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:57.077835Z",
+          "sourceSha256": "076a61a18a91db50597bc4361a018157ea523bac9aafcc11649e0c3d5dee6e52"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": "Веб-разработка (на базе среднего общего образования)",
+          "forms": "Очная Очно-заочная",
+          "sourceSection": "Об отдельных компонентах образовательных программ",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:57.077835Z",
+          "sourceSha256": "076a61a18a91db50597bc4361a018157ea523bac9aafcc11649e0c3d5dee6e52"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением искусственного интеллекта",
+          "profile": "Интеграция решений с применением искусственного интеллекта (на базе среднего общего образования)",
+          "forms": "Очная Очно-заочная",
+          "sourceSection": "Об отдельных компонентах образовательных программ",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:57.077835Z",
+          "sourceSha256": "076a61a18a91db50597bc4361a018157ea523bac9aafcc11649e0c3d5dee6e52"
+        },
+        {
+          "code": "43.02.12",
+          "title": "Технология эстетических услуг",
+          "profile": "Технология эстетических услуг (на базе среднего общего образования)",
+          "forms": "Заочная",
+          "sourceSection": "Об отдельных компонентах образовательных программ",
+          "sourceUrl": "https://mcseandit.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:57.077835Z",
+          "sourceSha256": "076a61a18a91db50597bc4361a018157ea523bac9aafcc11649e0c3d5dee6e52"
+        }
+      ]
+    },
+    {
+      "slug": "college-666669205",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (495) 032-75-35",
+          "sourceUrl": "https://mkceu.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:52.296972Z",
+          "sourceSha256": "dca7951c1232a3795fac8f527e4735e8e042a25b8c849766d25ba5bbf48129af"
+        },
+        "email": {
+          "value": "info@mkceu.ru",
+          "sourceUrl": "https://mkceu.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:52.296972Z",
+          "sourceSha256": "dca7951c1232a3795fac8f527e4735e8e042a25b8c849766d25ba5bbf48129af"
+        }
+      },
+      "programs": [
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": "\"Экономика и бухгалтерский учет (по отраслям)\" Квалификация: \"Бухгалтер\"",
+          "forms": "очная, заочная",
+          "sourceSection": "Информация о реализуемых образовательных программах",
+          "sourceUrl": "https://mkceu.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:54.325059Z",
+          "sourceSha256": "e217fa56b177514d9fb39bf894f35f17e67758a33292886b1ebb855823806aa8"
+        },
+        {
+          "code": "38.02.04",
+          "title": "Коммерция (по отраслям)",
+          "profile": "\"Коммерция (по отраслям)\" Квалификация: \"Менеджер по продажам\"",
+          "forms": "очная, заочная",
+          "sourceSection": "Информация о реализуемых образовательных программах",
+          "sourceUrl": "https://mkceu.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:54.325059Z",
+          "sourceSha256": "e217fa56b177514d9fb39bf894f35f17e67758a33292886b1ebb855823806aa8"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": "\"Торговое дело\" Квалификация: \"Специалист торгового дела\"",
+          "forms": "очная, заочная",
+          "sourceSection": "Информация о реализуемых образовательных программах",
+          "sourceUrl": "https://mkceu.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:54.325059Z",
+          "sourceSha256": "e217fa56b177514d9fb39bf894f35f17e67758a33292886b1ebb855823806aa8"
+        },
+        {
+          "code": "40.02.01",
+          "title": "Право и организация социального обеспечения",
+          "profile": "\"Право и организация социального обеспечения\" Квалификация: \"Юрист\"",
+          "forms": "очная, заочная",
+          "sourceSection": "Информация о реализуемых образовательных программах",
+          "sourceUrl": "https://mkceu.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:54.325059Z",
+          "sourceSha256": "e217fa56b177514d9fb39bf894f35f17e67758a33292886b1ebb855823806aa8"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": "\"Юриспруденция\" Квалификация: \"Юрист\"",
+          "forms": "очная, заочная",
+          "sourceSection": "Информация о реализуемых образовательных программах",
+          "sourceUrl": "https://mkceu.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:54.325059Z",
+          "sourceSha256": "e217fa56b177514d9fb39bf894f35f17e67758a33292886b1ebb855823806aa8"
+        }
+      ]
+    },
+    {
+      "slug": "college-111032",
+      "contacts": {
+        "telephone": {
+          "value": "(495) 361-29-13",
+          "sourceUrl": "https://mmpk.music.mos.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.485863Z",
+          "sourceSha256": "f0c60b535963a5e82880352c6e40b2560fba9cbc5922d0b1e2a8d612c346af73"
+        },
+        "email": {
+          "value": "mmpk@culture.mos.ru",
+          "sourceUrl": "https://mmpk.music.mos.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:53.485863Z",
+          "sourceSha256": "f0c60b535963a5e82880352c6e40b2560fba9cbc5922d0b1e2a8d612c346af73"
+        }
+      },
+      "programs": [
+        {
+          "code": "51.02.02",
+          "title": "Социально-культурная деятельность (по видам)",
+          "profile": "ОПОП СПО 51.02.02 Социально-культурная деятельность (Организация и постановка культурно-массовых мероприятий и театрализованных представлений)",
+          "forms": "Очная",
+          "sourceSection": "📋 Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mmpk.music.mos.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:54.856509Z",
+          "sourceSha256": "cb6cecb80be86cd52d6de3a12a2996fa6b09552ccc5698183767fb83bc2f9d72"
+        },
+        {
+          "code": "53.02.06",
+          "title": "Хоровое дирижирование",
+          "profile": "ОПОП СПО 53.02.06 Хоровое дирижирование",
+          "forms": "Очная",
+          "sourceSection": "📋 Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://mmpk.music.mos.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-07T21:06:54.856509Z",
+          "sourceSha256": "cb6cecb80be86cd52d6de3a12a2996fa6b09552ccc5698183767fb83bc2f9d72"
+        }
+      ]
+    }
+  ]
+}

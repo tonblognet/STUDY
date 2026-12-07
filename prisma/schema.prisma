@@ -932,3 +932,12 @@ model AccountTrackerItem {
   @@unique([userId, programKey, admissionYear])
   @@index([userId, deadlineAt])
 }
+
+model CollegeDirectorySnapshot {
+  sourceYear Int
+  sha256     String
+  payload    Json
+  createdAt  DateTime @default(now())
+
+  @@id([sourceYear, sha256])
+}

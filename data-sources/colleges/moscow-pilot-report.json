@@ -1,0 +1,5162 @@
+{
+  "startedAt": "2026-12-07T21:24:21.350276Z",
+  "finishedAt": "2026-12-07T21:24:37.102707Z",
+  "mode": "cache",
+  "region": "г.Москва",
+  "reports": [
+    {
+      "name": "Академическое музыкальное училище при Московской государственной консерватории имени П.И. Чайковского",
+      "website": "http://www.amumgk.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.amumgk.ru/sveden/common/",
+          "url": "https://www.amumgk.ru/sveden/common/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:03:52.792630Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.amumgk.ru/sveden/education/",
+          "url": "https://www.amumgk.ru/sveden/education/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:03:54.664705Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "sveden_not_found",
+      "slug": "college-109615"
+    },
+    {
+      "name": "Академия джаза",
+      "website": "https://jazzacademy.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://jazzacademy.ru/sveden/common/",
+          "url": "https://jazzacademy.ru/sveden/common/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:03:44.066391Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://jazzacademy.ru/sveden/education/",
+          "url": "https://jazzacademy.ru/sveden/education/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:03:46.440166Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "sveden_not_found",
+      "slug": "college-108123"
+    },
+    {
+      "name": "Государственное училище циркового и эстрадного искусства им. М.Н. Румянцева (Карандаша)",
+      "website": "https://gutsei.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://gutsei.ru/sveden/common/",
+          "url": "https://gutsei.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10005 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:01.200085Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.gutsei.ru/sveden/common/",
+          "url": "https://www.gutsei.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10001 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:16.459156Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.gutsei.ru/sveden/education/",
+          "url": "https://www.gutsei.ru/sveden/education/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10011 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:27.516535Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-109622"
+    },
+    {
+      "name": "Гуманитарный техникум экономики и права",
+      "website": "https://гтэп.рф",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://гтэп.рф/sveden/common/",
+          "url": "https://гтэп.рф/sveden/common/",
+          "httpStatus": "301",
+          "error": "redirect_outside_official_domain: https://cspo.ru/sveden/common/",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:03:44.038547Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://гтэп.рф/sveden/education/",
+          "url": "https://гтэп.рф/sveden/education/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10011 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:03:55.198081Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "blocked",
+      "slug": "college-111220"
+    },
+    {
+      "name": "КОЛЛЕДЖ СОВРЕМЕННОГО УПРАВЛЕНИЯ",
+      "website": "https://ноу-ксу.рф",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://ноу-ксу.рф/sveden/common/",
+          "url": "https://ноу-ксу.рф/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 251491,
+          "checkedAt": "2026-12-07T21:03:44.369874Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://ноу-ксу.рф/sveden/education/",
+          "url": "https://ноу-ксу.рф/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 889163,
+          "checkedAt": "2026-12-07T21:03:47.916635Z"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "field_additional_values",
+          "field": "address",
+          "kept": "г.Москва, ул. Ибрагимова, дом 31, корпус 1",
+          "others": [
+            "105318, г. Москва, ул. Ибрагимова, дом 31, корпус 1, этаж 2, помещение № IV.",
+            "Московская обл. г.Королев, мкр. Юбилейный, ул. Комитетская, д. 31",
+            "г. Москва, м. Семеновская, улица Ибрагимова, дом 31, корпус 1"
+          ],
+          "sourceUrl": "https://ноу-ксу.рф/sveden/common/"
+        },
+        {
+          "kind": "field_additional_values",
+          "field": "telephone",
+          "kept": "+7 (499) 653-87-41",
+          "others": [
+            "+7 (996) 995-58-82",
+            "8(495)177-91-27",
+            "8(499) 653-87-41",
+            "8-995-886-86-95"
+          ],
+          "sourceUrl": "https://ноу-ксу.рф/sveden/common/"
+        },
+        {
+          "kind": "field_additional_values",
+          "field": "email",
+          "kept": "priem@nou-ksu.ru",
+          "others": [
+            "info@nou-ksu.ru",
+            "itdistant@nou-ksu.ru",
+            "uchebnaya@nou-ksu.ru"
+          ],
+          "sourceUrl": "https://ноу-ксу.рф/sveden/common/"
+        },
+        {
+          "kind": "statistics_table_skipped",
+          "sourceUrl": "https://ноу-ксу.рф/sveden/education/",
+          "tableIndex": 3,
+          "section": "Образование"
+        }
+      ],
+      "counts": {
+        "contacts": 2,
+        "programs": 22
+      },
+      "status": "ok",
+      "slug": "college-108819"
+    },
+    {
+      "name": "Киноколледж №40 \"Московская международная киношкола\"",
+      "website": "http://spo-40.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://spo-40.mskobr.ru/sveden/common/",
+          "url": "https://spo-40.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10019 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:01.238224Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.spo-40.mskobr.ru/sveden/common/",
+          "url": "https://www.spo-40.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10008 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:22.401197Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.spo-40.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10008 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:22.402205Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110923"
+    },
+    {
+      "name": "Колледж Архитектуры, Дизайна и Реинжиниринга №26",
+      "website": "http://26kadr.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://26kadr.mskobr.ru/sveden/common/",
+          "url": "https://26kadr.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10017 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:01.766417Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.26kadr.mskobr.ru/sveden/common/",
+          "url": "https://www.26kadr.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10018 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:22.966082Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.26kadr.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10018 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:22.966082Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110909"
+    },
+    {
+      "name": "Колледж Министерства иностранных дел Российской Федерации",
+      "website": "https://college-mid.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://college-mid.ru/sveden/common/",
+          "url": "https://college-mid.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 246561,
+          "checkedAt": "2026-12-07T21:03:44.435187Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://college-mid.ru/sveden/education/",
+          "url": "https://college-mid.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 322013,
+          "checkedAt": "2026-12-07T21:03:47.120902Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 2,
+        "programs": 5
+      },
+      "status": "ok",
+      "slug": "college-109606"
+    },
+    {
+      "name": "Колледж Московского транспорта",
+      "website": "http://kmt.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kmt.mskobr.ru/sveden/common/",
+          "url": "https://kmt.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10011 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:01.281868Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kmt.mskobr.ru/sveden/common/",
+          "url": "https://www.kmt.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:22.544593Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kmt.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10013 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:22.545382Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110887"
+    },
+    {
+      "name": "Колледж Развития Инновационных Технологий",
+      "website": "https://k-rit.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://k-rit.ru/sveden/common/",
+          "url": "https://k-rit.ru/sveden/common/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:03:43.808580Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://k-rit.ru/sveden/education/",
+          "url": "https://k-rit.ru/sveden/education/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:03:53.979916Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "sveden_not_found",
+      "slug": "college-666671144"
+    },
+    {
+      "name": "Колледж автоматизации и информационных технологий №20",
+      "website": "http://kait20.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kait20.mskobr.ru/sveden/common/",
+          "url": "https://kait20.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10010 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:07.837226Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kait20.mskobr.ru/sveden/common/",
+          "url": "https://www.kait20.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10007 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:28.973246Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kait20.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10007 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:28.973246Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110898"
+    },
+    {
+      "name": "Колледж администрирования и современных технологий",
+      "website": "https://aistco.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://aistco.ru/sveden/common/",
+          "url": "https://aistco.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 204945,
+          "checkedAt": "2026-12-07T21:03:53.918751Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://aistco.ru/sveden/education/",
+          "url": "https://aistco.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 412422,
+          "checkedAt": "2026-12-07T21:03:55.934752Z"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "statistics_table_skipped",
+          "sourceUrl": "https://aistco.ru/sveden/education/",
+          "tableIndex": 4,
+          "section": "Трудоустройство выпускников"
+        }
+      ],
+      "counts": {
+        "contacts": 2,
+        "programs": 23
+      },
+      "status": "ok",
+      "slug": "college-120305"
+    },
+    {
+      "name": "Колледж архитектуры и строительства №7",
+      "website": "http://kas-7.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kas-7.mskobr.ru/sveden/common/",
+          "url": "https://kas-7.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10014 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:11.795326Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kas-7.mskobr.ru/sveden/common/",
+          "url": "https://www.kas-7.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:32.939593Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kas-7.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10003 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:32.940653Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108178"
+    },
+    {
+      "name": "Колледж бизнеса и дизайна",
+      "website": "https://college.ibnd.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://college.ibnd.ru/sveden/common/",
+          "url": "https://college.ibnd.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10014 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:15.144327Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.college.ibnd.ru/sveden/common/",
+          "url": "https://www.college.ibnd.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (6) Could not resolve host: www.college.ibnd.ru",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:26.286996Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.college.ibnd.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (6) Could not resolve host: www.college.ibnd.ru)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:26.288007Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666669470"
+    },
+    {
+      "name": "Колледж декоративно-прикладного искусства имени Карла Фаберже",
+      "website": "http://collegefaberge.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://collegefaberge.mskobr.ru/sveden/common/",
+          "url": "https://collegefaberge.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:15.993610Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.collegefaberge.mskobr.ru/sveden/common/",
+          "url": "https://www.collegefaberge.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10012 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:37.121512Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.collegefaberge.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10012 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:37.123521Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110885"
+    },
+    {
+      "name": "Колледж индустрии гостеприимства и менеджмента №23",
+      "website": "http://kigm.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kigm.mskobr.ru/sveden/common/",
+          "url": "https://kigm.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10005 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:16.394397Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kigm.mskobr.ru/sveden/common/",
+          "url": "https://www.kigm.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10001 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:37.484122Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kigm.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10001 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:37.485139Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108180"
+    },
+    {
+      "name": "Колледж инновационных технологий и сервиса \"Галактика\"",
+      "website": "https://galaxycollege.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://galaxycollege.ru/sveden/common/",
+          "url": "https://galaxycollege.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 265057,
+          "checkedAt": "2026-12-07T21:04:00.852885Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://galaxycollege.ru/sveden/education/",
+          "url": "https://galaxycollege.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 312016,
+          "checkedAt": "2026-12-07T21:04:03.240453Z"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "statistics_table_skipped",
+          "sourceUrl": "https://galaxycollege.ru/sveden/education/",
+          "tableIndex": 0,
+          "section": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)"
+        }
+      ],
+      "counts": {
+        "contacts": 2,
+        "programs": 0
+      },
+      "status": "partial",
+      "slug": "college-113240"
+    },
+    {
+      "name": "Колледж информатики и дизайна",
+      "website": "https://kid-spo.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kid-spo.ru/sveden/common/",
+          "url": "https://kid-spo.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10004 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:25.676060Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kid-spo.ru/sveden/common/",
+          "url": "https://www.kid-spo.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10015 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:46.818247Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kid-spo.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10015 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:46.819318Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108922"
+    },
+    {
+      "name": "Колледж малого бизнеса №4",
+      "website": "http://kmb-4.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kmb-4.mskobr.ru/sveden/common/",
+          "url": "https://kmb-4.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10011 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:43.703919Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kmb-4.mskobr.ru/sveden/common/",
+          "url": "https://www.kmb-4.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10006 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:04.829678Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kmb-4.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10006 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:04.831683Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108182"
+    },
+    {
+      "name": "Колледж мировой экономики и передовых технологий",
+      "website": "http://www.kmept.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kmept.ru/sveden/common/",
+          "url": "https://www.kmept.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10015 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:35.306374Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://kmept.ru/sveden/common/",
+          "url": "https://kmept.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 122374,
+          "checkedAt": "2026-12-07T21:04:47.334988Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kmept.ru/sveden/education/",
+          "url": "https://kmept.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 42759,
+          "checkedAt": "2026-12-07T21:04:49.127374Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kmept.ru/sveden/education/eduaccred",
+          "url": "https://kmept.ru/sveden/education/eduaccred/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 149866,
+          "checkedAt": "2026-12-07T21:04:52.859673Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kmept.ru/sveden/education/eduop",
+          "url": "https://kmept.ru/sveden/education/eduop/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 560638,
+          "checkedAt": "2026-12-07T21:04:56.388349Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kmept.ru/sveden/education/poa",
+          "url": "https://kmept.ru/sveden/education/poa/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 26547,
+          "checkedAt": "2026-12-07T21:04:59.800019Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kmept.ru/sveden/education/license",
+          "url": "https://kmept.ru/sveden/education/license/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 105991,
+          "checkedAt": "2026-12-07T21:05:03.045135Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 2,
+        "programs": 22
+      },
+      "status": "ok",
+      "slug": "college-666669044"
+    },
+    {
+      "name": "Колледж музыкально-театрального искусства им. Г.П.Вишневской",
+      "website": "http://www.kmti.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kmti.ru/sveden/common/",
+          "url": "https://www.kmti.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10007 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:36.469337Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://kmti.ru/sveden/common/",
+          "url": "https://kmti.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 254778,
+          "checkedAt": "2026-12-07T21:04:40.890732Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kmti.ru/sveden/education/",
+          "url": "https://kmti.ru/sveden/education/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10008 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:51.933211Z"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "field_additional_values",
+          "field": "regDate",
+          "kept": "1994 г. — УВК № 1841",
+          "others": [
+            "2002 г. — ГОУ СПО Колледж музыкально-театрального искусства №61",
+            "2013 г. — ГБПОУ г. Москвы «КМТИ им. Г.П. Вишневской»"
+          ],
+          "sourceUrl": "https://kmti.ru/sveden/common/"
+        },
+        {
+          "kind": "field_additional_values",
+          "field": "telephone",
+          "kept": "+7 (495)-703-25-90",
+          "others": ["+7(495) 701-10-40", "+7(495) 702-33-26"],
+          "sourceUrl": "https://kmti.ru/sveden/common/"
+        }
+      ],
+      "counts": {
+        "contacts": 2,
+        "programs": 0
+      },
+      "status": "partial",
+      "slug": "college-110920"
+    },
+    {
+      "name": "Колледж полиции",
+      "website": "http://spo-kp.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://spo-kp.mskobr.ru/sveden/common/",
+          "url": "https://spo-kp.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10000 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:47.422375Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.spo-kp.mskobr.ru/sveden/common/",
+          "url": "https://www.spo-kp.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:08.556973Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.spo-kp.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10013 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:08.557480Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108124"
+    },
+    {
+      "name": "Колледж предпринимательства №11",
+      "website": "http://kp11.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kp11.mskobr.ru/sveden/common/",
+          "url": "https://kp11.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10016 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:48.664137Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kp11.mskobr.ru/sveden/common/",
+          "url": "https://www.kp11.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10001 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:09.764858Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kp11.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10001 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:09.765924Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-111035"
+    },
+    {
+      "name": "Колледж связи №54",
+      "website": "http://ks54.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://ks54.mskobr.ru/sveden/common/",
+          "url": "https://ks54.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:50.098577Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.ks54.mskobr.ru/sveden/common/",
+          "url": "https://www.ks54.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10000 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:11.276487Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.ks54.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10000 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:11.277555Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110904"
+    },
+    {
+      "name": "Колледж современных технологий и медицины",
+      "website": "http://cmp2014.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://cmp2014.ru/sveden/common/",
+          "url": "https://cmp2014.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10002 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:54.061255Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.cmp2014.ru/sveden/common/",
+          "url": "https://www.cmp2014.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10008 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:15.574501Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.cmp2014.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10008 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:15.575563Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-120261"
+    },
+    {
+      "name": "Колледж современных технологий имени Героя Советского Союза М.Ф. Панова",
+      "website": "http://kst.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kst.mskobr.ru/sveden/common/",
+          "url": "https://kst.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10004 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:58.244852Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kst.mskobr.ru/sveden/common/",
+          "url": "https://www.kst.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10012 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:19.371284Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kst.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10012 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:19.372367Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110888"
+    },
+    {
+      "name": "Колледж сферы услуг №10",
+      "website": "http://ksu10.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://ksu10.mskobr.ru/sveden/common/",
+          "url": "https://ksu10.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10015 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:58.592576Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.ksu10.mskobr.ru/sveden/common/",
+          "url": "https://www.ksu10.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:19.721710Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.ksu10.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10013 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:19.722240Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108190"
+    },
+    {
+      "name": "Колледж сценических искусств и дизайна",
+      "website": "http://www.kcid.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kcid.ru/sveden/common/",
+          "url": "https://www.kcid.ru/sveden/common/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:04:58.225379Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kcid.ru/sveden/education/",
+          "url": "https://www.kcid.ru/sveden/education/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:00.210163Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "sveden_not_found",
+      "slug": "college-666669516"
+    },
+    {
+      "name": "Колледж физической культуры и спорта «Спарта» Департамента спорта города Москвы",
+      "website": "https://sparta.mossport.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://sparta.mossport.ru/sveden/common/",
+          "url": "https://sparta.mossport.ru/sveden/common/",
+          "httpStatus": "307",
+          "error": "redirect_outside_official_domain: https://mgusit.mossport.ru/more/51934/",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:05.529138Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://sparta.mossport.ru/sveden/education/",
+          "url": "https://sparta.mossport.ru/sveden/education/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10000 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:16.569741Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "blocked",
+      "slug": "college-111128"
+    },
+    {
+      "name": "Колледж экономики, права и информационных технологий",
+      "website": "https://kepiit.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kepiit.ru/sveden/common/",
+          "url": "https://kepiit.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 205843,
+          "checkedAt": "2026-12-07T21:05:04.774197Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kepiit.ru/sveden/education/",
+          "url": "https://kepiit.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 1884156,
+          "checkedAt": "2026-12-07T21:05:10.554007Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kepiit.ru/sveden/education/eduaccred/",
+          "url": "https://kepiit.ru/sveden/education/eduaccred/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 635225,
+          "checkedAt": "2026-12-07T21:05:15.474610Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kepiit.ru/sveden/education/poa/",
+          "url": "https://kepiit.ru/sveden/education/poa/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 168891,
+          "checkedAt": "2026-12-07T21:05:17.936009Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kepiit.ru/sveden/education/eduop/",
+          "url": "https://kepiit.ru/sveden/education/eduop/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 602150,
+          "checkedAt": "2026-12-07T21:05:22.429745Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kepiit.ru/sveden/education/programs/",
+          "url": "https://kepiit.ru/sveden/education/programs/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 191897,
+          "checkedAt": "2026-12-07T21:05:26.019156Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kepiit.ru/sveden/education/eduaccred",
+          "url": "https://kepiit.ru/sveden/education/eduaccred/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 635122,
+          "checkedAt": "2026-12-07T21:05:32.351375Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kepiit.ru/sveden/education/eduop",
+          "url": "https://kepiit.ru/sveden/education/eduop/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 602835,
+          "checkedAt": "2026-12-07T21:05:39.268389Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kepiit.ru/sveden/education/poa",
+          "url": "https://kepiit.ru/sveden/education/poa",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10011 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:50.597313Z"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "offering_subsumed_by_richer_row",
+          "sourceUrl": "https://kepiit.ru/sveden/education/",
+          "xpath": "/html/body/div[1]/div[1]/div[2]/main/section/div/div/section[4]/article[12]",
+          "section": "Информационные системы и программирование Программист (на базе среднего общего образования)",
+          "literal": {
+            "eduCode": "09.01.04",
+            "eduName": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+            "eduProf": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+            "eduLevel": "Среднее профессиональное образование - Подготовка квалифицированных рабочих, служащих",
+            "eduForm": "Очная; Очно-заочная"
+          }
+        },
+        {
+          "kind": "offering_subsumed_by_richer_row",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduop/",
+          "xpath": "/html/body/div[1]/div[1]/div[2]/main/section/div/div/section/article[47]",
+          "section": "09.02.07 · Информационные системы и программирование",
+          "literal": {
+            "eduCode": "38.02.01",
+            "eduName": "Экономика и бухгалтерский учет (по отраслям)",
+            "eduProf": "38.02.01",
+            "eduLevel": "10 Документы не предусмотрены Not_foreseen",
+            "eduForm": "Экономика и бухгалтерский учет (по отраслям)"
+          }
+        },
+        {
+          "kind": "offering_subsumed_by_richer_row",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduop/",
+          "xpath": "/html/body/div[1]/div[1]/div[2]/main/section/div/div/section/article[48]",
+          "section": "38.02.01 · Экономика и бухгалтерский учет (по отраслям)",
+          "literal": {
+            "eduCode": "38.02.06",
+            "eduName": "Финансы",
+            "eduProf": "38.02.06",
+            "eduLevel": "11 Документы не предусмотрены Not_foreseen",
+            "eduForm": "Финансы"
+          }
+        },
+        {
+          "kind": "offering_subsumed_by_richer_row",
+          "sourceUrl": "https://kepiit.ru/sveden/education/eduop/",
+          "xpath": "/html/body/div[1]/div[1]/div[2]/main/section/div/div/section/article[49]",
+          "section": "38.02.06 · Финансы",
+          "literal": {
+            "eduCode": "38.02.07",
+            "eduName": "Банковское дело",
+            "eduProf": "38.02.07",
+            "eduLevel": "12 Документы не предусмотрены Not_foreseen",
+            "eduForm": "Банковское дело"
+          }
+        }
+      ],
+      "counts": {
+        "contacts": 2,
+        "programs": 65
+      },
+      "status": "ok",
+      "slug": "college-666666804"
+    },
+    {
+      "name": "Колледж экономики, страхового дела и информационных технологий КЭСИ",
+      "website": "http://college-edu.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://college-edu.ru/sveden/common/",
+          "url": "https://college-edu.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10010 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:24.282967Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.college-edu.ru/sveden/common/",
+          "url": "https://www.college-edu.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10016 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:45.478050Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.college-edu.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10016 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:45.479095Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108050"
+    },
+    {
+      "name": "Колледж экономических международных связей",
+      "website": "http://www.kems.su",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kems.su/sveden/common/",
+          "url": "https://kems.su/sveden/common/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:22.000293Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kems.su/sveden/education/",
+          "url": "https://kems.su/sveden/education/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:23.958511Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "sveden_not_found",
+      "slug": "college-666666784"
+    },
+    {
+      "name": "МЕЖДУНАРОДНЫЙ КОЛЛЕДЖ БИЗНЕСА И ДИЗАЙНА",
+      "website": "https://biscol.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://biscol.ru/sveden/common/",
+          "url": "https://biscol.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10023 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:29.688716Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.biscol.ru/sveden/common/",
+          "url": "https://www.biscol.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:50.827331Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.biscol.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10003 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:50.827331Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666669069"
+    },
+    {
+      "name": "МОСКОВСКАЯ ЦЕНТРАЛЬНАЯ ХУДОЖЕСТВЕННАЯ ШКОЛА ПРИ РОССИЙСКОЙ АКАДЕМИИ ХУДОЖЕСТВ",
+      "website": "https://www.art-lyceum.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.art-lyceum.ru/sveden/common/",
+          "url": "https://www.art-lyceum.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10014 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:30.871338Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://art-lyceum.ru/sveden/common/",
+          "url": "https://art-lyceum.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10042 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:52.116696Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://art-lyceum.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10042 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:52.118707Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666667011"
+    },
+    {
+      "name": "Медицинский колледж",
+      "website": "https://www.mkramn.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mkramn.ru/sveden/common/",
+          "url": "https://www.mkramn.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 39341,
+          "checkedAt": "2026-12-07T21:05:22.050962Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mkramn.ru/sveden/education/",
+          "url": "https://www.mkramn.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 34229,
+          "checkedAt": "2026-12-07T21:05:24.092300Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "no_microdata",
+      "slug": "college-109618"
+    },
+    {
+      "name": "Медицинский колледж",
+      "website": "https://mcud.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mcud.ru/sveden/common/",
+          "url": "https://mcud.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 144804,
+          "checkedAt": "2026-12-07T21:05:19.804205Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mcud.ru/sveden/education/",
+          "url": "https://mcud.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 172250,
+          "checkedAt": "2026-12-07T21:05:21.962030Z"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "field_additional_values",
+          "field": "email",
+          "kept": "medcolledge@mail.ru",
+          "others": ["Электронная почта medcolledge@mail.ru"],
+          "sourceUrl": "https://mcud.ru/sveden/common/"
+        },
+        {
+          "kind": "public_accreditation_table_skipped",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "tableIndex": 1,
+          "section": "Информация о профессионально-общественной аккредитации образовательной программы"
+        },
+        {
+          "kind": "public_accreditation_table_skipped",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "tableIndex": 2,
+          "section": "Информация об общественной аккредитации образовательной программы"
+        },
+        {
+          "kind": "statistics_table_skipped",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "tableIndex": 6,
+          "section": "Информация трудоустройстве выпускников 2025"
+        },
+        {
+          "kind": "offering_subsumed_by_richer_row",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "xpath": "/html/body/div[1]/div[2]/div/div/main/div/div/div/div[3]/div/table[1]/tbody/tr[2]",
+          "section": "Информация о сроке действия государственной аккредитации образовательной программы",
+          "literal": {
+            "eduCode": "34.02.01",
+            "eduName": "Сестринское дело",
+            "eduProf": "Сестринское дело",
+            "eduLevel": "СПО",
+            "eduForm": "Очная",
+            "learningTerm": "2 г. 10 м."
+          }
+        },
+        {
+          "kind": "offering_subsumed_by_richer_row",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "xpath": "/html/body/div[1]/div[2]/div/div/main/div/div/div/div[3]/div/table[1]/tbody/tr[3]",
+          "section": "Информация о сроке действия государственной аккредитации образовательной программы",
+          "literal": {
+            "eduCode": "31.02.01",
+            "eduName": "Лечебное дело",
+            "eduProf": "Лечебное дело",
+            "eduLevel": "СПО",
+            "eduForm": "Очная",
+            "learningTerm": "2 г. 10 м."
+          }
+        },
+        {
+          "kind": "offering_subsumed_by_richer_row",
+          "sourceUrl": "https://mcud.ru/sveden/education/",
+          "xpath": "/html/body/div[1]/div[2]/div/div/main/div/div/div/div[3]/div/table[1]/tbody/tr[4]",
+          "section": "Информация о сроке действия государственной аккредитации образовательной программы",
+          "literal": {
+            "eduCode": "31.02.03",
+            "eduName": "Лабораторная диагностика",
+            "eduProf": "Лабораторная диагностика",
+            "eduLevel": "СПО",
+            "eduForm": "Очная",
+            "learningTerm": "1 г. 10 м."
+          }
+        }
+      ],
+      "counts": {
+        "contacts": 2,
+        "programs": 11
+      },
+      "status": "ok",
+      "slug": "college-110757"
+    },
+    {
+      "name": "Медицинский колледж №1",
+      "website": "http://mk1.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mk1.mskobr.ru/sveden/common/",
+          "url": "https://mk1.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10001 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:37.714554Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mk1.mskobr.ru/sveden/common/",
+          "url": "https://www.mk1.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Resolving timed out after 10007 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:58.913975Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mk1.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Resolving timed out after 10007 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:58.913975Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-113153"
+    },
+    {
+      "name": "Медицинский колледж №2",
+      "website": "http://mk2.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mk2.mskobr.ru/sveden/common/",
+          "url": "https://mk2.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10004 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:40.477486Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mk2.mskobr.ru/sveden/common/",
+          "url": "https://www.mk2.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10010 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:01.602938Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mk2.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10010 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:01.604003Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108126"
+    },
+    {
+      "name": "Медицинский колледж №5",
+      "website": "http://mk5.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mk5.mskobr.ru/sveden/common/",
+          "url": "https://mk5.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10005 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:40.858689Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mk5.mskobr.ru/sveden/common/",
+          "url": "https://www.mk5.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:02.205788Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mk5.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10003 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:02.206320Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108131"
+    },
+    {
+      "name": "Медицинский колледж №6",
+      "website": "http://mk6.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mk6.mskobr.ru/sveden/common/",
+          "url": "https://mk6.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:43.853629Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mk6.mskobr.ru/sveden/common/",
+          "url": "https://www.mk6.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10007 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:04.956625Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mk6.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10007 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:04.957150Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-111189"
+    },
+    {
+      "name": "Медицинский колледж №7",
+      "website": "http://mk7.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mk7.mskobr.ru/sveden/common/",
+          "url": "https://mk7.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10014 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:45.102998Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mk7.mskobr.ru/sveden/common/",
+          "url": "https://www.mk7.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10007 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:06.214878Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mk7.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10007 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:06.216231Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108129"
+    },
+    {
+      "name": "Международная Академия Информационных Технологий \"ИТ ХАБ\"",
+      "website": "https://new.ithub.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://new.ithub.ru/sveden/common/",
+          "url": "https://new.ithub.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10012 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:05:45.478573Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.new.ithub.ru/sveden/common/",
+          "url": "https://www.new.ithub.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10000 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:06.584758Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.new.ithub.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10000 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:06.585844Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666667431"
+    },
+    {
+      "name": "Международная академия искусств Марии Володиной “Грандбалнт”",
+      "website": null,
+      "pages": [],
+      "issues": [],
+      "status": "no_website",
+      "slug": "college-666671175"
+    },
+    {
+      "name": "Международный Инновационный колледж",
+      "website": "https://mik-college.com",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mik-college.com/sveden/common/",
+          "url": "https://mik-college.com/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10001 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:06.584758Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mik-college.com/sveden/common/",
+          "url": "https://www.mik-college.com/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10009 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:27.744152Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mik-college.com/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10009 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:27.746677Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666669506"
+    },
+    {
+      "name": "Международный институт бизнеса и управления",
+      "website": "https://mibiu.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mibiu.ru/sveden/common/",
+          "url": "https://mibiu.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10021 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:11.791459Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mibiu.ru/sveden/common/",
+          "url": "https://www.mibiu.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10017 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:33.365590Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mibiu.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10017 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:33.368113Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-120284"
+    },
+    {
+      "name": "Международный колледж искусств и коммуникаций",
+      "website": "http://igumo.ru/collej",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://igumo.ru/collej/sveden/common/",
+          "url": "https://igumo.ru/collej/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 40227,
+          "checkedAt": "2026-12-07T21:12:08.535428Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://igumo.ru/collej/sveden/education/",
+          "url": "https://igumo.ru/collej/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 129771,
+          "checkedAt": "2026-12-07T21:12:10.860797Z"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "field_additional_values",
+          "field": "regDate",
+          "kept": "1157700021203",
+          "others": ["29.12.2015", "7719435211"],
+          "sourceUrl": "https://igumo.ru/collej/sveden/common/"
+        },
+        {
+          "kind": "offering_level_conflict_excluded",
+          "rows": [
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[1]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduProf": "Психология и социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[2]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduProf": "Психология и социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[3]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduProf": "Психология и социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[4]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduProf": "Психология и социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "1 год 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[5]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduProf": "Психология и социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "1 год 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[1]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Психология и социальная работа",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[2]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Психология и социальная работа",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[3]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Психология и социальная работа",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[4]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Психология и социальная работа",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[5]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "39.02.01",
+                "eduName": "Социальная работа",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Психология и социальная работа",
+                "eduForm": "Очная"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "offering_level_conflict_excluded",
+          "rows": [
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[6]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[7]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[8]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[9]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "1 год 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[10]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "1 год 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[6]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[7]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[8]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[9]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[10]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Маркетинг и креативные коммуникации",
+                "eduForm": "Очная"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "offering_level_conflict_excluded",
+          "rows": [
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[11]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduProf": "Журналистика и издательское дело",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[12]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduProf": "Журналистика и издательское дело",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[13]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduProf": "Журналистика и издательское дело",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[14]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduProf": "Журналистика и издательское дело",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "1 год 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[11]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Журналистика и издательское дело",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[12]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Журналистика и издательское дело",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[13]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Журналистика и издательское дело",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[14]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "42.02.01",
+                "eduName": "Реклама",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Журналистика и издательское дело",
+                "eduForm": "Очная"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "offering_level_conflict_excluded",
+          "rows": [
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[15]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "3 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[16]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "3 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[17]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "3 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[18]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "3 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[19]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[20]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[21]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[15]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[16]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[17]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[18]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[19]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[20]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[21]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "44.02.02",
+                "eduName": "Преподавание в начальных классах",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Преподавание в начальных классах с углубленным изучением английского языка",
+                "eduForm": "Очная"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "offering_level_conflict_excluded",
+          "rows": [
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[30]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduProf": "Дизайн",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "3 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[31]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduProf": "Дизайн",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "3 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[32]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduProf": "Дизайн",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "3 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[33]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduProf": "Дизайн",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "3 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[34]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduProf": "Дизайн",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[35]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduProf": "Дизайн",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[36]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduProf": "Дизайн",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[30]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Дизайн",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[31]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Дизайн",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[32]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Дизайн",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[33]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Дизайн",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[34]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Дизайн",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[35]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Дизайн",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[36]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.01",
+                "eduName": "Дизайн (по отраслям)",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Дизайн",
+                "eduForm": "Очная"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "offering_level_conflict_excluded",
+          "rows": [
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[37]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduProf": "Фотография и видеосъемка",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[38]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduProf": "Фотография и видеосъемка",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[39]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduProf": "Фотография и видеосъемка",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "2 года 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[40]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduProf": "Фотография и видеосъемка",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "1 год 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[1]/tbody/tr[41]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduProf": "Фотография и видеосъемка",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduForm": "Очная",
+                "learningTerm": "1 год 10 месяцев"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[37]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Фотография и видеосъемка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[38]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Фотография и видеосъемка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[39]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduLevel": "Среднее профессиональное образование на базе основного общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Фотография и видеосъемка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[40]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Фотография и видеосъемка",
+                "eduForm": "Очная"
+              }
+            },
+            {
+              "sourceUrl": "https://igumo.ru/collej/sveden/education/",
+              "xpath": "/html/body/main/section[1]/table[2]/tbody/tr[41]",
+              "section": "Образование",
+              "literal": {
+                "eduCode": "54.02.08",
+                "eduName": "Техника и искусство фотографии",
+                "eduLevel": "Среднее профессиональное образование на базе среднего общего образования Программа подготовки специалистов среднего звена",
+                "eduProf": "Фотография и видеосъемка",
+                "eduForm": "Очная"
+              }
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "contacts": 2,
+        "programs": 2
+      },
+      "status": "ok",
+      "slug": "college-120121"
+    },
+    {
+      "name": "Международный политехнический колледж",
+      "website": "https://www.1политех.рф/",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.1политех.рф/sveden/common/",
+          "url": "https://www.1политех.рф/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10006 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:13.313181Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://1политех.рф/sveden/common/",
+          "url": "https://1политех.рф/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10009 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:34.671401Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://1политех.рф/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10009 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:34.672618Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666669493"
+    },
+    {
+      "name": "Межотраслевой профессиональный колледж",
+      "website": "https://prof-college.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://prof-college.ru/sveden/common/",
+          "url": "https://prof-college.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10014 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:17.937395Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.prof-college.ru/sveden/common/",
+          "url": "https://www.prof-college.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10009 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:39.374129Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.prof-college.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10009 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:39.385436Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666671156"
+    },
+    {
+      "name": "Московская средняя специальная музыкальная школа (колледж) имени Гнесиных",
+      "website": "https://gnessinka.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://gnessinka.ru/sveden/common/",
+          "url": "https://gnessinka.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10002 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:20.238227Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.gnessinka.ru/sveden/common/",
+          "url": "https://www.gnessinka.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:41.426113Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.gnessinka.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10013 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:41.427732Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-113269"
+    },
+    {
+      "name": "Московский автомобильно-дорожный колледж им. А.А. Николаева",
+      "website": "http://madk.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://madk.mskobr.ru/sveden/common/",
+          "url": "https://madk.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10029 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:22.936049Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.madk.mskobr.ru/sveden/common/",
+          "url": "https://www.madk.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:44.431106Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.madk.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10003 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:44.432701Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108148"
+    },
+    {
+      "name": "Московский городской открытый колледж",
+      "website": "https://open-college.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://open-college.ru/sveden/common/",
+          "url": "https://open-college.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10020 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:23.565353Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.open-college.ru/sveden/common/",
+          "url": "https://www.open-college.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10012 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:44.816437Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.open-college.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10012 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:44.817466Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-120114"
+    },
+    {
+      "name": "Московский государственный колледж музыкального исполнительства имени Ф.Шопена",
+      "website": "http://mgkmi.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mgkmi.ru/sveden/common/",
+          "url": "https://mgkmi.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10009 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:26.186410Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mgkmi.ru/sveden/common/",
+          "url": "https://www.mgkmi.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10007 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:47.374062Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mgkmi.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10007 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:47.375103Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108151"
+    },
+    {
+      "name": "Московский государственный колледж электромеханики и информационных технологий",
+      "website": "http://mgkeit.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mgkeit.mskobr.ru/sveden/common/",
+          "url": "https://mgkeit.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10022 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:27.434986Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mgkeit.mskobr.ru/sveden/common/",
+          "url": "https://www.mgkeit.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10002 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:48.639846Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mgkeit.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10002 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:48.639846Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108152"
+    },
+    {
+      "name": "Московский государственный образовательный комплекс",
+      "website": "http://mgok.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mgok.mskobr.ru/sveden/common/",
+          "url": "https://mgok.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10007 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:27.735774Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mgok.mskobr.ru/sveden/common/",
+          "url": "https://www.mgok.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (6) Could not resolve host: www.mgok.mskobr.ru",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:39.020193Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mgok.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (6) Could not resolve host: www.mgok.mskobr.ru)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:39.021251Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110919"
+    },
+    {
+      "name": "Московский издательско-полиграфический колледж имени Ивана Федорова",
+      "website": "http://mipkif.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mipkif.mskobr.ru/sveden/common/",
+          "url": "https://mipkif.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10006 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:48.917363Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mipkif.mskobr.ru/sveden/common/",
+          "url": "https://www.mipkif.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10012 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:10.060646Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mipkif.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10012 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:10.061657Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108153"
+    },
+    {
+      "name": "Московский индустриальный колледж",
+      "website": "http://mic.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mic.mskobr.ru/sveden/common/",
+          "url": "https://mic.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10007 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:54.567417Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mic.mskobr.ru/sveden/common/",
+          "url": "https://www.mic.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10016 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:15.764952Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mic.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10016 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:15.766023Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110894"
+    },
+    {
+      "name": "Московский колледж архитектуры и градостроительства",
+      "website": "http://mcag.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mcag.mskobr.ru/sveden/common/",
+          "url": "https://mcag.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:55.811608Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mcag.mskobr.ru/sveden/common/",
+          "url": "https://www.mcag.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10010 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:17.036222Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mcag.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10010 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:17.037274Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110903"
+    },
+    {
+      "name": "Московский колледж бизнес-технологий",
+      "website": "http://cbcol.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://cbcol.mskobr.ru/sveden/common/",
+          "url": "https://cbcol.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10012 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:00.180074Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.cbcol.mskobr.ru/sveden/common/",
+          "url": "https://www.cbcol.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10006 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:21.362577Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.cbcol.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10006 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:21.363630Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108194"
+    },
+    {
+      "name": "Московский колледж здоровьесберегающих технологий",
+      "website": "https://mczt.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mczt.ru/sveden/common/",
+          "url": "https://mczt.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:00.564341Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mczt.ru/sveden/common/",
+          "url": "https://www.mczt.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:21.716730Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mczt.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10013 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:21.717805Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666669565"
+    },
+    {
+      "name": "Московский колледж информационных технологий",
+      "website": "http://www.mkit.online",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mkit.online/sveden/common/",
+          "url": "https://www.mkit.online/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10006 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:02.616273Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://mkit.online/sveden/common/",
+          "url": "https://mkit.online/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 87193,
+          "checkedAt": "2026-12-07T21:07:06.855337Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mkit.online/sveden/education/",
+          "url": "https://mkit.online/sveden/education/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10015 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:18.881993Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "no_microdata",
+      "slug": "college-666669015"
+    },
+    {
+      "name": "Московский колледж социально-экономических и информационных технологий",
+      "website": "https://mcseandit.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mcseandit.ru/sveden/common/",
+          "url": "https://mcseandit.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 86081,
+          "checkedAt": "2026-12-07T21:06:47.973565Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mcseandit.ru/sveden/education/",
+          "url": "https://mcseandit.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 32086,
+          "checkedAt": "2026-12-07T21:06:49.622274Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mcseandit.ru/sveden/education/eduaccred",
+          "url": "https://mcseandit.ru/sveden/education/eduaccred/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 269642,
+          "checkedAt": "2026-12-07T21:06:53.604851Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mcseandit.ru/sveden/education/eduop",
+          "url": "https://mcseandit.ru/sveden/education/eduop/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 121304,
+          "checkedAt": "2026-12-07T21:06:57.077835Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mcseandit.ru/sveden/education/poa",
+          "url": "https://mcseandit.ru/sveden/education/poa/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 21746,
+          "checkedAt": "2026-12-07T21:07:00.211377Z"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "field_additional_values",
+          "field": "telephone",
+          "kept": "+7 (499) 584-45-20",
+          "others": ["+7 (991) 880-04-61"],
+          "sourceUrl": "https://mcseandit.ru/sveden/common/"
+        }
+      ],
+      "counts": {
+        "contacts": 2,
+        "programs": 52
+      },
+      "status": "ok",
+      "slug": "college-666671157"
+    },
+    {
+      "name": "Московский колледж социальных профессий имени Е.И.Холостовой Департамента труда и социальной защиты населения города Москвы",
+      "website": "http://collegesocialkdd.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://collegesocialkdd.ru/sveden/common/",
+          "url": "https://collegesocialkdd.ru/sveden/common/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:47.445070Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://collegesocialkdd.ru/sveden/education/",
+          "url": "https://collegesocialkdd.ru/sveden/education/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:49.205437Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "sveden_not_found",
+      "slug": "college-108186"
+    },
+    {
+      "name": "Московский колледж управления, гостиничного бизнеса и информационных технологий \"Царицыно\"",
+      "website": "http://collegetsaritsyno.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://collegetsaritsyno.mskobr.ru/sveden/common/",
+          "url": "https://collegetsaritsyno.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10017 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:08.539851Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.collegetsaritsyno.mskobr.ru/sveden/common/",
+          "url": "https://www.collegetsaritsyno.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10009 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:29.705305Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.collegetsaritsyno.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10009 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:29.706739Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108179"
+    },
+    {
+      "name": "Московский колледж цифровой экономики и управления",
+      "website": "https://mkceu.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mkceu.ru/sveden/common/",
+          "url": "https://mkceu.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 128458,
+          "checkedAt": "2026-12-07T21:06:52.296972Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mkceu.ru/sveden/education/",
+          "url": "https://mkceu.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 150357,
+          "checkedAt": "2026-12-07T21:06:54.325059Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 2,
+        "programs": 5
+      },
+      "status": "ok",
+      "slug": "college-666669205"
+    },
+    {
+      "name": "Московский международный колледж",
+      "website": "http://mmkmos.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mmkmos.ru/sveden/common/",
+          "url": null,
+          "httpStatus": null,
+          "error": "robots_disallowed: https://mmkmos.ru/sveden/common/",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:50.954694Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mmkmos.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "robots_disallowed: https://mmkmos.ru/sveden/education/",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:06:50.955854Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "blocked",
+      "slug": "college-666667009"
+    },
+    {
+      "name": "Московский музыкально-педагогический колледж",
+      "website": "https://mmpk.music.mos.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mmpk.music.mos.ru/sveden/common/",
+          "url": "https://mmpk.music.mos.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 193079,
+          "checkedAt": "2026-12-07T21:06:53.485863Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mmpk.music.mos.ru/sveden/education/",
+          "url": "https://mmpk.music.mos.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 190819,
+          "checkedAt": "2026-12-07T21:06:54.856509Z"
+        }
+      ],
+      "issues": [
+        {
+          "kind": "statistics_table_skipped",
+          "sourceUrl": "https://mmpk.music.mos.ru/sveden/education/",
+          "tableIndex": 6,
+          "section": "💼 Информация о трудоустройстве выпускников"
+        }
+      ],
+      "counts": {
+        "contacts": 2,
+        "programs": 2
+      },
+      "status": "ok",
+      "slug": "college-111032"
+    },
+    {
+      "name": "Московский областной медицинский колледж",
+      "website": "http://momk.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://momk.ru/sveden/common/",
+          "url": "https://momk.ru/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 36897,
+          "checkedAt": "2026-12-07T21:07:00.108057Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://momk.ru/sveden/education/",
+          "url": "https://momk.ru/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 36897,
+          "checkedAt": "2026-12-07T21:07:03.576043Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "no_microdata",
+      "slug": "college-110820"
+    },
+    {
+      "name": "Московский образовательный комплекс ЗАПАД",
+      "website": "http://zapad.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://zapad.mskobr.ru/sveden/common/",
+          "url": "https://zapad.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:16.277536Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.zapad.mskobr.ru/sveden/common/",
+          "url": "https://www.zapad.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10009 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:37.405839Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.zapad.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10009 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:37.405839Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110908"
+    },
+    {
+      "name": "Московский образовательный комплекс имени Виктора Талалихина",
+      "website": "http://mok.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mok.mskobr.ru/sveden/common/",
+          "url": "https://mok.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10004 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:21.425206Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mok.mskobr.ru/sveden/common/",
+          "url": "https://www.mok.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10015 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:42.522681Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mok.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10015 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:42.523819Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110893"
+    },
+    {
+      "name": "Московский педагогический колледж",
+      "website": "http://mpk.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mpk.mskobr.ru/sveden/common/",
+          "url": "https://mpk.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10011 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:24.773924Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mpk.mskobr.ru/sveden/common/",
+          "url": "https://www.mpk.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:45.879827Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mpk.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10003 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:45.880831Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108198"
+    },
+    {
+      "name": "Московский театральный колледж имени Л.А. Филатова",
+      "website": "https://college-filatova.mos.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://college-filatova.mos.ru/sveden/common/",
+          "url": "https://college-filatova.mos.ru/sveden/common/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:12.154101Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://college-filatova.mos.ru/sveden/education/",
+          "url": "https://college-filatova.mos.ru/sveden/education/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:13.491671Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "sveden_not_found",
+      "slug": "college-108111"
+    },
+    {
+      "name": "Московский техникум креативных индустрий им. Л.Б. Красина",
+      "website": "http://krasina.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://krasina.mskobr.ru/sveden/common/",
+          "url": "https://krasina.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10008 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:34.628836Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.krasina.mskobr.ru/sveden/common/",
+          "url": "https://www.krasina.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10006 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:55.760706Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.krasina.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10006 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:55.760706Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110907"
+    },
+    {
+      "name": "Московский технологический колледж имени И.А. Лихачёва",
+      "website": "http://mtk.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mtk.mskobr.ru/sveden/common/",
+          "url": "https://mtk.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10012 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:36.881041Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mtk.mskobr.ru/sveden/common/",
+          "url": "https://www.mtk.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10010 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:58.035394Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mtk.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10010 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:58.036494Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110911"
+    },
+    {
+      "name": "Московское академическое художественное училище",
+      "website": "https://maxycollege.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://maxycollege.ru/sveden/common/",
+          "url": "https://maxycollege.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10006 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:38.128152Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.maxycollege.ru/sveden/common/",
+          "url": "https://www.maxycollege.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10001 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:59.239760Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.maxycollege.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10001 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:59.240815Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-109623"
+    },
+    {
+      "name": "Московское государственное хореографическое училище имени Л.М.Лавровского",
+      "website": "http://mghu.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mghu.ru/sveden/common/",
+          "url": "https://mghu.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 125326,
+          "checkedAt": "2026-12-07T21:07:22.198467Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mghu.ru/sveden/education/",
+          "url": "https://mghu.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 128057,
+          "checkedAt": "2026-12-07T21:07:24.019605Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "no_microdata",
+      "slug": "college-108122"
+    },
+    {
+      "name": "Московское среднее специальное училище олимпийского резерва №1 (техникум)",
+      "website": "https://uor1.mossport.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://uor1.mossport.ru/sveden/common/",
+          "url": "https://uor1.mossport.ru/sveden/common/",
+          "httpStatus": "301",
+          "error": "redirect_outside_official_domain: https://muor.mossport.ru/bitrix/urlrewrite.php",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:33.427817Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://uor1.mossport.ru/sveden/education/",
+          "url": "https://uor1.mossport.ru/sveden/education/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:44.459033Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "blocked",
+      "slug": "college-108104"
+    },
+    {
+      "name": "Московское среднее специальное училище олимпийского резерва №2 (колледж)",
+      "website": "https://uor2.mossport.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://uor2.mossport.ru/sveden/common/",
+          "url": "https://uor2.mossport.ru/sveden/common/",
+          "httpStatus": "301",
+          "error": "redirect_outside_official_domain: https://muor.mossport.ru/bitrix/urlrewrite.php",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:33.777317Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://uor2.mossport.ru/sveden/education/",
+          "url": "https://uor2.mossport.ru/sveden/education/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10006 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:44.820837Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "blocked",
+      "slug": "college-111160"
+    },
+    {
+      "name": "Московское среднее специальное училище олимпийского резерва №3",
+      "website": "https://uor3.mossport.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://uor3.mossport.ru/sveden/common/",
+          "url": "https://uor3.mossport.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:45.725569Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.uor3.mossport.ru/sveden/common/",
+          "url": "https://www.uor3.mossport.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Resolving timed out after 10012 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:06.891418Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.uor3.mossport.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Resolving timed out after 10012 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:06.893074Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-113238"
+    },
+    {
+      "name": "Московское хореографическое училище при Московском государственном академическом театре танца \"Гжель\"",
+      "website": "https://mosballet.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://mosballet.ru/sveden/common/",
+          "url": "https://mosballet.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10004 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:42.183601Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mosballet.ru/sveden/common/",
+          "url": "https://www.mosballet.ru/sveden/common/",
+          "httpStatus": "500",
+          "error": "http_500",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:54.463865Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.mosballet.ru/sveden/education/",
+          "url": "https://www.mosballet.ru/sveden/education/",
+          "httpStatus": "500",
+          "error": "http_500",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:56.349585Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108173"
+    },
+    {
+      "name": "НОВЫЕ ЗНАНИЯ",
+      "website": "https://fknz.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://fknz.ru/sveden/common/",
+          "url": "https://fknz.ru/sveden/common/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:40.381795Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://fknz.ru/sveden/education/",
+          "url": "https://fknz.ru/sveden/education/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:42.247756Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "sveden_not_found",
+      "slug": "college-666667162"
+    },
+    {
+      "name": "Налоговый колледж",
+      "website": "http://www.налоговыйколледж.рф",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.налоговыйколледж.рф/sveden/common/",
+          "url": "https://www.налоговыйколледж.рф/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (6) Could not resolve host: www.xn--80aecfehsifeaqpbd9r.xn--p1ai",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:07:53.375835Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://налоговыйколледж.рф/sveden/common/",
+          "url": "https://налоговыйколледж.рф/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (6) Could not resolve host: xn--80aecfehsifeaqpbd9r.xn--p1ai",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:04.528473Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://налоговыйколледж.рф/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (6) Could not resolve host: xn--80aecfehsifeaqpbd9r.xn--p1ai)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:04.529474Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108822"
+    },
+    {
+      "name": "Образовательные технологии «Скилбокс (Коробка навыков)»",
+      "website": "http://sposkillbox.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://sposkillbox.ru/sveden/common/",
+          "url": "https://sposkillbox.ru/sveden/common/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 78748,
+          "checkedAt": "2026-12-07T21:07:55.461981Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://sposkillbox.ru/sveden/education/",
+          "url": "https://sposkillbox.ru/sveden/education/",
+          "httpStatus": "200",
+          "error": null,
+          "bytes": 243004,
+          "checkedAt": "2026-12-07T21:07:57.500878Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "no_microdata",
+      "slug": "college-666671072"
+    },
+    {
+      "name": "Образовательный комплекс \"Юго-Запад\"",
+      "website": "http://spo39.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://spo39.mskobr.ru/sveden/common/",
+          "url": "https://spo39.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10010 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:05.610699Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.spo39.mskobr.ru/sveden/common/",
+          "url": "https://www.spo39.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10031 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:26.842232Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.spo39.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10031 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:26.842741Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110896"
+    },
+    {
+      "name": "Образовательный комплекс градостроительства \"Столица\"",
+      "website": "http://stolitsa.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://stolitsa.mskobr.ru/sveden/common/",
+          "url": "https://stolitsa.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10009 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:05.953821Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.stolitsa.mskobr.ru/sveden/common/",
+          "url": "https://www.stolitsa.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10011 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:27.145744Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.stolitsa.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10011 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:27.146752Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110884"
+    },
+    {
+      "name": "Первый Московский Образовательный Комплекс",
+      "website": "http://1-mok.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://1-mok.mskobr.ru/sveden/common/",
+          "url": "https://1-mok.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10062 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:07.371693Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.1-mok.mskobr.ru/sveden/common/",
+          "url": "https://www.1-mok.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (6) Could not resolve host: www.1-mok.mskobr.ru",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:18.613680Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.1-mok.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (6) Could not resolve host: www.1-mok.mskobr.ru)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:18.614739Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108227"
+    },
+    {
+      "name": "Пищевой колледж №33",
+      "website": "http://pk33.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://pk33.mskobr.ru/sveden/common/",
+          "url": "https://pk33.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10014 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:16.977970Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.pk33.mskobr.ru/sveden/common/",
+          "url": "https://www.pk33.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10051 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:38.557372Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.pk33.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10051 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:38.558444Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108210"
+    },
+    {
+      "name": "Политехнический Колледж №50 имени дважды Героя Социалистического Труда Н.А. Злобина",
+      "website": "http://zelcollege50.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://zelcollege50.mskobr.ru/sveden/common/",
+          "url": "https://zelcollege50.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10051 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:17.673284Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.zelcollege50.mskobr.ru/sveden/common/",
+          "url": "https://www.zelcollege50.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10078 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:39.411987Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.zelcollege50.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10078 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:39.413506Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110714"
+    },
+    {
+      "name": "Политехнический колледж им. Н.Н. Годовикова",
+      "website": "http://pkgodovikov.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://pkgodovikov.mskobr.ru/sveden/common/",
+          "url": "https://pkgodovikov.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10005 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:19.193282Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.pkgodovikov.mskobr.ru/sveden/common/",
+          "url": "https://www.pkgodovikov.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10061 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:41.386747Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.pkgodovikov.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10061 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:41.387757Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108147"
+    },
+    {
+      "name": "Политехнический колледж имени П.А. Овчинникова",
+      "website": "http://spo-13.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://spo-13.mskobr.ru/sveden/common/",
+          "url": "https://spo-13.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10009 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:19.759907Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.spo-13.mskobr.ru/sveden/common/",
+          "url": "https://www.spo-13.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10059 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:41.326848Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.spo-13.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10059 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:41.328022Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-111234"
+    },
+    {
+      "name": "Политехнический колледж №8 имени дважды Героя Советского Союза И.Ф. Павлова",
+      "website": "http://pk-8.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://pk-8.mskobr.ru/sveden/common/",
+          "url": "https://pk-8.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10005 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:20.349915Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.pk-8.mskobr.ru/sveden/common/",
+          "url": "https://www.pk-8.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10033 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:42.115214Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.pk-8.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10033 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:42.115214Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110886"
+    },
+    {
+      "name": "СВЯТО-ДИМИТРИЕВСКОЕ УЧИЛИЩЕ СЕСТЕР МИЛОСЕРДИЯ",
+      "website": "http://sdusm.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://sdusm.mskobr.ru/sveden/common/",
+          "url": "https://sdusm.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10029 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:25.728348Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.sdusm.mskobr.ru/sveden/common/",
+          "url": "https://www.sdusm.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Resolving timed out after 10030 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:47.549654Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.sdusm.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Resolving timed out after 10030 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:47.550160Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108167"
+    },
+    {
+      "name": "СТОЛИЧНЫЙ БИЗНЕС КОЛЛЕДЖ",
+      "website": "https://www.kolledge.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kolledge.ru/sveden/common/",
+          "url": "https://www.kolledge.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10041 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:28.156798Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://kolledge.ru/sveden/common/",
+          "url": "https://kolledge.ru/sveden/common",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10022 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:49.426641Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://kolledge.ru/sveden/education/",
+          "url": "https://kolledge.ru/sveden/education/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10016 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:01.181446Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666666852"
+    },
+    {
+      "name": "Социально-педагогический колледж",
+      "website": "https://college.mspi.edu.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://college.mspi.edu.ru/sveden/common/",
+          "url": "https://college.mspi.edu.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Resolving timed out after 10018 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:40.108733Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.college.mspi.edu.ru/sveden/common/",
+          "url": "https://www.college.mspi.edu.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Resolving timed out after 10013 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:01.605363Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.college.mspi.edu.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Resolving timed out after 10013 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:01.605363Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666669075"
+    },
+    {
+      "name": "Столичный профессиональный колледж",
+      "website": "http://spbk-spo.com",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://spbk-spo.com/sveden/common/",
+          "url": "https://www.spbk-spo.com/category/sveden/common/",
+          "httpStatus": "404",
+          "error": "http_404",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:42.631546Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://spbk-spo.com/sveden/education/",
+          "url": "https://www.spbk-spo.com/sveden/education/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10015 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:53.961584Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110841"
+    },
+    {
+      "name": "Театральный художественно-технический колледж",
+      "website": "https://www.txt60.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.txt60.ru/sveden/common/",
+          "url": "https://www.txt60.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10016 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:08:49.027910Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://txt60.ru/sveden/common/",
+          "url": "https://txt60.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10066 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:10.493516Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://txt60.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10066 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:10.494939Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110882"
+    },
+    {
+      "name": "Технический пожарно-спасательный колледж имени Героя Российской Федерации В.М. Максимчука",
+      "website": "http://college57.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://college57.mskobr.ru/sveden/common/",
+          "url": "https://college57.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10051 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:00.380594Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.college57.mskobr.ru/sveden/common/",
+          "url": "https://www.college57.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10015 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:21.744306Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.college57.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10015 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:21.745309Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108224"
+    },
+    {
+      "name": "Технологический колледж №21",
+      "website": "http://tk21.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://tk21.mskobr.ru/sveden/common/",
+          "url": "https://tk21.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10015 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:01.134079Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.tk21.mskobr.ru/sveden/common/",
+          "url": "https://www.tk21.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10018 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:22.417038Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.tk21.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10018 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:22.419032Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110915"
+    },
+    {
+      "name": "Технологический колледж №24",
+      "website": "http://kollege24.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://kollege24.mskobr.ru/sveden/common/",
+          "url": "https://kollege24.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:02.699552Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.kollege24.mskobr.ru/sveden/common/",
+          "url": "https://www.kollege24.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10002 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:23.926746Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.kollege24.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10002 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:23.927690Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108102"
+    },
+    {
+      "name": "Технологический колледж №34",
+      "website": "http://tk34.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://tk34.mskobr.ru/sveden/common/",
+          "url": "https://tk34.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10014 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:02.752655Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.tk34.mskobr.ru/sveden/common/",
+          "url": "https://www.tk34.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10010 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:24.031843Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.tk34.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10010 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:24.032806Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110918"
+    },
+    {
+      "name": "Университетский колледж",
+      "website": "https://anopouc.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://anopouc.ru/sveden/common/",
+          "url": "https://anopouc.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10014 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:03.484116Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.anopouc.ru/sveden/common/",
+          "url": "https://www.anopouc.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10006 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:24.762347Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.anopouc.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10006 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:24.763356Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666669050"
+    },
+    {
+      "name": "Университетский колледж",
+      "website": "https://univerkollege.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://univerkollege.ru/sveden/common/",
+          "url": "https://univerkollege.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10038 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:08.906182Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.univerkollege.ru/sveden/common/",
+          "url": "https://www.univerkollege.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10017 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:30.179501Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.univerkollege.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10017 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:30.180553Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666666767"
+    },
+    {
+      "name": "Финансовый колледж №35",
+      "website": "http://35finance.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://35finance.mskobr.ru/sveden/common/",
+          "url": "https://35finance.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10003 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:15.147016Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.35finance.mskobr.ru/sveden/common/",
+          "url": "https://www.35finance.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10020 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:36.399958Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.35finance.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10020 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:36.401019Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-110876"
+    },
+    {
+      "name": "Художественно-гуманитарный колледж \"Содействие\"",
+      "website": "https://arthcollege.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://arthcollege.ru/sveden/common/",
+          "url": "https://arthcollege.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10016 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:22.450306Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.arthcollege.ru/sveden/common/",
+          "url": "https://www.arthcollege.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10010 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:43.655460Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.arthcollege.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10010 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:43.656515Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-113258"
+    },
+    {
+      "name": "ШКОЛА КЛАССИЧЕСКОГО ТАНЦА",
+      "website": "http://ledyahcollege.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://ledyahcollege.ru/sveden/common/",
+          "url": "https://ledyahcollege.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10009 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:22.939519Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.ledyahcollege.ru/sveden/common/",
+          "url": "https://www.ledyahcollege.ru/sveden/common/",
+          "httpStatus": "301",
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10009 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:27.161953Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.ledyahcollege.ru/sveden/education/",
+          "url": "https://www.ledyahcollege.ru/sveden/education/",
+          "httpStatus": "301",
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10009 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:29.342082Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-666667163"
+    },
+    {
+      "name": "Школа-студия (училище) при Государственном академическом ансамбле народного танца имени Игоря Моисеева",
+      "website": "http://www.mda1943.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.mda1943.ru/sveden/common/",
+          "url": "https://mda1943.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10011 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:36.971653Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://mda1943.ru/sveden/common/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10011 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:36.972661Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://mda1943.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10011 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:36.973960Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-109621"
+    },
+    {
+      "name": "Юридический колледж",
+      "website": "http://lawcol.mskobr.ru",
+      "pages": [
+        {
+          "kind": "common",
+          "requestedUrl": "https://lawcol.mskobr.ru/sveden/common/",
+          "url": "https://lawcol.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10001 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:09:42.947245Z"
+        },
+        {
+          "kind": "common",
+          "requestedUrl": "https://www.lawcol.mskobr.ru/sveden/common/",
+          "url": "https://www.lawcol.mskobr.ru/sveden/common/",
+          "httpStatus": "000",
+          "error": "network: curl: (28) Connection timed out after 10010 milliseconds",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:10:04.051800Z"
+        },
+        {
+          "kind": "education",
+          "requestedUrl": "https://www.lawcol.mskobr.ru/sveden/education/",
+          "url": null,
+          "httpStatus": null,
+          "error": "network: host unreachable earlier in this run (curl: (28) Connection timed out after 10010 milliseconds)",
+          "bytes": null,
+          "checkedAt": "2026-12-07T21:10:04.052727Z"
+        }
+      ],
+      "issues": [],
+      "counts": {
+        "contacts": 0,
+        "programs": 0
+      },
+      "status": "unreachable",
+      "slug": "college-108169"
+    }
+  ]
+}

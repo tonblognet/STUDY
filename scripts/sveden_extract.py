@@ -37,6 +37,7 @@ Usage:
   python -X utf8 scripts/sveden_extract.py --queue 50 --offline   rebuild from cache
   python -X utf8 scripts/sveden_extract.py hse --apply       merge accepted reviews
   python -X utf8 scripts/sveden_extract.py hse --offline --apply --reuse-reviews
+  python -X utf8 scripts/sveden_extract.py --colleges --college-region г.Москва
 """
 
 import argparse
@@ -62,6 +63,7 @@ from lxml import html as lxml_html
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "tmp/sveden"
 QUEUE = ROOT / "docs/catalog-fill/QUEUE.md"
+COLLEGE_REGION = "г.Москва"
 USER_AGENT = "Postupai-sveden-reader/1.0 (official-source catalog verification)"
 MOSCOW = timezone(timedelta(hours=3))
 FIELD_PROPS = ("fullName", "shortName", "regDate", "address", "telephone", "email")
@@ -165,6 +167,15 @@ def universities(root=ROOT):
     for row in json.loads((root / "data-sources/russia/universities.json").read_text(encoding="utf-8"))["universities"]:
         rows.setdefault(row["slug"], row)
     return rows
+
+
+def colleges(root=ROOT):
+    directory = root / "data-sources/colleges/directory-2025.json"
+    return {
+        row["slug"]: row
+        for row in json.loads(directory.read_text(encoding="utf-8"))["colleges"]
+        if row["kind"] == "college"
+    }
 
 
 def queue_slugs(text, statuses=("ждёт",)):
@@ -668,20 +679,29 @@ def admissions_link(doc, page_url, base):
 # One university
 
 
-def collect(slug, university, fetcher, max_pages=25):
+def collect(slug, university, fetcher, max_pages=25, *, college=False):
     base = official_base(university.get("website"))
     report = {"universitySlug": slug, "name": university.get("shortName") or university.get("name"), "website": university.get("website"), "pages": [], "issues": []}
     if not base:
         report["status"] = "no_website"
         return None, report
     root = f"https://{urlparse(university['website']).hostname}"
+    # A college listed at a path can share a host with a different institution.
+    site_path = urlparse(university["website"]).path.rstrip("/") if college else ""
+    section_root = root + site_path + "/sveden/"
     sources, fields, facs, offerings = {}, {}, [], []
     issues = report["issues"]
 
     def page(kind, url):
         record = fetcher.get(slug, url, base)
-        report["pages"].append({"kind": kind, **{k: record.get(k) for k in ("requestedUrl", "url", "httpStatus", "error", "bytes")}})
+        keys = ("requestedUrl", "url", "httpStatus", "error", "bytes")
+        if college:
+            keys += ("checkedAt",)
+        report["pages"].append({"kind": kind, **{k: record.get(k) for k in keys}})
         if record.get("error"):
+            return None, None, None
+        if site_path and not urlparse(record["url"]).path.startswith(site_path + "/"):
+            report["pages"][-1]["error"] = "redirect_outside_college_path"
             return None, None, None
         if (record.get("bytes") or 0) > MAX_BODY_BYTES:
             report["pages"][-1]["error"] = f"body_too_large: {record['bytes']} bytes"
@@ -689,7 +709,10 @@ def collect(slug, university, fetcher, max_pages=25):
             return None, None, None
         doc, visible = document(fetcher, slug, record)
         source_id = f"{kind}-{record['sourceSha256'][:8]}"
-        year, basis = directory_year(visible, record["checkedAt"]) if kind in {"common", "struct", "admissions"} else (None, None)
+        if college:
+            year, basis = published_page_year(visible, record["checkedAt"]), None
+        else:
+            year, basis = directory_year(visible, record["checkedAt"]) if kind in {"common", "struct", "admissions"} else (None, None)
         sources.setdefault(source_id, {
             "id": source_id, "url": record["url"], "checkedAt": record["checkedAt"], "sourceYear": year,
             **({"sourceYearBasis": basis} if basis else {}),
@@ -698,27 +721,29 @@ def collect(slug, university, fetcher, max_pages=25):
         })
         return doc, record["url"], source_id
 
-    doc, url, source = page("common", root + "/sveden/common/")
+    doc, url, source = page("common", section_root + "common/")
     if doc is None and (report["pages"][-1].get("error") or "").startswith("network:"):
         # The catalog may store www.<domain> while only <domain> answers, or the reverse.
         host = urlparse(root).hostname
         alternate = host[4:] if host.startswith("www.") else "www." + host
         if allowed(f"https://{alternate}/", base):
             root = f"https://{alternate}"
-            doc, url, source = page("common", root + "/sveden/common/")
+            section_root = root + site_path + "/sveden/"
+            doc, url, source = page("common", section_root + "common/")
     if doc is not None:
         found, notes = common_fields(doc)
         issues.extend({**note, "sourceUrl": url} for note in notes)
         for key, row in found.items():
             fields[key] = {"value": row["value"], "source": source, "xpath": row["xpath"]}
 
-    doc, url, source = page("struct", root + "/sveden/struct/")
-    if doc is not None:
-        for row in faculties(doc, url, base, university):
-            facs.append({**row, "source": source})
+    if not college:
+        doc, url, source = page("struct", root + "/sveden/struct/")
+        if doc is not None:
+            for row in faculties(doc, url, base, university):
+                facs.append({**row, "source": source})
 
     pages, rows = 0, []
-    pending = [(root + "/sveden/education/", 0)]
+    pending = [(section_root + "education/", 0)]
     seen = set()
     while pending and pages < max_pages:
         target, depth = pending.pop(0)
@@ -736,6 +761,9 @@ def collect(slug, university, fetcher, max_pages=25):
     if pending:
         issues.append({"kind": "education_pages_limit", "notFollowed": pending[:20]})
     offerings = deduplicate(rows, issues)
+
+    if college:
+        return college_profile(slug, sources, fields, offerings, report), report
 
     for kind, path in (("objects", "/sveden/objects/"), ("grants", "/sveden/grants/")):
         doc, url, _ = page(kind, root + path)
@@ -776,6 +804,85 @@ def collect(slug, university, fetcher, max_pages=25):
 
 def source_evidence(source):
     return {"sourceUrl": source["url"], **{key: source[key] for key in ("sourceYear", "checkedAt", "sourceSha256")}}
+
+
+def college_profile(slug, sources, fields, offerings, report):
+    contacts = {}
+    for key in ("telephone", "email"):
+        if key in fields:
+            row = fields[key]
+            source = sources[row["source"]]
+            if row["value"] in source["visible"]:
+                contacts[key] = {"value": row["value"], **source_evidence(source)}
+    programs = []
+    for row, _ in offerings:
+        if code_family(row["code"]) != "spo" or level_family(row["level"])[0] != {"spo"} or explicitly_not_delivered(row["forms"]):
+            continue
+        source = sources[row["source"]]
+        if not all(row[key] is None or row[key] in source["visible"] for key in ("code", "title", "profile", "level", "forms")):
+            continue
+        programs.append({
+            **{key: row[key] for key in ("code", "title", "profile", "forms", "sourceSection")},
+            **source_evidence(source),
+        })
+    report["counts"] = {"contacts": len(contacts), "programs": len(programs)}
+    errors = [page["error"] for page in report["pages"] if page["error"]]
+    if len(errors) == len(report["pages"]):
+        if any(re.search(r"curl: \((?:35|60)\)|schannel|SEC_E_", error) for error in errors):
+            report["status"] = "tls_untrusted"
+        elif any(error.startswith(("robots_disallowed", "empty_or_access_challenge", "redirect_outside")) for error in errors):
+            report["status"] = "blocked"
+        elif all(error in {"http_404", "http_410"} for error in errors):
+            report["status"] = "sveden_not_found"
+        else:
+            report["status"] = "unreachable"
+    elif contacts and programs:
+        report["status"] = "ok" if len(contacts) == 2 and all(row["forms"] for row in programs) else "partial"
+    else:
+        report["status"] = "partial" if contacts or programs else "no_microdata"
+    return {"slug": slug, "contacts": contacts, "programs": programs} if contacts or programs else None
+
+
+def collect_colleges(args, parser):
+    catalog = colleges()
+    slugs = list(dict.fromkeys(args.slugs))
+    if args.college_region:
+        slugs.extend(slug for slug, row in catalog.items() if row["region"] == args.college_region and slug not in slugs)
+    if not slugs:
+        parser.error("--colleges needs slugs or an exact --college-region")
+    if unknown := set(slugs) - catalog.keys():
+        parser.error("unknown college slugs: " + ", ".join(sorted(unknown)))
+    cache = args.cache_dir if args.cache_dir != CACHE else ROOT / "tmp/sveden-colleges"
+    fetcher = Fetcher(cache, args.refresh, args.offline, args.delay, args.timeout, args.no_proxy, args.cacert)
+
+    def run(slug):
+        row = catalog[slug]
+        try:
+            profile, report = collect(slug, row, fetcher, args.max_pages, college=True)
+        except Exception as error:  # Keep a failed website from stopping the batch.
+            profile, report = None, {"status": "error", "error": repr(error)[:500], "pages": [], "issues": []}
+        report.pop("universitySlug", None)
+        report.update(slug=slug, name=row["name"], website=row["website"])
+        print(slug, report["status"], report.get("counts", {}), flush=True)
+        return profile, report
+
+    started = now()
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        results = list(pool.map(run, slugs))
+    reports = [report for _, report in results]
+    profiles = [profile for profile, _ in results if profile]
+    output = args.output or cache / "profiles.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    cache.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps({"profiles": profiles}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary = {
+        "startedAt": started,
+        "finishedAt": now(),
+        "mode": "cache" if args.offline else "online",
+        "region": args.college_region,
+        "reports": reports,
+    }
+    (cache / "report.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def non_delivery_issue(row):
@@ -1062,8 +1169,18 @@ def main():
     parser.add_argument("--cache-dir", type=Path, default=CACHE)
     parser.add_argument("--apply", action="store_true", help="merge accepted reviews via fill_university.py")
     parser.add_argument("--reuse-reviews", action="store_true", help="verify and apply already rebuilt offline reviews without extracting pages again")
-    parser.add_argument("--output", type=Path, help="daily file for --apply")
+    parser.add_argument("--colleges", action="store_true", help="read independent colleges instead of universities")
+    parser.add_argument("--college-region", help=f"exact region label in the college directory, e.g. {COLLEGE_REGION}")
+    parser.add_argument("--output", type=Path, help="daily file for --apply or profiles file for --colleges")
     args = parser.parse_args()
+
+    if args.colleges:
+        if args.apply or args.reuse_reviews or args.all or args.queue is not None:
+            parser.error("--colleges uses a separate output and accepts slugs or --college-region")
+        collect_colleges(args, parser)
+        return
+    if args.college_region:
+        parser.error("--college-region requires --colleges")
 
     if args.reuse_reviews:
         if not (args.offline and args.apply and args.slugs) or args.all or args.queue is not None or args.refresh:

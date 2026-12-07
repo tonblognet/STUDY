@@ -136,6 +136,26 @@ class SvedenReaderTests(unittest.TestCase):
         self.assertEqual(fields["email"], "rector@sample-univ.ru")
         self.assertEqual(fields["admissionsUrl"], "https://abitur.sample-univ.ru/")
 
+    def test_college_extracts_only_spo_from_its_own_path(self):
+        campus = SITE + "/college"
+        contacts = COMMON.replace("rector@", "college@")
+        listing = EDUOP.replace("40.03.01", "40.02.01").replace(
+            "высшее образование — бакалавриат", "среднее профессиональное образование"
+        )
+        seed_cache(self.cache, {
+            campus + "/sveden/common/": (contacts, "utf-8"),
+            campus + "/sveden/education/": (listing, "utf-8"),
+        })
+        profile, report = reader.collect(
+            SLUG, {**UNIVERSITY, "website": campus}, self.fetcher, college=True
+        )
+        self.assertEqual(report["status"], "ok")
+        self.assertEqual(profile["contacts"]["email"]["value"], "college@sample-univ.ru")
+        self.assertEqual(profile["contacts"]["email"]["sourceYear"], 2025)
+        self.assertEqual({row["code"] for row in profile["programs"]}, {"40.02.01"})
+        self.assertEqual({row["forms"] for row in profile["programs"]}, {"очная", "заочная"})
+        self.assertEqual({row["sourceUrl"] for row in profile["programs"]}, {campus + "/sveden/education/"})
+
     def test_only_teaching_units_with_official_links(self):
         units = {row["name"]: row["url"] for row in self.review["profile"]["faculties"]}
         self.assertEqual(units, {"Институт права": "https://law.sample-univ.ru/", "Факультет экономики": None})

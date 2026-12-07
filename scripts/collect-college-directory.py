@@ -18,6 +18,7 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import subprocess
 import time
 from urllib.parse import parse_qs, urljoin, urlparse
 
@@ -178,12 +179,66 @@ def collect_college(row, checked_at, refresh):
     return college
 
 
+def collect_branch_heads(checked_at, workers, refresh):
+    """Keep the monitoring's explicit parent ID and source for each branch."""
+    snapshot = json.loads((OUTPUT / "directory-2025.json").read_text(encoding="utf-8"))
+    branches = [row for row in snapshot["colleges"] if row["kind"] == "branch"]
+
+    def read_head(row):
+        source = row["directory"]["sourceUrl"]
+        slug = row["slug"]
+        try:
+            path, metadata = fetch(source, f"inst-{row['directory']['monitoringId']}.html", checked_at, refresh)
+            if metadata["httpStatus"] != "200" or metadata["exitCode"] != 0:
+                raise ValueError(f"HTTP {metadata['httpStatus']}, curl {metadata['exitCode']}")
+            parent_rows = page(path, metadata).xpath(
+                "//tr[td/b[contains(., 'Сведения о головной образовательной организации')]]"
+                "/following-sibling::tr[1]"
+            )
+            parent_ids = {
+                parse_qs(urlparse(link.get("href")).query)["id"][0]
+                for parent_row in parent_rows
+                for link in parent_row.xpath(".//a[contains(@href, 'inst.php?id=')]")
+            }
+            evidence = {
+                "branchSlug": slug,
+                "sourceUrl": source,
+                "checkedAt": metadata["checkedAt"],
+                "sourceSha256": metadata["sourceSha256"],
+            }
+            if len(parent_ids) != 1:
+                note = clean(" ".join(row.text_content() for row in parent_rows))
+                return {**evidence, "error": "no unique explicit parent link", "note": note}
+            return {
+                **evidence,
+                "headMonitoringId": parent_ids.pop(),
+            }
+        except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+            return {"branchSlug": slug, "sourceUrl": source, "error": str(error)}
+
+    base.CACHE.mkdir(parents=True, exist_ok=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        rows = list(pool.map(read_head, branches))
+    result = {
+        "links": [row for row in rows if "headMonitoringId" in row],
+        "issues": [row for row in rows if "error" in row],
+    }
+    (OUTPUT / "branch-heads-2025.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+    )
+    print(f"Branch heads: {len(result['links'])}; unresolved: {len(result['issues'])}", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checked-at", required=True)
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--branch-heads", action="store_true", help="read parent links for existing branch records")
     args = parser.parse_args()
+    if args.branch_heads:
+        collect_branch_heads(args.checked_at, args.workers, args.refresh)
+        return
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z", args.checked_at):
         raise ValueError("--checked-at must be a UTC ISO timestamp ending in Z")
     base.CACHE.mkdir(parents=True, exist_ok=True)

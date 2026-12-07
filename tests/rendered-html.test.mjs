@@ -64,6 +64,8 @@ test("public journeys have one main landmark and a keyboard skip link", async ()
     "/programs",
     "/universities",
     "/universities/mgu",
+    "/colleges",
+    "/colleges/college-109606",
     "/programs/hse-economics",
     "/match",
     "/compare",
@@ -75,6 +77,31 @@ test("public journeys have one main landmark and a keyboard skip link", async ()
     assert.match(html, /id="main-content"/);
     assert.match(html, /href="#main-content"/);
   }
+});
+
+test("college search and public cards expose historical and official-site sources", async () => {
+  const query = new URLSearchParams({
+    q: "современного управления",
+    region: "г.Москва",
+    city: "Москва",
+    ownership: "private",
+  });
+  const listing = await fetch(base + "/colleges?" + query);
+  assert.equal(listing.status, 200);
+  assert.match(await listing.text(), /href="\/colleges\/college-108819"/);
+
+  const profile = await fetch(base + "/colleges/college-109606");
+  assert.equal(profile.status, 200);
+  const html = await profile.text();
+  assert.match(html, /историческая справка/);
+  assert.match(html, /Карточка в мониторинге СПО 2025/);
+  assert.match(html, /Контакты с сайта колледжа/);
+  assert.match(html, /Форма обучения ·/);
+
+  const parent = await fetch(base + "/colleges/college-111170");
+  assert.equal(parent.status, 200);
+  assert.match(await parent.text(), /inst\.php\?id=14014352/);
+  assert.equal((await fetch(base + "/colleges/unknown")).status, 404);
 });
 
 test("shared filters are applied before hydration and invalid URLs recover", async () => {

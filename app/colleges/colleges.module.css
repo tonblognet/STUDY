@@ -1,0 +1,178 @@
+.page {
+  padding-block: 36px 64px;
+  overflow-wrap: anywhere;
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  margin: 8px 0 14px;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.12;
+}
+
+.hero p {
+  max-width: 76ch;
+}
+
+.notice {
+  border-inline-start: 3px solid var(--blue);
+  padding: 8px 12px;
+  color: var(--muted);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  align-content: end;
+  font-weight: 650;
+}
+
+.filters input,
+.filters select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 500;
+}
+
+.actions,
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.actions {
+  grid-column: 1 / -1;
+}
+
+.results {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+
+.grid,
+.rows {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card,
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.card h3,
+.rows h3 {
+  margin: 6px 0;
+  font-size: 1.125rem;
+}
+
+.card p,
+.rows p {
+  margin: 4px 0;
+}
+
+.location,
+.facts dt,
+.panel small {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.pagination {
+  margin-top: 20px;
+}
+
+.page a:not(:global(.button)) {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.detail {
+  max-width: 980px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.panel {
+  margin-block: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.facts dd {
+  margin: 4px 0 0;
+}
+
+.facts small {
+  display: block;
+}
+
+.rows li {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+@media (max-width: 920px) {
+  .filters,
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding-block: 24px 44px;
+  }
+
+  .filters,
+  .grid,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

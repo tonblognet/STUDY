@@ -40,6 +40,7 @@ export function HeaderClient({
   const pathname = usePathname();
   const links = [
     ["/universities", "Вузы"],
+    ["/colleges", "Колледжи"],
     ["/programs", "Программы"],
     ["/match", "Подбор по ЕГЭ"],
     ["/compare", "Сравнение"],
