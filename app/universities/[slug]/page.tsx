@@ -27,6 +27,7 @@ import { UniversityVerifiedDetails } from "@/components/university-verified-deta
 import { UniversityOfferings } from "@/components/university-offerings";
 import { UniversityAdmissionFacts } from "@/components/university-admission-facts";
 import { UniversityAdmissionCampaign } from "@/components/university-admission-campaign";
+import { officialWebsite } from "@/lib/website-health";
 import styles from "./university-profile.module.css";
 
 export async function generateMetadata({
@@ -65,6 +66,8 @@ export default async function UniversityPage({
   const hseResources = directoryDetails?.admissionResources;
   const admissionsUrl =
     university.admissionsUrl ?? directoryDetails?.fields.admissionsUrl?.value;
+  const website = officialWebsite(university);
+  const universityLink = admissionsUrl ?? website;
   const admissionsPhone =
     university.admissionsPhone ??
     directoryDetails?.fields.admissionsPhone?.value;
@@ -132,14 +135,18 @@ export default async function UniversityPage({
             <h1 id="university-title">{university.name}</h1>
             <p>{university.description}</p>
             <div className="hero-actions">
-              <a
-                className="button button-primary"
-                href={admissionsUrl ?? university.website}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {admissionsUrl ? "Приёмная комиссия ↗" : "Официальный сайт ↗"}
-              </a>
+              {universityLink && (
+                <a
+                  className="button button-primary"
+                  href={universityLink}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {admissionsUrl
+                    ? "Приёмная комиссия ↗"
+                    : "Официальный сайт ↗"}
+                </a>
+              )}
               {related.length > 0 && (
                 <Link
                   className="button button-secondary"
@@ -266,13 +273,15 @@ export default async function UniversityPage({
             <p>
               Факты не переносятся автоматически в условия отдельной программы.
             </p>
-            <a
-              href={university.factsSourceUrl ?? university.website}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Открыть источник ↗
-            </a>
+            {(university.factsSourceUrl ?? website) && (
+              <a
+                href={university.factsSourceUrl ?? website ?? undefined}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Открыть источник ↗
+              </a>
+            )}
           </aside>
         </section>
 
@@ -363,14 +372,16 @@ export default async function UniversityPage({
               Карточка вуза уже доступна. Направления, места и условия
               поступления добавим после отдельной проверки.
             </p>
-            <a
-              className="button button-secondary"
-              href={admissionsUrl ?? university.website}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Посмотреть информацию у вуза ↗
-            </a>
+            {universityLink && (
+              <a
+                className="button button-secondary"
+                href={universityLink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Посмотреть информацию у вуза ↗
+              </a>
+            )}
           </section>
         ) : slug === "hse" && hseResources ? (
           <>
@@ -474,7 +485,8 @@ export default async function UniversityPage({
                   ? "https://osk.msu.ru/d/1/faq/"
                   : (directoryDetails?.fields.hostelInfo?.sourceUrl ??
                     university.factsSourceUrl ??
-                    university.website)
+                    website ??
+                    undefined)
               }
               target="_blank"
               rel="noreferrer"
@@ -546,19 +558,21 @@ export default async function UniversityPage({
             ) : (
               admissionsEmail && <p>{admissionsEmail}</p>
             )}
-            <a
-              href={
-                isMgu
-                  ? "https://cpk.msu.ru/pk"
-                  : (admissionsUrl ?? university.website)
-              }
-              target="_blank"
-              rel="noreferrer"
-            >
-              {admissionsUrl
-                ? "Официальный раздел поступления ↗"
-                : "Официальный сайт ↗"}
-            </a>
+            {(isMgu || universityLink) && (
+              <a
+                href={
+                  isMgu
+                    ? "https://cpk.msu.ru/pk"
+                    : (universityLink ?? undefined)
+                }
+                target="_blank"
+                rel="noreferrer"
+              >
+                {admissionsUrl
+                  ? "Официальный раздел поступления ↗"
+                  : "Официальный сайт ↗"}
+              </a>
+            )}
           </article>
         </section>
         {isMgu && (

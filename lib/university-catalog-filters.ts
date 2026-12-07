@@ -11,13 +11,14 @@ export type UniversityCatalogEntry = Pick<
   | "name"
   | "city"
   | "address"
-  | "website"
   | "color"
   | "logoUrl"
   | "logoBackground"
   | "description"
   | "militaryCenter"
 > & {
+  /** Null when the listed address no longer belongs to the university (lib/website-health.ts). */
+  website: string | null;
   // A name equal to `name` is omitted from the list payload.
   shortName?: string;
   directory?: Pick<
