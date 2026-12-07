@@ -118,7 +118,7 @@
     {
       "universitySlug": "andriaka",
       "file": "2026-12-08-andriaka-admissions.json",
-      "sha256": "80cd280d89be7b05dbafe88460f2c4f70d1b093d8cce024d650bf3f727b3d1cd",
+      "sha256": "f882603b3b7dcdc284eba95e06863ec6e9ecf5e849617358bd8b27a9ca92d805",
       "facts": 21
     },
     {
@@ -116257,6 +116257,29 @@
       }
     },
     {
+      "id": "6b8a8716aa3f5b53",
+      "universitySlug": "andriaka",
+      "year": 2026,
+      "kind": "passing_score",
+      "funding": "budget",
+      "competition": "общий конкурс",
+      "stage": "основной этап",
+      "code": "54.05.05",
+      "label": "Живопись и изящные искусства",
+      "form": "Очная",
+      "campus": "Москва",
+      "value": 398,
+      "unit": "points",
+      "period": null,
+      "note": "Сумма за пять испытаний по 100 баллов плюс индивидуальные достижения.",
+      "source": {
+        "url": "https://academy-andriaka.ru/wp-content/uploads/2026/08/PRIKAZ-BYUDZHET-1.pdf",
+        "checkedAt": "2026-12-07T23:44:17+00:00",
+        "sha256": "a4856444db91ed556cc72bd2f706e2083e528303555e2904e77d44f368802b98",
+        "section": "Сумма конкурсных баллов. Приказ 51-С от 07.08.2026"
+      }
+    },
+    {
       "id": "21f30ac48a7ebb2c",
       "universitySlug": "andriaka",
       "year": 2026,
@@ -116323,29 +116346,6 @@
         "checkedAt": "2026-12-07T23:44:17+00:00",
         "sha256": "fe4862ad5fd367570992f56b7882505b138528e94f39bacdaa287dc604ee1cd5",
         "section": "Сумма конкурсных баллов. Приказ 49-С от 03.08.2026"
-      }
-    },
-    {
-      "id": "6b8a8716aa3f5b53",
-      "universitySlug": "andriaka",
-      "year": 2026,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": "общий конкурс",
-      "stage": "основной этап",
-      "code": "54.05.05",
-      "label": "Живопись и изящные искусства",
-      "form": "Очная",
-      "campus": "Москва",
-      "value": 398,
-      "unit": "points",
-      "period": null,
-      "note": "Сумма за пять испытаний по 100 баллов плюс индивидуальные достижения.",
-      "source": {
-        "url": "https://academy-andriaka.ru/wp-content/uploads/2026/08/PRIKAZ-BYUDZHET-1.pdf",
-        "checkedAt": "2026-12-07T23:44:17+00:00",
-        "sha256": "a4856444db91ed556cc72bd2f706e2083e528303555e2904e77d44f368802b98",
-        "section": "Сумма конкурсных баллов. Приказ 51-С от 07.08.2026"
       }
     },
     {
