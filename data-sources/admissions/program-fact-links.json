@@ -1,0 +1,264 @@
+{
+  "mai-applied-math": {
+    "paidPassingHistory": ["6826bac86295e559"],
+    "tuition": ["82df0f3716179c03"],
+    "paidPlaces": ["e85c954ef10d139e"],
+    "budgetPlaces": ["ab0bb34c1277780f"]
+  },
+  "misis-system-analysis": {
+    "passingHistory": ["f42417de5b7d2fdc"],
+    "paidPassingHistory": ["8f64aa32a820f090"],
+    "tuition": ["5be73376a2539f14"],
+    "budgetPlaces": ["528e3ab9bb862732"]
+  },
+  "mpei-applied-informatics": {
+    "passingHistory": ["69066b2f12a8c340"],
+    "paidPassingHistory": ["74b3737df1f5b681"]
+  },
+  "mephi-applied-math-and-informatics": {
+    "passingHistory": ["42450a52c2017f30"]
+  },
+  "mephi-information-security": {
+    "passingHistory": ["31d29cb0b0536019"]
+  },
+  "mephi-electronics-and-nanoelectronics": {
+    "passingHistory": ["dbc7c0154477449f"]
+  },
+  "mephi-biotechnical-systems": {
+    "passingHistory": ["33d7f05165013391"]
+  },
+  "mephi-mechatronics-and-robotics": {
+    "passingHistory": ["ed9113a1946691cc"]
+  },
+  "mephi-systems-analysis-and-management": {
+    "passingHistory": ["89ef30d32a300561"]
+  },
+  "ranepa-digital-systems": {
+    "passingHistory": [
+      "3a154a4ca78e76b8",
+      "8820a04969b01cd6",
+      "bcc746b84e35e148"
+    ],
+    "paidPassingHistory": ["f916e130c9230631", "eb683563ce24d008"],
+    "tuition": ["3b97dd81a9653116"]
+  },
+  "pirogov-31-05-01-1": {
+    "passingHistory": [
+      "e017a71c586cc8ad",
+      "63e95b7984d3c6a8",
+      "61e2dc12f4b197ca"
+    ],
+    "paidPassingHistory": [
+      "2075b14a37e1e5ed",
+      "d8f52963ed289251",
+      "8430be728d97bcce"
+    ],
+    "tuition": ["33ec44574881b665"]
+  },
+  "pirogov-31-05-02-2": {
+    "passingHistory": [
+      "32dc75563898a086",
+      "478d15c06344eed3",
+      "62ba3add5ce626b4"
+    ],
+    "paidPassingHistory": [
+      "4573e77d7108ea74",
+      "41caa7f2a8c258e4",
+      "42a47c9b2f8c3dd7"
+    ],
+    "tuition": ["adbb8eb81e9a5450"]
+  },
+  "pirogov-31-05-03-3": {
+    "paidPassingHistory": [
+      "3edaef9b15cb05ce",
+      "945a72eaf36da637",
+      "37ce2c4069561d2f"
+    ],
+    "passingHistory": ["5f063bf20e3ed899"],
+    "tuition": ["03077f4f2e9c8710"]
+  },
+  "pirogov-33-05-01-4": {
+    "passingHistory": [
+      "d8a233dea3d8bc44",
+      "ee7c536e5a623f1a",
+      "f15cdc9345a30ca9"
+    ],
+    "paidPassingHistory": [
+      "7097b74646caf448",
+      "add6d6ad92dd595e",
+      "08446d926aad165d"
+    ],
+    "tuition": ["9257eba0cf3092f3"]
+  },
+  "pirogov-30-05-01-5": {
+    "passingHistory": [
+      "ea39f52041c6b910",
+      "cf89cf718ef9d362",
+      "8bcba045b0a0cd16"
+    ],
+    "paidPassingHistory": [
+      "9f6559d075c5e05d",
+      "4090540ee3405558",
+      "156aebdae3fca339"
+    ],
+    "tuition": ["2c59c27efdbd620f"]
+  },
+  "pirogov-30-05-02-6": {
+    "passingHistory": [
+      "492f73db118a899c",
+      "75ea7db56acefa27",
+      "42d24acdc09c2c46"
+    ],
+    "paidPassingHistory": [
+      "77ce26fe0a4fe337",
+      "06f49a05ce3445bd",
+      "b6dca305e5ade5d9"
+    ],
+    "tuition": ["5b953d614e990c38"]
+  },
+  "sechenov-31-05-01-1": {
+    "target": ["6abee4280fec0d01"],
+    "special": ["98c2ed4921bd9ce7"],
+    "separate": ["f8e8c2cb9e3bb7f3"],
+    "budgetPlaces": ["fb442cb3af41cefa"],
+    "paidPlaces": ["8147bcba99858fce"],
+    "tuition": ["fe45bbd52bebd45c"],
+    "passingHistory": ["3db0657553140ec4"],
+    "paidPassingHistory": ["3f7724e48df1188e"]
+  },
+  "sechenov-31-05-03-2": {
+    "target": ["4eeb3b8b82250c47"],
+    "special": ["9d295213ad2ed89c"],
+    "separate": ["8f879b1ea753b323"],
+    "budgetPlaces": ["a8582c452acf5f10"],
+    "paidPlaces": ["c52d29e4ff961771"],
+    "tuition": ["8f9ce608fda4810b"],
+    "passingHistory": ["10d92d985c0471af"],
+    "paidPassingHistory": ["80a3339b145e4d52"]
+  },
+  "sechenov-33-05-01-3": {
+    "target": ["bb5ca4217230326d"],
+    "special": ["954587b6b27bf00d"],
+    "separate": ["8d34a41d9d2b7479"],
+    "budgetPlaces": ["c83670205b059290"],
+    "paidPlaces": ["f6612eadae3d38a7"],
+    "tuition": ["fb76ff6f1edef149"],
+    "passingHistory": ["2103222c0c05f41a"],
+    "paidPassingHistory": ["9df93ac16f961ba2"]
+  },
+  "sechenov-30-05-01-4": {
+    "separate": ["61a3c8e89cd4a5b0"],
+    "budgetPlaces": ["ac031ef6d864718d"],
+    "paidPlaces": ["532a96e7699cae60"],
+    "tuition": ["2bf1e755a843c580"],
+    "passingHistory": ["ffebf18d328747b2"],
+    "paidPassingHistory": ["12b9e16bdec36b86"]
+  },
+  "sechenov-34-03-01-5": {
+    "separate": ["b2b6f715f5da4474"],
+    "budgetPlaces": ["bd9d699d716b4382"],
+    "paidPlaces": ["015365606a48d3b4"],
+    "tuition": ["5405cec9e73f3390"],
+    "passingHistory": ["134e426b3f3a1dec"],
+    "paidPassingHistory": ["db00c3e0ee888f9c"]
+  },
+  "sechenov-19-03-01-6": {
+    "special": ["8c5955680ad40e74"],
+    "separate": ["444093c70652251e"],
+    "budgetPlaces": ["6af71a4f9fd8fbc7"],
+    "paidPlaces": ["e6eab35fb96542cc"],
+    "tuition": ["1dd11af137b6c339"],
+    "passingHistory": ["1ebbfe801001a581"],
+    "paidPassingHistory": ["1fe5706b82deecf9"]
+  },
+  "sechenov-09-03-02-8": {
+    "target": ["771f04c79c507dca"],
+    "special": ["1e195b5404279436"],
+    "budgetPlaces": ["c157072161487806"],
+    "paidPlaces": ["b0ad68f12f4dccbc"],
+    "tuition": ["0c0789f6dcee1f15"],
+    "passingHistory": ["0cb985f018a3c8a1"],
+    "paidPassingHistory": ["69ee3d904c35baef"]
+  },
+  "muctr-18-03-01-1": {
+    "budgetPlaces": ["789f5e3ce3583cf5"],
+    "general": ["2c363a2366c3e5e2"],
+    "special": ["862bafeddf7a9ffc"],
+    "separate": ["50c7aea8f4291cbd"],
+    "target": ["efa6787698e2a4cc"],
+    "paidPlaces": ["755e5fcb201b0e4f"],
+    "tuition": ["0285b193a208c834"],
+    "passingHistory": ["eee0f92bd3ac2a12"],
+    "paidPassingHistory": ["306c42d8810179b2"]
+  },
+  "muctr-19-03-01-2": {
+    "budgetPlaces": ["a59ba9a59e5e2afa"],
+    "general": ["cd1ff0b5dcb99f3a"],
+    "special": ["7b4da4787df121cf"],
+    "separate": ["ed811456e63d25bd"],
+    "target": ["b535f980ef477adc"],
+    "paidPlaces": ["d983522be1620e72"],
+    "tuition": ["5dddfbf49572d16d"],
+    "passingHistory": ["5a841747f56c0731"],
+    "paidPassingHistory": ["3771e9a747765831"]
+  },
+  "muctr-15-03-02-3": {
+    "budgetPlaces": ["1482015b4b5a9a7c"],
+    "general": ["b7e03406b79ca22a"],
+    "special": ["3fac64399b393d0a"],
+    "separate": ["188907011a2100c2"],
+    "paidPlaces": ["94c99c01669aa3ff"],
+    "tuition": ["d4f4340b931eace3"],
+    "passingHistory": ["9b4da503ccd712e3"],
+    "paidPassingHistory": ["fa48cab9db40c354"]
+  },
+  "muctr-09-03-04-5": {
+    "budgetPlaces": ["4e459847278cc35e"],
+    "general": ["8b4717e4492beef1"],
+    "special": ["c990b98f71bcd4c8"],
+    "separate": ["c8647b34048d6a62"],
+    "paidPlaces": ["e2bf63f2f2c9a019"],
+    "tuition": ["7f9269a463226167"],
+    "passingHistory": ["1065d459cba155d2"],
+    "paidPassingHistory": ["868badc1e47c9430"]
+  },
+  "muctr-28-03-02-6": {
+    "budgetPlaces": ["f3c00c4425e1e30e"],
+    "general": ["4bfd7faef177bbe0"],
+    "special": ["d0372ba6f4c3c9e0"],
+    "separate": ["1ff8b457c819cc07"],
+    "target": ["771f6549ed1d8c5b"],
+    "paidPlaces": ["3fe7e9b6f9df0aff"],
+    "tuition": ["230f8c6439b85838"],
+    "passingHistory": ["6166ac2ab855e627"],
+    "paidPassingHistory": ["9b2cf1a75bb0bb99"]
+  },
+  "muctr-28-03-03-7": {
+    "budgetPlaces": ["3a5bc7e8bf5c13cb"],
+    "general": ["6b0d837e79db4337"],
+    "special": ["77b1b2e26d68cf18"],
+    "separate": ["ba9a87a5a13df806"],
+    "paidPlaces": ["b94f31b0b13ee804"],
+    "tuition": ["d54dfc258afc27df"],
+    "passingHistory": ["13aca6f5f6b830ab"],
+    "paidPassingHistory": ["8240ff585d27464f"]
+  },
+  "muctr-04-05-01-8": {
+    "budgetPlaces": ["8d73a96a50954a71"],
+    "general": ["7357d0bf3ec1f3a9"],
+    "special": ["1057d5fc3f63f340"],
+    "separate": ["5f7279477e3645e6"],
+    "target": ["c68dc30ac53d2578"],
+    "paidPlaces": ["dd9b297614fe4a92"],
+    "passingHistory": ["829a7873c2c2db10"],
+    "paidPassingHistory": ["10a753450a1ef98b"]
+  },
+  "rsuh-41-03-01-5": {
+    "passingHistory": ["034f32b20855c778", "e548961dfa4d67bf"],
+    "paidPassingHistory": ["60b1150ac335f0b9", "18171835b5454bad"]
+  },
+  "rsuh-45-03-04-8": {
+    "passingHistory": ["3433d99d682e2fa7", "01fa28bd96be572e"],
+    "paidPassingHistory": ["f67183490be9ffc1", "247cabb89aed7be0"]
+  }
+}

@@ -79,6 +79,22 @@ function base(
 }
 
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  gubkin(pkg) {
+    const campaign = pkg.campaigns.find((row: Json) => row.year === 2026);
+    const minimum = campaign.minimumEntranceScores;
+    return [
+      base({
+        kind: "minimum_to_apply",
+        year: campaign.year,
+        funding: minimum.funding,
+        label: "Бакалавриат и специалитет — минимум по каждому предмету",
+        competition: "включая квоты",
+        campus: minimum.campus,
+        value: minimum.pointsPerSubject,
+        sourceId: campaign.faqSource,
+      }),
+    ];
+  },
   mpei(pkg) {
     const out: Draft[] = [];
     const s26 = pkg.publishedPassingScores2026;
@@ -206,12 +222,12 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
         if (number(row.seats) !== null)
           out.push(
             base({
-              year: block.year ?? 2026,
+              year: pkg.places.year,
               kind: "places",
               funding,
               code: row.code ?? (row.codes ?? []).join(", "),
               label: row.title,
-              form: row.form ?? null,
+              form: row.form ?? block.form ?? null,
               value: number(row.seats)!,
               sourceId: block.source,
             }),
@@ -327,10 +343,11 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
         ["separateQuota", "отдельная квота"],
         ["targetQuota", "целевая квота"],
       ] as const)
-        if (number(row[key]) !== null)
+        if (budget.quotaYear && number(row[key]) !== null)
           out.push(
             base({
               ...common,
+              year: budget.quotaYear,
               competition,
               value: number(row[key])!,
               sourceId: budget.quotaSource,
@@ -339,10 +356,10 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
     }
     const paid = pkg.places.paid;
     for (const row of paid.rows)
-      if (number(row.seats) !== null)
+      if (paid.sourceYear && number(row.seats) !== null)
         out.push(
           base({
-            year: paid.year ?? budget.kcpYear,
+            year: paid.sourceYear,
             kind: "places",
             funding: "paid",
             code: row.code,
@@ -408,6 +425,7 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
             value: number(row.value)!,
             sourceId: row.source,
             section: row.sourceSection,
+            note: row.note ?? null,
           }),
         );
     for (const row of pkg.results2026Budget ?? [])
@@ -599,7 +617,7 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
           ["budgetPassingScore", "budget"],
           ["paidPassingScore", "paid"],
         ] as const)
-          if (number(row[key]) !== null)
+          if (number(row[key]) !== null && number(row[key])! > 0)
             out.push(
               base({
                 year: archive.year,
@@ -610,12 +628,15 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
                     ? "общий конкурс"
                     : null,
                 code: row.code,
-                label: row.name,
+                label:
+                  row.profile && row.profile !== row.name
+                    ? `${row.name} (${row.profile})`
+                    : row.name,
                 form: row.form,
                 stage: archive.stage,
                 value: number(row[key])!,
                 sourceId: archive.source,
-                section: `стр. ${row.page}`,
+                section: row.page ? `стр. ${row.page}` : row.sourceSection,
               }),
             );
     const tuition = pkg.annualTuition;
@@ -776,6 +797,7 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
     const places = pkg.campaign2026.places;
     for (const row of places.directions)
       for (const [key, funding, competition] of [
+        ["budgetPlaces", "budget", "контрольные цифры приёма"],
         ["generalPlaces", "budget", "общий конкурс"],
         ["specialQuota", "budget", "особая квота"],
         ["separateQuota", "budget", "отдельная квота"],
@@ -794,8 +816,60 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
               form: row.form,
               value: number(row[key])!,
               sourceId: places.source,
+              note:
+                funding === "paid"
+                  ? (places.paidFootnotes?.[row.paidFootnote] ?? null)
+                  : null,
             }),
           );
+    const fees = pkg.campaign2026.feesForNewStudents;
+    for (const row of fees.directions)
+      out.push(
+        base({
+          year: Number(fees.academicYear.split("/")[0]),
+          kind: "tuition",
+          funding: "paid",
+          code: row.code,
+          form: row.form,
+          campus: "Москва",
+          label: row.label,
+          value: row.amountRub,
+          period: "year",
+          sourceId: fees.source,
+          section: `стр. ${row.pdfPage}, п. ${row.item}`,
+          note: "Первый курс",
+        }),
+      );
+    for (const order of pkg.campaign2026.enrollment.orders) {
+      for (const row of order.directions) {
+        const direction = places.directions.find(
+          (entry: Json) => entry.code === row.code && entry.form === order.form,
+        );
+        if (!direction || number(row.minTotalScoreInOrder) === null) continue;
+        out.push(
+          base({
+            year: Number(order.orderDate.slice(0, 4)),
+            kind: "passing_score",
+            funding: order.funding,
+            code: row.code,
+            label: direction.title,
+            form: order.form,
+            campus: order.campus,
+            stage: order.stage,
+            competition:
+              order.funding === "paid"
+                ? "граждане РФ"
+                : order.stage.includes("общий конкурс")
+                  ? "общий конкурс"
+                  : null,
+            value: row.minTotalScoreInOrder,
+            sourceId: order.source,
+            section: `Приказ № ${order.orderNumber} от ${order.orderDate}, стр. ${row.pdfPagesWithMinimum.join(", ")}`,
+            note: pkg.campaign2026.enrollment.method,
+          }),
+        );
+      }
+    }
     // The archived minimums carry no year in the source: kept in evidence only.
     return out;
   },
@@ -828,6 +902,7 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
 
 const PACKAGES: Record<string, string> = {
   mgu: "2026-11-20-mgu-admissions.json",
+  gubkin: "2026-11-21-gubkin-admissions.json",
   bmstu: "2026-11-21-bmstu-admissions.json",
   mephi: "2026-11-21-mephi-admissions.json",
   mospolytech: "2026-11-21-mospolytech-admissions.json",

@@ -73,9 +73,13 @@ describe("published admission facts (TASK-2026-11-25, step 4)", () => {
     expect(msalBudget.length).toBeGreaterThan(0);
     for (const fact of msalBudget) expect(fact.note).toMatch(/квот/);
     // MUCTR's archived minimums carry no year in the source.
-    expect(of("muctr").some((fact) => fact.kind === "passing_score")).toBe(
-      false,
-    );
+    expect(
+      of("muctr").some(
+        (fact) =>
+          fact.kind === "passing_score" &&
+          (!fact.stage || !fact.source.section?.includes("Приказ")),
+      ),
+    ).toBe(false);
   });
 
   it("are attached to the university profile and grouped as published", () => {
