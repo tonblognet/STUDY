@@ -191,9 +191,11 @@ export function UniversityCatalog({
                 <Link prefetch={false} href={`/universities/${u.slug}`}>
                   Открыть вуз
                 </Link>
-                <a href={u.website} target="_blank" rel="noreferrer">
-                  Сайт вуза ↗
-                </a>
+                {u.website && (
+                  <a href={u.website} target="_blank" rel="noreferrer">
+                    Сайт вуза ↗
+                  </a>
+                )}
               </div>
             </article>
           ))}

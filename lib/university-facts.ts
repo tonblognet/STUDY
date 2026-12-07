@@ -1,6 +1,7 @@
 import type { DataStatus, SourceKind, SourcedValue } from "./admissions/types";
 import { universities, type University } from "./data";
 import { getDirectoryDetails } from "./university-directory-details";
+import { withdrawnWebsite } from "./website-health";
 
 export type UniversityCampusFact = {
   id: string;
@@ -188,22 +189,36 @@ function buildProfile(university: University): UniversityFactProfile {
   return {
     universitySlug: university.slug,
     facts: {
-      website: fact(
-        university.website,
-        "verified",
-        directory?.websiteSourceUrl ?? university.website,
-        name,
-        {
-          sourceSection: "Официальный сайт университета",
-          ...(directory
-            ? {
-                year: directory.websiteSourceYear ?? directory.sourceYear,
-                checkedAt: directory.websiteCheckedAt ?? directory.checkedAt,
-                retrievedAt: directory.websiteCheckedAt ?? directory.checkedAt,
-              }
-            : {}),
-        },
-      ),
+      website: withdrawnWebsite(university.slug)
+        ? fact<string>(
+            null,
+            "pending_review",
+            directory?.websiteSourceUrl ?? factsSourceUrl,
+            name,
+            {
+              sourceSection: "Официальный сайт университета",
+              ...directoryReview,
+              note: `Адрес ${university.website} из мониторинга больше не принадлежит организации: ${withdrawnWebsite(university.slug)!.observed}. Официальный сайт ожидает проверки.`,
+            },
+          )
+        : fact(
+            university.website,
+            "verified",
+            directory?.websiteSourceUrl ?? university.website,
+            name,
+            {
+              sourceSection: "Официальный сайт университета",
+              ...(directory
+                ? {
+                    year: directory.websiteSourceYear ?? directory.sourceYear,
+                    checkedAt:
+                      directory.websiteCheckedAt ?? directory.checkedAt,
+                    retrievedAt:
+                      directory.websiteCheckedAt ?? directory.checkedAt,
+                  }
+                : {}),
+            },
+          ),
       logoUrl: fact(
         university.logoUrl ?? null,
         university.logoUrl ? "verified" : "pending_review",

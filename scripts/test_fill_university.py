@@ -149,6 +149,31 @@ class FillUniversityTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.build(review)
 
+    def test_cyrillic_domain_is_an_official_host(self):
+        review = self.review()
+        review["officialHosts"] = ["мосу.мвд.рф"]
+        review["sources"][0]["url"] = "https://мосу.мвд.рф/sveden/education/"
+        profile, sources = self.build(review)
+        self.assertEqual(sources[0]["url"], "https://мосу.мвд.рф/sveden/education/")
+        self.assertEqual(len(profile["offerings"]), 2)
+        review["sources"][0]["url"] = "https://xn--l1aeji.xn--b1aew.xn--p1ai/sveden/education/"
+        self.build(review)
+
+    def test_cyrillic_lookalike_domain_is_rejected(self):
+        for url in ("https://мосу.мвд.рф.example.org/sveden/", "https://мосу-мвд.рф/sveden/"):
+            review = self.review()
+            review["officialHosts"] = ["мосу.мвд.рф"]
+            review["sources"][0]["url"] = url
+            with self.assertRaises(ValueError):
+                self.build(review)
+
+    def test_malformed_official_host_is_rejected(self):
+        for host in ("", "localhost", "university", "-bad.ru", "ex ample.ru"):
+            review = self.review()
+            review["officialHosts"] = [host]
+            with self.assertRaisesRegex(ValueError, "officialHosts"):
+                self.build(review)
+
     def test_naive_or_non_utc_review_date_is_rejected(self):
         for timestamp in ("2026-11-20T10:00:00", "2026-11-20T10:00:00+03:00"):
             review = self.review()

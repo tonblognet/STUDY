@@ -2,6 +2,7 @@ import type { CatalogSnapshot } from "./types";
 import type { UniversityCatalogEntry } from "../university-catalog-filters";
 import { directoryEvidenceSummary } from "@/lib/directory/model";
 import { offeringCount } from "./offering-sets";
+import { officialWebsite } from "../website-health";
 
 export function universityCatalogEntries(
   catalog: Pick<
@@ -39,7 +40,7 @@ export function universityCatalogEntries(
         : {}),
       city: university.city,
       address: university.address,
-      website: university.website,
+      website: officialWebsite(university),
       color: university.color,
       logoUrl: university.logoUrl,
       logoBackground: university.logoBackground,
