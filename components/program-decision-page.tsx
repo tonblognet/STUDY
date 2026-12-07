@@ -167,7 +167,11 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
               title="Проходной балл на бюджет"
               points={scoreHistory(program, "budget")}
               comparable={false}
-              archiveDescription={archiveDescription}
+              archiveDescription={
+                program.universitySlug === "mgu"
+                  ? undefined
+                  : archiveDescription
+              }
             />
             <HistoryChart
               title="Проходной балл на платное обучение"
