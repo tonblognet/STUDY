@@ -48,6 +48,26 @@ describe("reviewed contest groups", () => {
     expect(fullTime.passingHistory).toEqual([]);
     expect(fullTime.paidPassingHistory).toEqual([]);
   });
+  it("shows a shared academy group with separate budget and contract histories", () => {
+    const architecture = get("glazunov-architecture");
+    expect(architecture.budgetPlaces).toBe(6);
+    expect(architecture.paidPlaces).toBe(6);
+    expect(architecture.tuition).toBe(376530);
+    expect(architecture.quotas.separate.value).toBe(1);
+    expect(
+      architecture.passingHistory.map(({ year, value }) => [year, value]),
+    ).toEqual([
+      [2025, 425],
+      [2026, 375],
+    ]);
+    expect(
+      architecture.paidPassingHistory?.map(({ year, value }) => [year, value]),
+    ).toEqual([
+      [2025, 240],
+      [2026, 254],
+    ]);
+    expect(architecture.additionalExams).toHaveLength(3);
+  });
   it("preserves the main-stage order without folding in the additional stage", () => {
     const p = get("muctr-09-03-04-5");
     expect(p.passingHistory[0]).toMatchObject({ value: 237, year: 2026 });

@@ -79,6 +79,67 @@ function base(
 }
 
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  glazunov(pkg) {
+    const out: Draft[] = [];
+    for (const row of pkg.plan) {
+      const group = {
+        year: row.year,
+        campus: "Москва",
+        code: row.code,
+        label: row.label,
+        form: "Очная",
+        sourceId: "plan",
+        section: `План ${row.year} года · ${row.code} · ${row.label}`,
+      };
+      for (const [field, competition] of [
+        ["budget", "контрольные цифры приёма"],
+        ["special", "особая квота"],
+        ["separate", "отдельная квота"],
+        ["target", "целевая квота"],
+        ["paid", "договор"],
+      ] as const)
+        if (row[field] !== null)
+          out.push(
+            base({
+              ...group,
+              kind: "places",
+              funding: field === "paid" ? "paid" : "budget",
+              competition,
+              stage: "план приёма",
+              value: row[field],
+            }),
+          );
+      out.push(
+        base({
+          ...group,
+          kind: "tuition",
+          funding: "paid",
+          competition: "договор",
+          value: row.tuition,
+          period: "year",
+        }),
+      );
+    }
+    for (const row of pkg.scores)
+      out.push(
+        base({
+          year: row.year,
+          kind: "passing_score",
+          funding: row.funding,
+          competition: row.competition,
+          stage: row.stage,
+          campus: row.campus,
+          form: "Очная",
+          code: row.code,
+          label: row.label,
+          value: Math.min(...row.ratings),
+          sourceId: row.source,
+          section: row.section,
+          note: "Минимум баллов зачисленных по этому приказу. Максимум шкалы в приказе не указан.",
+        }),
+      );
+    return out;
+  },
   "academy-gps"(pkg) {
     const out: Draft[] = [];
     const scope = { campus: "Москва", year: 2026 };
@@ -1115,6 +1176,7 @@ const PACKAGES: Record<string, string> = {
   rudn: "2026-11-23-rudn-admissions.json",
   rea: "2026-12-08-rea-admissions.json",
   "academy-gps": "2026-12-08-academy-gps-admissions.json",
+  glazunov: "2026-12-08-glazunov-admissions.json",
 };
 
 async function main() {

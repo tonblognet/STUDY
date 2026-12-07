@@ -310,5 +310,51 @@
   "academy-gps-20-03-01-part-time": {
     "paidPlaces": ["af927fbe91de6591"],
     "tuition": ["0020e521037a016c"]
+  },
+  "glazunov-architecture": {
+    "budgetPlaces": ["22530dd5d25e66e4"],
+    "special": ["ccfb309186d67299"],
+    "separate": ["c1faa2c6f8c0549e"],
+    "paidPlaces": ["1eccddeda5f01cdc"],
+    "tuition": ["419232b7a41bc207"],
+    "passingHistory": ["7b2f96a5de25d837", "dedae953974d38b1"],
+    "paidPassingHistory": ["0e179865a7620e5d", "78cf89908ac11a8d"]
+  },
+  "glazunov-art-history": {
+    "budgetPlaces": ["1f3d1f2f577ef175"],
+    "special": ["21be5e513a30cff9"],
+    "separate": ["fb8a690bec1a8d4c"],
+    "paidPlaces": ["678d096b9809fbbf"],
+    "tuition": ["061d3fd4240ca371"],
+    "passingHistory": ["f4f141dbb5558b33", "999fee0d07f28351"],
+    "paidPassingHistory": ["08847c93ea41a97c", "f2a98bfc4feca2dd"]
+  },
+  "glazunov-painting": {
+    "budgetPlaces": ["2c829643981ec999"],
+    "special": ["bc9d95975bf9968d"],
+    "separate": ["48a0ffd4337dc2c5"],
+    "target": ["80a6dc8c4d54b387"],
+    "paidPlaces": ["411dc4444635bbd4"],
+    "tuition": ["861b75e733261793"],
+    "passingHistory": ["d512f0637e5e58d6", "2b3c29afc823189d"],
+    "paidPassingHistory": ["3d5b2accf3910e0f", "a392b474382e51c8"]
+  },
+  "glazunov-painting-restoration": {
+    "budgetPlaces": ["440fae0a018bc14e"],
+    "special": ["a0583b21d15ad1ce"],
+    "separate": ["fcd1f14e3b1ca249"],
+    "paidPlaces": ["d0a90ccae5d2dfd0"],
+    "tuition": ["a40e014079a03322"],
+    "passingHistory": ["73cd186b2b857625", "1150fd49634d917f"],
+    "paidPassingHistory": ["bf65fd857667bccf", "b9e5ef1c965dd311"]
+  },
+  "glazunov-sculpture": {
+    "budgetPlaces": ["41b8119d1fa4ad72"],
+    "special": ["370e9ee59a48c177"],
+    "separate": ["f25d9f2996b05668"],
+    "target": ["93bb8957d767c6e9"],
+    "paidPlaces": ["12cb09b16dd8f984"],
+    "tuition": ["222818017fba91fe"],
+    "passingHistory": ["69ad0d3b65d036a7", "7b519ef08b142790"]
   }
 }

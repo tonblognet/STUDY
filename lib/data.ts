@@ -2554,6 +2554,206 @@ for (const [code, title, form, duration, examsRow] of gpsPaidContests) {
   );
 }
 
+const glazunovSource = "https://glazunov-academy.ru/abitur/bachelor/";
+const glazunovName = "РАЖВиЗ Ильи Глазунова";
+const glazunovReview = {
+  checkedAt: "2026-12-07T23:36:50+00:00",
+  retrievedAt: "2026-12-07T23:36:50+00:00",
+  nextReviewAt: "2027-01-08",
+};
+const glazunovContests = [
+  {
+    key: "architecture",
+    code: "07.03.01",
+    title: "Архитектура",
+    duration: "5 лет",
+    faculty: "Факультет архитектуры",
+    subjects: ["Математика", "Русский язык"],
+    exams: [
+      "Живопись, рисунок: архитектор",
+      "История мировой художественной культуры",
+      "Общая профессиональная подготовка архитекторов",
+    ],
+    scope:
+      "Общий конкурс для архитектурного и реставрационного проектирования.",
+  },
+  {
+    key: "art-history",
+    code: "50.03.04",
+    title: "Теория и история искусств",
+    duration: "4 года",
+    faculty: "Факультет искусствоведения",
+    subjects: ["История", "Литература", "Русский язык"],
+    exams: [],
+    scope: "Москва, очный конкурс бакалавриата.",
+  },
+  {
+    key: "painting",
+    code: "54.05.02",
+    title: "Живопись · художник-живописец",
+    duration: "6 лет",
+    faculty: "Факультет живописи",
+    subjects: ["Литература", "Русский язык"],
+    exams: [
+      "Живопись, рисунок, композиция: художник-живописец",
+      "Коллоквиум: художник-живописец",
+      "Общая профессиональная подготовка художников-живописцев",
+    ],
+    scope: "Специализация «Станковая живопись».",
+  },
+  {
+    key: "painting-restoration",
+    code: "54.05.02",
+    title: "Живопись · художник-реставратор",
+    duration: "6 лет",
+    faculty: "Факультет реставрации живописи",
+    subjects: ["Литература", "Русский язык"],
+    exams: [
+      "Живопись, рисунок: художник-реставратор",
+      "Коллоквиум: художник-реставратор",
+      "Общая профессиональная подготовка художников-реставраторов",
+    ],
+    scope: "Общий конкурс для станковой масляной и темперной живописи.",
+  },
+  {
+    key: "sculpture",
+    code: "54.05.04",
+    title: "Скульптура",
+    duration: "6 лет",
+    faculty: "Факультет скульптуры",
+    subjects: ["Литература", "Русский язык"],
+    exams: [
+      "Скульптура, рисунок, композиция: художник-скульптор",
+      "Коллоквиум: художник-скульптор",
+      "Общая профессиональная подготовка художников-скульпторов",
+    ],
+    scope: "Москва, очный конкурс специалитета.",
+  },
+];
+
+for (const group of glazunovContests) {
+  const id = `glazunov-${group.key}`;
+  const sourceSection = `Перечень вступительных испытаний 2026, ${group.code} · ${group.title}`;
+  const meta = { ...glazunovReview, sourceSection };
+  const unknown = sourced<number>(
+    null,
+    2026,
+    "not_published",
+    glazunovSource,
+    glazunovName,
+    meta,
+  );
+  const individualAchievementsMax = sourced<number>(
+    null,
+    2026,
+    "pending_review",
+    glazunovSource,
+    glazunovName,
+    meta,
+  );
+  const minimum = sourced(
+    40,
+    2026,
+    "verified",
+    glazunovSource,
+    glazunovName,
+    meta,
+  );
+  const additionalExams = group.exams.map((title, index) => ({
+    id: `academy-exam-${index + 1}`,
+    title: sourced(title, 2026, "verified", glazunovSource, glazunovName, meta),
+    minimum: sourced(31, 2026, "verified", glazunovSource, glazunovName, meta),
+    maximum: sourced(100, 2026, "verified", glazunovSource, glazunovName, meta),
+  }));
+  programsBase.push(
+    program({
+      id,
+      slug: id,
+      universitySlug: "glazunov",
+      code: group.code,
+      title: group.title,
+      level: group.code.includes(".05.") ? "Специалитет" : "Бакалавриат",
+      form: "Очная",
+      duration: group.duration,
+      faculty: group.faculty,
+      campus: "Москва",
+      language: "Русский",
+      subjects: group.subjects,
+      examRequirements: group.subjects.map((subject, index) => ({
+        id: `ege-${index + 1}`,
+        label: "Обязательный предмет",
+        required: true,
+        subjects: [subject],
+        minimum,
+        paidSubjectMinimums: { [subject]: minimum },
+      })),
+      passingScore: null,
+      passingScoreValue: unknown,
+      passingHistory: [],
+      paidPassingHistory: [],
+      placesHistory: [],
+      tuitionHistory: [],
+      competitionHistory: [],
+      minScore: null,
+      budgetPlaces: null,
+      budgetPlacesValue: unknown,
+      paidPlaces: null,
+      paidPlacesValue: unknown,
+      tuition: null,
+      tuitionValue: unknown,
+      dvi: additionalExams[0]?.title.value ?? null,
+      dviValue:
+        additionalExams[0]?.title ??
+        sourced<string>(
+          null,
+          2026,
+          "not_applicable",
+          glazunovSource,
+          glazunovName,
+          meta,
+        ),
+      dviMax: additionalExams[0]?.maximum ?? unknown,
+      additionalExams,
+      individualAchievementsMax,
+      quotas: {
+        special: unknown,
+        separate: unknown,
+        target: unknown,
+        general: unknown,
+      },
+      hostel: sourced<boolean>(
+        null,
+        2026,
+        "not_published",
+        glazunovSource,
+        glazunovName,
+        meta,
+      ),
+      militaryCenter: sourced<boolean>(
+        null,
+        2026,
+        "not_published",
+        glazunovSource,
+        glazunovName,
+        meta,
+      ),
+      sourceUrl: glazunovSource,
+      admissionsUrl: glazunovSource,
+      trust: {
+        ...glazunovReview,
+        dataYear: 2026,
+        status: "pending_review",
+        completeness: 0,
+        checkedBy: "Редакция Поступай",
+        sourceName: glazunovName,
+        sourceSection,
+        note: group.scope,
+      },
+      tags: ["Искусство"],
+    }),
+  );
+}
+
 for (const seed of expandedPrograms) {
   const university = universities.find(
     (item) => item.slug === seed.universitySlug,
