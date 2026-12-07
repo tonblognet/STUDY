@@ -27,6 +27,16 @@ describe("reviewed contest groups", () => {
     expect(get("mipt-applied-math").tuitionValue.value).toBe(1014000);
     expect(get("mipt-applied-math").paidPassingHistory ?? []).toEqual([]);
   });
+  it("keeps the joint REA law plan and archive on the university page", () => {
+    const law = get("rea-international-law");
+    expect(law.paidPlaces).toBeNull();
+    expect(law.paidPlacesValue.note).toContain("152");
+    expect(law.paidPassingHistory ?? []).toEqual([]);
+    expect(law.tuitionValue.value).toBe(575000);
+    expect(law.examRequirements[2].paidSubjectMinimums?.Информатика.value).toBe(
+      46,
+    );
+  });
   it("preserves the main-stage order without folding in the additional stage", () => {
     const p = get("muctr-09-03-04-5");
     expect(p.passingHistory[0]).toMatchObject({ value: 237, year: 2026 });

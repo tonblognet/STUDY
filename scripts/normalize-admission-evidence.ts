@@ -79,6 +79,89 @@ function base(
 }
 
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  rea(pkg) {
+    const out: Draft[] = [];
+    const campus = "Москва";
+    for (const row of pkg.prices2026)
+      out.push(
+        base({
+          kind: "tuition",
+          year: 2026,
+          funding: "paid",
+          campus,
+          code: row.code,
+          form: row.form,
+          label: row.profile,
+          value: row.rub,
+          period: "year",
+          sourceId: "prices",
+          section: `Строка ${row.row}, ${row.faculty}, price_year`,
+          note: "Первый курс, на базе среднего общего образования.",
+        }),
+      );
+    for (const row of pkg.passing2025)
+      for (const funding of ["budget", "paid"] as const)
+        if (row[funding] !== null)
+          out.push(
+            base({
+              kind: "passing_score",
+              year: 2025,
+              funding,
+              campus,
+              form: row.form,
+              label: `${row.direction} · ${row.faculty}`,
+              value: row[funding],
+              sourceId: "results",
+              section: `Стр. ${row.page}, ${row.faculty}, ${row.direction}`,
+              note: `Итог направления, ${row.faculty}. Этап и шкала не указаны.`,
+            }),
+          );
+    const law = pkg.lawPlan2026;
+    for (const [field, competition] of [
+      ["budget", "контрольные цифры приёма"],
+      ["general", "общий конкурс"],
+      ["special", "особая квота"],
+      ["separate", "отдельная квота"],
+      ["target", "целевая квота"],
+      ["paid", null],
+    ] as const)
+      out.push(
+        base({
+          kind: "places",
+          year: 2026,
+          funding: field === "paid" ? "paid" : "budget",
+          competition,
+          campus,
+          code: law.code,
+          form: law.form,
+          label: `${law.direction} · ${law.faculty}`,
+          value: law[field],
+          sourceId: "plan",
+          note:
+            field === "paid"
+              ? `Оба очных профиля Высшей школы права. Из них для иностранных граждан: ${law.foreignWithinPaid}.`
+              : "Оба очных профиля Высшей школы права.",
+        }),
+      );
+    for (const [subject, value] of Object.entries<number>(
+      pkg.lawExams2026.paidMinimums,
+    ))
+      out.push(
+        base({
+          kind: "minimum_to_apply",
+          year: 2026,
+          funding: "paid",
+          campus,
+          code: law.code,
+          form: law.form,
+          label: subject,
+          value,
+          sourceId: "minimum",
+          note: "Минимум ЕГЭ для подачи на юриспруденцию в Москве.",
+        }),
+      );
+    return out;
+  },
   gubkin(pkg) {
     const campaign = pkg.campaigns.find((row: Json) => row.year === 2026);
     const minimum = campaign.minimumEntranceScores;
@@ -975,6 +1058,7 @@ const PACKAGES: Record<string, string> = {
   mpei: "2026-11-23-mpei-admissions.json",
   ranepa: "2026-11-23-ranepa-admissions.json",
   rudn: "2026-11-23-rudn-admissions.json",
+  rea: "2026-12-08-rea-admissions.json",
 };
 
 async function main() {
@@ -986,8 +1070,8 @@ async function main() {
     facts: number;
   }> = [];
   for (const [slug, file] of Object.entries(PACKAGES)) {
-    const raw = await readFile(path.join(EVIDENCE, file));
-    const pkg = JSON.parse(raw.toString("utf8")) as Json;
+    const raw = await readFile(path.join(EVIDENCE, file), "utf8");
+    const pkg = JSON.parse(raw) as Json;
     if (pkg.universitySlug && pkg.universitySlug !== slug)
       throw new Error(`Пакет ${file} относится к ${pkg.universitySlug}`);
     pkg.universitySlug = slug;
@@ -1011,7 +1095,10 @@ async function main() {
     packages.push({
       universitySlug: slug,
       file,
-      sha256: createHash("sha256").update(raw).digest("hex"),
+      // Git stores these JSON evidence packages with LF line endings.
+      sha256: createHash("sha256")
+        .update(raw.replace(/\r\n/g, "\n"))
+        .digest("hex"),
       facts: count,
     });
   }

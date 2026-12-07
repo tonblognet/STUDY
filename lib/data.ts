@@ -2204,6 +2204,58 @@ mguCatalogPrograms.forEach((seed, index) => {
 
 const reaSource =
   "https://www.rea.ru/~ed-program/c88bd4a72ab29c65152ad515b3d23beb";
+const reaName = "РЭУ им. Г. В. Плеханова";
+const reaAdmissions =
+  "https://www.rea.ru/pk/entrant/bakalavriat-i-spetsialitet";
+const reaDocs = "https://www.rea.ru/mnt/sveden/document/priemDocLink/";
+const reaPlan = reaDocs + "03_bak_plan_Mos.pdf";
+const reaReview = {
+  checkedAt: "2026-12-07T21:49:11Z",
+  retrievedAt: "2026-12-07T21:49:11Z",
+  nextReviewAt: "2027-01-08",
+};
+const reaGroups: [string, string, [string, number][]][] = [
+  ["social", "Обязательный предмет", [["Обществознание", 45]]],
+  ["russian", "Обязательный предмет", [["Русский язык", 40]]],
+  [
+    "choice",
+    "Один предмет по выбору",
+    [
+      ["Иностранный язык", 40],
+      ["История", 40],
+      ["Информатика", 46],
+      ["Математика", 40],
+    ],
+  ],
+];
+const reaRequirements = reaGroups.map(([id, label, subjects]) => ({
+  id,
+  label,
+  required: true,
+  subjects: subjects.map(([subject]) => subject),
+  minimum: sourced<number>(null, 2026, "not_applicable", reaPlan, reaName, {
+    ...reaReview,
+    sourcePage: 3,
+    sourceSection: "Строка 22. Юриспруденция, очно, бюджетных мест нет.",
+  }),
+  paidSubjectMinimums: Object.fromEntries(
+    subjects.map(([subject, value]) => [
+      subject,
+      sourced(
+        value,
+        2026,
+        "verified",
+        reaDocs + "03_bak_Pravila_priema_pril_03.pdf",
+        reaName,
+        {
+          ...reaReview,
+          sourceKind: "pdf",
+          sourceSection: `Приложение 3. Москва, по договору, ${subject}.`,
+        },
+      ),
+    ]),
+  ),
+}));
 programsBase.push(
   program({
     id: "rea-international-law",
@@ -2214,7 +2266,7 @@ programsBase.push(
     level: "Бакалавриат",
     form: "Очная",
     duration: "4 года",
-    faculty: null,
+    faculty: "Высшая школа права",
     campus: "Москва",
     language: "Русский",
     subjects: [
@@ -2222,7 +2274,7 @@ programsBase.push(
       "Русский язык",
       "Иностранный язык / Информатика / История / Математика",
     ],
-    examRequirements: [],
+    examRequirements: reaRequirements,
     passingScore: null,
     passingScoreValue: unknownNumber(
       2025,
@@ -2248,14 +2300,20 @@ programsBase.push(
       "РЭУ им. Г. В. Плеханова",
       { note: "Бюджетные места на странице программы не опубликованы." },
     ),
-    paidPlaces: 152,
-    paidPlacesValue: sourced(
-      152,
+    paidPlaces: null,
+    paidPlacesValue: sourced<number>(
+      null,
       2026,
-      "verified",
-      reaSource,
-      "РЭУ им. Г. В. Плеханова",
-      { sourceSection: "Количество мест" },
+      "not_published",
+      reaPlan,
+      reaName,
+      {
+        ...reaReview,
+        sourceKind: "pdf",
+        sourcePage: 3,
+        sourceSection: "План Москвы, строка 22",
+        note: "152 платных места выделены суммарно на два очных профиля Высшей школы права. Отдельная численность для профиля не опубликована.",
+      },
     ),
     tuition: 575_000,
     tuitionValue: sourced(
@@ -2314,19 +2372,18 @@ programsBase.push(
       "Требуется отдельный источник.",
     ),
     sourceUrl: reaSource,
-    admissionsUrl:
-      "https://www.rea.ru/ru/org/managements/priem/Pages/default.aspx",
+    admissionsUrl: reaAdmissions,
     trust: {
       dataYear: 2026,
       status: "pending_review",
       completeness: 58,
-      checkedAt: CHECKED,
+      checkedAt: reaReview.checkedAt,
       checkedBy: "Редакция Поступай",
-      nextReviewAt: NEXT,
+      nextReviewAt: reaReview.nextReviewAt,
       sourceName: "РЭУ им. Г. В. Плеханова",
       sourceSection:
         "40.03.01, Международное право и сравнительное правоведение",
-      note: "Точные группы испытаний и минимумы 2026 требуют сверки. Исторический балл 2022 не сопоставим с текущей кампанией.",
+      note: "Группы ЕГЭ и платные минимумы подтверждены приложениями 1 и 3. Приём по очной юриспруденции в 2026 году платный. Архив направления объединяет два профиля.",
     },
     tags: ["Право", "Международное право"],
   }),
