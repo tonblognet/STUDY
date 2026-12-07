@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-25T17:23:46.534Z",
+  "generatedAt": "2026-12-07T22:16:58.396Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
-    "universitiesWithFields": 846,
-    "sourcedFields": 5346,
-    "universitiesWithFaculties": 487,
-    "faculties": 3483,
-    "universitiesWithEducationalListings": 641,
-    "educationalListings": 75480,
+    "universitiesWithFields": 868,
+    "sourcedFields": 5463,
+    "universitiesWithFaculties": 496,
+    "faculties": 3529,
+    "universitiesWithEducationalListings": 648,
+    "educationalListings": 75782,
     "historicalEducationAreas": 8757,
     "admissionPrograms": 305,
     "verifiedAdmissionPrograms": 12,
-    "universitiesWithoutFaculties": 738,
+    "universitiesWithoutFaculties": 729,
     "universitiesWithoutAdmissionPrograms": 1205
   },
   "cities": [
@@ -297,7 +297,7 @@
     {
       "city": "Владивосток",
       "universities": 9,
-      "universitiesWithFaculties": 5,
+      "universitiesWithFaculties": 6,
       "admissionPrograms": 0
     },
     {
@@ -315,7 +315,7 @@
     {
       "city": "Волгоград",
       "universities": 15,
-      "universitiesWithFaculties": 5,
+      "universitiesWithFaculties": 6,
       "admissionPrograms": 0
     },
     {
@@ -957,7 +957,7 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 89,
+      "universitiesWithFaculties": 91,
       "admissionPrograms": 304
     },
     {
@@ -1071,7 +1071,7 @@
     {
       "city": "Новокузнецк",
       "universities": 4,
-      "universitiesWithFaculties": 1,
+      "universitiesWithFaculties": 2,
       "admissionPrograms": 0
     },
     {
@@ -1167,7 +1167,7 @@
     {
       "city": "Омск",
       "universities": 16,
-      "universitiesWithFaculties": 8,
+      "universitiesWithFaculties": 9,
       "admissionPrograms": 0
     },
     {
@@ -1221,7 +1221,7 @@
     {
       "city": "п. Рыбное",
       "universities": 1,
-      "universitiesWithFaculties": 0,
+      "universitiesWithFaculties": 1,
       "admissionPrograms": 0
     },
     {
@@ -1839,7 +1839,7 @@
     {
       "city": "Челябинск",
       "universities": 16,
-      "universitiesWithFaculties": 7,
+      "universitiesWithFaculties": 8,
       "admissionPrograms": 0
     },
     {
@@ -1935,7 +1935,7 @@
     {
       "city": "Ярославль",
       "universities": 12,
-      "universitiesWithFaculties": 4,
+      "universitiesWithFaculties": 5,
       "admissionPrograms": 0
     }
   ],
@@ -2567,7 +2567,9 @@
       "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["telephone"]
+      "missing": [
+        "telephone"
+      ]
     },
     {
       "slug": "mipt",
@@ -2700,7 +2702,10 @@
       "admissionPrograms": 85,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["email", "overview"]
+      "missing": [
+        "email",
+        "overview"
+      ]
     },
     {
       "slug": "rea",
@@ -2719,7 +2724,10 @@
       "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["admissionsEmail", "overview"]
+      "missing": [
+        "admissionsEmail",
+        "overview"
+      ]
     },
     {
       "slug": "bmstu",
@@ -2757,7 +2765,10 @@
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["telephone", "email"]
+      "missing": [
+        "telephone",
+        "email"
+      ]
     },
     {
       "slug": "pirogov",
@@ -2814,7 +2825,9 @@
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo"]
+      "missing": [
+        "hostelInfo"
+      ]
     },
     {
       "slug": "msal",
@@ -3552,7 +3565,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "umc",
@@ -3838,7 +3854,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
+      "missing": [
+        "admissionsEmail",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "mguu",
@@ -3891,7 +3911,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "mgusit",
@@ -4116,7 +4140,9 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["admissionPrograms"]
+      "missing": [
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "moscow-1973",
@@ -4313,7 +4339,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "faculties", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "faculties",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "shaninka",
@@ -4567,7 +4597,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "sretenskaya",
@@ -4763,7 +4796,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "miit",
@@ -4857,7 +4894,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
+      "missing": [
+        "admissionsEmail",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "shepkin",
@@ -4901,7 +4942,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "guu",
@@ -4920,7 +4964,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "litinstitut",
@@ -5016,7 +5063,7 @@
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "http://www.marhi.ru",
       "sourcedFields": 7,
-      "faculties": 4,
+      "faculties": 6,
       "educationalListings": 7,
       "historicalEducationAreas": 1,
       "admissionPrograms": 0,
@@ -5073,7 +5120,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "mpgu",
@@ -5116,7 +5166,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "glazunov",
@@ -5236,7 +5290,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "rosunimed",
@@ -5281,7 +5339,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "shchukin",
@@ -5300,7 +5361,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "mhatschool",
@@ -5344,7 +5409,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "rpa",
@@ -5389,7 +5458,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "pushkin",
@@ -5408,7 +5480,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "ippolitovka",
@@ -5451,7 +5526,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "mgavm",
@@ -5470,7 +5548,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "balletacademy",
@@ -5515,7 +5597,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "mstuca",
@@ -5558,7 +5643,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "mgutm",
@@ -5603,7 +5692,12 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["regDate", "hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "regDate",
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "rosbiotech",
@@ -5698,7 +5792,7 @@
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://rgup.ru/",
       "sourcedFields": 7,
-      "faculties": 0,
+      "faculties": 2,
       "educationalListings": 72,
       "historicalEducationAreas": 2,
       "admissionPrograms": 0,
@@ -5709,7 +5803,6 @@
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "faculties",
         "admissionPrograms"
       ]
     },
@@ -5750,8 +5843,8 @@
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://gitis.net/",
       "sourcedFields": 8,
-      "faculties": 0,
-      "educationalListings": 0,
+      "faculties": 8,
+      "educationalListings": 36,
       "historicalEducationAreas": 3,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
@@ -5760,8 +5853,6 @@
         "admissionsPhone",
         "admissionsEmail",
         "overview",
-        "faculties",
-        "educationalListings",
         "admissionPrograms"
       ]
     },
@@ -5808,7 +5899,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "moscow-110186",
@@ -5827,7 +5921,12 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "faculties", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "faculties",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "moscow-110229",
@@ -5913,7 +6012,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "miu",
@@ -6014,7 +6117,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "mmu-reaviz",
@@ -6033,7 +6140,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "itpi",
@@ -6624,7 +6734,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=110154",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "https://агту-вшн.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 1,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 8,
@@ -6638,7 +6748,6 @@
         "address",
         "telephone",
         "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
@@ -7366,7 +7475,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-12012827",
@@ -8653,27 +8766,20 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=12013219",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "https://www.билгу.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 6,
       "faculties": 0,
-      "educationalListings": 0,
+      "educationalListings": 15,
       "historicalEducationAreas": 3,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
         "faculties",
-        "educationalListings",
         "admissionPrograms"
       ]
     },
@@ -9418,7 +9524,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-10006747",
@@ -9625,27 +9734,18 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1560",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.tgmu.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 7,
+      "faculties": 14,
+      "educationalListings": 66,
       "historicalEducationAreas": 6,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "faculties",
-        "educationalListings",
         "admissionPrograms"
       ]
     },
@@ -9966,27 +10066,18 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1753",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.vgafk.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 7,
+      "faculties": 3,
+      "educationalListings": 20,
       "historicalEducationAreas": 2,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "faculties",
-        "educationalListings",
         "admissionPrograms"
       ]
     },
@@ -10142,7 +10233,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "educationalListings", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "educationalListings",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-111233",
@@ -10154,7 +10249,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=111233",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.vggi.ru",
-      "sourcedFields": 0,
+      "sourcedFields": 1,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 4,
@@ -10168,7 +10263,6 @@
         "address",
         "telephone",
         "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
@@ -13278,7 +13372,9 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["admissionPrograms"]
+      "missing": [
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-110421",
@@ -14244,7 +14340,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-1991",
@@ -14341,7 +14440,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-1757",
@@ -15396,7 +15499,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-12012800",
@@ -15556,7 +15662,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1892",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.инупбт.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 7,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 4,
@@ -15564,13 +15670,6 @@
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
@@ -16659,7 +16758,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=110222",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://иитэм.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 6,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 2,
@@ -16667,12 +16766,6 @@
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
@@ -17988,27 +18081,20 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=10006591",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.kirt.usurt.ru",
-      "sourcedFields": 0,
+      "sourcedFields": 6,
       "faculties": 0,
-      "educationalListings": 0,
+      "educationalListings": 18,
       "historicalEducationAreas": 1,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
         "faculties",
-        "educationalListings",
         "admissionPrograms"
       ]
     },
@@ -18585,7 +18671,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
+      "missing": [
+        "admissionsEmail",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-12012733",
@@ -19235,7 +19325,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=110190",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://дмси.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 1,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 1,
@@ -19249,7 +19339,6 @@
         "address",
         "telephone",
         "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
@@ -21454,26 +21543,19 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=10000305",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "https://кгпи.рф",
-      "sourcedFields": 0,
-      "faculties": 0,
+      "sourcedFields": 6,
+      "faculties": 5,
       "educationalListings": 0,
       "historicalEducationAreas": 13,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "faculties",
         "educationalListings",
         "admissionPrograms"
       ]
@@ -22026,7 +22108,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-10000487",
@@ -22131,7 +22216,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-270",
@@ -22175,7 +22263,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-1719",
@@ -22493,7 +22584,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=2072",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "https://www.сгти.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 6,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 5,
@@ -22501,12 +22592,6 @@
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
@@ -22716,7 +22801,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
+      "missing": [
+        "admissionsEmail",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-1576",
@@ -22861,26 +22950,19 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=10006794",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://оивт-сгувт.рф",
-      "sourcedFields": 0,
-      "faculties": 0,
+      "sourcedFields": 6,
+      "faculties": 1,
       "educationalListings": 0,
       "historicalEducationAreas": 5,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "faculties",
         "educationalListings",
         "admissionPrograms"
       ]
@@ -22987,27 +23069,20 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=269",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.sibadi.org",
-      "sourcedFields": 0,
+      "sourcedFields": 6,
       "faculties": 0,
-      "educationalListings": 0,
+      "educationalListings": 145,
       "historicalEducationAreas": 12,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
         "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
         "faculties",
-        "educationalListings",
         "admissionPrograms"
       ]
     },
@@ -25600,7 +25675,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=10000508",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.mgutu.info",
-      "sourcedFields": 0,
+      "sourcedFields": 7,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 5,
@@ -25608,13 +25683,6 @@
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
@@ -28852,27 +28920,20 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=120140",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://сарпдс.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 6,
       "faculties": 0,
-      "educationalListings": 0,
+      "educationalListings": 2,
       "historicalEducationAreas": 1,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
         "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
         "faculties",
-        "educationalListings",
         "admissionPrograms"
       ]
     },
@@ -29088,7 +29149,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "educationalListings", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "educationalListings",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-10006657",
@@ -29892,7 +29957,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1870",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "https://смоленская-семинария.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 5,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 1,
@@ -29900,12 +29965,7 @@
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
         "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
@@ -32241,7 +32301,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-1854",
@@ -32311,7 +32374,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-293",
@@ -32469,7 +32535,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1687",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "https://юургау.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 6,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 5,
@@ -32477,12 +32543,6 @@
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
@@ -32742,7 +32802,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1975",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.тиуб.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 6,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 3,
@@ -32750,12 +32810,6 @@
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
@@ -33163,7 +33217,7 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=12012936",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://гуманитарный-институт.рф",
-      "sourcedFields": 0,
+      "sourcedFields": 1,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 3,
@@ -33177,7 +33231,6 @@
         "address",
         "telephone",
         "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
@@ -33459,7 +33512,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-306",
@@ -33478,7 +33534,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-1760",
@@ -34371,7 +34431,10 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": [
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-1704",
@@ -34859,26 +34922,18 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=140143426",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "https://юургау.рф",
-      "sourcedFields": 0,
-      "faculties": 0,
+      "sourcedFields": 7,
+      "faculties": 2,
       "educationalListings": 0,
       "historicalEducationAreas": 7,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "faculties",
         "educationalListings",
         "admissionPrograms"
       ]
@@ -36416,26 +36471,18 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1585",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.ysmu.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
+      "sourcedFields": 7,
+      "faculties": 8,
       "educationalListings": 0,
       "historicalEducationAreas": 7,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "faculties",
         "educationalListings",
         "admissionPrograms"
       ]
@@ -36517,7 +36564,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-342",
@@ -36536,7 +36587,11 @@
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": [
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ]
     },
     {
       "slug": "russia-12012922",
@@ -36843,26 +36898,19 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=10006529",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.дрти.рф",
-      "sourcedFields": 0,
-      "faculties": 0,
+      "sourcedFields": 6,
+      "faculties": 1,
       "educationalListings": 0,
       "historicalEducationAreas": 5,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "faculties",
         "educationalListings",
         "admissionPrograms"
       ]
