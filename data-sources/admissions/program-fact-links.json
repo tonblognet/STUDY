@@ -366,5 +366,25 @@
     "tuition": ["e4e8ff8fb0c56ea8"],
     "passingHistory": ["6b8a8716aa3f5b53"],
     "paidPassingHistory": ["67b9cfd7f56bb4e1"]
+  },
+  "moscow-110186-09-03-02-full-time": {
+    "paidPlaces": ["66d39ccfcbd0176c"],
+    "paidPassingHistory": ["ab6d79e1e7521f35"]
+  },
+  "moscow-110186-13-03-02-full-time": {
+    "paidPlaces": ["aeb39bdfacbbec9f"],
+    "paidPassingHistory": ["f28abac3a8f6974d"]
+  },
+  "moscow-110186-38-03-02-full-time": {
+    "paidPlaces": ["68e1385709ff851c"],
+    "paidPassingHistory": ["bf0566d152d112cf"]
+  },
+  "moscow-110186-40-03-01-full-time": {
+    "paidPlaces": ["72b83fe6f145dc5f"],
+    "paidPassingHistory": ["3b20f6d4889ca229"]
+  },
+  "moscow-110186-44-03-01-full-time": {
+    "paidPlaces": ["6809df69a16b9e6d"],
+    "paidPassingHistory": ["91a7010d925e3ef7"]
   }
 }

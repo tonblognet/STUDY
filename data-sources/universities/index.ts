@@ -1,3 +1,4 @@
+import aup from "./moscow-110186/adapter";
 import andriaka from "./andriaka/adapter";
 import glazunov from "./glazunov/adapter";
 import academyGps from "./academy-gps/adapter";
@@ -56,6 +57,7 @@ const programAdapters = [
   academyGps,
   glazunov,
   andriaka,
+  aup,
 ];
 const directoryRecords = completeRussiaDirectory(
   directory.universities as University[],

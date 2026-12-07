@@ -79,6 +79,60 @@ function base(
 }
 
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  "moscow-110186"(pkg) {
+    const scope = { campus: "Москва", year: 2026, funding: "paid" as const };
+    const out: Draft[] = [];
+    for (const row of pkg.plan)
+      out.push(
+        base({
+          ...scope,
+          kind: "places",
+          competition: "договор",
+          stage: "план приёма",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.value,
+          sourceId: row.source,
+          section: `Платные места · ${row.code} · ${row.label}`,
+        }),
+      );
+    for (const row of pkg.prices)
+      out.push(
+        base({
+          ...scope,
+          kind: "tuition",
+          competition: "договор",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.value,
+          period: "semester",
+          note: row.note ?? null,
+          sourceId: "prices",
+          section: `Приложение ${row.appendix} · стоимость за семестр`,
+        }),
+      );
+    for (const row of pkg.scores)
+      out.push(
+        base({
+          ...scope,
+          kind: "passing_score",
+          competition: "договор",
+          stage: "зачисление 25.09.2026",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.value,
+          sourceId: row.source,
+          section: `Сумма баллов · ${row.code} · ${row.label}`,
+          note: row.code.includes(".04.")
+            ? "Одно вступительное испытание плюс индивидуальные достижения."
+            : "Три вступительных испытания плюс индивидуальные достижения. Основания сдачи испытаний в приказе не разделены.",
+        }),
+      );
+    return out;
+  },
   andriaka(pkg) {
     const out: Draft[] = [];
     const scope = { campus: "Москва", form: "Очная" };
@@ -1259,6 +1313,7 @@ const PACKAGES: Record<string, string> = {
   "academy-gps": "2026-12-08-academy-gps-admissions.json",
   glazunov: "2026-12-08-glazunov-admissions.json",
   andriaka: "2026-12-08-andriaka-admissions.json",
+  "moscow-110186": "2026-12-08-moscow-110186-admissions.json",
 };
 
 async function main() {

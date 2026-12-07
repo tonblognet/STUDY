@@ -85,6 +85,24 @@ describe("reviewed contest groups", () => {
       [58, 58, 58],
     );
   });
+  it("links the AUP contract group while keeping semester prices as published", () => {
+    const software = get("moscow-110186-09-03-02-full-time");
+    expect(software.paidPlaces).toBe(30);
+    expect(software.paidPassingHistory?.[0]).toMatchObject({
+      year: 2026,
+      value: 115,
+    });
+    expect(software.tuition).toBeNull();
+    expect(software.examRequirements[2]?.subjects).toEqual([
+      "Информатика",
+      "Физика",
+    ]);
+    expect(
+      catalog.universities.find(
+        (university) => university.slug === "moscow-110186",
+      ),
+    ).toBeDefined();
+  });
   it("preserves the main-stage order without folding in the additional stage", () => {
     const p = get("muctr-09-03-04-5");
     expect(p.passingHistory[0]).toMatchObject({ value: 237, year: 2026 });
