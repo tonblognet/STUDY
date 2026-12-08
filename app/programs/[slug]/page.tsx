@@ -39,7 +39,7 @@ export default async function ProgramPage({
     <>
       <ProgramDecisionPage program={program} />
       {facts.length > 0 && (
-        <div className="container">
+        <div className="shell">
           <UniversityAdmissionFacts
             facts={facts}
             title={`Опубликованные результаты по направлению ${program.code}`}

@@ -110,3 +110,52 @@
     line-height: 1.3;
   }
 }
+
+@layer pages {
+  /* Страница программы */
+  .passport__trust {
+    margin-top: var(--s5);
+    max-width: 22rem;
+  }
+  .passport__warning {
+    margin-top: var(--s4);
+    max-width: var(--measure);
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3);
+    align-items: end;
+  }
+  @media (min-width: 40rem) {
+    .score-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .fit {
+    display: grid;
+    gap: var(--s3);
+    border-left: 6px solid var(--ink);
+    border-radius: 0 var(--r-panel) var(--r-panel) 0;
+  }
+  .fit--high {
+    background: color-mix(in srgb, var(--marker-budget) 50%, var(--paper));
+    border-left-color: var(--budget-ink);
+  }
+  .fit--competitive {
+    background: color-mix(in srgb, var(--marker) 45%, var(--paper));
+  }
+  .fit--ambitious {
+    background: var(--caution-wash);
+    border-left-color: var(--caution-ink);
+  }
+  .fit__verdict {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--display-sm);
+    line-height: 1.05;
+  }
+  .fit__status {
+    font-weight: 600;
+  }
+}

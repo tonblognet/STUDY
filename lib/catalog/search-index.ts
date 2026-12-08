@@ -1,4 +1,5 @@
 import type { AdmissionFact } from "@/lib/admissions/facts";
+import { scoreHistory } from "@/lib/admissions/score-history";
 import type { UniversityOffering } from "@/lib/directory/model";
 import { offeringTrack } from "@/lib/education-pathways";
 import type { CatalogSnapshot } from "./types";
@@ -209,22 +210,19 @@ export function buildSearchRows(
     covered.add(`${program.universitySlug}|${program.code}|${level}`);
     const budget: FundingSummary = {};
     const paid: FundingSummary = {};
-    const score = known(program.passingScoreValue);
-    if (score !== null)
-      budget.score = {
-        year: program.passingScoreValue.year,
-        min: score,
-        max: score,
-      };
+    // The latest published result, the same one the program page shows.
+    const latest = (funding: "budget" | "paid") =>
+      scoreHistory(program, funding).find((point) => point.value !== null);
+    const score = latest("budget");
+    if (score?.value != null)
+      budget.score = { year: score.year, min: score.value, max: score.value };
     const budgetPlaces = known(program.budgetPlacesValue);
     if (budgetPlaces !== null && budgetPlaces > 0)
       budget.places = {
         year: program.budgetPlacesValue.year,
         value: budgetPlaces,
       };
-    const paidScore = program.paidPassingHistory
-      ?.filter((point) => point.value !== null)
-      .sort((a, b) => b.year - a.year)[0];
+    const paidScore = latest("paid");
     if (paidScore?.value != null)
       paid.score = {
         year: paidScore.year,

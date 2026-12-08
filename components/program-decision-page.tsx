@@ -1,28 +1,71 @@
 "use client";
-import { FundingSelect } from "./funding-select";
-import type { Funding } from "@/lib/admissions/types";
 
 import Link from "next/link";
 import { useState } from "react";
 import { calculateCompleteness } from "@/lib/admissions/completeness";
+import { ELIGIBILITY_LABELS, MATCH_LABELS } from "@/lib/admissions/constants";
 import { matchProgram } from "@/lib/admissions/matching";
-import type { ScoreSet } from "@/lib/admissions/types";
+import { scoreHistory } from "@/lib/admissions/score-history";
+import { updateScoreInput } from "@/lib/admissions/score-input";
+import type {
+  Funding,
+  HistoricalPoint,
+  ScoreSet,
+} from "@/lib/admissions/types";
 import type { Program } from "@/lib/data";
-import { formatPrice } from "@/lib/catalog/format";
+import { formatDate, formatNumber, formatRoubles } from "@/lib/ui/format";
+import { AdditionalExamInputs } from "./additional-exam-inputs";
 import {
   CompletenessBadge,
-  DataStatusBadge,
+  DataSourceLink,
+  hasSourcedValue,
   SourcedMetric,
-} from "@/components/data-status";
-import { scoreHistory } from "@/lib/admissions/score-history";
-import { HistoryChart } from "@/components/history-chart";
-import { SavedProgramActions } from "@/components/saved-program-actions";
-import { ProgramRequirement } from "./program-requirement";
-import { AdditionalExamInputs } from "./additional-exam-inputs";
+} from "./data-status";
+import { FundingSelect } from "./funding-select";
+import { HistoryChart } from "./history-chart";
 import { MatchExplanation } from "./match-explanation";
-import { MATCH_LABELS, ELIGIBILITY_LABELS } from "@/lib/admissions/constants";
 import { ProgramContacts } from "./program-contacts";
-import { updateScoreInput } from "@/lib/admissions/score-input";
+import { ProgramRequirement } from "./program-requirement";
+import { SavedProgramActions } from "./saved-program-actions";
+
+const fitTone = {
+  high: "panel fit fit--high",
+  competitive: "panel fit fit--competitive",
+  ambitious: "panel fit fit--ambitious",
+  insufficient: "panel fit",
+} as const;
+
+function latest(points: HistoricalPoint[]): HistoricalPoint | undefined {
+  return points
+    .filter((point) => point.value !== null)
+    .sort((a, b) => b.year - a.year)[0];
+}
+
+/** Последний опубликованный проходной балл в шапке программы. */
+function ScoreFact({
+  label,
+  point,
+  tone,
+}: {
+  label: string;
+  point?: HistoricalPoint;
+  tone: "budget" | "paid";
+}) {
+  if (!point || point.value === null) return null;
+  return (
+    <div className="fact">
+      <dd className="fact__value">
+        <span className={`mark mark--${tone}`}>
+          {formatNumber(point.value)}
+        </span>
+      </dd>
+      <dt className="fact__label">{label}</dt>
+      <dd>
+        <DataSourceLink field={point} compact />
+      </dd>
+    </div>
+  );
+}
 
 export function ProgramDecisionPage({ program }: { program: Program }) {
   const [funding, setFunding] = useState<Funding>("budget");
@@ -41,296 +84,429 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
   };
   const match = matchProgram(program, profile, funding);
   const completeness = calculateCompleteness(program);
-
+  const budgetHistory = scoreHistory(program, "budget");
+  const paidHistory = scoreHistory(program, "paid");
   const archiveDescription = "Итоги зачисления прошлых кампаний.";
   const distinctSubjects = [
     ...new Set(
       program.examRequirements.flatMap((requirement) => requirement.subjects),
     ),
   ];
+  const quotaFields = [
+    ["Общий конкурс", program.quotas.general],
+    ["Особая квота", program.quotas.special],
+    ["Отдельная квота", program.quotas.separate],
+    ["Целевой приём", program.quotas.target],
+  ] as const;
+  const hasQuotas =
+    quotaFields.some(([, field]) => hasSourcedValue(field)) ||
+    hasSourcedValue(program.hostel) ||
+    hasSourcedValue(program.militaryCenter);
+  const hasCost =
+    hasSourcedValue(program.tuitionValue) ||
+    hasSourcedValue(program.budgetPlacesValue) ||
+    hasSourcedValue(program.paidPlacesValue) ||
+    program.tuitionHistory.some((point) => point.value !== null) ||
+    program.placesHistory.some((point) => point.value !== null);
+  const hasExams =
+    program.examRequirements.length > 0 ||
+    Boolean(program.additionalExams?.length) ||
+    hasSourcedValue(program.dviValue);
+
+  const nav = [
+    ["#fit", "Шансы"],
+    hasExams ? ["#exams", "Экзамены"] : null,
+    hasCost ? ["#cost", "Стоимость и места"] : null,
+    hasQuotas ? ["#quotas", "Квоты и условия"] : null,
+    ["#sources", "Источники"],
+  ].filter((item): item is [string, string] => Boolean(item));
 
   return (
-    <div className="program-detail-page">
-      <section className="program-hero container">
-        <nav aria-label="Хлебные крошки">
-          <Link href="/programs">Каталог</Link>
-          <span>→</span>
-          <Link href={`/universities/${program.universitySlug}`}>
-            {program.universityShort}
-          </Link>
-        </nav>
-        <div className="program-hero-grid">
-          <div>
-            <span className="overline">
-              {program.universityShort} · {program.code}
-            </span>
-            <h1>{program.title}</h1>
-            <p>{program.university}</p>
-            <div className="program-identity">
-              <span>{program.level}</span>
-              <span>{program.form}</span>
+    <>
+      <header className="passport">
+        <div className="shell">
+          <ol className="crumbs">
+            <li>
+              <Link href="/programs">Программы</Link>
+            </li>
+            <li>
+              <Link href={`/universities/${program.universitySlug}`}>
+                {program.universityShort}
+              </Link>
+            </li>
+          </ol>
+          <p className="passport__kind">
+            <span>{program.code}</span>
+            <span>{program.level}</span>
+            <span>{program.form.toLocaleLowerCase("ru")}</span>
+            {program.duration && program.duration !== "Срок уточняется" && (
               <span>{program.duration}</span>
-              {program.campus && <span>{program.campus}</span>}
-            </div>
+            )}
+            {program.campus && <span>{program.campus}</span>}
+          </p>
+          <h1
+            className={
+              program.title.length > 60
+                ? "passport__title passport__title--long"
+                : "passport__title"
+            }
+          >
+            {program.title}
+          </h1>
+          <p className="passport__lead">
+            <Link href={`/universities/${program.universitySlug}`}>
+              {program.university}
+            </Link>
+            {program.faculty ? `, ${program.faculty}` : ""}
+          </p>
+          <div className="passport__actions">
+            <SavedProgramActions id={program.id} />
+            <a
+              className="btn btn--quiet btn--small out"
+              href={program.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Документ вуза
+            </a>
           </div>
-          <aside>
-            <DataStatusBadge status={program.trust.status} />
+          <dl className="facts passport__facts">
+            <ScoreFact
+              label="Проходной балл, бюджет"
+              tone="budget"
+              point={latest(budgetHistory)}
+            />
+            <ScoreFact
+              label="Проходной балл, платное"
+              tone="paid"
+              point={latest(paidHistory)}
+            />
+            <SourcedMetric
+              label="Бюджетные места"
+              field={program.budgetPlacesValue}
+            />
+            <SourcedMetric
+              label="Платные места"
+              field={program.paidPlacesValue}
+            />
+            <SourcedMetric
+              label="Стоимость года"
+              field={program.tuitionValue}
+              format={formatRoubles}
+            />
+          </dl>
+          <div className="passport__trust">
             <CompletenessBadge
               percent={completeness.percent}
               missing={completeness.missing}
             />
-            <SavedProgramActions id={program.id} />
-          </aside>
-        </div>
-        {program.trust.status !== "verified" && (
-          <div className="trust-warning" role="status">
-            <b>Карточка неполная.</b> {program.trust.note} Непроверенные поля не
-            используются в оценке.
           </div>
-        )}
-      </section>
+          {program.trust.status !== "verified" && (
+            <p className="note note--caution passport__warning" role="status">
+              <strong>Карточка неполная.</strong> {program.trust.note}{" "}
+              Непроверенные поля не используются в оценке.
+            </p>
+          )}
+        </div>
+      </header>
 
-      <div className="container decision-layout">
-        <div className="decision-content">
-          <section className="decision-section" id="fit">
-            <header>
-              <span>01</span>
-              <div>
-                <h2>Подхожу ли я?</h2>
-                <p>
-                  Сравнение с реальным итогом прошлой кампании — без обещания
-                  поступления.
-                </p>
-              </div>
-            </header>
-            <FundingSelect value={funding} onChange={setFunding} />
-            {distinctSubjects.length ? (
-              <div className="inline-score-form">
-                {distinctSubjects.map((subject) => (
-                  <label key={subject}>
-                    <span>{subject}</span>
-                    <input
-                      type="number"
-                      min="0"
-                      max="100"
-                      placeholder="0–100"
-                      onChange={(event) =>
-                        setScores((current) =>
-                          updateScoreInput(
-                            current,
-                            subject,
-                            event.target.value,
-                          ),
-                        )
-                      }
-                    />
-                  </label>
-                ))}
-                <label>
-                  <span>Инд. достижения</span>
-                  <input
-                    type="number"
-                    min="0"
-                    max="10"
-                    value={achievements}
-                    onChange={(event) =>
-                      setAchievements(Number(event.target.value))
+      <nav className="subnav" aria-label="Разделы страницы">
+        <div className="shell">
+          <ul className="subnav__list">
+            {nav.map(([href, label]) => (
+              <li key={href}>
+                <a className="subnav__link" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+
+      <div className="shell">
+        <section id="fit" className="section" aria-labelledby="fit-heading">
+          <div className="section__head">
+            <div>
+              <h2 id="fit-heading">Подхожу ли я?</h2>
+              <p className="section__lead">
+                Сравнение с реальным итогом прошлой кампании — без обещания
+                поступления.
+              </p>
+            </div>
+          </div>
+          <div className="split split--even">
+            <div className="stack">
+              {distinctSubjects.length ? (
+                <>
+                  <FundingSelect value={funding} onChange={setFunding} />
+                  <div className="score-grid">
+                    {distinctSubjects.map((subject) => (
+                      <div className="field" key={subject}>
+                        <label
+                          className="field__label"
+                          htmlFor={`score-${subject}`}
+                        >
+                          {subject}
+                        </label>
+                        <input
+                          className="input input--num"
+                          id={`score-${subject}`}
+                          type="number"
+                          inputMode="numeric"
+                          min="0"
+                          max="100"
+                          placeholder="0–100"
+                          onChange={(event) =>
+                            setScores((current) =>
+                              updateScoreInput(
+                                current,
+                                subject,
+                                event.target.value,
+                              ),
+                            )
+                          }
+                        />
+                      </div>
+                    ))}
+                    <div className="field">
+                      <label className="field__label" htmlFor="score-extra">
+                        Индивидуальные достижения
+                      </label>
+                      <input
+                        className="input input--num"
+                        id="score-extra"
+                        type="number"
+                        inputMode="numeric"
+                        min="0"
+                        max="10"
+                        value={achievements}
+                        onChange={(event) =>
+                          setAchievements(Number(event.target.value))
+                        }
+                      />
+                    </div>
+                  </div>
+                  <AdditionalExamInputs
+                    programs={[program]}
+                    profile={profile}
+                    onChange={(next) =>
+                      setAdditionalExamScores(next.additionalExamScores ?? {})
                     }
                   />
-                </label>
-                <AdditionalExamInputs
-                  programs={[program]}
-                  profile={profile}
-                  onChange={(next) =>
-                    setAdditionalExamScores(next.additionalExamScores ?? {})
-                  }
-                />
-              </div>
-            ) : (
-              <div className="partial-state">
-                <b>Оценка пока недоступна</b>
-                <p>
-                  Официальный набор испытаний ещё не сопоставлен с программой.
+                </>
+              ) : (
+                <p className="note">
+                  <strong>Оценка пока недоступна.</strong> Официальный набор
+                  испытаний ещё не сопоставлен с программой.
                 </p>
+              )}
+              <div className={fitTone[match.category]} aria-live="polite">
+                <p className="fit__verdict">{MATCH_LABELS[match.category]}</p>
+                <p className="fit__status">
+                  {ELIGIBILITY_LABELS[match.eligibility]}
+                </p>
+                {(match.consideredScore !== null || match.margin !== null) && (
+                  <p className="ledger__nums">
+                    {match.consideredScore !== null && (
+                      <span className="ledger__num">
+                        <b>{match.consideredScore}</b> учитываемая сумма
+                      </span>
+                    )}
+                    {match.margin !== null && (
+                      <span className="ledger__num">
+                        <b>
+                          {match.margin > 0 ? "+" : ""}
+                          {match.margin}
+                        </b>
+                        {match.margin >= 0 ? "запас" : "нехватка"}
+                      </span>
+                    )}
+                  </p>
+                )}
+                <MatchExplanation match={match} />
               </div>
-            )}
-            <div className={`fit-result fit-${match.category}`}>
-              <span>{ELIGIBILITY_LABELS[match.eligibility]}</span>
-              <strong>{MATCH_LABELS[match.category]}</strong>
-              <p>
-                Учитываемая сумма: {match.consideredScore ?? "—"}. Запас /
-                дефицит: {match.margin ?? "—"}.
-              </p>
-              <MatchExplanation match={match} />
             </div>
-            <HistoryChart
-              title="Проходной балл на бюджет"
-              points={scoreHistory(program, "budget")}
-              comparable={false}
-              archiveDescription={
-                program.universitySlug === "mgu"
-                  ? undefined
-                  : archiveDescription
-              }
-            />
-            <HistoryChart
-              title="Проходной балл на платное обучение"
-              points={scoreHistory(program, "paid")}
-              comparable={false}
-              archiveDescription={archiveDescription}
-            />
-          </section>
+            <div className="stack stack--loose">
+              <HistoryChart
+                title="Проходной балл на бюджет"
+                points={budgetHistory}
+                comparable={false}
+                tone="budget"
+                archiveDescription={
+                  program.universitySlug === "mgu"
+                    ? undefined
+                    : archiveDescription
+                }
+              />
+              <HistoryChart
+                title="Проходной балл на платное обучение"
+                points={paidHistory}
+                comparable={false}
+                tone="paid"
+                archiveDescription={archiveDescription}
+              />
+            </div>
+          </div>
+        </section>
 
-          {program.admissionsContact && (
-            <section className="decision-section">
-              <ProgramContacts contact={program.admissionsContact} />
-            </section>
-          )}
-          <section className="decision-section" id="exams">
-            <header>
-              <span>02</span>
+        {hasExams && (
+          <section
+            id="exams"
+            className="section"
+            aria-labelledby="exams-heading"
+          >
+            <div className="section__head">
               <div>
-                <h2>Что сдавать?</h2>
-                <p>
+                <h2 id="exams-heading">Что сдавать?</h2>
+                <p className="section__lead">
                   Альтернативы объединены в один выбор; минимумы относятся к
                   кампании, указанной рядом.
                 </p>
               </div>
-            </header>
-            {program.examRequirements.length ? (
-              <div className="requirements-list">
-                {program.examRequirements.map((requirement) => (
-                  <ProgramRequirement
-                    key={requirement.id}
-                    requirement={requirement}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="partial-state">
-                <b>Испытания ожидают сопоставления</b>
-                <p>
-                  До проверки официального перечня программа не участвует в
-                  персональной оценке.
-                </p>
-              </div>
-            )}
-            {program.additionalExams?.map((exam) => (
-              <article key={exam.id}>
-                <h3>{exam.title.value}</h3>
-                <div className="metric-grid">
-                  <SourcedMetric
-                    label="Минимум испытания"
-                    field={exam.minimum}
-                  />
-                  <SourcedMetric
-                    label="Максимум испытания"
-                    field={exam.maximum}
-                  />
-                </div>
-              </article>
-            ))}
-            <div className="metric-grid three">
-              {!program.additionalExams?.length && (
-                <>
-                  <SourcedMetric label="ДВИ" field={program.dviValue} />
-                  <SourcedMetric label="Максимум ДВИ" field={program.dviMax} />
-                  {program.dviMinimum && (
-                    <SourcedMetric
-                      label="Минимум ДВИ"
-                      field={program.dviMinimum}
-                    />
-                  )}
-                </>
-              )}
-              <SourcedMetric
-                label="Индивидуальные достижения"
-                field={program.individualAchievementsMax}
-                format={(value) => `до ${value} баллов`}
-              />
             </div>
-            {Boolean(program.admissionConditions?.length) && (
-              <details>
-                <summary>Другие основания поступления</summary>
-                {program.admissionConditions?.map((condition, index) => (
-                  <SourcedMetric
-                    key={index}
-                    label="Условие приёма"
-                    field={condition}
-                  />
-                ))}
-              </details>
-            )}
+            <div className="stack stack--loose">
+              {program.examRequirements.length > 0 && (
+                <div className="req-list">
+                  {program.examRequirements.map((requirement) => (
+                    <ProgramRequirement
+                      key={requirement.id}
+                      requirement={requirement}
+                    />
+                  ))}
+                </div>
+              )}
+              {program.additionalExams?.map((exam) => (
+                <article className="stack stack--tight" key={exam.id}>
+                  <h3>{exam.title.value}</h3>
+                  <dl className="facts">
+                    <SourcedMetric
+                      label="Минимум испытания"
+                      field={exam.minimum}
+                    />
+                    <SourcedMetric
+                      label="Максимум испытания"
+                      field={exam.maximum}
+                    />
+                  </dl>
+                </article>
+              ))}
+              <dl className="facts">
+                {!program.additionalExams?.length && (
+                  <>
+                    <SourcedMetric label="ДВИ" field={program.dviValue} />
+                    <SourcedMetric
+                      label="Максимум ДВИ"
+                      field={program.dviMax}
+                    />
+                    {program.dviMinimum && (
+                      <SourcedMetric
+                        label="Минимум ДВИ"
+                        field={program.dviMinimum}
+                      />
+                    )}
+                  </>
+                )}
+                <SourcedMetric
+                  label="Индивидуальные достижения"
+                  field={program.individualAchievementsMax}
+                  format={(value) => `до ${value} баллов`}
+                />
+              </dl>
+              {Boolean(program.admissionConditions?.length) && (
+                <details className="fold">
+                  <summary className="fold__head">
+                    Другие основания поступления
+                  </summary>
+                  <dl className="fold__body facts">
+                    {program.admissionConditions?.map((condition, index) => (
+                      <SourcedMetric
+                        key={index}
+                        label="Условие приёма"
+                        field={condition}
+                      />
+                    ))}
+                  </dl>
+                </details>
+              )}
+              {program.admissionsContact && (
+                <ProgramContacts contact={program.admissionsContact} />
+              )}
+            </div>
           </section>
+        )}
 
-          <section className="decision-section" id="cost">
-            <header>
-              <span>03</span>
+        {hasCost && (
+          <section id="cost" className="section" aria-labelledby="cost-heading">
+            <div className="section__head">
               <div>
-                <h2>Сколько стоит?</h2>
-                <p>
+                <h2 id="cost-heading">Сколько стоит?</h2>
+                <p className="section__lead">
                   Цена и места показаны только для того года, формы и программы,
                   которые удалось сопоставить.
                 </p>
               </div>
-            </header>
-            <div className="metric-grid">
-              <SourcedMetric
-                label="Стоимость года"
-                field={program.tuitionValue}
-                format={formatPrice}
-              />
-              {program.durationValue && (
-                <SourcedMetric
-                  label="Срок обучения"
-                  field={program.durationValue}
-                />
-              )}
-              <SourcedMetric
-                label="Бюджетные места"
-                field={program.budgetPlacesValue}
-              />
-              <SourcedMetric
-                label="Платные места"
-                field={program.paidPlacesValue}
-              />
             </div>
-            <HistoryChart
-              title="Стоимость обучения"
-              points={program.tuitionHistory}
-              unit=" ₽"
-            />
-            <HistoryChart
-              title="Бюджетные места"
-              points={program.placesHistory}
-            />
-          </section>
-
-          <section className="decision-section" id="quotas">
-            <header>
-              <span>+</span>
-              <div>
-                <h2>Конкурсные группы и условия</h2>
-                <p>Квоты не складываются автоматически с платными местами.</p>
+            <div className="stack stack--loose">
+              <dl className="facts">
+                <SourcedMetric
+                  label="Стоимость года"
+                  field={program.tuitionValue}
+                  format={formatRoubles}
+                  tone="paid"
+                />
+                {program.durationValue && (
+                  <SourcedMetric
+                    label="Срок обучения"
+                    field={program.durationValue}
+                  />
+                )}
+                <SourcedMetric
+                  label="Бюджетные места"
+                  field={program.budgetPlacesValue}
+                  tone="budget"
+                />
+                <SourcedMetric
+                  label="Платные места"
+                  field={program.paidPlacesValue}
+                  tone="paid"
+                />
+              </dl>
+              <div className="split split--even">
+                <HistoryChart
+                  title="Стоимость обучения"
+                  points={program.tuitionHistory}
+                  unit=" ₽"
+                  tone="paid"
+                />
+                <HistoryChart
+                  title="Бюджетные места"
+                  points={program.placesHistory}
+                  tone="budget"
+                />
               </div>
-            </header>
-            <div className="metric-grid">
-              <SourcedMetric
-                label="Общий конкурс"
-                field={program.quotas.general}
-              />
-              <SourcedMetric
-                label="Особая квота"
-                field={program.quotas.special}
-              />
-              <SourcedMetric
-                label="Отдельная квота"
-                field={program.quotas.separate}
-              />
-              <SourcedMetric
-                label="Целевой приём"
-                field={program.quotas.target}
-              />
+            </div>
+          </section>
+        )}
+
+        {hasQuotas && (
+          <section
+            id="quotas"
+            className="section"
+            aria-labelledby="quotas-heading"
+          >
+            <div className="section__head">
+              <div>
+                <h2 id="quotas-heading">Конкурсные группы и условия</h2>
+                <p className="section__lead">
+                  Квоты не складываются автоматически с платными местами.
+                </p>
+              </div>
+            </div>
+            <dl className="facts">
+              {quotaFields.map(([label, field]) => (
+                <SourcedMetric key={label} label={label} field={field} />
+              ))}
               <SourcedMetric
                 label="Общежитие"
                 field={program.hostel}
@@ -341,91 +517,81 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
                 field={program.militaryCenter}
                 format={(value) => (value ? "Есть" : "Нет")}
               />
-            </div>
+            </dl>
           </section>
+        )}
 
-          <section className="provenance-panel" id="sources">
-            <h2>Откуда взяты данные</h2>
-            <p>
-              Источник привязан к каждому значению. Ниже — основной документ
-              карточки.
-            </p>
-            <details open>
-              <summary>
-                {program.trust.sourceDocumentTitle ?? program.trust.sourceName}
-              </summary>
-              <dl>
-                <div>
-                  <dt>Официальный источник</dt>
-                  <dd>
-                    <a
-                      href={program.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {program.trust.sourceName} ↗
-                    </a>
-                  </dd>
-                </div>
-                {program.trust.sourcePage && (
-                  <div>
-                    <dt>Страница</dt>
-                    <dd>{program.trust.sourcePage}</dd>
-                  </div>
-                )}
-                {program.trust.sourceSection && (
-                  <div>
-                    <dt>Раздел</dt>
-                    <dd>{program.trust.sourceSection}</dd>
-                  </div>
-                )}
-                <div>
-                  <dt>Получено и проверено</dt>
-                  <dd>
-                    {new Intl.DateTimeFormat("ru-RU", {
-                      dateStyle: "long",
-                    }).format(new Date(program.trust.checkedAt))}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Проверил</dt>
-                  <dd>{program.trust.checkedBy}</dd>
-                </div>
-                <div>
-                  <dt>Следующая проверка</dt>
-                  <dd>
-                    {program.trust.nextReviewAt
-                      ? new Intl.DateTimeFormat("ru-RU", {
-                          dateStyle: "long",
-                        }).format(new Date(program.trust.nextReviewAt))
-                      : "не назначена"}
-                  </dd>
-                </div>
-              </dl>
-            </details>
+        <section
+          id="sources"
+          className="section"
+          aria-labelledby="sources-heading"
+        >
+          <div className="section__head">
+            <div>
+              <h2 id="sources-heading">Откуда взяты данные</h2>
+              <p className="section__lead">
+                Источник привязан к каждому значению. Ниже — основной документ
+                карточки.
+              </p>
+            </div>
+          </div>
+          <dl className="spec">
+            <div className="spec__row">
+              <dt className="spec__key">Официальный источник</dt>
+              <dd className="spec__val">
+                <a
+                  className="out"
+                  href={program.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {program.trust.sourceDocumentTitle ??
+                    program.trust.sourceName}
+                </a>
+              </dd>
+            </div>
+            {program.trust.sourcePage && (
+              <div className="spec__row">
+                <dt className="spec__key">Страница</dt>
+                <dd className="spec__val">{program.trust.sourcePage}</dd>
+              </div>
+            )}
+            {program.trust.sourceSection && (
+              <div className="spec__row">
+                <dt className="spec__key">Раздел</dt>
+                <dd className="spec__val">{program.trust.sourceSection}</dd>
+              </div>
+            )}
+            <div className="spec__row">
+              <dt className="spec__key">Год данных</dt>
+              <dd className="spec__val">{program.trust.dataYear}</dd>
+            </div>
+            <div className="spec__row">
+              <dt className="spec__key">Получено и проверено</dt>
+              <dd className="spec__val">
+                {formatDate(program.trust.checkedAt)},{" "}
+                {program.trust.checkedBy}
+              </dd>
+            </div>
+            {program.trust.nextReviewAt && (
+              <div className="spec__row">
+                <dt className="spec__key">Следующая проверка</dt>
+                <dd className="spec__val">
+                  {formatDate(program.trust.nextReviewAt)}
+                </dd>
+              </div>
+            )}
+          </dl>
+          <p className="more">
             <a
-              className="report-link"
+              className="btn btn--quiet btn--small"
               href={`/support?program=${encodeURIComponent(program.slug)}`}
             >
               Сообщить об ошибке в данных
             </a>
-          </section>
-        </div>
-        <aside className="decision-nav">
-          <b>На этой странице</b>
-          <a href="#fit">Подхожу ли я?</a>
-          <a href="#exams">Что сдавать?</a>
-          <a href="#cost">Сколько стоит?</a>
-          <a href="#quotas">Квоты и условия</a>
-          <a href="#sources">Источники</a>
-        </aside>
+          </p>
+        </section>
       </div>
-      <div className="mobile-action-bar">
-        <SavedProgramActions id={program.id} />
-        <a href={program.sourceUrl} target="_blank" rel="noreferrer">
-          Официальный сайт ↗
-        </a>
-      </div>
-    </div>
+    </>
   );
 }
