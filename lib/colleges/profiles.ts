@@ -23,14 +23,23 @@ interface CollegeProfile {
   programs: Program[];
 }
 
-const { profiles } = JSON.parse(
+// Each file is named literally so the standalone build traces it (ADR 0007).
+const moscow = JSON.parse(
   readFileSync(
     join(process.cwd(), "data-sources/colleges/moscow-profiles.json"),
     "utf8",
   ),
 ) as { profiles: CollegeProfile[] };
+const regions = JSON.parse(
+  readFileSync(
+    join(process.cwd(), "data-sources/colleges/region-profiles.json"),
+    "utf8",
+  ),
+) as { profiles: CollegeProfile[] };
+
+export const collegeProfiles = [...moscow.profiles, ...regions.profiles];
 const profilesBySlug = new Map(
-  profiles.map((profile) => [profile.slug, profile]),
+  collegeProfiles.map((profile) => [profile.slug, profile]),
 );
 
 export function getCollegeProfile(slug: string) {

@@ -6,6 +6,7 @@ const files = [
   "directory-2025.json",
   "branch-heads-2025.json",
   "moscow-profiles.json",
+  "region-profiles.json",
 ] as const;
 const contents = await Promise.all(
   files.map(async (file) => [

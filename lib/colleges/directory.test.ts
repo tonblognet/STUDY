@@ -9,7 +9,7 @@ import {
   searchColleges,
   unresolved,
 } from "./directory";
-import { getCollegeProfile } from "./profiles";
+import { collegeProfiles, getCollegeProfile } from "./profiles";
 
 describe("college directory", () => {
   it("accounts for every historical entry and keeps branches off independent routes", () => {
@@ -73,5 +73,36 @@ describe("college directory", () => {
     expect(profile?.programs.length).toBeGreaterThan(0);
     expect(safeWebsite("javascript:alert(1)")).toBeNull();
     expect(safeWebsite("https://name:password@college.ru")).toBeNull();
+  });
+});
+
+describe("college profiles from official sites", () => {
+  const hostOf = (url: string) =>
+    new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+
+  it("belong to a head college once and cite that college's own site", () => {
+    const seen = new Set<string>();
+    for (const profile of collegeProfiles) {
+      expect(seen.has(profile.slug), profile.slug).toBe(false);
+      seen.add(profile.slug);
+      const college = getCollege(profile.slug);
+      expect(college, profile.slug).toBeDefined();
+      const site = hostOf(college!.website!);
+      const facts = [...Object.values(profile.contacts), ...profile.programs];
+      expect(facts.length, profile.slug).toBeGreaterThan(0);
+      for (const fact of facts) {
+        const host = hostOf(fact!.sourceUrl);
+        expect(
+          host === site ||
+            host.endsWith(`.${site}`) ||
+            site.endsWith(`.${host}`),
+          `${profile.slug}: ${fact!.sourceUrl}`,
+        ).toBe(true);
+        expect(fact!.sourceSha256, profile.slug).toMatch(/^[a-f0-9]{64}$/);
+        expect(Number.isNaN(Date.parse(fact!.checkedAt)), profile.slug).toBe(
+          false,
+        );
+      }
+    }
   });
 });
