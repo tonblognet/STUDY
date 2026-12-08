@@ -79,6 +79,37 @@ function base(
 }
 
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  atiso(pkg) {
+    const out: Draft[] = [];
+    for (const [subject, value] of pkg.minimums)
+      out.push(
+        base({
+          year: 2026,
+          kind: "minimum_to_apply",
+          funding: "paid",
+          competition: "договор",
+          stage: "вступительные испытания",
+          label: subject,
+          value,
+          sourceId: "rules",
+          section: "Приложение 4",
+          note: "Минимум по предмету бакалавриата и специалитета. Порядок действует в головном вузе и филиалах.",
+        }),
+      );
+    out.push(
+      base({
+        year: 2026,
+        kind: "minimum_to_apply",
+        stage: "вступительные испытания",
+        label: "Магистратура",
+        value: pkg.masterMinimum,
+        sourceId: "rules",
+        section: "П. 30",
+        note: "Минимум вступительного испытания в магистратуру по 100-балльной шкале.",
+      }),
+    );
+    return out;
+  },
   "moscow-110186"(pkg) {
     const scope = { campus: "Москва", year: 2026, funding: "paid" as const };
     const out: Draft[] = [];
@@ -1314,6 +1345,7 @@ const PACKAGES: Record<string, string> = {
   glazunov: "2026-12-08-glazunov-admissions.json",
   andriaka: "2026-12-08-andriaka-admissions.json",
   "moscow-110186": "2026-12-08-moscow-110186-admissions.json",
+  atiso: "2026-12-08-atiso-admissions.json",
 };
 
 async function main() {
