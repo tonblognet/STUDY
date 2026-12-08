@@ -22,7 +22,7 @@
 
 ## Проектные навыки, устанавливать не нужно
 
-- `$postupai-layer-delivery`;
+- `$postupai-delivery`;
 - `$postupai-data-integrity`;
 - `$postupai-ui-verification`.
 

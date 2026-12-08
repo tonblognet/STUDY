@@ -1,13 +1,9 @@
-## Layer
-
-- Layer: `NN — name`
-- Issue/plan item:
-- Implementer:
-- Reviewer:
-
 ## Outcome
 
 Describe the user-visible or architectural result, not only the files changed.
+
+> Work normally goes straight to `main` (see `AGENTS.md`). A pull request is
+> opened only when the owner asked for a separate branch.
 
 ## Scope
 
@@ -23,21 +19,18 @@ Describe the user-visible or architectural result, not only the files changed.
 - [ ] `pnpm build`
 - [ ] `pnpm test:integration`
 - [ ] `pnpm security:audit`
-- [ ] `git diff --check`
-- [ ] Desktop UI verified where applicable
-- [ ] Mobile UI verified where applicable
+- [ ] `node scripts/check-ui-classes.mjs` for UI changes
+- [ ] Phone (375 px) and desktop verified in a browser where applicable
 - Routes or commands checked:
 
 ## Data and security
 
 - [ ] New admissions facts have official-source URLs and review dates
 - [ ] Unknown values remain unknown instead of being inferred
-- [ ] No secrets, personal Codex state, or environment files are included
+- [ ] No secrets, personal agent state, or environment files are included
 - [ ] Authentication, authorization, validation, and logs were reviewed where applicable
 
-## Handoff
+## State
 
-- Main decisions:
+- [ ] `docs/STATE.md` updated if numbers, commands, known gaps or next steps changed
 - Known limitations:
-- Reviewer focus:
-- Next layer remains blocked until this PR is merged: yes

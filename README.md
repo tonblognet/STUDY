@@ -1,28 +1,42 @@
 # Поступай
 
-Production-oriented платформа для выбора программ российских вузов и сопровождения абитуриента. Stage 1 сфокусирован на Москве, но доменная модель поддерживает регионы и города России без hardcode.
+Каталог российских вузов, колледжей и программ для абитуриентов и родителей:
+поиск по направлениям, проходные баллы, места и цены, расчёт шансов по ЕГЭ,
+сравнение программ и личный трекер поступления.
 
-Главный продуктовый принцип: важное admission-значение публикуется только с годом, статусом и официальным источником. Неизвестное значение остаётся `null` и никогда не превращается в ноль.
+Главный принцип: значение публикуется только с годом, статусом и официальным
+источником. Неизвестное остаётся `null` и никогда не превращается в ноль, а на
+страницах блок без данных просто не выводится.
 
-## Что входит в Stage 1
+**Текущее состояние, цифры, запуск и проверки — в
+[docs/STATE.md](docs/STATE.md).** Правила работы для агентов —
+[AGENTS.md](AGENTS.md).
 
-- современный responsive landing и каталог программ/вузов;
-- поиск, фильтры, избранное и сравнение;
-- email/password identity, verification, reset, email 2FA и revocable sessions;
-- RBAC: user, support, content manager, admin, superadmin;
-- профиль абитуриента и admission tracker foundation;
-- versioned provenance, quality statuses и adapter-based ingestion pipeline;
-- database-driven products/entitlements и T‑Bank integration layer;
-- in-app/email notification architecture и support tickets;
-- admin commands with audit log;
-- SEO, analytics configuration, health check, CI, Docker, monitoring and backup runbooks;
-- provider-neutral AI/tool gateway and deterministic admission probability interface.
+## Что есть
 
-Полное наполнение существующих вузов и постепенное расширение каталога по всей России — самостоятельная непрерывная работа с данными. Матрица и очередь: [RUSSIA_CATALOG_COVERAGE.md](docs/RUSSIA_CATALOG_COVERAGE.md), `pnpm data:coverage`. Непроверенные факты не генерируются и не публикуются ради количества.
+- главная с поиском; поиск программ и направлений с фильтрами по уровню,
+  форме, городу, направлению, бюджету и платному — фильтрация и страницы на
+  сервере;
+- каталоги вузов и колледжей, страницы вуза, колледжа и программы;
+- расчёт шансов по ЕГЭ, сравнение, избранное;
+- вход по почте и паролю, подтверждение адреса, сброс пароля, двухэтапный
+  вход, отзыв сессий; роли: пользователь, поддержка, контент-менеджер,
+  администратор;
+- личный кабинет: трекер поступления, напоминания о сроках, уведомления;
+- редакторская публикация каталога с проверкой изменений и откатом;
+- тарифы, интеграция с Т‑Банком (выключена до банковской приёмки), обращения в
+  поддержку, админка с журналом действий;
+- проверки живости и готовности, CI, Docker, руководства по эксплуатации.
+
+Наполнение каталога — самостоятельная непрерывная работа с данными:
+[CATALOG_FILL_RUNBOOK.md](docs/CATALOG_FILL_RUNBOOK.md),
+[RUSSIA_CATALOG_COVERAGE.md](docs/RUSSIA_CATALOG_COVERAGE.md),
+`pnpm data:coverage`. Непроверенные факты не генерируются и не публикуются
+ради количества.
 
 ## Стек
 
-Next.js 16 App Router, React 19, strict TypeScript, PostgreSQL 16, Prisma, Zod, Vitest. Архитектура — modular monolith с extractable workers/provider adapters.
+Next.js 16 App Router, React 19, strict TypeScript, PostgreSQL 16, Prisma, Zod, Vitest. Архитектура — модульный монолит с выносимыми воркерами и адаптерами провайдеров. Интерфейс — собственная дизайн-система в `app/styles/` ([описание](docs/DESIGN_SYSTEM.md)).
 
 Подробнее: [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md), [DATA_SOURCES.md](DATA_SOURCES.md), [DEPLOYMENT.md](DEPLOYMENT.md), [ROADMAP.md](ROADMAP.md).
 
@@ -40,6 +54,9 @@ pnpm db:seed
 pnpm data:import -- --actor=editor@example.ru
 pnpm dev
 ```
+
+Без базы данных достаточно `pnpm install` и `pnpm dev`: каталог, поиск, шансы
+и сравнение работают в режиме снимка (`CATALOG_STORAGE=snapshot`).
 
 Приложение: `http://localhost:3000`. Mailpit: `http://localhost:8025`. Seed не создаёт пользователя, если явно не заданы `SEED_ADMIN_EMAIL` и сильный `SEED_ADMIN_PASSWORD`. Укажите email этого редактора в `data:import`, затем подтвердите первоначальную публикацию в `/admin/catalog`. Для просмотра без БД задайте `CATALOG_STORAGE=snapshot`; редактирование в этом режиме отключено.
 
@@ -80,6 +97,8 @@ pnpm data:report
 
 «Поступай» — рабочее название; домен и товарные знаки проверяются отдельно до публичного запуска.
 
-## Совместная разработка
+## Как работаем
 
-Команда работает последовательно, по одному слою за раз. Общий план находится в [`docs/EXECUTION_PLAN.md`](docs/EXECUTION_PLAN.md), текущая передача — в [`docs/HANDOFF.md`](docs/HANDOFF.md), настройка второго Codex — в [`docs/CODEX_SETUP.md`](docs/CODEX_SETUP.md), правила GitHub — в [`docs/GITHUB_SETUP.md`](docs/GITHUB_SETUP.md).
+Одна папка, одна ветка `main`, без worktree и параллельных веток: правила — в
+[AGENTS.md](AGENTS.md), текущее состояние и ближайшие шаги — в
+[docs/STATE.md](docs/STATE.md), решения по архитектуре — в `docs/adr/`.

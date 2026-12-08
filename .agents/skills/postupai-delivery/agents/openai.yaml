@@ -1,0 +1,4 @@
+interface:
+  display_name: "Postupai Delivery"
+  short_description: "Deliver a change on main, verified"
+  default_prompt: "Use $postupai-delivery to complete this change on main and update docs/STATE.md."

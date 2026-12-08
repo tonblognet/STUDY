@@ -13,6 +13,7 @@ description: Add, import, review, or change Postupai university, program, admiss
 6. Validate subject combinations, alternative exams, study mode, funding type, campus, and program identity before deduplication.
 7. For logos, use an official asset or a traceable local copy. Preserve aspect ratio and provide a fallback when it cannot load.
 8. Run adapter, matching, completeness, and data tests affected by the change, then run the full delivery gates.
-9. State remaining uncertainty in the UI and handoff.
+9. After the change run `pnpm catalog:generate` and `pnpm data:coverage`; never edit generated files by hand.
+10. State remaining uncertainty in the UI and in your report; update the numbers in `docs/STATE.md` when coverage changed.
 
 Reject any request to fabricate catalog volume or silently fill missing admissions facts. More entries are valuable only when their provenance and quality state are honest.
