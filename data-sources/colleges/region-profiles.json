@@ -1,0 +1,1050 @@
+{
+  "profiles": [
+    {
+      "slug": "college-102224",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (3852) 36‒42‒68",
+          "sourceUrl": "https://kinolog22.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:56.603834Z",
+          "sourceSha256": "d82a90ae27fec777ccee06d27ea379fd17019b5476b50ab8930d9335784af3e1"
+        },
+        "email": {
+          "value": "kolledg08@rambler.ru",
+          "sourceUrl": "https://kinolog22.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:56.603834Z",
+          "sourceSha256": "d82a90ae27fec777ccee06d27ea379fd17019b5476b50ab8930d9335784af3e1"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102286",
+      "contacts": {
+        "telephone": {
+          "value": "Приемная директора: +7 3852 59-07-57 Бухгалтерия: +7 3852 59-03-43; +7 3852 59-18-10 Учебная часть, корпус 1: +7 3852 59-03-82 Учебная часть, корпус 2: +7 3852 59-04-23 Учебная часть, корпус 3: +7 3852 59-04-58 Вахта, корпус 1: +7 3852 59-03-91 Вахта, корпус 2: +7 3852 59-03-92 Вахта, корпус 3: +7 3852 59-03-93",
+          "sourceUrl": "https://altag.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:42.711396Z",
+          "sourceSha256": "1022d82063be822c81511be55284a64571d9ee9d50ac3d8c1e993f69dae4b91b"
+        },
+        "email": {
+          "value": "altag@22edu.ru",
+          "sourceUrl": "https://altag.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:42.711396Z",
+          "sourceSha256": "1022d82063be822c81511be55284a64571d9ee9d50ac3d8c1e993f69dae4b91b"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103173",
+      "contacts": {},
+      "programs": [
+        {
+          "code": "44.02.03",
+          "title": "Педагог дополнительного образования",
+          "profile": "ОПОП по специальности 44.02.03 Педагогика дополнительного образования",
+          "forms": "очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://www.kargpk.ru/sveden/education/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-08T00:53:08.155538Z",
+          "sourceSha256": "5cbc5d67f096d1f0d09474f1d564f53803cc14dc37981098d2222f7f207bb4e4"
+        }
+      ]
+    },
+    {
+      "slug": "college-103290",
+      "contacts": {},
+      "programs": [
+        {
+          "code": "15.01.05",
+          "title": "Сварщик ручной и частично механизированной сварки (наплавки)",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "График организации учебного процесса по программам профессионального обучения на 2023- 2024 учебный год",
+          "sourceUrl": "https://ogapouyuat.ru/sveden/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:57:12.229573Z",
+          "sourceSha256": "93041596ece7c7056457bdbb5558c088f2ff9b833ebb5a53a036874222e7c7b7"
+        },
+        {
+          "code": "15.01.05",
+          "title": "Сварщик (электросварочные и газосварочные работы)",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "График организации учебного процесса по программам профессионального обучения на 2023- 2024 учебный год",
+          "sourceUrl": "https://ogapouyuat.ru/sveden/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:57:12.229573Z",
+          "sourceSha256": "93041596ece7c7056457bdbb5558c088f2ff9b833ebb5a53a036874222e7c7b7"
+        },
+        {
+          "code": "23.01.03",
+          "title": "Автомеханик",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "График организации учебного процесса по программам профессионального обучения на 2023- 2024 учебный год",
+          "sourceUrl": "https://ogapouyuat.ru/sveden/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:57:12.229573Z",
+          "sourceSha256": "93041596ece7c7056457bdbb5558c088f2ff9b833ebb5a53a036874222e7c7b7"
+        },
+        {
+          "code": "19.01.17",
+          "title": "Повар, кондитер",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "График организации учебного процесса по программам профессионального обучения на 2023- 2024 учебный год",
+          "sourceUrl": "https://ogapouyuat.ru/sveden/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:57:12.229573Z",
+          "sourceSha256": "93041596ece7c7056457bdbb5558c088f2ff9b833ebb5a53a036874222e7c7b7"
+        },
+        {
+          "code": "35.01.13",
+          "title": "Тракторист-машинист сельскохозяйственного производства",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "График организации учебного процесса по программам профессионального обучения на 2023- 2024 учебный год",
+          "sourceUrl": "https://ogapouyuat.ru/sveden/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:57:12.229573Z",
+          "sourceSha256": "93041596ece7c7056457bdbb5558c088f2ff9b833ebb5a53a036874222e7c7b7"
+        },
+        {
+          "code": "36.01.02",
+          "title": "Мастер животноводства",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "График организации учебного процесса по программам профессионального обучения на 2023- 2024 учебный год",
+          "sourceUrl": "https://ogapouyuat.ru/sveden/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:57:12.229573Z",
+          "sourceSha256": "93041596ece7c7056457bdbb5558c088f2ff9b833ebb5a53a036874222e7c7b7"
+        },
+        {
+          "code": "43.01.09",
+          "title": "Повар, кондитер",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "График организации учебного процесса по программам профессионального обучения на 2023- 2024 учебный год",
+          "sourceUrl": "https://ogapouyuat.ru/sveden/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:57:12.229573Z",
+          "sourceSha256": "93041596ece7c7056457bdbb5558c088f2ff9b833ebb5a53a036874222e7c7b7"
+        },
+        {
+          "code": "15.01.20",
+          "title": "Слесарь по контрольно-измерительным приборам и автоматике.",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "График организации учебного процесса по программам профессионального обучения на 2023- 2024 учебный год",
+          "sourceUrl": "https://ogapouyuat.ru/sveden/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:57:12.229573Z",
+          "sourceSha256": "93041596ece7c7056457bdbb5558c088f2ff9b833ebb5a53a036874222e7c7b7"
+        },
+        {
+          "code": "23.02.03",
+          "title": "Техническое обслуживание и ремонт автомобильного транспорта",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "График организации учебного процесса по программам профессионального обучения на 2023- 2024 учебный год",
+          "sourceUrl": "https://ogapouyuat.ru/sveden/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:57:12.229573Z",
+          "sourceSha256": "93041596ece7c7056457bdbb5558c088f2ff9b833ebb5a53a036874222e7c7b7"
+        }
+      ]
+    },
+    {
+      "slug": "college-103293",
+      "contacts": {
+        "telephone": {
+          "value": "Приемная директора: (4722) 26-22-65",
+          "sourceUrl": "https://www.bincol.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:21.642602Z",
+          "sourceSha256": "b8ac1588660ccc05a3284e278994f4010dbacc4a544c01c25706e1a76e23e766"
+        },
+        "email": {
+          "value": "mail@bincol.ru",
+          "sourceUrl": "https://www.bincol.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:21.642602Z",
+          "sourceSha256": "b8ac1588660ccc05a3284e278994f4010dbacc4a544c01c25706e1a76e23e766"
+        }
+      },
+      "programs": [
+        {
+          "code": "27.02.05",
+          "title": "Системы и средства диспетчерского управления",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 27.02.05 Системы и средства диспетчерского управления (срок обучения 2 г.10 мес.)",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "19.02.13",
+          "title": "Технология продуктов общественного питания массового изготовления и специализированных пищевых продуктов",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 19.02.13 Технология продуктов общественного питания массового изготовления и специализированных пищевых продуктов",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "10.02.04",
+          "title": "Обеспечение информационной безопасности телекоммуникационных систем",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 10.02.04 Обеспечение информационной безопасности телекоммуникационных систем",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "10.02.05",
+          "title": "Обеспечение информационной безопасности автоматизированных систем",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 10.02.05 Обеспечение информационной безопасности автоматизированных систем",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "11.02.15",
+          "title": "Инфокоммуникационные сети и системы связи",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 11.02.15 Инфокоммуникационные сети и системы связи",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "11.02.10",
+          "title": "Радиосвязь, радиовещание и телевидение",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 11.02.10 Радиосвязь, радиовещание и телевидение",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "27.02.05",
+          "title": "Системы и средства диспетчерского управления",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 27.02.05 Системы и средства диспетчерского управления (срок обучения 3 г.10 мес.)",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "11.02.18",
+          "title": "Системы радиосвязи, мобильной связи и телерадиовещания",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 11.02.18 Системы радиосвязи, мобильной связи и телерадиовещания",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование (разработчик веб и мультимедийных приложений)",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 09.02.07 Информационные системы и программирование (разработчик веб и мультимедийных приложений)",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование (разработчик веб и мультимедийных приложений)",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 09.02.07 Информационные системы и программирование (разработчик веб и мультимедийных приложений)",
+          "forms": "Очно-заочная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "09.02.01",
+          "title": "Компьютерные системы и комплексы",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 09.02.01 Компьютерные системы и комплексы",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование (квалификация – программист)",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 09.02.07 «Информационные системы и программирование (квалификация – программист)",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование (квалификация – программист) (база 11 классов)",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 09.02.07 «Информационные системы и программирование (квалификация – программист)",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "09.02.06",
+          "title": "Сетевое и системное администрирование",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 09.02.06 «Сетевое и системное администрирование»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "13.02.02",
+          "title": "Теплоснабжение и теплотехническое оборудование",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 13.02.02 «Теплоснабжение и теплотехническое оборудование»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "15.02.09",
+          "title": "Аддитивные технологии",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 15.02.09 «Аддитивные технологии»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "15.02.10",
+          "title": "Мехатроника и мобильная робототехника (по отраслям)",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 15.02.10 Мехатроника и мобильная робототехника (по отраслям)",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 25.02.08 «Эксплуатация беспилотных авиационных систем»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "13.02.11",
+          "title": "Техническая эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 13.02.11 Техническая эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "13.02.13",
+          "title": "Эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 13.02.13 Эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "22.02.06",
+          "title": "Сварочное производство",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 22.02.06 «Сварочное производство»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "15.02.19",
+          "title": "Сварочное производство",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 15.02.19 «Сварочное производство»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 38.02.03 «Операционная деятельность в логистике»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "38.02.02",
+          "title": "Страховое дело",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 38.02.02 «Страховое дело»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "10.02.01",
+          "title": "Организация и технология защиты информации",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 10.02.01 «Организация и технология защиты информации»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "15.02.10",
+          "title": "Мехатроника и робототехника",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 15.02.10 «Мехатроника и робототехника»",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 54.02.01 Дизайн (по отраслям)",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 09.02.11 Разработка и управление программным обеспечением",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 09.02.11 Разработка и управление программным обеспечением",
+          "forms": "Очно-заочная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением технологий искусственного интеллекта",
+          "profile": "Программа подготовки специалистов среднего звена по специальности 09.02.13 Интеграция решений с применением технологий искусственного интеллекта",
+          "forms": "Очная",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://www.bincol.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:24.631270Z",
+          "sourceSha256": "4dc4941f890504df69c4934396593fc151eb90935506f13316c56767372d3eea"
+        }
+      ]
+    },
+    {
+      "slug": "college-103297",
+      "contacts": {},
+      "programs": [
+        {
+          "code": "19.02.11",
+          "title": "Технология продуктов питания из растительного сырья",
+          "profile": "ОПОП-П",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://korsht.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:56:19.751847Z",
+          "sourceSha256": "33070c3a0778c9026aa29ea98f5af02c956e21725008fe38ffc7994087ee8bab"
+        },
+        {
+          "code": "19.02.12",
+          "title": "Технология продуктов питания животного происхождения",
+          "profile": "ОПОП-П",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://korsht.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:56:19.751847Z",
+          "sourceSha256": "33070c3a0778c9026aa29ea98f5af02c956e21725008fe38ffc7994087ee8bab"
+        },
+        {
+          "code": "35.02.05",
+          "title": "Агрономия",
+          "profile": "ОПОП-П",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://korsht.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:56:19.751847Z",
+          "sourceSha256": "33070c3a0778c9026aa29ea98f5af02c956e21725008fe38ffc7994087ee8bab"
+        },
+        {
+          "code": "35.02.16",
+          "title": "Эксплуатация и ремонт сельскохозяйственной техники и оборудования",
+          "profile": "ОПОП-П",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://korsht.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:56:19.751847Z",
+          "sourceSha256": "33070c3a0778c9026aa29ea98f5af02c956e21725008fe38ffc7994087ee8bab"
+        },
+        {
+          "code": "35.02.20",
+          "title": "Технология производства, первичной переработки и хранения сельскохозяйственной продукции",
+          "profile": "ОПОП-П",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://korsht.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:56:19.751847Z",
+          "sourceSha256": "33070c3a0778c9026aa29ea98f5af02c956e21725008fe38ffc7994087ee8bab"
+        },
+        {
+          "code": "36.02.01",
+          "title": "Ветеринария",
+          "profile": "ОПОП-П",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://korsht.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:56:19.751847Z",
+          "sourceSha256": "33070c3a0778c9026aa29ea98f5af02c956e21725008fe38ffc7994087ee8bab"
+        },
+        {
+          "code": "36.02.03",
+          "title": "Зоотехния",
+          "profile": "ОПОП-П",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://korsht.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:56:19.751847Z",
+          "sourceSha256": "33070c3a0778c9026aa29ea98f5af02c956e21725008fe38ffc7994087ee8bab"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": "ОПОП-П",
+          "forms": "Очная",
+          "sourceSection": "Образование",
+          "sourceUrl": "https://korsht.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:56:19.751847Z",
+          "sourceSha256": "33070c3a0778c9026aa29ea98f5af02c956e21725008fe38ffc7994087ee8bab"
+        }
+      ]
+    },
+    {
+      "slug": "college-103374",
+      "contacts": {
+        "telephone": {
+          "value": "секретарь: (4832) 64-75-83 бухгалтерия: (4832)64-75-82",
+          "sourceUrl": "https://bguor.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:58:22.655540Z",
+          "sourceSha256": "81589b38357ee2092ced7f0a5302303676a10f245c8145fa7148aa43818464b0"
+        },
+        "email": {
+          "value": "bkfk-sport@yandex.ru",
+          "sourceUrl": "https://bguor.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:58:22.655540Z",
+          "sourceSha256": "81589b38357ee2092ced7f0a5302303676a10f245c8145fa7148aa43818464b0"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-111091",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (48348) 2-29-32 (Секретарь)",
+          "sourceUrl": "https://техникумзайцева.рф/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:58:38.008689Z",
+          "sourceSha256": "b2b66e4efc7f7a4b8d9bf448dd679c22c6874e245c9ebac9d0ff7e6a00dcee45"
+        },
+        "email": {
+          "value": "pu--23@yandex.ru",
+          "sourceUrl": "https://техникумзайцева.рф/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:58:38.008689Z",
+          "sourceSha256": "b2b66e4efc7f7a4b8d9bf448dd679c22c6874e245c9ebac9d0ff7e6a00dcee45"
+        }
+      },
+      "programs": [
+        {
+          "code": "35.01.27",
+          "title": "Мастер сельскохозяйственного производства 35.01.27",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://техникумзайцева.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:58:40.892823Z",
+          "sourceSha256": "3832fda5a4cba6ce19e916ed877d1c06a18d024ab1877d0d386f942ca92c195d"
+        },
+        {
+          "code": "08.01.28",
+          "title": "Мастер отделочных строительных и декоративных работ 08.01.28",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://техникумзайцева.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:58:40.892823Z",
+          "sourceSha256": "3832fda5a4cba6ce19e916ed877d1c06a18d024ab1877d0d386f942ca92c195d"
+        },
+        {
+          "code": "23.02.07",
+          "title": "Техническое обслуживание и ремонт двигателей, систем и агрегатов автомобилей 23.02.07",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://техникумзайцева.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:58:40.892823Z",
+          "sourceSha256": "3832fda5a4cba6ce19e916ed877d1c06a18d024ab1877d0d386f942ca92c195d"
+        },
+        {
+          "code": "23.02.07",
+          "title": "Техническое обслуживание и ремонт автотранспортных средств 23.02.07",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://техникумзайцева.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:58:40.892823Z",
+          "sourceSha256": "3832fda5a4cba6ce19e916ed877d1c06a18d024ab1877d0d386f942ca92c195d"
+        },
+        {
+          "code": "35.02.16",
+          "title": "Эксплуатация и ремонт сельскохозяйственной техники и оборудования 35.02.16",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://техникумзайцева.рф/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:58:40.892823Z",
+          "sourceSha256": "3832fda5a4cba6ce19e916ed877d1c06a18d024ab1877d0d386f942ca92c195d"
+        }
+      ]
+    },
+    {
+      "slug": "college-112706",
+      "contacts": {
+        "telephone": {
+          "value": "8 (41643) 5-64-46",
+          "sourceUrl": "https://atc.com.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:52:04.085438Z",
+          "sourceSha256": "94155fbb7f3fe3784fec14c3e5692aabe10e0e045aadca33f62841135467c61b"
+        },
+        "email": {
+          "value": "priem@atc.com.ru",
+          "sourceUrl": "https://atc.com.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:52:04.085438Z",
+          "sourceSha256": "94155fbb7f3fe3784fec14c3e5692aabe10e0e045aadca33f62841135467c61b"
+        }
+      },
+      "programs": [
+        {
+          "code": "09.02.06",
+          "title": "Сетевое и системное администрирование",
+          "profile": "Программное обеспечение информационных систем",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых образовательных программах",
+          "sourceUrl": "https://atc.com.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:52:06.362831Z",
+          "sourceSha256": "c74e46b2705f2b7fe0a3add3473bc228663f3621b5494955ef47d6638c353343"
+        },
+        {
+          "code": "18.02.09",
+          "title": "Переработка нефти и газа",
+          "profile": "Нефтеперерабатывающие технологии",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых образовательных программах",
+          "sourceUrl": "https://atc.com.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:52:06.362831Z",
+          "sourceSha256": "c74e46b2705f2b7fe0a3add3473bc228663f3621b5494955ef47d6638c353343"
+        },
+        {
+          "code": "18.01.02",
+          "title": "Лаборант-эколог",
+          "profile": "Экологический контроль и мониторинг",
+          "forms": "Очная",
+          "sourceSection": "Информация о реализуемых образовательных программах",
+          "sourceUrl": "https://atc.com.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:52:06.362831Z",
+          "sourceSha256": "c74e46b2705f2b7fe0a3add3473bc228663f3621b5494955ef47d6638c353343"
+        }
+      ]
+    },
+    {
+      "slug": "college-120256",
+      "contacts": {
+        "telephone": {
+          "value": "7(3852)57-06-06",
+          "sourceUrl": "https://altaycollege22.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:42.440532Z",
+          "sourceSha256": "3d1e30e37b2eeaaaca4632ce5d884a3813c47d5c2fd0a5892f13a7b2a82c5a41"
+        },
+        "email": {
+          "value": "anoopoabk@mail.ru",
+          "sourceUrl": "https://altaycollege22.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:42.440532Z",
+          "sourceSha256": "3d1e30e37b2eeaaaca4632ce5d884a3813c47d5c2fd0a5892f13a7b2a82c5a41"
+        }
+      },
+      "programs": [
+        {
+          "code": "38.01.02",
+          "title": "Продавец",
+          "profile": "Продавец (на базе основного общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки квалифицированных рабочих, служащих",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "38.01.02",
+          "title": "Продавец",
+          "profile": "Продавец ( на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки квалифицированных рабочих, служащих",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "40.02.02",
+          "title": "Правоохранительная деятельность",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением технологий искусственного интеллекта",
+          "profile": "Интеграция решений с применением технологий искусственного интеллекта (на базе среднего общего образования)",
+          "forms": "Очная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:49.070769Z",
+          "sourceSha256": "61a72841d1591ba2e35632094733af4f98cd9b1a036b6f22e1eb33dd6211fa8a"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": null,
+          "forms": "Очная Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:55.162741Z",
+          "sourceSha256": "3009b35889f8b4a0f55ff29672e0c2c4a9e55294baaa9927367a48d03efa4043"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "Очная Заочная",
+          "sourceSection": "Программы подготовки специалистов среднего звена",
+          "sourceUrl": "https://altaycollege22.ru/sveden/education/eduop/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:48:55.162741Z",
+          "sourceSha256": "3009b35889f8b4a0f55ff29672e0c2c4a9e55294baaa9927367a48d03efa4043"
+        }
+      ]
+    },
+    {
+      "slug": "college-666667007",
+      "contacts": {
+        "telephone": {
+          "value": "+7(4722) 26-08-48; +7(4722) 26-13-31",
+          "sourceUrl": "https://kolledzh.bukep.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:40.011108Z",
+          "sourceSha256": "867457f947453d406395dac78dfe3e159ec303b3216c8ed75cc930b91d3ce2ca"
+        },
+        "email": {
+          "value": "kcommon@bukep.ru",
+          "sourceUrl": "https://kolledzh.bukep.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:55:40.011108Z",
+          "sourceSha256": "867457f947453d406395dac78dfe3e159ec303b3216c8ed75cc930b91d3ce2ca"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-666669493",
+      "contacts": {
+        "telephone": {
+          "value": "+7 495 542-68-64",
+          "sourceUrl": "https://1политех.рф/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:45:16.337768Z",
+          "sourceSha256": "2a4f7e739dc7bcc8b7a0e7b372c8ae109ad63a800b75dc718563df8022e9d507"
+        },
+        "email": {
+          "value": "spo-mpk@mail.ru",
+          "sourceUrl": "https://1политех.рф/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:45:16.337768Z",
+          "sourceSha256": "2a4f7e739dc7bcc8b7a0e7b372c8ae109ad63a800b75dc718563df8022e9d507"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-666669506",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (495) 673-01-21 8 (800) 250-56-52",
+          "sourceUrl": "https://mik-college.com/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:44:55.637236Z",
+          "sourceSha256": "389460cea103d775c7a31d85145910ea2e8a0a174154093f4d59949bdc51d4ce"
+        },
+        "email": {
+          "value": "info@mik-college.com",
+          "sourceUrl": "https://mik-college.com/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:44:55.637236Z",
+          "sourceSha256": "389460cea103d775c7a31d85145910ea2e8a0a174154093f4d59949bdc51d4ce"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-666669563",
+      "contacts": {
+        "telephone": {
+          "value": "8 923 643 5000, 8 923 659 89 10",
+          "sourceUrl": "https://sibkst.ru/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:49:10.850623Z",
+          "sourceSha256": "db4c3a0391510e440f08fc151b3183f2dcbb19c8b041d740d2399c5d180600e6"
+        },
+        "email": {
+          "value": "sibbarn@yandex.ru",
+          "sourceUrl": "https://sibkst.ru/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:49:10.850623Z",
+          "sourceSha256": "db4c3a0391510e440f08fc151b3183f2dcbb19c8b041d740d2399c5d180600e6"
+        }
+      },
+      "programs": [
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://sibkst.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:49:13.027637Z",
+          "sourceSha256": "4e9e9fc41dc4feb11592aaa9a916020dd0de536048ab576b5a6373b306bf6d98"
+        },
+        {
+          "code": "40.02.02",
+          "title": "Правоохранительная деятельность",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://sibkst.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:49:13.027637Z",
+          "sourceSha256": "4e9e9fc41dc4feb11592aaa9a916020dd0de536048ab576b5a6373b306bf6d98"
+        },
+        {
+          "code": "43.02.16",
+          "title": "Туризм и гостеприимство",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Информация о реализуемых уровнях образования, о формах обучения, нормативных сроках обучения",
+          "sourceUrl": "https://sibkst.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:49:13.027637Z",
+          "sourceSha256": "4e9e9fc41dc4feb11592aaa9a916020dd0de536048ab576b5a6373b306bf6d98"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "Очная/Заочная",
+          "sourceSection": "Образование (информация по образовательным программам)",
+          "sourceUrl": "https://sibkst.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:49:13.027637Z",
+          "sourceSha256": "4e9e9fc41dc4feb11592aaa9a916020dd0de536048ab576b5a6373b306bf6d98"
+        },
+        {
+          "code": "40.02.02",
+          "title": "Правоохранительная деятельность",
+          "profile": null,
+          "forms": "Очная/Заочная",
+          "sourceSection": "Образование (информация по образовательным программам)",
+          "sourceUrl": "https://sibkst.ru/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-08T00:49:13.027637Z",
+          "sourceSha256": "4e9e9fc41dc4feb11592aaa9a916020dd0de536048ab576b5a6373b306bf6d98"
+        }
+      ]
+    }
+  ]
+}
