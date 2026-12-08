@@ -30,9 +30,12 @@
     /* Шрифты: текст — Golos Text, заголовки и крупные числа — узкий
        Sofia Sans Extra Condensed, таблицы и коды — Sofia Sans Condensed.
        Узкие начертания выбраны под длинные русские названия на телефоне. */
-    --font-text: var(--font-golos), system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-display: var(--font-display-face), "Arial Narrow", "Roboto Condensed", sans-serif;
-    --font-data: var(--font-data-face), "Arial Narrow", "Roboto Condensed", sans-serif;
+    --font-text:
+      var(--font-golos), system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display:
+      var(--font-display-face), "Arial Narrow", "Roboto Condensed", sans-serif;
+    --font-data:
+      var(--font-data-face), "Arial Narrow", "Roboto Condensed", sans-serif;
 
     /* Кегли. Текст растёт мало, заголовки — заметно. */
     --text-xs: 0.8125rem;

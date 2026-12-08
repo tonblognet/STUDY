@@ -39,7 +39,10 @@ export function FilterForm({
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
+  useEffect(
+    () => () => void (timer.current && clearTimeout(timer.current)),
+    [],
+  );
 
   function submit() {
     if (!form.current) return;

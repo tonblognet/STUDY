@@ -77,8 +77,7 @@ export default async function CatalogRevisionPage({
         .
       </p>
       <p>
-        Контрольная сумма:{" "}
-        <code className="src">{revision.checksum}</code>
+        Контрольная сумма: <code className="src">{revision.checksum}</code>
       </p>
       <form className="form">
         <label htmlFor="diff-query">Поиск по вузу, программе или полю</label>

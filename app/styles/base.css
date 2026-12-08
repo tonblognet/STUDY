@@ -147,7 +147,8 @@
   pre,
   code,
   kbd {
-    font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+    font-family:
+      ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
     font-size: 0.85em;
   }
   pre {

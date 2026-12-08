@@ -1,27 +1,22 @@
 import { describe, expect, it } from "vitest";
-import {
-  counted,
-  formatDate,
-  formatRange,
-  plural,
-  sourceHost,
-} from "./format";
+import { counted, formatDate, formatRange, plural, sourceHost } from "./format";
 
 describe("interface formatting", () => {
   it("chooses Russian plural forms", () => {
     const forms = ["вуз", "вуза", "вузов"] as const;
-    expect([1, 2, 5, 11, 21, 22, 25, 111, 1225].map((n) => plural(n, forms)))
-      .toEqual([
-        "вуз",
-        "вуза",
-        "вузов",
-        "вузов",
-        "вуз",
-        "вуза",
-        "вузов",
-        "вузов",
-        "вузов",
-      ]);
+    expect(
+      [1, 2, 5, 11, 21, 22, 25, 111, 1225].map((n) => plural(n, forms)),
+    ).toEqual([
+      "вуз",
+      "вуза",
+      "вузов",
+      "вузов",
+      "вуз",
+      "вуза",
+      "вузов",
+      "вузов",
+      "вузов",
+    ]);
     expect(counted(4155, ["колледж", "колледжа", "колледжей"])).toMatch(
       /^4\s155 колледжей$/,
     );

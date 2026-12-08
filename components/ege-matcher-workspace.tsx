@@ -680,7 +680,9 @@ export function EgeMatcherWorkspace({
                           aria-expanded={open}
                           onClick={() => setExpanded(open ? null : program.id)}
                         >
-                          {open ? "Скрыть объяснение" : "Почему такой результат"}
+                          {open
+                            ? "Скрыть объяснение"
+                            : "Почему такой результат"}
                         </button>
                         <SavedProgramActions id={program.id} compact />
                       </div>

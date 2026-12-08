@@ -67,7 +67,9 @@ export const directionGroups: Record<string, string> = {
 };
 
 /** The group of a classifier code (XX.XX.XX), or null for other code systems. */
-export function directionGroupOf(code: string | null | undefined): string | null {
+export function directionGroupOf(
+  code: string | null | undefined,
+): string | null {
   const group = /^(\d{2})\.\d{2}\.\d{2}$/.exec((code ?? "").trim())?.[1];
   return group && group in directionGroups ? group : null;
 }

@@ -373,9 +373,7 @@ test("renders new HSE, MIPT and MISIS evidence with scoped directory data", asyn
 });
 
 test("a direction code from the search opens the university listing already filtered", async () => {
-  const { response, html } = await page(
-    "/universities/mipt?code=03.03.01",
-  );
+  const { response, html } = await page("/universities/mipt?code=03.03.01");
   assert.equal(response.status, 200);
   const directions = section(html, "directions");
   assert.ok(directions, "directions section");
@@ -438,7 +436,9 @@ test("server-renders the home search, education levels and source-backed example
     assert.match(row, /class="src">[^<]*<a href="https?:\/\//);
   }
   assert.match(html, /Что уже собрано/);
-  const header = html.match(/<header\b[^>]*class="top"[^>]*>(.*?)<\/header>/s)?.[1];
+  const header = html.match(
+    /<header\b[^>]*class="top"[^>]*>(.*?)<\/header>/s,
+  )?.[1];
   assert.match(header ?? "", /href="\/programs"[^>]*>Программы/);
   assert.match(header ?? "", /href="\/universities"[^>]*>Вузы/);
   assert.doesNotMatch(html, /codex-preview/);
@@ -476,7 +476,10 @@ test("university directory exposes search, ownership and university-only profile
   assert.match(html, /Что есть в карточке/);
   assert.match(html, /Есть контакты/);
   assert.match(html, /Запись в нём не подтверждает текущую лицензию/);
-  assert.equal((html.match(/class="ledger__row ledger__row--logo"/g) ?? []).length, 24);
+  assert.equal(
+    (html.match(/class="ledger__row ledger__row--logo"/g) ?? []).length,
+    24,
+  );
   assert.match(html, /rel="next"/);
   const profileHtml = (await page("/universities/rosnou")).html;
   assert.match(profileHtml, /Негосударственный вуз/);

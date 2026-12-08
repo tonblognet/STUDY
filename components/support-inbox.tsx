@@ -398,10 +398,7 @@ export function SupportInbox({
                               ? "Пользователь"
                               : "Поддержка"}
                         </strong>
-                        <time
-                          className="src"
-                          dateTime={message.createdAt}
-                        >
+                        <time className="src" dateTime={message.createdAt}>
                           {date(message.createdAt)}
                         </time>
                       </header>
@@ -428,10 +425,7 @@ export function SupportInbox({
                       }
                     />
                   </label>
-                  <button
-                    className="btn"
-                    disabled={busy || threadBusy}
-                  >
+                  <button className="btn" disabled={busy || threadBusy}>
                     {busy ? "Сохраняем…" : "Отправить сообщение"}
                   </button>
                   <p className="field__hint">
@@ -527,9 +521,7 @@ function StaffControls({
             ))}
           </select>
         </label>
-        <button className="btn btn--quiet">
-          Сохранить статус и приоритет
-        </button>
+        <button className="btn btn--quiet">Сохранить статус и приоритет</button>
         <button
           type="button"
           className="btn btn--quiet"

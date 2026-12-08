@@ -133,10 +133,10 @@ export default async function UniversityPage({
   const hasMilitary = university.militaryCenter !== null;
   const hasContacts = Boolean(
     address?.value ||
-    admissionsPhone ||
-    admissionsEmail ||
-    admissionsUrl ||
-    website,
+      admissionsPhone ||
+      admissionsEmail ||
+      admissionsUrl ||
+      website,
   );
 
   const missing = [

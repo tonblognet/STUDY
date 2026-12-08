@@ -106,7 +106,9 @@ export default async function ProgramsPage({
                     scroll={false}
                   >
                     Все уровни
-                    <span className="chip__count">{formatNumber(anyLevel)}</span>
+                    <span className="chip__count">
+                      {formatNumber(anyLevel)}
+                    </span>
                   </Link>
                 </li>
                 {result.levels
@@ -116,7 +118,9 @@ export default async function ProgramsPage({
                       <Link
                         className="chip"
                         href={searchHref(q, { level: level.key, page: 1 })}
-                        aria-current={q.level === level.key ? "true" : undefined}
+                        aria-current={
+                          q.level === level.key ? "true" : undefined
+                        }
                         scroll={false}
                       >
                         {level.label}

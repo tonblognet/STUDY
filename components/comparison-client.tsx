@@ -217,7 +217,10 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
     );
 
   const shown = rows
-    .map((row) => ({ row, cells: selected.map((program) => row.render(program)) }))
+    .map((row) => ({
+      row,
+      cells: selected.map((program) => row.render(program)),
+    }))
     .filter(({ cells }) => cells.some((cell) => cell !== null));
 
   return (
@@ -276,7 +279,10 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
               const values = selected.map(row.difference);
               const differs = new Set(values.map(String)).size > 1;
               return (
-                <tr key={row.label} className={differs ? "compare__differs" : ""}>
+                <tr
+                  key={row.label}
+                  className={differs ? "compare__differs" : ""}
+                >
                   <th scope="row">{row.label}</th>
                   {cells.map((cell, index) => (
                     <td key={selected[index].id}>

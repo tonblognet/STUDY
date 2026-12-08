@@ -14,8 +14,10 @@ function filterUniversities(
 ) {
   const query = parseUniversityQuery(search);
   const first = searchUniversities(entries, query);
-  return Array.from({ length: first.pages }, (_, index) =>
-    searchUniversities(entries, { ...query, page: index + 1 }).rows,
+  return Array.from(
+    { length: first.pages },
+    (_, index) =>
+      searchUniversities(entries, { ...query, page: index + 1 }).rows,
   ).flat();
 }
 
@@ -46,16 +48,15 @@ describe("public university list projection", () => {
       .filter((row) => row.directory?.region)
       .slice(0, 5)) {
       expect(
-        filterUniversities(
-          entries,
-          { q: university.directory!.legalName.slice(0, 110) },
-        ).map((row) => row.slug),
+        filterUniversities(entries, {
+          q: university.directory!.legalName.slice(0, 110),
+        }).map((row) => row.slug),
       ).toContain(university.slug);
       expect(
-        filterUniversities(
-          entries,
-          { q: university.directory!.region!, city: university.city },
-        ).map((row) => row.slug),
+        filterUniversities(entries, {
+          q: university.directory!.region!,
+          city: university.city,
+        }).map((row) => row.slug),
       ).toContain(university.slug);
     }
     const filtered = filterUniversities(entries, { has: "faculties" });

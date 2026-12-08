@@ -71,13 +71,18 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
             <span className="section__count">{rows.length}</span>
           </h2>
           <p className="section__lead">
-            Приём 2026 года, бакалавриат и специалитет: {rows.length}{" "}
-            конкурсных групп, включая объединённые конкурсы. Число мест
-            относится ко всей указанной группе. Магистратура, второе высшее и
-            филиалы сюда не входят.
+            Приём 2026 года, бакалавриат и специалитет: {rows.length} конкурсных
+            групп, включая объединённые конкурсы. Число мест относится ко всей
+            указанной группе. Магистратура, второе высшее и филиалы сюда не
+            входят.
           </p>
         </div>
-        <a className="out" href={catalogSource} target="_blank" rel="noreferrer">
+        <a
+          className="out"
+          href={catalogSource}
+          target="_blank"
+          rel="noreferrer"
+        >
           План приёма МГУ
         </a>
       </div>
@@ -163,8 +168,7 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
                   )}
                   {row.paid !== null && (
                     <span className="ledger__num">
-                      <b className="mark mark--paid">{row.paid}</b>мест,
-                      платное
+                      <b className="mark mark--paid">{row.paid}</b>мест, платное
                     </span>
                   )}
                 </span>

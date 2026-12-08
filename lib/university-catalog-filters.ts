@@ -66,7 +66,8 @@ export function parseUniversityQuery(search: RawSearch): UniversityQuery {
   return {
     q: single(search.q),
     city: single(search.city),
-    ownership: ownership === "state" || ownership === "private" ? ownership : "",
+    ownership:
+      ownership === "state" || ownership === "private" ? ownership : "",
     has: (contents as readonly string[]).includes(has)
       ? (has as UniversityContent)
       : "",
@@ -163,8 +164,7 @@ export function searchUniversities(
     matched.sort((a, b) => a.name.localeCompare(b.name, "ru"));
   else
     matched.sort(
-      (a, b) =>
-        richness(b) - richness(a) || a.name.localeCompare(b.name, "ru"),
+      (a, b) => richness(b) - richness(a) || a.name.localeCompare(b.name, "ru"),
     );
   const pages = Math.max(1, Math.ceil(matched.length / UNIVERSITY_PAGE_SIZE));
   const page = Math.min(query.page, pages);

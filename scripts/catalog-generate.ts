@@ -12,10 +12,7 @@ import {
   type TrackListing,
 } from "../lib/catalog/offering-sets";
 import { parseCatalog } from "../lib/catalog/schema";
-import {
-  buildSearchRows,
-  packSearchRows,
-} from "../lib/catalog/search-index";
+import { buildSearchRows, packSearchRows } from "../lib/catalog/search-index";
 import { offeringTrack } from "../lib/education-pathways";
 import { directoryDetails } from "../lib/university-directory-details";
 

@@ -39,11 +39,7 @@ export function SupportTicketForm({
     }
   }
   return (
-    <form
-      className="form form--stack"
-      onSubmit={submit}
-      aria-busy={busy}
-    >
+    <form className="form form--stack" onSubmit={submit} aria-busy={busy}>
       <fieldset
         disabled={busy}
         style={{

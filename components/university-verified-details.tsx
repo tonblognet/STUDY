@@ -64,7 +64,8 @@ export function UniversityVerifiedDetails({
               <div className="spec__row" key={key}>
                 <dt className="spec__key">{label}</dt>
                 <dd className="spec__val stack stack--tight">
-                  {key === "admissionsUrl" && /^https?:\/\//.test(field.value) ? (
+                  {key === "admissionsUrl" &&
+                  /^https?:\/\//.test(field.value) ? (
                     <a
                       className="out"
                       href={field.value}
@@ -74,7 +75,9 @@ export function UniversityVerifiedDetails({
                       Открыть раздел для поступающих
                     </a>
                   ) : (
-                    <span className={key === "overview" ? "spec__long" : undefined}>
+                    <span
+                      className={key === "overview" ? "spec__long" : undefined}
+                    >
                       {field.value}
                     </span>
                   )}

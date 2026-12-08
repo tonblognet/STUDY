@@ -86,9 +86,9 @@ describe("listing level and forms", () => {
 
   it("recognises every form written in one cell", () => {
     expect(listingFormKeys("Очная")).toEqual(["full"]);
-    expect(listingFormKeys("очная, очно-заочная, заочная формы обучения")).toEqual(
-      ["full", "part", "distance"],
-    );
+    expect(
+      listingFormKeys("очная, очно-заочная, заочная формы обучения"),
+    ).toEqual(["full", "part", "distance"]);
     expect(listingFormKeys("Очная Заочная")).toEqual(["full", "distance"]);
     expect(listingFormKeys("Очно-заочная")).toEqual(["part"]);
     expect(listingFormKeys("Онлайн синхронный")).toEqual(["online"]);
@@ -111,8 +111,21 @@ describe("search rows", () => {
       fact({ year: 2024, value: 240 }),
       fact({ year: 2025, value: 250 }),
       fact({ year: 2025, value: 271, label: "Лингвистика, второй профиль" }),
-      fact({ funding: "paid", kind: "tuition", unit: "rub", period: "year", value: 390000, year: 2026 }),
-      fact({ funding: "paid", kind: "tuition", unit: "rub", period: "semester", value: 1 }),
+      fact({
+        funding: "paid",
+        kind: "tuition",
+        unit: "rub",
+        period: "year",
+        value: 390000,
+        year: 2026,
+      }),
+      fact({
+        funding: "paid",
+        kind: "tuition",
+        unit: "rub",
+        period: "semester",
+        value: 1,
+      }),
     ],
   };
   const rows = buildSearchRows(
@@ -127,11 +140,19 @@ describe("search rows", () => {
         offerings: [
           offering({ id: "a", forms: "Очная" }),
           offering({ id: "b", forms: "Заочная", sourceYear: 2025 }),
-          offering({ id: "c", code: "09.03.01", title: "Информатика", sourceYear: null }),
+          offering({
+            id: "c",
+            code: "09.03.01",
+            title: "Информатика",
+            sourceYear: null,
+          }),
           offering({ id: "d", profile: "Перевод", forms: null }),
         ],
       },
-      { universitySlug: "unknown-university", offerings: [offering({ id: "x" })] },
+      {
+        universitySlug: "unknown-university",
+        offerings: [offering({ id: "x" })],
+      },
     ],
   );
 
@@ -145,7 +166,9 @@ describe("search rows", () => {
 
   it("summarises published results of the same code without inventing values", () => {
     const merged = rows.find((row) => row.id === "l:sample:a")!;
-    expect(merged.budget).toEqual({ score: { year: 2025, min: 250, max: 271 } });
+    expect(merged.budget).toEqual({
+      score: { year: 2025, min: 250, max: 271 },
+    });
     // A price per semester is not an annual tuition.
     expect(merged.paid).toEqual({
       tuition: { year: 2026, min: 390000, max: 390000 },

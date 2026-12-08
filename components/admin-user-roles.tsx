@@ -162,10 +162,7 @@ function RoleRow({
               ))}
             </select>
           </label>
-          <button
-            className="btn"
-            disabled={busy || next === target.role}
-          >
+          <button className="btn" disabled={busy || next === target.role}>
             Сохранить роль
           </button>
         </form>

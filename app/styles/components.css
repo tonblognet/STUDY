@@ -16,7 +16,9 @@
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
-    transition: background-color 120ms var(--ease), color 120ms var(--ease);
+    transition:
+      background-color 120ms var(--ease),
+      color 120ms var(--ease);
   }
   .btn:hover {
     background: var(--ink-soft);
@@ -756,7 +758,9 @@
     text-decoration-color: color-mix(in srgb, var(--paper) 45%, transparent);
   }
   .panel--ink :focus-visible {
-    box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--marker);
+    box-shadow:
+      0 0 0 3px var(--ink),
+      0 0 0 6px var(--marker);
   }
   .panel--mark {
     background: var(--marker);
@@ -813,7 +817,13 @@
   .skel {
     display: block;
     border-radius: 8px;
-    background: linear-gradient(100deg, var(--mist) 30%, var(--mist-deep) 50%, var(--mist) 70%) 0 0 / 300% 100%;
+    background: linear-gradient(
+        100deg,
+        var(--mist) 30%,
+        var(--mist-deep) 50%,
+        var(--mist) 70%
+      )
+      0 0 / 300% 100%;
     animation: skel 1.4s linear infinite;
   }
   .skel--title {

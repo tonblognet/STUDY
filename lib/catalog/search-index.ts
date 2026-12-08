@@ -94,7 +94,10 @@ export function normalizeSearchText(value: string): string {
  * one level; a combined statutory label («специалитет, магистратура») is
  * resolved by the second pair of the classifier code, which encodes the level.
  */
-export function listingLevel(level: string, code?: string | null): ListingLevel {
+export function listingLevel(
+  level: string,
+  code?: string | null,
+): ListingLevel {
   const text = normalizeSearchText(level);
   if (/дополнительн|переподготов|повышени[ея] квалификац|mba/.test(text))
     return "other";
@@ -125,7 +128,8 @@ export function listingLevel(level: string, code?: string | null): ListingLevel 
     case "07":
       return "postgraduate";
   }
-  if (/^\d\.\d{1,2}\.\d{1,2}\.?$/.test((code ?? "").trim())) return "postgraduate";
+  if (/^\d\.\d{1,2}\.\d{1,2}\.?$/.test((code ?? "").trim()))
+    return "postgraduate";
   return "other";
 }
 
@@ -341,8 +345,7 @@ export function buildSearchRows(
         forms,
         duration: offering.duration,
         budget: Object.keys(budget).length ? budget : null,
-        paid:
-          Object.keys(paid).length || offering.publishedPrice ? paid : null,
+        paid: Object.keys(paid).length || offering.publishedPrice ? paid : null,
         sourceUrl: offering.sourceUrl,
         sourceYear: offering.sourceYear,
         checkedAt: offering.checkedAt.slice(0, 10),

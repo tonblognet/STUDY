@@ -30,7 +30,9 @@
 
   main {
     display: block;
-    padding-bottom: calc(var(--tabbar) + var(--s7) + env(safe-area-inset-bottom));
+    padding-bottom: calc(
+      var(--tabbar) + var(--s7) + env(safe-area-inset-bottom)
+    );
   }
   main:focus {
     box-shadow: none;
@@ -67,7 +69,8 @@
     padding-block: var(--s1);
   }
   .brand__word {
-    background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 78% / 100% 38%;
+    background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 78% /
+      100% 38%;
     padding-inline: 0.08em;
     margin-inline: -0.08em;
   }
@@ -162,13 +165,16 @@
   .foot {
     background: var(--ink);
     color: var(--paper);
-    padding-block: var(--s7) calc(var(--tabbar) + var(--s6) + env(safe-area-inset-bottom));
+    padding-block: var(--s7)
+      calc(var(--tabbar) + var(--s6) + env(safe-area-inset-bottom));
   }
   .foot a {
     text-decoration-color: color-mix(in srgb, var(--paper) 40%, transparent);
   }
   .foot :focus-visible {
-    box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--marker);
+    box-shadow:
+      0 0 0 3px var(--ink),
+      0 0 0 6px var(--marker);
   }
   .foot__grid {
     display: grid;
@@ -343,7 +349,6 @@
     display: grid;
     gap: var(--s2);
   }
-
 }
 
 @layer layout {

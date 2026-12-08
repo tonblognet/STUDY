@@ -569,8 +569,7 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
             <div className="spec__row">
               <dt className="spec__key">Получено и проверено</dt>
               <dd className="spec__val">
-                {formatDate(program.trust.checkedAt)},{" "}
-                {program.trust.checkedBy}
+                {formatDate(program.trust.checkedAt)}, {program.trust.checkedBy}
               </dd>
             </div>
             {program.trust.nextReviewAt && (

@@ -297,7 +297,11 @@ export function HseScoreArchive({
                 </div>
                 <div className="stack stack--tight">
                   <dl className="stack stack--tight">
-                    <FundingScore label="Бюджет" tone="budget" score={row.budget} />
+                    <FundingScore
+                      label="Бюджет"
+                      tone="budget"
+                      score={row.budget}
+                    />
                     <FundingScore
                       label="Платное обучение"
                       tone="paid"
@@ -336,9 +340,7 @@ export function HseScoreArchive({
       {filtered.length === 0 && (
         <div className="state">
           <h3 className="state__title">Программы не найдены</h3>
-          <p className="state__text">
-            Измените название, код, кампус или год.
-          </p>
+          <p className="state__text">Измените название, код, кампус или год.</p>
         </div>
       )}
       {filtered.length > limit && (

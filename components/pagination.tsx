@@ -14,9 +14,11 @@ export function Pagination({
 }) {
   if (pages <= 1) return null;
   const shown = [
-    ...new Set([1, page - 1, page, page + 1, pages].filter(
-      (value) => value >= 1 && value <= pages,
-    )),
+    ...new Set(
+      [1, page - 1, page, page + 1, pages].filter(
+        (value) => value >= 1 && value <= pages,
+      ),
+    ),
   ].sort((a, b) => a - b);
   return (
     <nav className="pager" aria-label={label}>

@@ -49,11 +49,7 @@ export default async function CollegesPage({
       <header className="page-head">
         <h1>Колледжи России</h1>
         <p className="page-head__lead">
-          {counted(collegeEntries.length, [
-            "колледж",
-            "колледжа",
-            "колледжей",
-          ])}
+          {counted(collegeEntries.length, ["колледж", "колледжа", "колледжей"])}
           , техникумов и училищ. Ищите по названию, региону и городу.
         </p>
         <p className="page-head__meta">{historicalNotice}</p>
@@ -99,14 +95,19 @@ export default async function CollegesPage({
                     <li key={entry.slug} className="ledger__row">
                       <div className="stack stack--tight">
                         <h2 className="ledger__title">
-                          <Link href={`/colleges/${entry.slug}`} prefetch={false}>
+                          <Link
+                            href={`/colleges/${entry.slug}`}
+                            prefetch={false}
+                          >
                             {entry.name}
                           </Link>
                         </h2>
                         <p className="ledger__meta">
                           {entry.city && <b>{entry.city}</b>}
                           <span>{entry.region}</span>
-                          {entry.ownership === "private" && <span>частный</span>}
+                          {entry.ownership === "private" && (
+                            <span>частный</span>
+                          )}
                         </p>
                         {entry.address && (
                           <p className="ledger__sub">{entry.address}</p>

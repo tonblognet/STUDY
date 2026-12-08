@@ -134,8 +134,8 @@ export default async function UniversitiesPage({
                         )}
                         {u.offeringCount > 0 && (
                           <span className="ledger__num">
-                            <b>{formatNumber(u.offeringCount)}</b>
-                            в перечне направлений
+                            <b>{formatNumber(u.offeringCount)}</b>в перечне
+                            направлений
                           </span>
                         )}
                       </p>
@@ -206,10 +206,10 @@ export default async function UniversitiesPage({
               </summary>
               <div className="fold__body prose">
                 <p>
-                  Список составлен по мониторингу Минобрнауки 2025 года и
-                  сайтам вузов. Запись в нём не подтверждает текущую лицензию
-                  или набор: условия приёма проверяются отдельно и показаны
-                  только там, где найден документ вуза.
+                  Список составлен по мониторингу Минобрнауки 2025 года и сайтам
+                  вузов. Запись в нём не подтверждает текущую лицензию или
+                  набор: условия приёма проверяются отдельно и показаны только
+                  там, где найден документ вуза.
                 </p>
               </div>
             </details>

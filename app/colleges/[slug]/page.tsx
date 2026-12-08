@@ -47,7 +47,9 @@ export default async function CollegePage({ params }: Props) {
             <li>{college.region}</li>
           </ol>
           <p className="passport__kind">
-            <span>{college.kind === "branch" ? "Филиал колледжа" : "Колледж"}</span>
+            <span>
+              {college.kind === "branch" ? "Филиал колледжа" : "Колледж"}
+            </span>
             {college.city && <span>{college.city}</span>}
             <span>{ownershipLabels[college.ownership]}</span>
           </p>
@@ -65,7 +67,12 @@ export default async function CollegePage({ params }: Props) {
           )}
           {website && (
             <div className="passport__actions">
-              <a className="btn out" href={website} target="_blank" rel="noreferrer">
+              <a
+                className="btn out"
+                href={website}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Сайт по данным мониторинга
               </a>
             </div>
@@ -77,7 +84,9 @@ export default async function CollegePage({ params }: Props) {
               {programs.length > 0 && (
                 <div className="fact">
                   <dd className="fact__value">
-                    <span className="mark">{formatNumber(programs.length)}</span>
+                    <span className="mark">
+                      {formatNumber(programs.length)}
+                    </span>
                   </dd>
                   <dt className="fact__label">специальностей и профессий</dt>
                   <dd className="fact__note">по сайту колледжа</dd>
@@ -153,7 +162,11 @@ export default async function CollegePage({ params }: Props) {
                   <p className="ledger__side src">
                     <span>
                       {program.sourceYear ? `${program.sourceYear} год, ` : ""}
-                      <a href={program.sourceUrl} target="_blank" rel="noreferrer">
+                      <a
+                        href={program.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         {sourceHost(program.sourceUrl) ?? "источник программы"}
                       </a>
                       , проверено {formatDate(program.checkedAt)}
@@ -209,7 +222,9 @@ export default async function CollegePage({ params }: Props) {
             )}
             <div className="spec__row">
               <dt className="spec__key">Форма собственности</dt>
-              <dd className="spec__val">{ownershipLabels[college.ownership]}</dd>
+              <dd className="spec__val">
+                {ownershipLabels[college.ownership]}
+              </dd>
             </div>
             {contacts.map(({ label, fact }) => (
               <div className="spec__row" key={label}>

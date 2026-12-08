@@ -10,11 +10,14 @@ export default async function ResetPasswordPage({
     <div className="shell--form page">
       <section className="stack">
         <h1>Новый пароль</h1>
-        <p className="page-head__lead">Используйте уникальную фразу длиной не менее 12 символов.</p>
+        <p className="page-head__lead">
+          Используйте уникальную фразу длиной не менее 12 символов.
+        </p>
         <ResetPasswordForm token={token} />
       </section>
       <p className="note">
-        Надёжный пароль и двухэтапный вход защищают ваш маршрут поступления. Пароли хранятся только в виде хеша.
+        Надёжный пароль и двухэтапный вход защищают ваш маршрут поступления.
+        Пароли хранятся только в виде хеша.
       </p>
     </div>
   );

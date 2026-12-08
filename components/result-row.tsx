@@ -77,10 +77,10 @@ export function ResultRow({
   const host = sourceHost(row.sourceUrl);
   const hasNumbers = Boolean(
     row.budget?.score ||
-    row.budget?.places ||
-    row.paid?.score ||
-    row.paid?.places ||
-    row.paid?.tuition,
+      row.budget?.places ||
+      row.paid?.score ||
+      row.paid?.places ||
+      row.paid?.tuition,
   );
   return (
     <li className="ledger__row">

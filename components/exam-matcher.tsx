@@ -105,8 +105,8 @@ export function ExamMatcher({
       <div className="stack stack--tight">
         <h3 id="matcher-title">Введите свои предметы и баллы</h3>
         <p className="ledger__note">
-          Алгоритм проверяет минимумы, альтернативные предметы, ДВИ и
-          сравнивает сумму только с опубликованным итоговым баллом.
+          Алгоритм проверяет минимумы, альтернативные предметы, ДВИ и сравнивает
+          сумму только с опубликованным итоговым баллом.
         </p>
       </div>
       {saved.length > 0 && (
@@ -176,7 +176,10 @@ export function ExamMatcher({
       <div className="score-grid">
         {selected.map((subject) => (
           <div className="field" key={subject}>
-            <label className="field__label" htmlFor={`account-score-${subject}`}>
+            <label
+              className="field__label"
+              htmlFor={`account-score-${subject}`}
+            >
               {subject}
             </label>
             <input

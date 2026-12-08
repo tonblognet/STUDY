@@ -86,7 +86,8 @@ export function UniversityAdmissionFacts({
     : groups;
   // A code from the search that this university did not publish results for
   // must not hide the whole section.
-  const filtered = matched.length === 0 && query === initialQuery ? groups : matched;
+  const filtered =
+    matched.length === 0 && query === initialQuery ? groups : matched;
   return (
     <section
       id="admission-results"

@@ -63,12 +63,15 @@ export default async function HomePage() {
         </h1>
         <p className="hero__lead">
           {counted(catalog.universities.length, ["вуз", "вуза", "вузов"])} и
-          филиалов,{" "}
-          {counted(colleges, ["колледж", "колледжа", "колледжей"])},{" "}
+          филиалов, {counted(colleges, ["колледж", "колледжа", "колледжей"])},{" "}
           {counted(totals.total, ["программа", "программы", "программ"])} и
           направлений. У каждой цифры указаны год и источник.
         </p>
-        <form className="search search--hero hero__search" action="/programs" role="search">
+        <form
+          className="search search--hero hero__search"
+          action="/programs"
+          role="search"
+        >
           <input
             className="search__input"
             type="search"
@@ -149,7 +152,10 @@ export default async function HomePage() {
             .filter((level) => level.count > 0 && level.key !== "other")
             .map((level) => (
               <li key={level.key}>
-                <Link className="levels__row" href={`/programs?level=${level.key}`}>
+                <Link
+                  className="levels__row"
+                  href={`/programs?level=${level.key}`}
+                >
                   <span className="levels__name">{level.label}</span>
                   <span className="levels__count">
                     {formatNumber(level.count)}
@@ -201,7 +207,9 @@ export default async function HomePage() {
           </div>
           <div className="fact">
             <dd className="fact__value">
-              <span className="mark">{formatNumber(catalog.programs.length)}</span>
+              <span className="mark">
+                {formatNumber(catalog.programs.length)}
+              </span>
             </dd>
             <dt className="fact__label">программ с проверенными условиями</dt>
             <dd className="fact__note">

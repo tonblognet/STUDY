@@ -100,10 +100,7 @@ export function AdmissionTracker({ programs }: { programs: Program[] }) {
             required
           />
         </label>
-        <button
-          className="btn"
-          disabled={busy || loading || !loaded}
-        >
+        <button className="btn" disabled={busy || loading || !loaded}>
           Добавить в трекер
         </button>
       </form>

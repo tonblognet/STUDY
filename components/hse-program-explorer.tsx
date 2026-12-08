@@ -407,7 +407,11 @@ export function HseProgramExplorer({
                   {exams && (
                     <p className="ledger__note">
                       Испытания {exams.year} года:{" "}
-                      <a href={exams.sourceUrl} target="_blank" rel="noreferrer">
+                      <a
+                        href={exams.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         {exams.value}
                       </a>
                     </p>
@@ -415,7 +419,11 @@ export function HseProgramExplorer({
                   {prior?.status === "verified" && prior.value && (
                     <p className="ledger__note">
                       Предыдущее образование:{" "}
-                      <a href={prior.sourceUrl} target="_blank" rel="noreferrer">
+                      <a
+                        href={prior.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         {prior.value}
                       </a>
                     </p>

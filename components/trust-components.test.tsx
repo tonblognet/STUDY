@@ -62,15 +62,17 @@ describe("ключевые интерфейсы", () => {
         }}
       />,
     );
-    expect(html).toMatch(
-      /Проходной балл на бюджет[\s\S]*?>2025<[\s\S]*?>282</,
-    );
+    expect(html).toMatch(/Проходной балл на бюджет[\s\S]*?>2025<[\s\S]*?>282</);
     expect(html).toMatch(
       /Проходной балл на платное обучение[\s\S]*?>2025<[\s\S]*?>250<[\s\S]*?href="https:\/\/ba\.hse\.ru\/result2025"/,
     );
     // The page header repeats the latest result of each basis with its year.
-    expect(html).toMatch(/mark mark--budget">282<[\s\S]*?Проходной балл, бюджет/);
-    expect(html).toMatch(/mark mark--paid">250<[\s\S]*?Проходной балл, платное/);
+    expect(html).toMatch(
+      /mark mark--budget">282<[\s\S]*?Проходной балл, бюджет/,
+    );
+    expect(html).toMatch(
+      /mark mark--paid">250<[\s\S]*?Проходной балл, платное/,
+    );
     expect(html).toContain("Что сдавать?");
   });
 
@@ -115,7 +117,10 @@ describe("ключевые интерфейсы", () => {
   });
 
   it("история показателя пропускает неопубликованные годы и не рисуется без значений", () => {
-    const point = { ...programs[0].passingScoreValue, status: "verified" as const };
+    const point = {
+      ...programs[0].passingScoreValue,
+      status: "verified" as const,
+    };
     expect(
       renderToStaticMarkup(
         <HistoryChart

@@ -67,9 +67,9 @@ describe("nationwide university filters", () => {
     ).toEqual([]);
   });
   it("searches the city explicitly and normalizes ё", () => {
-    expect(find(entries, { q: "  орел  " }).rows.map((entry) => entry.id)).toEqual([
-      "d",
-    ]);
+    expect(
+      find(entries, { q: "  орел  " }).rows.map((entry) => entry.id),
+    ).toEqual(["d"]);
     expect(find(entries, { q: "КАЗАНЬ" }).matched).toBe(2);
   });
   it("keeps a missing city empty and reset restores the complete directory", () => {

@@ -62,7 +62,9 @@ export function HistoryChart({
               {comparable && (
                 <span
                   className={
-                    tone ? `history__fill history__fill--${tone}` : "history__fill"
+                    tone
+                      ? `history__fill history__fill--${tone}`
+                      : "history__fill"
                   }
                   style={{
                     width: `${Math.max(4, Math.round((point.value! / max) * 100))}%`,
@@ -81,7 +83,9 @@ export function HistoryChart({
               {point.status !== "verified" && (
                 <DataStatusBadge status={point.status} />
               )}
-              {point.examScale ? ` шкала проходного балла: ${point.examScale}` : ""}
+              {point.examScale
+                ? ` шкала проходного балла: ${point.examScale}`
+                : ""}
               {point.note ? ` ${point.note}` : ""}
             </span>
           </li>
