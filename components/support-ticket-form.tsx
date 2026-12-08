@@ -2,7 +2,6 @@
 import type { FormEvent } from "react";
 import { useState } from "react";
 import { accountRequest } from "@/lib/account/client";
-import styles from "./support.module.css";
 
 export function SupportTicketForm({
   onCreated,
@@ -41,7 +40,7 @@ export function SupportTicketForm({
   }
   return (
     <form
-      className={`auth-form support-form ${styles.createForm}`}
+      className="form form--stack"
       onSubmit={submit}
       aria-busy={busy}
     >
@@ -81,16 +80,16 @@ export function SupportTicketForm({
         </label>
       </fieldset>
       {error && (
-        <p role="alert" className="form-error">
+        <p role="alert" className="note note--alert">
           {error}
         </p>
       )}
       {status && (
-        <p role="status" className="form-success">
+        <p role="status" className="note note--ok">
           {status}
         </p>
       )}
-      <button className="button button-primary" disabled={busy}>
+      <button className="btn" disabled={busy}>
         {busy ? "Отправляем…" : "Создать обращение"}
       </button>
     </form>

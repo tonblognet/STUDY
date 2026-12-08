@@ -23,16 +23,15 @@ export default async function AccountPage() {
   if (!user) redirect("/login?returnTo=/account");
   const { programs } = await getCatalog();
   return (
-    <div className="account-page">
-      <div className="dashboard-head">
+    <div className="shell page">
+      <div className="section__head">
         <div>
-          <span className="overline">Личный кабинет</span>
           <h1>Мой маршрут</h1>
           <p>{user.name ?? user.email} · личный план поступления</p>
         </div>
         <LogoutButton />
       </div>
-      <nav className="account-nav" aria-label="Разделы кабинета">
+      <nav className="linkbar" aria-label="Разделы кабинета">
         <a href="#profile">Профиль ЕГЭ</a>
         <a href="#saved">Сохранённое</a>
         <a href="#tracker">Трекер</a>
@@ -42,8 +41,8 @@ export default async function AccountPage() {
         <Link href="/support#history">Поддержка</Link>
       </nav>
       <UserStateStatus />
-      <section id="profile" className="account-section">
-        <div className="section-intro">
+      <section id="profile" className="section">
+        <div className="section__head">
           <div>
             <h2>Профиль абитуриента</h2>
             <p>
@@ -54,11 +53,11 @@ export default async function AccountPage() {
         </div>
         <ExamMatcher programs={programs} compact />
       </section>
-      <section id="saved" className="account-section">
+      <section id="saved" className="section">
         <AccountSavedPrograms programs={programs} />
       </section>
-      <section id="tracker" className="account-section">
-        <div className="section-intro">
+      <section id="tracker" className="section">
+        <div className="section__head">
           <div>
             <h2>Трекер поступления</h2>
             <p>
@@ -66,16 +65,16 @@ export default async function AccountPage() {
               дедлайном и историей изменений.
             </p>
           </div>
-          <Link href="/programs" className="button button-primary">
+          <Link href="/programs" className="btn">
             Добавить программу
           </Link>
         </div>
         <AdmissionTracker programs={programs} />
       </section>
-      <section id="notifications" className="account-section">
+      <section id="notifications" className="section">
         <AccountNotifications />
       </section>
-      <section id="security" className="account-section">
+      <section id="security" className="section">
         <AccountSecurity enabled={user.emailTwoFactorEnabled} />
       </section>
     </div>

@@ -11,13 +11,13 @@ export default async function VerifyEmailPage({
 }) {
   const { token = "" } = await searchParams;
   return (
-    <div className="auth-page">
+    <div className="shell--form page">
       <section>
         <h1>Подтверждение email</h1>
         {token && (
           <p>
             Введите пароль аккаунта. Если вы его не знаете, сначала{" "}
-            <Link className="text-link" href="/forgot-password">
+            <Link className="link-btn" href="/forgot-password">
               задайте новый пароль
             </Link>
             , затем снова откройте ссылку из письма о подтверждении.
@@ -26,7 +26,7 @@ export default async function VerifyEmailPage({
         <VerifyEmailAction token={token} />
         <h2>Нужна новая ссылка?</h2>
         <ResendVerificationForm />
-        <div className="auth-links">
+        <div className="cluster auth__links">
           <Link href="/login">Перейти ко входу</Link>
         </div>
       </section>

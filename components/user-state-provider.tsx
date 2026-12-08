@@ -283,7 +283,7 @@ export function UserStateProvider({
   return (
     <UserStateContext.Provider value={value}>
       {error && (
-        <div className="account-storage-status storage-warning" role="alert">
+        <div className="note note--caution" role="alert">
           Сохранение в аккаунт приостановлено: {error}.{" "}
           <a href="/account">Открыть кабинет</a>
         </div>
@@ -312,17 +312,17 @@ export function UserStateStatus() {
   } = useUserState();
   if (storageMode === "loading")
     return (
-      <div className="account-storage-status" role="status">
+      <div className="note" role="status">
         Проверяем сохранённые данные…
       </div>
     );
   if (error)
     return (
-      <div className="account-storage-status storage-warning" role="status">
+      <div className="note note--caution" role="status">
         <b>Изменения не сохранены.</b> {error}.
         <button
           type="button"
-          className="button button-secondary"
+          className="btn btn--quiet"
           onClick={() => window.location.reload()}
         >
           Загрузить серверную версию, отменив несохранённое
@@ -331,7 +331,7 @@ export function UserStateStatus() {
     );
   if (storageMode === "account")
     return (
-      <div className="account-storage-status storage-synced" role="status">
+      <div className="note note--ok" role="status">
         <b>{syncing ? "Сохраняем изменения…" : "Данные синхронизированы."}</b>{" "}
         Они доступны после входа на другом устройстве.
         {guestImportMessage && <p>{guestImportMessage}</p>}
@@ -341,7 +341,7 @@ export function UserStateStatus() {
             если это ваши данные.
             <button
               type="button"
-              className="button button-secondary"
+              className="btn btn--quiet"
               disabled={syncing}
               onClick={importGuestData}
             >
@@ -349,7 +349,7 @@ export function UserStateStatus() {
             </button>
             <button
               type="button"
-              className="text-link"
+              className="link-btn"
               disabled={syncing}
               onClick={discardGuestData}
             >
@@ -360,7 +360,7 @@ export function UserStateStatus() {
       </div>
     );
   return (
-    <div className="account-storage-status" role="status">
+    <div className="note" role="status">
       <b>Локальный режим.</b> Войдите, чтобы перенести баллы, избранное и
       сравнение в аккаунт.
     </div>

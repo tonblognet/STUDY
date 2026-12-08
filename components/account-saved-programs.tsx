@@ -26,13 +26,12 @@ export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
   const cannotChange = loading || unavailable || Boolean(error);
 
   return (
-    <section className="account-saved" aria-labelledby="saved-programs-title">
+    <section className="stack" aria-labelledby="saved-programs-title">
       <header>
         <div>
-          <span className="overline">Мой список</span>
           <h2 id="saved-programs-title">Сохранённые программы</h2>
         </div>
-        <span className="storage-mode-label">
+        <span className="tag">
           {storageMode === "account"
             ? "В аккаунте"
             : storageMode === "local"
@@ -42,9 +41,9 @@ export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
                 : "Загрузка…"}
         </span>
       </header>
-      <div className="account-saved-grid">
+      <div className="cols">
         <article>
-          <div className="account-saved-head">
+          <div className="cluster">
             <h3>Избранное</h3>
             <b>{favorites.length}</b>
           </div>
@@ -93,12 +92,12 @@ export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
               Добавьте программы из каталога, чтобы быстро возвращаться к ним.
             </p>
           )}
-          <Link className="text-link" href="/programs">
+          <Link className="link-btn" href="/programs">
             Открыть каталог →
           </Link>
         </article>
         <article>
-          <div className="account-saved-head">
+          <div className="cluster">
             <h3>Сравнение</h3>
             <b>{comparison.length}</b>
           </div>
@@ -148,7 +147,7 @@ export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
               таблице.
             </p>
           )}
-          <Link className="text-link" href="/compare">
+          <Link className="link-btn" href="/compare">
             Перейти к сравнению →
           </Link>
         </article>

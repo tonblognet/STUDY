@@ -61,13 +61,13 @@ export function AdmissionTracker({ programs }: { programs: Program[] }) {
     });
   }
   return (
-    <div className="admission-tracker">
+    <div className="stack">
       <LegacyTrackerImport onImported={load} />
-      <p className="tracker-privacy-note">
+      <p className="note">
         Этапы, заметки и личные сроки хранятся в аккаунте. Отметки не отправляют
         документы в вуз. Официальные конкурсные позиции не подключены.
       </p>
-      <form className="account-controls" onSubmit={add}>
+      <form className="form" onSubmit={add}>
         <label>
           Программа
           <select name="programKey" required defaultValue="">
@@ -101,18 +101,18 @@ export function AdmissionTracker({ programs }: { programs: Program[] }) {
           />
         </label>
         <button
-          className="button button-primary"
+          className="btn"
           disabled={busy || loading || !loaded}
         >
           Добавить в трекер
         </button>
       </form>
       {error && (
-        <div role="alert" className="form-error">
+        <div role="alert" className="note note--alert">
           {error}{" "}
           <button
             type="button"
-            className="text-link"
+            className="link-btn"
             onClick={() => void load()}
           >
             Обновить список
@@ -125,14 +125,14 @@ export function AdmissionTracker({ programs }: { programs: Program[] }) {
       ) : !loaded ? (
         <p>Список трекера не загружен. Повторите загрузку выше.</p>
       ) : !items.length ? (
-        <div className="tracker-empty">
+        <div className="state">
           <strong>Маршрут ещё не собран</strong>
           <p>
             Выберите программу и год выше. Избранные программы отмечены звездой.
           </p>
         </div>
       ) : (
-        <div className="account-tracker-list">
+        <div className="stack">
           {items.map((item) => (
             <TrackerRow
               key={`${item.id}:${item.version}`}
@@ -179,7 +179,7 @@ function TrackerRow({
     });
   }
   return (
-    <article className="account-tracker-card">
+    <article className="panel panel--line stack">
       <h3>
         {program ? (
           <Link href={`/programs/${program.slug}`}>
@@ -197,7 +197,7 @@ function TrackerRow({
               .join(" · ")
           : "Программа сейчас отсутствует в публичном каталоге"}
       </p>
-      <form className="account-controls" onSubmit={submit}>
+      <form className="form" onSubmit={submit}>
         <label>
           Приоритет
           <input
@@ -230,7 +230,7 @@ function TrackerRow({
           />
           <small>Задан вами, не официальный дедлайн</small>
         </label>
-        <label className="account-check">
+        <label className="check">
           <input
             name="documents"
             type="checkbox"
@@ -238,7 +238,7 @@ function TrackerRow({
           />
           Документы готовы
         </label>
-        <label className="account-check">
+        <label className="check">
           <input
             name="consent"
             type="checkbox"
@@ -246,7 +246,7 @@ function TrackerRow({
           />
           Согласие проверено
         </label>
-        <label className="account-notes">
+        <label className="form__wide">
           Личная заметка
           <textarea
             name="notes"
@@ -255,11 +255,11 @@ function TrackerRow({
             defaultValue={item.notes}
           />
         </label>
-        <button className="button button-primary" disabled={busy}>
+        <button className="btn" disabled={busy}>
           Сохранить запись
         </button>
         <button
-          className="button button-secondary"
+          className="btn btn--quiet"
           type="button"
           disabled={busy}
           onClick={remove}

@@ -1,8 +1,7 @@
 export const metadata = { title: "О проекте" };
 export default function About() {
   return (
-    <article className="legal-page container">
-      <span className="overline">О проекте</span>
+    <article className="shell--narrow page prose shell">
       <h1>Выбор вуза без информационного шума</h1>
       <p>
         Поступай помогает абитуриентам и родителям собрать проверенную картину

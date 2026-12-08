@@ -4,7 +4,7 @@ import { ForgotPasswordForm } from "@/components/simple-auth-action";
 export const metadata = { title: "Восстановление пароля" };
 export default function ForgotPasswordPage() {
   return (
-    <div className="auth-page">
+    <div className="shell--form page">
       <section>
         <h1>Восстановить пароль</h1>
         <p>
@@ -12,7 +12,7 @@ export default function ForgotPasswordPage() {
           существует ли аккаунт.
         </p>
         <ForgotPasswordForm />
-        <div className="auth-links">
+        <div className="cluster auth__links">
           <Link href="/login">Вернуться ко входу</Link>
         </div>
       </section>

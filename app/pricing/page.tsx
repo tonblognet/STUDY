@@ -52,8 +52,8 @@ export default async function PricingPage() {
     /* Checkout stays unavailable until configured. */
   }
   return (
-    <div className="page-shell pricing-page">
-      <div className="page-title">
+    <div className="shell page">
+      <div className="page-head">
         <h1>Тарифы без скрытых условий</h1>
         <p>
           Выберите срок доступа. Оплата откроется на защищённой странице банка.

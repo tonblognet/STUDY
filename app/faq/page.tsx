@@ -87,18 +87,17 @@ const sections = [
 
 export default function FaqPage() {
   return (
-    <div className="page-shell faq-page">
-      <header className="page-title faq-title">
-        <span className="overline">Помощь абитуриенту</span>
+    <div className="shell page">
+      <header className="page-head">
         <h1>Частые вопросы — честные ответы</h1>
-        <p className="editorial-lead">
+        <p className="page-head__lead">
           Как читать данные, пользоваться подбором и не принять прошлогодний
           проходной балл за обещание поступления.
         </p>
       </header>
 
-      <div className="faq-layout">
-        <nav className="faq-index" aria-label="Разделы FAQ">
+      <div className="split">
+        <nav className="linkbar linkbar--col" aria-label="Разделы FAQ">
           <strong>На этой странице</strong>
           {sections.map((section, index) => (
             <a href={`#faq-${index + 1}`} key={section.title}>
@@ -107,20 +106,20 @@ export default function FaqPage() {
           ))}
           <div>
             <span>Не нашли ответ?</span>
-            <Link className="button button-primary" href="/support">
+            <Link className="btn" href="/support">
               Написать в поддержку
             </Link>
           </div>
         </nav>
 
-        <div className="faq-sections">
+        <div className="stack stack--loose">
           {sections.map((section, index) => (
             <section id={`faq-${index + 1}`} key={section.title}>
-              <div className="faq-section-head">
+              <div className="stack stack--tight">
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <h2>{section.title}</h2>
               </div>
-              <div className="faq-list">
+              <div className="stack">
                 {section.questions.map((item, questionIndex) => (
                   <details
                     key={item.question}

@@ -19,14 +19,14 @@ export default async function CatalogReviewPage({
   const actor = await requireRole(["CONTENT_MANAGER", "ADMIN", "SUPERADMIN"]);
   if (!actor)
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Доступ ограничен</h1>
         <Link href="/login">Войти</Link>
       </div>
     );
   if (catalogStorage() !== "database")
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Каталог в режиме снимка</h1>
         <p>
           Для редакторской очереди подключите PostgreSQL и выполните
@@ -52,7 +52,7 @@ export default async function CatalogReviewPage({
     prisma.catalogHead.findUnique({ where: { id: "public" } }),
   ]);
   return (
-    <div className="page-shell catalog-review-page">
+    <div className="shell page">
       <Link href="/admin">← Администрирование</Link>
       <h1>Публикации каталога</h1>
       <p>
@@ -68,12 +68,12 @@ export default async function CatalogReviewPage({
         .
       </p>
       {!revisions.length && (
-        <p className="empty-state">
+        <p className="state">
           Очередь пуста. Подготовьте снимок и отправьте его командой
           data:import.
         </p>
       )}
-      <div className="catalog-review-list">
+      <div className="stack">
         {revisions.slice(0, 20).map((revision) => (
           <article key={revision.id}>
             <span>
@@ -95,7 +95,7 @@ export default async function CatalogReviewPage({
       </div>
       {revisions.length > 20 && (
         <Link
-          className="button button-secondary"
+          className="btn btn--quiet"
           href={`/admin/catalog?cursor=${revisions[19].id}`}
         >
           Более ранние версии

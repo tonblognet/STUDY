@@ -7,7 +7,7 @@ export default async function ResetPasswordPage({
 }) {
   const { token = "" } = await searchParams;
   return (
-    <div className="auth-page">
+    <div className="shell--form page">
       <section>
         <h1>Новый пароль</h1>
         <p>Используйте уникальную фразу длиной не менее 12 символов.</p>

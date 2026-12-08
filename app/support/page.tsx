@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SupportInbox } from "@/components/support-inbox";
 import { getSessionUser } from "@/lib/auth/session";
-import styles from "@/components/support.module.css";
 
 export const metadata = { title: "Поддержка" };
 export const dynamic = "force-dynamic";
@@ -10,16 +9,15 @@ export default async function SupportPage() {
   const user = await getSessionUser();
   const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim();
   return (
-    <div className="page-shell support-page">
-      <header className="page-title">
-        <span className="overline">Мы рядом</span>
+    <div className="shell page">
+      <header className="page-head">
         <h1>Поддержка без лишних кругов</h1>
-        <p className="editorial-lead">
+        <p className="page-head__lead">
           Сообщите об ошибке в данных, входе или оплате. Пароль, код
           подтверждения и реквизиты карты никогда не нужны.
         </p>
       </header>
-      <div className="support-route-cards">
+      <div className="cols cols--3">
         <Link href="/faq">
           <span>Сначала быстро</span>
           <strong>Посмотреть частые вопросы</strong>
@@ -36,17 +34,17 @@ export default async function SupportPage() {
           <small>Фильтры и персональный подбор по ЕГЭ →</small>
         </Link>
       </div>
-      <div className={styles.pageContent}>
+      <div className="stack">
         <section>
           {user ? (
             <SupportInbox showCreate />
           ) : (
-            <div className="tracker-empty">
+            <div className="state">
               <strong>Войдите, чтобы сохранить историю</strong>
               <p>Ответы поддержки будут доступны в истории обращений.</p>
               <Link
                 href="/login?returnTo=/support"
-                className="button button-primary"
+                className="btn"
               >
                 Войти
               </Link>
@@ -56,7 +54,7 @@ export default async function SupportPage() {
         <aside>
           <h2>Связаться с нами</h2>
           {supportEmail ? (
-            <a className="support-email" href={`mailto:${supportEmail}`}>
+            <a className="note" href={`mailto:${supportEmail}`}>
               {supportEmail}
             </a>
           ) : (
@@ -64,7 +62,7 @@ export default async function SupportPage() {
               Напишите через форму обращения. Ответ будет доступен в истории.
             </p>
           )}
-          <div className="support-rule">
+          <div className="note">
             <strong>Поддержка не попросит</strong>
             <ul>
               <li>пароль или одноразовый код;</li>

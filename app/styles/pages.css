@@ -159,3 +159,43 @@
     font-weight: 600;
   }
 }
+
+@layer pages {
+  /* Сравнение */
+  .compare__table {
+    min-width: 34rem;
+    white-space: normal;
+  }
+  .compare__table th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 8.5rem;
+    max-width: 10rem;
+    background: var(--paper);
+    box-shadow: 1px 0 0 var(--rule);
+    padding-left: var(--s2);
+    border-left: 4px solid transparent;
+  }
+  .compare__differs th:first-child {
+    border-left-color: var(--marker);
+    background: color-mix(in srgb, var(--marker) 22%, var(--paper));
+  }
+  .compare__table td,
+  .compare__program {
+    min-width: 12rem;
+    padding-left: var(--s3);
+  }
+  .compare__program {
+    position: relative;
+    padding-right: 3rem !important;
+    white-space: normal !important;
+    font-size: var(--data-md);
+    color: var(--ink) !important;
+  }
+  .compare__remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}

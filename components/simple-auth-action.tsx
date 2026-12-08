@@ -27,7 +27,7 @@ function EmailActionForm({ resend = false }: { resend?: boolean }) {
     }
   }
   return (
-    <form className="auth-form" onSubmit={submit}>
+    <form className="form form--stack" onSubmit={submit}>
       <label>
         Email
         <input
@@ -39,16 +39,16 @@ function EmailActionForm({ resend = false }: { resend?: boolean }) {
         />
       </label>
       {status && (
-        <p role="status" className="form-success">
+        <p role="status" className="note note--ok">
           {status}
         </p>
       )}
       {error && (
-        <p role="alert" className="form-error">
+        <p role="alert" className="note note--alert">
           {error}
         </p>
       )}
-      <button className="button button-primary" disabled={busy}>
+      <button className="btn" disabled={busy}>
         {busy
           ? "Отправляем…"
           : resend
@@ -87,7 +87,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
     }
   }
   return (
-    <form className="auth-form" onSubmit={submit}>
+    <form className="form form--stack" onSubmit={submit}>
       <label>
         Новый пароль
         <input
@@ -104,11 +104,11 @@ export function ResetPasswordForm({ token }: { token: string }) {
         </small>
       </label>
       {status && (
-        <p className="form-error" role="alert">
+        <p className="note note--alert" role="alert">
           {status}
         </p>
       )}
-      <button className="button button-primary" disabled={busy}>
+      <button className="btn" disabled={busy}>
         {busy ? "Сохраняем…" : "Изменить пароль"}
       </button>
     </form>
@@ -141,7 +141,7 @@ export function VerifyEmailAction({ token }: { token: string }) {
   return (
     <div>
       {token && !ok && (
-        <form className="auth-form" onSubmit={verify}>
+        <form className="form form--stack" onSubmit={verify}>
           <label>
             Пароль аккаунта
             <input
@@ -153,7 +153,7 @@ export function VerifyEmailAction({ token }: { token: string }) {
               autoComplete="current-password"
             />
           </label>
-          <button className="button button-primary" disabled={busy}>
+          <button className="btn" disabled={busy}>
             {busy ? "Проверяем…" : "Подтвердить мой email"}
           </button>
         </form>

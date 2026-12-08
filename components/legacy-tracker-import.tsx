@@ -59,13 +59,13 @@ export function LegacyTrackerImport({
   }
   if (!raw) return null;
   return (
-    <div className="account-tracker-card">
+    <div className="panel panel--line stack">
       <h3>Найден старый маршрут на этом устройстве</h3>
       <p>
         У локальной копии нет владельца. Перенесите её только если это ваши
         записи. Существующие серверные записи сохранятся без изменений.
       </p>
-      <form className="account-controls" onSubmit={submit}>
+      <form className="form" onSubmit={submit}>
         <label>
           Год локального маршрута
           <input
@@ -77,25 +77,25 @@ export function LegacyTrackerImport({
             defaultValue={2027}
           />
         </label>
-        <label className="account-check">
+        <label className="check">
           <input type="checkbox" name="owner" required />
           Это мои данные
         </label>
-        <button className="button button-secondary" disabled={busy}>
+        <button className="btn btn--quiet" disabled={busy}>
           Перенести старый маршрут
         </button>
       </form>
       {message && <p role="status">{message}</p>}
       <button
         type="button"
-        className="text-link"
+        className="link-btn"
         disabled={busy}
         onClick={discardLocalCopy}
       >
         Удалить локальную копию маршрута
       </button>
       {error && (
-        <p role="alert" className="form-error">
+        <p role="alert" className="note note--alert">
           {error}
         </p>
       )}

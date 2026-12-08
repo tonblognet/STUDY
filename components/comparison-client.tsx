@@ -1,19 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
-import { PageLoading, PageState } from "./page-state";
+import { useMemo, type ReactNode } from "react";
 import { DataStatusBadge } from "@/components/data-status";
+import { Icon } from "@/components/icon";
 import { useUserState } from "@/components/user-state-provider";
-import type { Program } from "@/lib/data";
 import { scoreHistory } from "@/lib/admissions/score-history";
-import { formatPrice } from "@/lib/catalog/format";
+import type { SourcedValue } from "@/lib/admissions/types";
+import type { Program } from "@/lib/data";
+import { formatNumber, formatRoubles } from "@/lib/ui/format";
+import { PageLoading, PageState } from "./page-state";
 
-const rows: Array<{
+type Row = {
   label: string;
-  render: (program: Program) => React.ReactNode;
+  /** null — у программы этого значения нет. */
+  render: (program: Program) => ReactNode | null;
   difference: (program: Program) => string | number | null;
-}> = [
+};
+
+function Sourced({
+  field,
+  text,
+  tone,
+}: {
+  field: SourcedValue<number>;
+  text: string;
+  tone?: "budget" | "paid";
+}) {
+  return (
+    <>
+      <strong>
+        <span className={tone ? `mark mark--${tone}` : undefined}>{text}</span>
+      </strong>
+      <small>
+        <a href={field.sourceUrl} target="_blank" rel="noreferrer">
+          {field.year} год, источник
+        </a>
+      </small>
+      {field.status !== "verified" && <DataStatusBadge status={field.status} />}
+    </>
+  );
+}
+
+const rows: Row[] = [
   {
     label: "Форма и срок",
     render: (p) => (
@@ -24,142 +53,141 @@ const rows: Array<{
     ),
     difference: (p) => `${p.form}-${p.duration}`,
   },
-  ...(["budget", "paid"] as const).map((funding) => ({
-    label:
-      funding === "budget" ? "Проходной на бюджет" : "Проходной на платное",
-    render: (p: Program) => {
-      const points = scoreHistory(p, funding);
-      return points.length
-        ? points.map((point) => (
-            <div key={point.year}>
-              <a href={point.sourceUrl} target="_blank" rel="noreferrer">
-                {point.year} · {point.value ?? "Нет данных"}
-              </a>
-              <small>{point.note}</small>
-              <DataStatusBadge status={point.status} />
-            </div>
-          ))
-        : "Нет подтверждённых данных";
-    },
-    difference: (p: Program) =>
-      JSON.stringify(
-        scoreHistory(p, funding).map((point) => [
-          point.year,
-          point.value,
-          point.status,
-          point.note,
-        ]),
-      ),
-  })),
+  ...(["budget", "paid"] as const).map(
+    (funding): Row => ({
+      label:
+        funding === "budget" ? "Проходной на бюджет" : "Проходной на платное",
+      render: (p) => {
+        const points = scoreHistory(p, funding).filter(
+          (point) => point.value !== null,
+        );
+        return points.length
+          ? points.map((point) => (
+              <div key={point.year}>
+                <a href={point.sourceUrl} target="_blank" rel="noreferrer">
+                  {point.year}:{" "}
+                  <strong>
+                    <span className={`mark mark--${funding}`}>
+                      {point.value}
+                    </span>
+                  </strong>
+                </a>
+                {point.note && <small>{point.note}</small>}
+                {point.status !== "verified" && (
+                  <DataStatusBadge status={point.status} />
+                )}
+              </div>
+            ))
+          : null;
+      },
+      difference: (p) =>
+        JSON.stringify(
+          scoreHistory(p, funding).map((point) => [
+            point.year,
+            point.value,
+            point.status,
+            point.note,
+          ]),
+        ),
+    }),
+  ),
   {
     label: "Бюджетные места",
-    render: (p) => (
-      <>
-        <b>{p.budgetPlaces ?? "Нет данных"}</b>
-        <small>
-          <a href={p.budgetPlacesValue.sourceUrl}>
-            {p.budgetPlacesValue.year} · источник
-          </a>
-        </small>
-        <DataStatusBadge status={p.budgetPlacesValue.status} />
-      </>
-    ),
+    render: (p) =>
+      p.budgetPlaces === null ? null : (
+        <Sourced
+          field={p.budgetPlacesValue}
+          text={formatNumber(p.budgetPlaces)}
+          tone="budget"
+        />
+      ),
     difference: (p) => p.budgetPlaces,
   },
   {
     label: "Платные места",
-    render: (p) => (
-      <>
-        <b>{p.paidPlaces ?? "Нет данных"}</b>
-        <small>
-          <a href={p.paidPlacesValue.sourceUrl}>
-            {p.paidPlacesValue.year} · источник
-          </a>
-        </small>
-        <DataStatusBadge status={p.paidPlacesValue.status} />
-      </>
-    ),
+    render: (p) =>
+      p.paidPlaces === null ? null : (
+        <Sourced
+          field={p.paidPlacesValue}
+          text={formatNumber(p.paidPlaces)}
+          tone="paid"
+        />
+      ),
     difference: (p) => p.paidPlaces,
   },
   {
     label: "Стоимость года",
-    render: (p) => (
-      <>
-        <b>{formatPrice(p.tuition)}</b>
-        <small>
-          <a href={p.tuitionValue.sourceUrl}>
-            {p.tuitionValue.year} · источник
-          </a>
-        </small>
-        <DataStatusBadge status={p.tuitionValue.status} />
-      </>
-    ),
+    render: (p) =>
+      p.tuition === null ? null : (
+        <Sourced field={p.tuitionValue} text={formatRoubles(p.tuition)} />
+      ),
     difference: (p) => p.tuition,
   },
   {
     label: "Экзамены",
-    render: (p) => (
-      <>{p.subjects.length ? p.subjects.join(" · ") : "Не сопоставлены"}</>
-    ),
+    render: (p) => (p.subjects.length ? p.subjects.join(", ") : null),
     difference: (p) => p.subjects.join("|"),
   },
-  ...(["budget", "paid"] as const).map((funding) => ({
-    label:
-      funding === "budget"
-        ? "Минимумы для подачи на бюджет"
-        : "Минимумы для подачи на платное",
-    render: (p: Program) =>
-      p.examRequirements.length
-        ? p.examRequirements.map((group) => (
-            <div key={group.id}>
-              {group.subjects.map((subject) => {
-                const point =
-                  funding === "paid"
-                    ? group.paidSubjectMinimums?.[subject]
-                    : group.subjectMinimums
-                      ? group.subjectMinimums[subject]
-                      : group.minimum;
-                return (
-                  <small key={subject}>
-                    {subject} ·{" "}
-                    {point?.status === "verified" ? (
-                      <a href={point.sourceUrl}>
-                        {point.value} ({point.year})
-                      </a>
-                    ) : (
-                      "Уточняется"
-                    )}
-                  </small>
-                );
-              })}
-            </div>
-          ))
-        : "Уточняется",
-    difference: (p: Program) =>
-      JSON.stringify(
-        p.examRequirements.map((group) => [
-          group.subjects,
-          funding === "paid"
-            ? group.paidSubjectMinimums
-            : (group.subjectMinimums ?? group.minimum),
-        ]),
-      ),
-  })),
+  ...(["budget", "paid"] as const).map(
+    (funding): Row => ({
+      label:
+        funding === "budget"
+          ? "Минимумы для подачи на бюджет"
+          : "Минимумы для подачи на платное",
+      render: (p) => {
+        const items = p.examRequirements.flatMap((group) =>
+          group.subjects.flatMap((subject) => {
+            const point =
+              funding === "paid"
+                ? group.paidSubjectMinimums?.[subject]
+                : group.subjectMinimums
+                  ? group.subjectMinimums[subject]
+                  : group.minimum;
+            return point?.status === "verified" && point.value !== null
+              ? [{ subject, point, key: `${group.id}:${subject}` }]
+              : [];
+          }),
+        );
+        return items.length
+          ? items.map(({ subject, point, key }) => (
+              <small key={key}>
+                {subject}:{" "}
+                <a href={point.sourceUrl} target="_blank" rel="noreferrer">
+                  {point.value} ({point.year})
+                </a>
+              </small>
+            ))
+          : null;
+      },
+      difference: (p) =>
+        JSON.stringify(
+          p.examRequirements.map((group) => [
+            group.subjects,
+            funding === "paid"
+              ? group.paidSubjectMinimums
+              : (group.subjectMinimums ?? group.minimum),
+          ]),
+        ),
+    }),
+  ),
   {
     label: "ДВИ",
-    render: (p) => (
-      <>
-        {p.dvi ?? "Не требуется / не подтверждено"}
-        <DataStatusBadge status={p.dviValue.status} />
-      </>
-    ),
+    render: (p) =>
+      p.dvi ? (
+        <>
+          {p.dvi}
+          {p.dviValue.status !== "verified" && (
+            <DataStatusBadge status={p.dviValue.status} />
+          )}
+        </>
+      ) : null,
     difference: (p) => p.dvi,
   },
   {
-    label: "Полнота",
+    label: "Полнота карточки",
     render: (p) => (
       <>
-        <b>{p.trust.completeness}%</b>
+        <strong>{p.trust.completeness}%</strong>
         <DataStatusBadge status={p.trust.status} />
       </>
     ),
@@ -184,70 +212,75 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
     return (
       <PageState
         title="Добавьте программы для сравнения"
-        description="Выберите программы в каталоге кнопкой «Сравнить» или отметьте их в списке. Здесь появится таблица условий с источниками."
+        description="Найдите программу и нажмите «Сравнить» в результатах поиска или на её странице. Здесь появится таблица условий с источниками."
       />
     );
 
+  const shown = rows
+    .map((row) => ({ row, cells: selected.map((program) => row.render(program)) }))
+    .filter(({ cells }) => cells.some((cell) => cell !== null));
+
   return (
-    <div className="compare-shell container">
-      <header className="compare-head">
-        <span className="overline">Сравнение по подтверждённым значениям</span>
-        <h1>Сравните условия, а не рекламу</h1>
-        <p>
-          Названия и подписи остаются видимыми при прокрутке. Жёлтая рамка
-          отмечает различия, а статус объясняет качество значения.
+    <div className="shell">
+      <header className="page-head">
+        <h1>Сравнение программ</h1>
+        <p className="page-head__lead">
+          Условия рядом, у каждого значения — год и источник. Строки, где
+          программы различаются, отмечены жёлтой полосой слева. Показатель
+          появляется в таблице, если он известен хотя бы у одной программы.
         </p>
+        <div className="cluster page-head__meta">
+          <Link className="btn btn--quiet btn--small" href="/programs">
+            Добавить программы
+          </Link>
+          <Link className="btn btn--small" href="/match">
+            Проверить мои баллы
+          </Link>
+        </div>
       </header>
-      <div className="journey-actions">
-        <Link className="button button-secondary" href="/programs">
-          Добавить программы
-        </Link>
-        <Link className="button button-primary" href="/match">
-          Проверить мои баллы
-        </Link>
-      </div>
       <div
         role="region"
-        className="comparison-wrap"
+        className="tbl-wrap compare"
         tabIndex={0}
-        aria-label="Сравнение программ. Доступна горизонтальная и вертикальная прокрутка."
+        aria-label="Сравнение программ. Доступна горизонтальная прокрутка."
       >
-        <table className="comparison-table">
-          <caption className="sr-only">
+        <table className="tbl tbl--roomy compare__table">
+          <caption className="sr">
             Условия выбранных программ с годом и статусом данных
           </caption>
           <thead>
             <tr>
               <th scope="col">Показатель</th>
               {selected.map((program) => (
-                <th scope="col" key={program.id}>
-                  <button
-                    type="button"
-                    onClick={() => removeFromComparison(program.id)}
-                    aria-label={`Удалить ${program.title} из сравнения`}
-                  >
-                    ×
-                  </button>
+                <th scope="col" key={program.id} className="compare__program">
                   <Link href={`/programs/${program.slug}`}>
                     {program.title}
                   </Link>
-                  <span>
-                    {program.universityShort} · {program.code}
-                  </span>
+                  <small>
+                    {program.universityShort}, {program.code}
+                  </small>
+                  <button
+                    type="button"
+                    className="btn btn--icon compare__remove"
+                    onClick={() => removeFromComparison(program.id)}
+                    aria-label={`Удалить ${program.title} из сравнения`}
+                  >
+                    <Icon name="close" />
+                  </button>
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => {
+            {shown.map(({ row, cells }) => {
               const values = selected.map(row.difference);
               const differs = new Set(values.map(String)).size > 1;
               return (
-                <tr key={row.label}>
+                <tr key={row.label} className={differs ? "compare__differs" : ""}>
                   <th scope="row">{row.label}</th>
-                  {selected.map((program) => (
-                    <td className={differs ? "different" : ""} key={program.id}>
-                      {row.render(program)}
+                  {cells.map((cell, index) => (
+                    <td key={selected[index].id}>
+                      {cell ?? <small>не опубликовано</small>}
                     </td>
                   ))}
                 </tr>
@@ -256,10 +289,9 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
           </tbody>
         </table>
       </div>
-      <p className="compare-note">
-        Перед подачей документов сверьте условия в карточке программы и на
-        официальном сайте вуза. Неизвестные значения не означают отсутствие
-        мест.
+      <p className="ledger__note more">
+        Перед подачей документов сверьте условия на странице программы и на
+        официальном сайте вуза. «Не опубликовано» не означает, что мест нет.
       </p>
     </div>
   );

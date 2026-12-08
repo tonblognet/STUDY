@@ -44,7 +44,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   }
 
   return (
-    <form className="auth-form" onSubmit={submit}>
+    <form className="form form--stack" onSubmit={submit}>
       {challengeId ? (
         <label>
           Код из письма
@@ -100,19 +100,19 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </>
       )}
       {error && (
-        <p className="form-error" role="alert">
+        <p className="note note--alert" role="alert">
           {error}
         </p>
       )}
       {message && (
-        <p className="form-success" role="status">
+        <p className="note note--ok" role="status">
           {message}
         </p>
       )}
       {challengeId && (
         <button
           type="button"
-          className="text-link"
+          className="link-btn"
           disabled={loading}
           onClick={() => {
             setChallengeId(null);
@@ -123,7 +123,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           Повторить вход и получить новый код
         </button>
       )}
-      <button className="button button-primary" disabled={loading}>
+      <button className="btn" disabled={loading}>
         {loading
           ? "Подождите…"
           : challengeId

@@ -135,13 +135,13 @@ export function PricingClient({
 
   return (
     <>
-      <div className="pricing-grid">
+      <div className="cols cols--3">
         {products.map((product) => (
           <article
             key={product.code}
             className={product.code === "default_12" ? "featured-plan" : ""}
           >
-            <span className="plan-name">{product.name}</span>
+            <span className="panel__title">{product.name}</span>
             <h2>
               {new Intl.NumberFormat("ru-RU").format(
                 product.amountKopecks / 100,
@@ -153,12 +153,12 @@ export function PricingClient({
               <p>Срок доступа: {product.durationDays} дней.</p>
             )}
             {product.features.map((feature) => (
-              <div className="plan-feature" key={feature}>
+              <div className="bullets" key={feature}>
                 ✓ {featureLabels[feature] ?? feature}
               </div>
             ))}
             <button
-              className="button button-primary"
+              className="btn"
               onClick={() => checkout(product.code)}
               disabled={
                 !product.purchasable || !checkoutEnabled || loading !== null
@@ -177,7 +177,7 @@ export function PricingClient({
           </article>
         ))}
       </div>
-      <div className="payment-safety-note">
+      <div className="note">
         <b>Доступ появится после подтверждения оплаты банком.</b>
         <span>
           Автопродление выключено. Новый срок можно оплатить после окончания
@@ -193,7 +193,7 @@ export function PricingClient({
       </p>
       {completedPlan && (
         <button
-          className="button button-secondary"
+          className="btn btn--quiet"
           onClick={newAttempt}
           disabled={loading !== null}
         >
@@ -201,7 +201,7 @@ export function PricingClient({
         </button>
       )}
       {message && (
-        <div className="toast" role="status" aria-live="polite">
+        <div className="note note--ok" role="status" aria-live="polite">
           {message}
         </div>
       )}

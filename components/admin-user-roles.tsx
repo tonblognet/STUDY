@@ -6,7 +6,6 @@ import {
   type StaffRole,
 } from "@/lib/admin/user-policy";
 import type { AdminUserList, AdminUserView } from "@/lib/admin/users";
-import styles from "./admin-user-roles.module.css";
 
 const labels: Record<StaffRole, string> = {
   USER: "Пользователь",
@@ -85,9 +84,9 @@ export function AdminUserRoles({
     }
   }
   return (
-    <section aria-label="Роли аккаунтов" className={styles.list}>
+    <section aria-label="Роли аккаунтов" className="stack">
       <button
-        className="button button-secondary"
+        className="btn btn--quiet"
         disabled={busy}
         onClick={() => void reload()}
       >
@@ -96,7 +95,7 @@ export function AdminUserRoles({
       {busy && <p role="status">Сохраняем изменения…</p>}
       {message && <p role="status">{message}</p>}
       {error && (
-        <p role="alert" className="form-error">
+        <p role="alert" className="note note--alert">
           {error}
         </p>
       )}
@@ -138,8 +137,8 @@ function RoleRow({
     void change(target, next);
   }
   return (
-    <article className={styles.card}>
-      <h2 className={styles.identifier}>
+    <article className="panel panel--line stack">
+      <h2 className="src">
         Аккаунт <code>{target.id}</code>
       </h2>
       <p>Текущая роль: {labels[target.role]}</p>
@@ -148,7 +147,7 @@ function RoleRow({
       ) : !options.length ? (
         <p>Эта роль доступна для управления только суперадминистратору.</p>
       ) : (
-        <form className="account-controls" onSubmit={submit}>
+        <form className="form" onSubmit={submit}>
           <label>
             Новая роль
             <select
@@ -164,7 +163,7 @@ function RoleRow({
             </select>
           </label>
           <button
-            className="button button-primary"
+            className="btn"
             disabled={busy || next === target.role}
           >
             Сохранить роль

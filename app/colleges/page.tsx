@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FilterForm } from "@/components/filter-form";
+import { Icon } from "@/components/icon";
+import { EmptyState } from "@/components/page-state";
+import { Pagination } from "@/components/pagination";
 import {
   collegeEntries,
   collegeRegions,
@@ -7,7 +11,8 @@ import {
   ownershipLabels,
   searchColleges,
 } from "@/lib/colleges/directory";
-import styles from "./colleges.module.css";
+import { getCollegeProfile } from "@/lib/colleges/profiles";
+import { counted, formatNumber } from "@/lib/ui/format";
 
 export const metadata: Metadata = {
   title: "Колледжи России",
@@ -23,120 +28,182 @@ export default async function CollegesPage({
   searchParams: Promise<SearchParams>;
 }) {
   const result = searchColleges(await searchParams);
-  function pageHref(page: number) {
+  function href(page: number, reset = false) {
     const query = new URLSearchParams();
-    for (const [key, value] of Object.entries({
-      q: result.query,
-      region: result.region,
-      city: result.city,
-      ownership: result.ownership,
-    })) {
-      if (value) query.set(key, value);
+    if (result.query) query.set("q", result.query);
+    if (!reset) {
+      if (result.region) query.set("region", result.region);
+      if (result.city) query.set("city", result.city);
+      if (result.ownership) query.set("ownership", result.ownership);
+      if (page > 1) query.set("page", String(page));
     }
-    if (page > 1) query.set("page", String(page));
     const suffix = query.toString();
     return suffix ? `/colleges?${suffix}` : "/colleges";
   }
+  const active = [result.region, result.city, result.ownership].filter(
+    Boolean,
+  ).length;
 
   return (
-    <div className={`container ${styles.page}`}>
-      <header className={styles.hero}>
+    <div className="shell">
+      <header className="page-head">
         <h1>Колледжи России</h1>
-        <p>
-          Найдите колледж, техникум или училище по названию и местоположению.
+        <p className="page-head__lead">
+          {counted(collegeEntries.length, [
+            "колледж",
+            "колледжа",
+            "колледжей",
+          ])}
+          , техникумов и училищ. Ищите по названию, региону и городу.
         </p>
-        <p className={styles.notice}>{historicalNotice}</p>
+        <p className="page-head__meta">{historicalNotice}</p>
       </header>
-      <form
-        className={styles.filters}
-        action="/colleges"
-        method="get"
-        aria-label="Поиск колледжей"
+
+      <FilterForm
+        active={active}
+        resetHref={href(1, true)}
+        search={
+          <div className="search" role="search">
+            <input
+              className="search__input"
+              type="search"
+              name="q"
+              maxLength={160}
+              defaultValue={result.query}
+              placeholder="Например, медицинский колледж"
+              aria-label="Название или адрес колледжа"
+              autoComplete="off"
+              enterKeyHint="search"
+            />
+            <button className="search__go" type="submit">
+              <Icon name="search" />
+              <span className="only-wide">Найти</span>
+              <span className="sr only-narrow">Найти</span>
+            </button>
+          </div>
+        }
+        results={
+          <section aria-label="Колледжи">
+            <div className="result-bar">
+              <p className="result-bar__count" role="status">
+                {result.total > 0
+                  ? `Найдено ${formatNumber(result.total)} из ${formatNumber(collegeEntries.length)}`
+                  : "Ничего не найдено"}
+              </p>
+            </div>
+            {result.entries.length > 0 ? (
+              <ul className="ledger">
+                {result.entries.map((entry) => {
+                  const profile = getCollegeProfile(entry.slug);
+                  return (
+                    <li key={entry.slug} className="ledger__row">
+                      <div className="stack stack--tight">
+                        <h2 className="ledger__title">
+                          <Link href={`/colleges/${entry.slug}`} prefetch={false}>
+                            {entry.name}
+                          </Link>
+                        </h2>
+                        <p className="ledger__meta">
+                          {entry.city && <b>{entry.city}</b>}
+                          <span>{entry.region}</span>
+                          {entry.ownership === "private" && <span>частный</span>}
+                        </p>
+                        {entry.address && (
+                          <p className="ledger__sub">{entry.address}</p>
+                        )}
+                      </div>
+                      <p className="ledger__side">
+                        {profile && profile.programs.length > 0 && (
+                          <span className="tag tag--main">
+                            специальностей: {profile.programs.length}
+                          </span>
+                        )}
+                        {entry.studentsAsPublished !== null && (
+                          <span className="src">
+                            студентов в 2025 году:{" "}
+                            {formatNumber(entry.studentsAsPublished)}
+                          </span>
+                        )}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <EmptyState
+                title="Колледжи не найдены"
+                actions={
+                  <Link className="btn btn--small" href="/colleges">
+                    Сбросить поиск
+                  </Link>
+                }
+              >
+                <p>
+                  Попробуйте часть названия без слова «колледж» или уберите
+                  фильтр по городу.
+                </p>
+              </EmptyState>
+            )}
+            <Pagination
+              page={result.page}
+              pages={result.pages}
+              label="Страницы колледжей"
+              href={(page) => href(page)}
+            />
+          </section>
+        }
       >
-        <label className={styles.query}>
-          Название или адрес
-          <input
-            type="search"
-            name="q"
-            maxLength={160}
-            defaultValue={result.query}
-            placeholder="Например, медицинский колледж"
-          />
-        </label>
-        <label>
-          Регион
-          <select name="region" defaultValue={result.region}>
+        <div className="field">
+          <label className="field__label" htmlFor="college-region">
+            Регион
+          </label>
+          <select
+            className="select"
+            id="college-region"
+            name="region"
+            defaultValue={result.region}
+            key={`region:${result.region}`}
+          >
             <option value="">Все регионы</option>
             {collegeRegions.map((region) => (
               <option key={region}>{region}</option>
             ))}
           </select>
-        </label>
-        <label>
-          Город или населённый пункт
-          <select name="city" defaultValue={result.city}>
+        </div>
+        <div className="field">
+          <label className="field__label" htmlFor="college-city">
+            Город или населённый пункт
+          </label>
+          <select
+            className="select"
+            id="college-city"
+            name="city"
+            defaultValue={result.city}
+            key={`city:${result.region}:${result.city}`}
+          >
             <option value="">Все населённые пункты</option>
             {result.cities.map((city) => (
               <option key={city}>{city}</option>
             ))}
           </select>
-        </label>
-        <label>
-          Форма собственности
-          <select name="ownership" defaultValue={result.ownership}>
+        </div>
+        <div className="field">
+          <label className="field__label" htmlFor="college-ownership">
+            Форма собственности
+          </label>
+          <select
+            className="select"
+            id="college-ownership"
+            name="ownership"
+            defaultValue={result.ownership}
+            key={`ownership:${result.ownership}`}
+          >
             <option value="">Любая</option>
             <option value="public">{ownershipLabels.public}</option>
             <option value="private">{ownershipLabels.private}</option>
           </select>
-        </label>
-        <div className={styles.actions}>
-          <button type="submit" className="button button-primary">
-            Найти
-          </button>
-          <Link href="/colleges">Сбросить</Link>
         </div>
-      </form>
-      <section aria-labelledby="college-results">
-        <h2 className={styles.results} id="college-results">
-          Найдено {result.total.toLocaleString("ru-RU")} из{" "}
-          {collegeEntries.length.toLocaleString("ru-RU")}
-        </h2>
-        {result.entries.length === 0 ? (
-          <p>Колледжи по заданным условиям не найдены.</p>
-        ) : (
-          <ul className={styles.grid}>
-            {result.entries.map((entry) => (
-              <li key={entry.slug} className={styles.card}>
-                <p className={styles.location}>
-                  {[entry.city, entry.region].filter(Boolean).join(" · ")}
-                </p>
-                <h3>
-                  <Link href={`/colleges/${entry.slug}`} prefetch={false}>
-                    {entry.name}
-                  </Link>
-                </h3>
-                <p>{entry.address || "Адрес не указан"}</p>
-                <p className={styles.location}>
-                  {ownershipLabels[entry.ownership]}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-        {result.pages > 1 && (
-          <nav className={styles.pagination} aria-label="Страницы колледжей">
-            {result.page > 1 && (
-              <Link href={pageHref(result.page - 1)}>Назад</Link>
-            )}
-            <span>
-              Страница {result.page} из {result.pages}
-            </span>
-            {result.page < result.pages && (
-              <Link href={pageHref(result.page + 1)}>Дальше</Link>
-            )}
-          </nav>
-        )}
-      </section>
+      </FilterForm>
     </div>
   );
 }

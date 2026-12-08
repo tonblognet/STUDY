@@ -13,14 +13,14 @@ export default async function AdminBillingPage() {
   const access = await getActiveSession();
   if (!access || !["ADMIN", "SUPERADMIN"].includes(access.user.role))
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Доступ ограничен</h1>
         <Link href="/account">В кабинет</Link>
       </div>
     );
   const initial = await getAdminBilling(access, 1);
   return (
-    <div className="admin-page">
+    <div className="shell page">
       <h1>Платежи и сверка</h1>
       <AdminNavigation role={access.user.role} />
       <p>

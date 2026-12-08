@@ -43,7 +43,7 @@ export function CatalogReviewActions({
     }
   }
   return (
-    <div className="catalog-review-form">
+    <div className="form">
       {stale && (
         <p role="alert">
           Основа этого черновика устарела. Для публикации нужен новый импорт
@@ -59,7 +59,7 @@ export function CatalogReviewActions({
         value={reason}
         onChange={(event) => setReason(event.target.value)}
       />
-      <label className="catalog-review-confirm">
+      <label className="check">
         <input
           type="checkbox"
           checked={confirmed}
@@ -67,16 +67,16 @@ export function CatalogReviewActions({
         />
         Я проверил изменения, источники, годы и отмеченные риски.
       </label>
-      <div className="catalog-review-buttons">
+      <div className="cluster">
         <button
-          className="button button-primary"
+          className="btn"
           disabled={busy || stale || !confirmed || reason.trim().length < 10}
           onClick={() => submit("publish")}
         >
           Подтвердить публикацию
         </button>
         <button
-          className="button button-secondary"
+          className="btn btn--quiet"
           disabled={busy || reason.trim().length < 10}
           onClick={() => submit("reject")}
         >

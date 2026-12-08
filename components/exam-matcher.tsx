@@ -101,42 +101,42 @@ export function ExamMatcher({
 
   const visibleResults = compact ? results.slice(0, 3) : results;
   return (
-    <section
-      className={`exam-matcher ${compact ? "compact" : ""}`}
-      aria-labelledby="matcher-title"
-    >
-      <div className="matcher-head">
-        <div>
-          <span className="overline">Подбор без магического процента</span>
-          <h2 id="matcher-title">Введите свои предметы и баллы</h2>
-          <p>
-            Алгоритм проверяет минимумы, альтернативные предметы, ДВИ и
-            сравнивает сумму только с опубликованным итоговым баллом.
-          </p>
-        </div>
-        {saved.length > 0 && (
-          <div className="saved-score-picker">
-            <label>
+    <div className="stack" aria-labelledby="matcher-title">
+      <div className="stack stack--tight">
+        <h3 id="matcher-title">Введите свои предметы и баллы</h3>
+        <p className="ledger__note">
+          Алгоритм проверяет минимумы, альтернативные предметы, ДВИ и
+          сравнивает сумму только с опубликованным итоговым баллом.
+        </p>
+      </div>
+      {saved.length > 0 && (
+        <div className="tools tools--inline">
+          <div className="field">
+            <label className="field__label" htmlFor="account-score-sets">
               Сохранённые наборы
-              <select
-                value={profile.id}
-                onChange={(event) => {
-                  const item = selectScoreProfile(event.target.value, saved);
-                  if (item) loadProfile(item);
-                }}
-              >
-                <option value="draft">Новый набор</option>
-                {saved.map((item) => (
-                  <option value={item.id} key={item.id}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
             </label>
-            {profile.id !== "draft" && (
+            <select
+              className="select"
+              id="account-score-sets"
+              value={profile.id}
+              onChange={(event) => {
+                const item = selectScoreProfile(event.target.value, saved);
+                if (item) loadProfile(item);
+              }}
+            >
+              <option value="draft">Новый набор</option>
+              {saved.map((item) => (
+                <option value={item.id} key={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          {profile.id !== "draft" && (
+            <p>
               <button
                 type="button"
-                className="text-button"
+                className="btn btn--danger btn--small"
                 disabled={cannotSave}
                 onClick={() => {
                   removeScoreSet(profile.id);
@@ -145,47 +145,62 @@ export function ExamMatcher({
               >
                 Удалить набор
               </button>
-            )}
-          </div>
-        )}
-      </div>
+            </p>
+          )}
+        </div>
+      )}
       <FundingSelect value={funding} onChange={setFunding} />
-      <div className="subject-picker" aria-label="Выберите предметы">
-        {EXAM_SUBJECTS.map((subject) => (
-          <label
-            className={selected.includes(subject) ? "selected" : ""}
-            key={subject}
-          >
-            <input
-              type="checkbox"
-              checked={selected.includes(subject)}
-              onChange={() => toggleSubject(subject)}
-            />
-            <span>{subject}</span>
-          </label>
-        ))}
-      </div>
-      <div className="score-inputs">
+      <fieldset className="stack stack--tight">
+        <legend className="field__label">Выберите предметы</legend>
+        <div className="chips">
+          {EXAM_SUBJECTS.map((subject) => (
+            <label
+              className={
+                selected.includes(subject)
+                  ? "chip chip--on chip--check"
+                  : "chip chip--check"
+              }
+              key={subject}
+            >
+              <input
+                className="sr"
+                type="checkbox"
+                checked={selected.includes(subject)}
+                onChange={() => toggleSubject(subject)}
+              />
+              <span>{subject}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="score-grid">
         {selected.map((subject) => (
-          <label key={subject}>
-            <span>{subject}</span>
+          <div className="field" key={subject}>
+            <label className="field__label" htmlFor={`account-score-${subject}`}>
+              {subject}
+            </label>
             <input
+              className="input input--num"
+              id={`account-score-${subject}`}
               type="number"
               min="0"
               max="100"
               inputMode="numeric"
+              placeholder="из 100"
               value={profile.scores[subject] ?? ""}
               onChange={(event) => setScore(subject, event.target.value)}
             />
-            <small>из 100</small>
-          </label>
+          </div>
         ))}
-      </div>
-      <div className="extra-scores">
-        <label>
-          Индивидуальные достижения
+        <div className="field">
+          <label className="field__label" htmlFor="account-achievements">
+            Индивидуальные достижения
+          </label>
           <input
+            className="input input--num"
+            id="account-achievements"
             type="number"
+            inputMode="numeric"
             min="0"
             max="10"
             value={profile.individualAchievements}
@@ -196,25 +211,26 @@ export function ExamMatcher({
               }))
             }
           />
-        </label>
+        </div>
       </div>
       <AdditionalExamInputs
         programs={programs}
         profile={profile}
         onChange={setProfile}
       />
-      {saveError && <p role="alert">{saveError}</p>}
-      <div className="matcher-actions">
-        <button
-          type="button"
-          className="button button-primary"
-          onClick={() => setShowResults(true)}
-        >
-          Показать подходящие программы
-        </button>
-        <label>
-          Название набора
+      {saveError && (
+        <p className="note note--alert" role="alert">
+          {saveError}
+        </p>
+      )}
+      <div className="tools tools--inline">
+        <div className="field">
+          <label className="field__label" htmlFor="account-set-name">
+            Название набора
+          </label>
           <input
+            className="input"
+            id="account-set-name"
             value={profile.name}
             onChange={(event) =>
               setProfile((current) => ({
@@ -223,75 +239,106 @@ export function ExamMatcher({
               }))
             }
           />
-        </label>
-        <button
-          type="button"
-          className="button outline-button"
-          onClick={saveProfile}
-          disabled={cannotSave}
-        >
-          Сохранить набор
-        </button>
+        </div>
+        <div className="cluster">
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setShowResults(true)}
+          >
+            Показать подходящие программы
+          </button>
+          <button
+            type="button"
+            className="btn btn--quiet"
+            onClick={saveProfile}
+            disabled={cannotSave}
+          >
+            Сохранить набор
+          </button>
+        </div>
       </div>
       {showResults && (
-        <div className="match-results" aria-live="polite">
-          <div className="match-results-head">
+        <div className="stack" aria-live="polite">
+          <div className="stack stack--tight">
             <h3>Результат проверки</h3>
-            <p>
+            <p className="ledger__note">
               Категория — это прозрачное сравнение с прошлым проходным баллом, а
               не прогноз зачисления.
             </p>
           </div>
-          {visibleResults.map(({ program, match }) => (
-            <article
-              className={`match-result match-${match.category}`}
-              key={program.id}
-            >
-              <div>
-                <span className="match-label">
-                  {ELIGIBILITY_LABELS[match.eligibility]} ·{" "}
-                  {MATCH_LABELS[match.category]}
-                </span>
-                <h4>
-                  <Link href={`/programs/${program.slug}`}>
-                    {program.title}
-                  </Link>
-                </h4>
-                <p>
-                  {program.universityShort} · {program.code}
+          <ol className="ledger">
+            {visibleResults.map(({ program, match }) => (
+              <li className="ledger__row" key={program.id}>
+                <div className="stack stack--tight">
+                  <h4 className="ledger__title">
+                    <Link href={`/programs/${program.slug}`}>
+                      {program.title}
+                    </Link>
+                  </h4>
+                  <p className="ledger__meta">
+                    <b>{program.universityShort}</b>
+                    <span>{program.code}</span>
+                  </p>
+                  <p className="src">
+                    {ELIGIBILITY_LABELS[match.eligibility]}.{" "}
+                    {MATCH_LABELS[match.category]}
+                  </p>
+                  <details className="fold">
+                    <summary className="fold__head">
+                      Почему такой результат
+                    </summary>
+                    <div className="fold__body stack stack--tight">
+                      <MatchExplanation match={match} />
+                      <p className="src">
+                        Полнота карточки: {program.trust.completeness}%.
+                      </p>
+                    </div>
+                  </details>
+                </div>
+                <p className="ledger__nums">
+                  {match.consideredScore !== null && (
+                    <span className="ledger__num">
+                      <b>{match.consideredScore}</b>ваши баллы
+                    </span>
+                  )}
+                  {match.passingScore !== null && (
+                    <span className="ledger__num">
+                      <b
+                        className={
+                          match.funding === "paid"
+                            ? "mark mark--paid"
+                            : "mark mark--budget"
+                        }
+                      >
+                        {match.passingScore}
+                      </b>
+                      {match.funding === "paid" ? "договор" : "бюджет"},{" "}
+                      {match.referenceYear}
+                    </span>
+                  )}
+                  {match.margin !== null && (
+                    <span className="ledger__num">
+                      <b>
+                        {match.margin > 0 ? "+" : ""}
+                        {match.margin}
+                      </b>
+                      {match.margin >= 0 ? "запас" : "нехватка"}
+                    </span>
+                  )}
                 </p>
-              </div>
-              <div className="match-numbers">
-                <span>
-                  Ваши баллы <b>{match.consideredScore ?? "—"}</b>
-                </span>
-                <span>
-                  {match.funding === "paid" ? "Договор" : "Бюджет"}{" "}
-                  {match.referenceYear} <b>{match.passingScore ?? "—"}</b>
-                </span>
-                <span>
-                  Запас / дефицит{" "}
-                  <b>
-                    {match.margin === null
-                      ? "—"
-                      : `${match.margin > 0 ? "+" : ""}${match.margin}`}
-                  </b>
-                </span>
-              </div>
-              <details>
-                <summary>Почему такой результат</summary>
-                <MatchExplanation match={match} />
-                <p>Полнота карточки: {program.trust.completeness}%.</p>
-              </details>
-            </article>
-          ))}
+              </li>
+            ))}
+          </ol>
           {compact && (
-            <Link className="button outline-button" href="/programs">
-              Открыть весь каталог
-            </Link>
+            <p>
+              <Link className="btn btn--quiet btn--small" href="/match">
+                Открыть полный подбор
+              </Link>
+            </p>
           )}
         </div>
       )}
-    </section>
+    </div>
   );
 }

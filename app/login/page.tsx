@@ -5,7 +5,7 @@ export const metadata = { title: "Вход" };
 
 export default function LoginPage() {
   return (
-    <div className="auth-page">
+    <div className="shell--form page">
       <section>
         <h1>Войдите в свой маршрут</h1>
         <p>
@@ -13,7 +13,7 @@ export default function LoginPage() {
           синхронизируются между устройствами.
         </p>
         <AuthForm mode="login" />
-        <div className="auth-links">
+        <div className="cluster auth__links">
           <Link href="/forgot-password">Забыли пароль?</Link>
           <Link href="/register">Создать аккаунт</Link>
           <Link href="/verify-email">Повторить подтверждение email</Link>

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import styles from "./billing.module.css";
 
 export type BillingItem = {
   id: string;
@@ -72,13 +71,13 @@ export function BillingHistory({
     }
   }
   return (
-    <section aria-busy={busy} className={styles.section}>
+    <section aria-busy={busy} className="section">
       <p>
         Возвращение с банковской страницы само по себе не подтверждает оплату.
         Здесь показан сохранённый результат проверки.
       </p>
       <button
-        className="button button-secondary"
+        className="btn btn--quiet"
         disabled={busy}
         onClick={() => void load()}
       >
@@ -93,16 +92,16 @@ export function BillingHistory({
       </p>
       <h2>История платежей</h2>
       {!data.items.length && (
-        <div className="empty-state">
+        <div className="state">
           <strong>Платежей пока нет</strong>
           <p>После первой попытки оплаты её результат появится здесь.</p>
           <Link href="/pricing">Посмотреть тарифы</Link>
         </div>
       )}
-      <div className={styles.list}>
+      <div className="stack">
         {data.items.map((payment) => (
-          <article className={styles.card} key={payment.id}>
-            <div className={styles.heading}>
+          <article className="panel panel--line stack" key={payment.id}>
+            <div className="section__head">
               <h3>{payment.productName}</h3>
               <strong>
                 {formatPaymentAmount(payment.amount, payment.currency)}
@@ -125,7 +124,7 @@ export function BillingHistory({
                 <Link href="/support#history">Связаться с поддержкой</Link>
               </p>
             )}
-            <dl className={styles.details}>
+            <dl className="stack">
               <div>
                 <dt>Номер платежа</dt>
                 <dd>{payment.id}</dd>
@@ -152,7 +151,7 @@ export function BillingHistory({
       </div>
       {data.nextCursor && (
         <button
-          className="button button-secondary"
+          className="btn btn--quiet"
           disabled={busy}
           onClick={() => void load(true)}
         >

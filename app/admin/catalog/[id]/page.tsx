@@ -29,7 +29,7 @@ export default async function CatalogRevisionPage({
   const actor = await requireRole(["CONTENT_MANAGER", "ADMIN", "SUPERADMIN"]);
   if (!actor)
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Доступ ограничен</h1>
         <Link href="/login">Войти</Link>
       </div>
@@ -57,7 +57,7 @@ export default async function CatalogRevisionPage({
     REJECTED: "Отклонено",
   };
   return (
-    <div className="page-shell catalog-review-page">
+    <div className="shell page">
       <Link href="/admin/catalog">← Все версии</Link>
       <h1>Проверка изменений</h1>
       <p>{revision.reason}</p>
@@ -78,29 +78,29 @@ export default async function CatalogRevisionPage({
       </p>
       <p>
         Контрольная сумма:{" "}
-        <code className="catalog-checksum">{revision.checksum}</code>
+        <code className="src">{revision.checksum}</code>
       </p>
-      <form className="catalog-review-search">
+      <form className="form">
         <label htmlFor="diff-query">Поиск по вузу, программе или полю</label>
         <input id="diff-query" name="q" defaultValue={q} />
-        <button className="button button-secondary">Найти изменения</button>
+        <button className="btn btn--quiet">Найти изменения</button>
       </form>
       <p role="status">
         Найдено: {filtered.length}. Страница {pageNumber}.
       </p>
       {!filtered.length && (
-        <p className="empty-state">По этому запросу изменений нет.</p>
+        <p className="state">По этому запросу изменений нет.</p>
       )}
       {filtered.slice((pageNumber - 1) * 20, pageNumber * 20).map((change) => (
-        <article className="catalog-change" key={change.path}>
+        <article className="panel panel--line stack" key={change.path}>
           <h2>{change.path}</h2>
           {change.suspicious && (
-            <p className="catalog-change-warning">
+            <p className="note note--caution">
               Требует внимания: удаление или изменение количества в два раза и
               более.
             </p>
           )}
-          <div className="catalog-diff-values">
+          <div className="cols">
             {[
               ["Было", change.before],
               ["Стало", changeValue(payload, change)],
@@ -132,7 +132,7 @@ export default async function CatalogRevisionPage({
           )}
         </article>
       ))}
-      <nav className="catalog-review-buttons" aria-label="Страницы изменений">
+      <nav className="cluster" aria-label="Страницы изменений">
         {pageNumber > 1 && (
           <Link href={`?q=${encodeURIComponent(q)}&page=${pageNumber - 1}`}>
             Предыдущие изменения

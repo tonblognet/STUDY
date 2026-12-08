@@ -21,11 +21,11 @@ export default async function AdminPage({
   ]);
   if (!user)
     return (
-      <div className="page-shell">
-        <div className="empty-state">
+      <div className="shell page">
+        <div className="state">
           <strong>Доступ ограничен</strong>
           <p>Редакторские команды проверяются на сервере.</p>
-          <Link href="/" className="button button-primary">
+          <Link href="/" className="btn">
             На главную
           </Link>
         </div>
@@ -33,10 +33,10 @@ export default async function AdminPage({
     );
   if (user.role === "SUPPORT")
     return (
-      <div className="admin-page">
+      <div className="shell page">
         <h1>Рабочая область поддержки</h1>
         <AdminNavigation role={user.role} />
-        <Link href="/admin/support" className="button button-primary">
+        <Link href="/admin/support" className="btn">
           Открыть обращения
         </Link>
       </div>
@@ -47,10 +47,10 @@ export default async function AdminPage({
       ?.revisionId
   )
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Каталог ещё не опубликован</h1>
         <AdminNavigation role={user.role} />
-        <Link className="button button-primary" href="/admin/catalog">
+        <Link className="btn" href="/admin/catalog">
           Открыть очередь публикаций
         </Link>
       </div>
@@ -88,21 +88,20 @@ export default async function AdminPage({
     ),
   ).length;
   return (
-    <div className="admin-page">
-      <div className="dashboard-head">
+    <div className="shell page">
+      <div className="section__head">
         <div>
-          <span className="overline">Administration</span>
           <h1>Контроль данных</h1>
           <p>
             {user.email} · роль {user.role}
           </p>
         </div>
-        <Link href="/api/health" className="button button-secondary">
+        <Link href="/api/health" className="btn btn--quiet">
           Проверить систему
         </Link>
       </div>
       <AdminNavigation role={user.role} />
-      <div className="admin-stats">
+      <div className="facts">
         <article>
           <span>Вузов</span>
           <strong>{universities.length}</strong>
@@ -124,15 +123,15 @@ export default async function AdminPage({
           <small>программ с противоречивыми данными</small>
         </article>
       </div>
-      <section id="content" className="admin-panel">
-        <form action="/admin" className="catalog-review-form">
+      <section id="content" className="panel stack">
+        <form className="form" action="/admin">
           <label htmlFor="admin-query">Найти программу или вуз</label>
           <input id="admin-query" name="q" type="search" defaultValue={q} />
-          <button className="button button-secondary" type="submit">
+          <button className="btn btn--quiet" type="submit">
             Найти
           </button>
         </form>
-        <div className="admin-row admin-row-head">
+        <div className="panel panel--line stack cluster">
           <span>Программа</span>
           <span>Статус</span>
           <span>Полнота</span>
@@ -141,7 +140,7 @@ export default async function AdminPage({
         {reviewQueue
           .slice((currentPage - 1) * 40, currentPage * 40)
           .map((program) => (
-            <div className="admin-row" key={program.id}>
+            <div className="panel panel--line stack" key={program.id}>
               <div>
                 <Link href={`/admin/programs/${program.slug}`}>
                   {program.title}
@@ -158,14 +157,14 @@ export default async function AdminPage({
             </div>
           ))}
       </section>
-      <div className="admin-queue-note">
+      <div className="note">
         <strong>
           Найдено {reviewQueue.length} программ. Страница {currentPage} из{" "}
           {pages}.
         </strong>
         {currentPage > 1 && (
           <Link
-            className="button button-secondary"
+            className="btn btn--quiet"
             href={pageHref(currentPage - 1)}
           >
             Назад
@@ -173,7 +172,7 @@ export default async function AdminPage({
         )}
         {currentPage < pages && (
           <Link
-            className="button button-secondary"
+            className="btn btn--quiet"
             href={pageHref(currentPage + 1)}
           >
             Далее
@@ -185,14 +184,14 @@ export default async function AdminPage({
           значения.
         </p>
       </div>
-      <section id="imports" className="admin-section">
+      <section id="imports" className="section">
         <h2>Импорты и качество</h2>
         <p>
           Pipeline публикует только прошедшие validation и review изменения.
           Публикация выполняется атомарно; устаревшие черновики требуют
           повторного импорта.
         </p>
-        <Link href="/methodology" className="text-link">
+        <Link href="/methodology" className="link-btn">
           Политика публикации →
         </Link>
       </section>

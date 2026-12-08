@@ -9,13 +9,9 @@ import {
   safeWebsite,
 } from "@/lib/colleges/directory";
 import { getCollegeProfile } from "@/lib/colleges/profiles";
-import styles from "../colleges.module.css";
+import { formatDate, formatNumber, sourceHost } from "@/lib/ui/format";
 
 type Props = { params: Promise<{ slug: string }> };
-const dateFormat = new Intl.DateTimeFormat("ru-RU", {
-  dateStyle: "long",
-  timeZone: "Europe/Moscow",
-});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const college = getCollege((await params).slug);
@@ -32,117 +28,109 @@ export default async function CollegePage({ params }: Props) {
   const contacts = [
     { label: "Телефон", fact: profile?.contacts.telephone },
     { label: "Электронная почта", fact: profile?.contacts.email },
-  ];
+  ].filter((item) => item.fact);
+  const programs = profile?.programs ?? [];
+  const missing = [
+    !programs.length ? "перечень специальностей с сайта колледжа" : null,
+    !contacts.length ? "телефон и почта приёмной комиссии" : null,
+    "условия приёма, места и стоимость",
+  ].filter((item): item is string => Boolean(item));
+
   return (
-    <div className={`container ${styles.page} ${styles.detail}`}>
-      <Link href="/colleges" className={styles.back}>
-        ← Все колледжи
-      </Link>
-      <header className={styles.hero}>
-        <p className={styles.location}>
-          {[college.city, college.region].filter(Boolean).join(" · ")}
-        </p>
-        <h1>{college.name}</h1>
-        {college.legalName !== college.name && <p>{college.legalName}</p>}
+    <>
+      <header className="passport">
+        <div className="shell">
+          <ol className="crumbs">
+            <li>
+              <Link href="/colleges">Колледжи</Link>
+            </li>
+            <li>{college.region}</li>
+          </ol>
+          <p className="passport__kind">
+            <span>{college.kind === "branch" ? "Филиал колледжа" : "Колледж"}</span>
+            {college.city && <span>{college.city}</span>}
+            <span>{ownershipLabels[college.ownership]}</span>
+          </p>
+          <h1
+            className={
+              college.name.length > 60
+                ? "passport__title passport__title--long"
+                : "passport__title"
+            }
+          >
+            {college.name}
+          </h1>
+          {college.legalName !== college.name && (
+            <p className="passport__lead">{college.legalName}</p>
+          )}
+          {website && (
+            <div className="passport__actions">
+              <a className="btn out" href={website} target="_blank" rel="noreferrer">
+                Сайт по данным мониторинга
+              </a>
+            </div>
+          )}
+          {(college.studentsAsPublished !== null ||
+            programs.length > 0 ||
+            branches.length > 0) && (
+            <dl className="facts passport__facts">
+              {programs.length > 0 && (
+                <div className="fact">
+                  <dd className="fact__value">
+                    <span className="mark">{formatNumber(programs.length)}</span>
+                  </dd>
+                  <dt className="fact__label">специальностей и профессий</dt>
+                  <dd className="fact__note">по сайту колледжа</dd>
+                </div>
+              )}
+              {college.studentsAsPublished !== null && (
+                <div className="fact">
+                  <dd className="fact__value">
+                    {formatNumber(college.studentsAsPublished)}
+                  </dd>
+                  <dt className="fact__label">студентов</dt>
+                  <dd className="fact__note">
+                    мониторинг СПО, {college.directory.sourceYear} год
+                  </dd>
+                </div>
+              )}
+              {branches.length > 0 && (
+                <div className="fact">
+                  <dd className="fact__value">{branches.length}</dd>
+                  <dt className="fact__label">филиалов</dt>
+                  <dd className="fact__note">
+                    мониторинг СПО, {college.directory.sourceYear} год
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
+        </div>
       </header>
 
-      <section className={styles.panel} aria-labelledby="directory-title">
-        <h2 id="directory-title">Сведения о колледже</h2>
-        <p className={styles.notice}>{historicalNotice}</p>
-        <dl className={styles.facts}>
-          <div>
-            <dt>Адрес</dt>
-            <dd>{college.address || "Не указан"}</dd>
-          </div>
-          <div>
-            <dt>Сайт по данным мониторинга</dt>
-            <dd>
-              {website ? (
-                <a href={website}>
-                  {college.website
-                    ?.replace(/^https?:\/\//i, "")
-                    .replace(/\/$/, "")}
-                </a>
-              ) : (
-                "Не указан"
-              )}
-            </dd>
-          </div>
-          <div>
-            <dt>Учредитель</dt>
-            <dd>{college.founder || "Не указан"}</dd>
-          </div>
-          <div>
-            <dt>Форма собственности</dt>
-            <dd>{ownershipLabels[college.ownership]}</dd>
-          </div>
-          <div>
-            <dt>Численность студентов</dt>
-            <dd>
-              {college.studentsAsPublished?.toLocaleString("ru-RU") ??
-                "Нет данных"}
-            </dd>
-          </div>
-        </dl>
-        <p>
-          <a href={college.directory.sourceUrl}>
-            Карточка в мониторинге СПО 2025
-          </a>
-        </p>
-      </section>
-
-      {branches.length > 0 && (
-        <section className={styles.panel} aria-labelledby="branches-title">
-          <h2 id="branches-title">Филиалы по данным мониторинга 2025</h2>
-          <ul className={styles.rows}>
-            {branches.map((branch) => (
-              <li key={branch.slug}>
-                <h3>{branch.name}</h3>
-                <p>{branch.address || "Адрес не указан"}</p>
-                <a href={branch.directory.sourceUrl}>
-                  Источник сведений о филиале
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section className={styles.panel} aria-labelledby="contacts-title">
-        <h2 id="contacts-title">Контакты с сайта колледжа</h2>
-        <dl className={styles.facts}>
-          {contacts.map(({ label, fact }) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>
-                {fact ? (
-                  <>
-                    {fact.value}
-                    <small>
-                      <a href={fact.sourceUrl}>Источник</a> · проверен{" "}
-                      {dateFormat.format(new Date(fact.checkedAt))}
-                    </small>
-                  </>
-                ) : (
-                  "Нет подтверждённых сведений"
-                )}
-              </dd>
+      <div className="shell">
+        {programs.length > 0 && (
+          <section
+            id="programs"
+            className="section"
+            aria-labelledby="college-programs"
+          >
+            <div className="section__head">
+              <div>
+                <h2 id="college-programs">
+                  Профессии и специальности СПО
+                  <span className="section__count">{programs.length}</span>
+                </h2>
+                <p className="section__lead">
+                  Перечень образовательных программ с сайта колледжа. Условия и
+                  наличие текущего приёма уточняйте в приёмной комиссии.
+                </p>
+              </div>
             </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className={styles.panel} aria-labelledby="college-programs">
-        <h2 id="college-programs">Профессии и специальности СПО</h2>
-        {profile?.programs.length ? (
-          <>
-            <p className={styles.notice}>
-              Перечень образовательных программ с сайта колледжа. Условия и
-              наличие текущего приёма уточняйте в приёмной комиссии.
-            </p>
-            <ul className={styles.rows}>
-              {profile.programs.map((program) => (
+            <ul className="ledger">
+              {programs.map((program) => (
                 <li
+                  className="ledger__row"
                   key={JSON.stringify([
                     program.code,
                     program.title,
@@ -150,26 +138,139 @@ export default async function CollegePage({ params }: Props) {
                     program.forms,
                   ])}
                 >
-                  <p className={styles.location}>{program.code}</p>
-                  <h3>{program.title}</h3>
-                  {program.profile && <p>{program.profile}</p>}
-                  <p>
-                    {program.forms
-                      ? `Форма обучения · ${program.forms}`
-                      : "Форма обучения не указана"}
+                  <div className="stack stack--tight">
+                    <h3 className="ledger__title">{program.title}</h3>
+                    {program.profile && (
+                      <p className="ledger__sub">{program.profile}</p>
+                    )}
+                    <p className="ledger__meta">
+                      <b>{program.code}</b>
+                      {program.forms && (
+                        <span>Форма обучения: {program.forms}</span>
+                      )}
+                    </p>
+                  </div>
+                  <p className="ledger__side src">
+                    <span>
+                      {program.sourceYear ? `${program.sourceYear} год, ` : ""}
+                      <a href={program.sourceUrl} target="_blank" rel="noreferrer">
+                        {sourceHost(program.sourceUrl) ?? "источник программы"}
+                      </a>
+                      , проверено {formatDate(program.checkedAt)}
+                    </span>
                   </p>
-                  <small>
-                    <a href={program.sourceUrl}>Источник программы</a> ·
-                    проверен {dateFormat.format(new Date(program.checkedAt))}
-                  </small>
                 </li>
               ))}
             </ul>
-          </>
-        ) : (
-          <p>Перечень программ по официальному сайту пока не подтверждён.</p>
+          </section>
         )}
-      </section>
-    </div>
+
+        <section className="section" aria-labelledby="directory-title">
+          <div className="section__head">
+            <div>
+              <h2 id="directory-title">Сведения о колледже</h2>
+              <p className="section__lead">{historicalNotice}</p>
+            </div>
+            <a
+              className="out"
+              href={college.directory.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Карточка в мониторинге СПО 2025
+            </a>
+          </div>
+          <dl className="spec">
+            {college.address && (
+              <div className="spec__row">
+                <dt className="spec__key">Адрес</dt>
+                <dd className="spec__val">
+                  <address>{college.address}</address>
+                </dd>
+              </div>
+            )}
+            {website && (
+              <div className="spec__row">
+                <dt className="spec__key">Сайт по данным мониторинга</dt>
+                <dd className="spec__val">
+                  <a href={website} target="_blank" rel="noreferrer">
+                    {college.website
+                      ?.replace(/^https?:\/\//i, "")
+                      .replace(/\/$/, "")}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {college.founder && (
+              <div className="spec__row">
+                <dt className="spec__key">Учредитель</dt>
+                <dd className="spec__val">{college.founder}</dd>
+              </div>
+            )}
+            <div className="spec__row">
+              <dt className="spec__key">Форма собственности</dt>
+              <dd className="spec__val">{ownershipLabels[college.ownership]}</dd>
+            </div>
+            {contacts.map(({ label, fact }) => (
+              <div className="spec__row" key={label}>
+                <dt className="spec__key">{label}</dt>
+                <dd className="spec__val stack stack--tight">
+                  <span>{fact!.value}</span>
+                  <span className="src">
+                    Контакты с сайта колледжа:{" "}
+                    <a href={fact!.sourceUrl} target="_blank" rel="noreferrer">
+                      {sourceHost(fact!.sourceUrl) ?? "источник"}
+                    </a>
+                    , проверено {formatDate(fact!.checkedAt)}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {branches.length > 0 && (
+          <section className="section" aria-labelledby="branches-title">
+            <div className="section__head">
+              <h2 id="branches-title">
+                Филиалы по данным мониторинга 2025
+                <span className="section__count">{branches.length}</span>
+              </h2>
+            </div>
+            <ul className="columns-list">
+              {branches.map((branch) => (
+                <li key={branch.slug}>
+                  <strong>{branch.name}</strong>
+                  {branch.address && (
+                    <p className="ledger__note">{branch.address}</p>
+                  )}
+                  <p className="src">
+                    <a
+                      href={branch.directory.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Источник сведений о филиале
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="section" aria-labelledby="college-missing">
+          <div className="note">
+            <h2 id="college-missing" className="note__title">
+              Чего в карточке пока нет
+            </h2>
+            <p>
+              {missing.join(", ")}. Мы добавляем сведения только с официального
+              сайта колледжа и не заполняем пробелы догадками.
+            </p>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

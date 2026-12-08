@@ -18,7 +18,6 @@ import {
   type SupportMessageView,
   type SupportTicketView,
 } from "@/lib/support/policy";
-import styles from "./support.module.css";
 
 function date(value: string) {
   return (
@@ -33,11 +32,11 @@ function date(value: string) {
 }
 export function SupportTicketMeta({ ticket }: { ticket: SupportTicketView }) {
   return (
-    <div className={styles.meta}>
+    <div className="ledger__meta">
       <span>{ticketStatusLabels[ticket.status] ?? "Статус уточняется"}</span>
       <span>{ticketCategoryLabels[ticket.category] ?? "Другое"}</span>
       {ticket.responseDueAt && (
-        <span className={ticket.sla === "overdue" ? styles.overdue : undefined}>
+        <span className={ticket.sla === "overdue" ? "tag tag--bad" : undefined}>
           Целевой ответ до {date(ticket.responseDueAt)}
           {ticket.sla === "overdue" ? " · срок прошёл" : ""}
         </span>
@@ -198,7 +197,7 @@ export function SupportInbox({
   }
   const current = thread?.ticket;
   return (
-    <div className={styles.center}>
+    <div className="shell page">
       {showCreate && (
         <section aria-labelledby="support-create-heading">
           <h2 id="support-create-heading">Создать обращение</h2>
@@ -209,13 +208,13 @@ export function SupportInbox({
         <h2 id="support-history-heading">
           {staff ? "Очередь обращений" : "История обращений"}
         </h2>
-        <p className={styles.hint}>
+        <p className="field__hint">
           Ответы сохраняются здесь. Срок ответа — операционная цель;
           окончательные часы работы поддержки будут опубликованы перед запуском.
         </p>
-        <div className={styles.workspace}>
-          <div className={styles.list} aria-busy={listBusy}>
-            <div className={styles.filters}>
+        <div className="split split--even">
+          <div className="stack" aria-busy={listBusy}>
+            <div className="form">
               <label>
                 Статус
                 <select
@@ -253,7 +252,7 @@ export function SupportInbox({
             </div>
             <button
               type="button"
-              className="button button-secondary"
+              className="btn btn--quiet"
               disabled={listBusy || busy}
               onClick={() => {
                 prepareList();
@@ -263,25 +262,25 @@ export function SupportInbox({
               Обновить список
             </button>
             {listError && (
-              <p role="alert" className={styles.feedback}>
+              <p role="alert" className="note">
                 {listError}
               </p>
             )}
             {listBusy && <p role="status">Загружаем обращения…</p>}
             {!listBusy && !listError && list?.tickets.length === 0 && (
-              <p className={styles.empty}>
+              <p className="state">
                 Обращений пока нет.{" "}
                 {staff
                   ? "Попробуйте другой фильтр."
                   : "Создайте обращение, если нужна помощь."}
               </p>
             )}
-            <ul className={styles.tickets}>
+            <ul className="stack">
               {list?.tickets.map((ticket) => (
                 <li key={ticket.id}>
                   <button
                     type="button"
-                    className={styles.ticket}
+                    className="panel panel--line stack"
                     disabled={busy}
                     aria-pressed={selected === ticket.id}
                     onClick={() => selectTicket(ticket.id)}
@@ -304,7 +303,7 @@ export function SupportInbox({
                       </small>
                     )}
                     {ticket.sla === "overdue" && (
-                      <span className={styles.overdue}>
+                      <span className="tag tag--bad">
                         Целевой срок ответа прошёл
                       </span>
                     )}
@@ -313,9 +312,9 @@ export function SupportInbox({
               ))}
             </ul>
             {list && (
-              <div className={styles.pagination}>
+              <div className="cluster">
                 <button
-                  className="button button-secondary"
+                  className="btn btn--quiet"
                   disabled={page === 1 || listBusy || busy}
                   onClick={() => {
                     prepareList();
@@ -326,7 +325,7 @@ export function SupportInbox({
                 </button>
                 <span>Страница {page}</span>
                 <button
-                  className="button button-secondary"
+                  className="btn btn--quiet"
                   disabled={!list.hasMore || page === 1000 || listBusy || busy}
                   onClick={() => {
                     prepareList();
@@ -338,17 +337,17 @@ export function SupportInbox({
               </div>
             )}
           </div>
-          <div className={styles.thread} aria-busy={threadBusy || busy}>
+          <div className="stack" aria-busy={threadBusy || busy}>
             {!selected && (
-              <p className={styles.empty}>
+              <p className="state">
                 Выберите обращение, чтобы открыть переписку.
               </p>
             )}
             {selected && (
-              <div className={styles.toolbar}>
+              <div className="form">
                 <button
                   type="button"
-                  className="button button-secondary"
+                  className="btn btn--quiet"
                   disabled={busy || threadBusy}
                   onClick={() => refreshThread(selected)}
                 >
@@ -358,12 +357,12 @@ export function SupportInbox({
             )}
             {threadBusy && <p role="status">Загружаем переписку…</p>}
             {threadError && (
-              <p role="alert" className={styles.feedback}>
+              <p role="alert" className="note">
                 {threadError}
               </p>
             )}
             {notice && (
-              <p role="status" className={styles.feedback}>
+              <p role="status" className="note">
                 {notice}
               </p>
             )}
@@ -371,11 +370,11 @@ export function SupportInbox({
               <>
                 <h2>{current.subject}</h2>
                 <SupportTicketMeta ticket={current} />
-                <p className={styles.hint}>Номер обращения: {current.id}</p>
+                <p className="field__hint">Номер обращения: {current.id}</p>
                 {thread.hasMore && (
                   <button
                     type="button"
-                    className="button button-secondary"
+                    className="btn btn--quiet"
                     disabled={busy || threadBusy}
                     onClick={() =>
                       refreshThread(current.id, thread.page + 1, true)
@@ -384,10 +383,10 @@ export function SupportInbox({
                     Показать предыдущие сообщения
                   </button>
                 )}
-                <ol className={styles.messages}>
+                <ol className="stack">
                   {thread.messages.map((message) => (
                     <li
-                      className={styles.message}
+                      className="panel stack stack--tight"
                       data-owner={message.fromOwner}
                       key={message.id}
                     >
@@ -400,17 +399,17 @@ export function SupportInbox({
                               : "Поддержка"}
                         </strong>
                         <time
-                          className={styles.date}
+                          className="src"
                           dateTime={message.createdAt}
                         >
                           {date(message.createdAt)}
                         </time>
                       </header>
-                      <p className={styles.body}>{message.body}</p>
+                      <p className="stack">{message.body}</p>
                     </li>
                   ))}
                 </ol>
-                <form className={styles.form} onSubmit={reply} aria-busy={busy}>
+                <form className="form" onSubmit={reply} aria-busy={busy}>
                   <label>
                     Сообщение
                     <textarea
@@ -430,12 +429,12 @@ export function SupportInbox({
                     />
                   </label>
                   <button
-                    className="button button-primary"
+                    className="btn"
                     disabled={busy || threadBusy}
                   >
                     {busy ? "Сохраняем…" : "Отправить сообщение"}
                   </button>
-                  <p className={styles.hint}>
+                  <p className="field__hint">
                     Не отправляйте пароль, одноразовые коды или полные реквизиты
                     карты. Новое сообщение по решённому обращению откроет его
                     снова.
@@ -449,10 +448,10 @@ export function SupportInbox({
                     update={(payload) => void mutate("PATCH", payload)}
                   />
                 ) : (
-                  <div className={styles.toolbar}>
+                  <div className="form">
                     <button
                       type="button"
-                      className="button button-secondary"
+                      className="btn btn--quiet"
                       disabled={busy || threadBusy}
                       onClick={() =>
                         void mutate("PATCH", {
@@ -489,7 +488,7 @@ function StaffControls({
   const [priority, setPriority] = useState(ticket.priority);
   return (
     <form
-      className={styles.form}
+      className="form"
       onSubmit={(event) => {
         event.preventDefault();
         update({ status, priority });
@@ -528,12 +527,12 @@ function StaffControls({
             ))}
           </select>
         </label>
-        <button className="button button-secondary">
+        <button className="btn btn--quiet">
           Сохранить статус и приоритет
         </button>
         <button
           type="button"
-          className="button button-secondary"
+          className="btn btn--quiet"
           onClick={() =>
             update({ assignment: ticket.assignedToMe ? "unassigned" : "self" })
           }

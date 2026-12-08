@@ -393,3 +393,26 @@
     }
   }
 }
+
+@layer layout {
+  /* Страница без шапки-паспорта: заголовок и разделы один под другим */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+    padding-block: var(--s6) 0;
+    align-content: start;
+  }
+  .page > .page-head {
+    padding-block: 0;
+  }
+  .page > .section {
+    padding-block: var(--s5) 0;
+  }
+  .page > .section + .section {
+    border-top: 1px solid var(--rule);
+  }
+  .auth__links {
+    font-size: var(--text-sm);
+  }
+}

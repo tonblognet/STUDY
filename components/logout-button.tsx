@@ -24,14 +24,14 @@ export function LogoutButton({ all = false }: { all?: boolean }) {
     <div>
       <button
         type="button"
-        className="button button-secondary"
+        className="btn btn--quiet"
         onClick={() => void logout()}
         disabled={loading}
       >
         {loading ? "Завершаем…" : all ? "Выйти на всех устройствах" : "Выйти"}
       </button>
       {error && (
-        <p role="alert" className="form-error">
+        <p role="alert" className="note note--alert">
           {error}
         </p>
       )}

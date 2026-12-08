@@ -14,12 +14,12 @@ export default async function AccountBillingPage() {
   if (!user) redirect("/login?returnTo=/account/billing");
   const initial = await getAccountBilling(user.id);
   return (
-    <div className="page-shell">
-      <div className="page-title">
+    <div className="shell page">
+      <div className="page-head">
         <h1>Оплаты и доступ</h1>
         <p>История попыток оплаты и подтверждений банка.</p>
       </div>
-      <nav className="account-nav" aria-label="Разделы кабинета">
+      <nav className="linkbar" aria-label="Разделы кабинета">
         <Link href="/account">Мой маршрут</Link>
         <Link href="/support#history">Поддержка</Link>
       </nav>

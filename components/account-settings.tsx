@@ -45,14 +45,14 @@ export function AccountSecurity({ enabled }: { enabled: boolean }) {
     }
   }
   return (
-    <div className="account-settings">
+    <div className="stack">
       <h2>Безопасность</h2>
       <p>
         Двухэтапный вход по email {enabled ? "включён" : "выключен"}. Для
         изменения нужны пароль и код из письма. После подтверждения все сессии
         будут завершены.
       </p>
-      <form className="account-controls" onSubmit={submit}>
+      <form className="form" onSubmit={submit}>
         {challenge ? (
           <label key="code">
             Код подтверждения
@@ -77,7 +77,7 @@ export function AccountSecurity({ enabled }: { enabled: boolean }) {
             />
           </label>
         )}
-        <button className="button button-primary" disabled={busy}>
+        <button className="btn" disabled={busy}>
           {busy
             ? "Подождите…"
             : challenge
@@ -92,7 +92,7 @@ export function AccountSecurity({ enabled }: { enabled: boolean }) {
           <p role="status">Код отправлен на ваш email и действует 10 минут.</p>
           <button
             type="button"
-            className="text-link"
+            className="link-btn"
             disabled={busy}
             onClick={() => {
               setChallenge("");
@@ -104,7 +104,7 @@ export function AccountSecurity({ enabled }: { enabled: boolean }) {
         </div>
       )}
       {error && (
-        <p role="alert" className="form-error">
+        <p role="alert" className="note note--alert">
           {error}
         </p>
       )}
@@ -175,10 +175,10 @@ export function AccountNotifications() {
     }
   }
   return (
-    <div className="account-settings">
+    <div className="stack">
       <h2>Уведомления</h2>
       <p>Личные сроки отображаются здесь за 7 дней и после просрочки.</p>
-      <label className="account-check">
+      <label className="check">
         <input
           type="checkbox"
           checked={enabled}
@@ -188,7 +188,7 @@ export function AccountNotifications() {
         Напоминать о личных сроках в кабинете
       </label>
       {(emailAvailable || emailEnabled) && (
-        <label className="account-check">
+        <label className="check">
           <input
             type="checkbox"
             checked={emailEnabled}
@@ -200,9 +200,9 @@ export function AccountNotifications() {
         </label>
       )}
       {error && (
-        <p role="alert" className="form-error">
+        <p role="alert" className="note note--alert">
           {error}{" "}
-          <button className="text-link" onClick={() => void load()}>
+          <button className="link-btn" onClick={() => void load()}>
             Повторить
           </button>
         </p>
@@ -212,7 +212,7 @@ export function AccountNotifications() {
       ) : !items.length ? (
         <p>Уведомлений пока нет</p>
       ) : (
-        <ul className="account-notifications">
+        <ul className="stack">
           {items.map((item) => (
             <li key={item.id}>
               <strong>{item.title}</strong>
@@ -221,7 +221,7 @@ export function AccountNotifications() {
                 <span>Прочитано</span>
               ) : (
                 <button
-                  className="button button-secondary"
+                  className="btn btn--quiet"
                   disabled={busy}
                   onClick={() => void update({ readId: item.id })}
                 >

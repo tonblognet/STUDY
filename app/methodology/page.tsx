@@ -4,8 +4,7 @@ export const metadata = { title: "Методология данных и под�
 
 export default function MethodologyPage() {
   return (
-    <article className="legal-page container">
-      <span className="overline">Прозрачность</span>
+    <article className="shell--narrow page prose shell">
       <h1>Методология данных</h1>
       <p>
         Основные источники — официальные сайты вузов, приёмных комиссий,

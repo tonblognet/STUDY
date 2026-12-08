@@ -13,7 +13,7 @@ export default async function ProgramEditPage({
 }) {
   if (!(await requireRole(["CONTENT_MANAGER", "ADMIN", "SUPERADMIN"])))
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Доступ ограничен</h1>
         <Link href="/login">Войти</Link>
       </div>
@@ -21,7 +21,7 @@ export default async function ProgramEditPage({
   const { snapshot, revisionId } = await getCatalogPublication();
   if (!revisionId)
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Редактирование недоступно в режиме снимка</h1>
       </div>
     );
@@ -29,7 +29,7 @@ export default async function ProgramEditPage({
   const program = snapshot.programs.find((item) => item.slug === slug);
   if (!program) notFound();
   return (
-    <div className="page-shell catalog-review-page">
+    <div className="shell page">
       <Link href="/admin">← Контроль данных</Link>
       <h1>{program.title}</h1>
       <p>

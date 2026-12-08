@@ -23,7 +23,7 @@ export default async function AdminUsersPage({
   const access = await getActiveSession();
   if (!access || !canManageStaff(access.user.role))
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Доступ ограничен</h1>
         <Link href="/login?returnTo=/admin/users">Войти</Link>
       </div>
@@ -35,7 +35,7 @@ export default async function AdminUsersPage({
   });
   if (!query.success)
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Проверьте параметры списка</h1>
         <Link href="/admin/users">Сбросить фильтр</Link>
       </div>
@@ -49,7 +49,7 @@ export default async function AdminUsersPage({
   }
   if (!result)
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>
           {failure instanceof AdminUsersError
             ? "Доступ ограничен"
@@ -61,14 +61,14 @@ export default async function AdminUsersPage({
   const href = (page: number) =>
     `/admin/users?${new URLSearchParams({ page: String(page), ...(query.data.role ? { role: query.data.role } : {}) })}`;
   return (
-    <div className="admin-page">
+    <div className="shell page">
       <h1>Роли аккаунтов</h1>
       <AdminNavigation role={access.user.role} />
       <p>
         Смена роли завершит сеансы и незавершённые подтверждения выбранного
         аккаунта. Свою роль изменить нельзя.
       </p>
-      <form className="account-controls" action="/admin/users">
+      <form className="form" action="/admin/users">
         <label>
           Фильтр роли
           <select name="role" defaultValue={query.data.role ?? ""}>
@@ -80,7 +80,7 @@ export default async function AdminUsersPage({
             ))}
           </select>
         </label>
-        <button className="button button-secondary">Показать</button>
+        <button className="btn btn--quiet">Показать</button>
       </form>
       <p>
         Найдено аккаунтов: {result.total}. Страница {result.page}.
@@ -92,7 +92,7 @@ export default async function AdminUsersPage({
         initial={result}
         roleFilter={query.data.role}
       />
-      <nav className="account-nav" aria-label="Страницы аккаунтов">
+      <nav className="linkbar" aria-label="Страницы аккаунтов">
         {result.page > 1 && <Link href={href(result.page - 1)}>Назад</Link>}
         {result.page * result.pageSize < result.total && (
           <Link href={href(result.page + 1)}>Далее</Link>

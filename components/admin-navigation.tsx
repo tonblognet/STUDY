@@ -7,7 +7,7 @@ export function AdminNavigation({ role }: { role: Role }) {
   const billing = ["ADMIN", "SUPERADMIN"].includes(role);
   if (!catalog && !support && !billing) return null;
   return (
-    <nav className="account-nav" aria-label="Разделы администрирования">
+    <nav className="linkbar" aria-label="Разделы администрирования">
       {catalog && <Link href="/admin">Контент</Link>}
       {catalog && <Link href="/admin/catalog">Импорты и публикации</Link>}
       {support && <Link href="/admin/support">Обращения</Link>}

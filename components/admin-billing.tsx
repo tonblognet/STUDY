@@ -5,7 +5,6 @@ import {
   paymentLabels,
   type BillingItem,
 } from "./billing-history";
-import styles from "./billing.module.css";
 
 type StaffPayment = BillingItem & {
   refundAttempt: { idempotencyKey: string; state: string } | null;
@@ -89,9 +88,9 @@ export function AdminBilling({
     }
   }
   return (
-    <section className={styles.section} aria-busy={busy}>
+    <section className="section" aria-busy={busy}>
       <button
-        className="button button-secondary"
+        className="btn btn--quiet"
         disabled={busy}
         onClick={() => void changePage(data.page)}
       >
@@ -100,14 +99,14 @@ export function AdminBilling({
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
       {!data.items.length && (
-        <div className="empty-state">
+        <div className="state">
           <strong>Платежей пока нет</strong>
         </div>
       )}
-      <div className={styles.list}>
+      <div className="stack">
         {data.items.map((payment) => (
-          <article className={styles.card} key={payment.id}>
-            <div className={styles.heading}>
+          <article className="panel panel--line stack" key={payment.id}>
+            <div className="section__head">
               <h2>{payment.productName}</h2>
               <strong>
                 {formatPaymentAmount(payment.amount, payment.currency)}
@@ -121,7 +120,7 @@ export function AdminBilling({
                   ? "Исторический"
                   : "Боевой"}
             </p>
-            <p className={styles.identifier}>Номер: {payment.id}</p>
+            <p className="src">Номер: {payment.id}</p>
             {payment.needsReview && <p>Требуется сверка.</p>}
             {payment.refundAttempt && (
               <p>
@@ -136,9 +135,9 @@ export function AdminBilling({
                 кабинете банка, затем выполните сверку здесь.
               </p>
             )}
-            <div className={styles.actions}>
+            <div className="cluster">
               <button
-                className="button button-secondary"
+                className="btn btn--quiet"
                 disabled={busy || payment.environment === "legacy"}
                 onClick={() => void run(payment, "reconcile")}
               >
@@ -147,7 +146,7 @@ export function AdminBilling({
               {payment.status === "SUCCEEDED" &&
                 payment.refundAttempt?.state !== "REJECTED" && (
                   <button
-                    className="button button-secondary"
+                    className="btn btn--quiet"
                     disabled={busy}
                     onClick={() => setConfirm(payment.id)}
                   >
@@ -158,23 +157,23 @@ export function AdminBilling({
                 )}
             </div>
             {confirm === payment.id && (
-              <div className={styles.confirm}>
+              <div className="check">
                 <p>
                   Вернуть{" "}
                   {formatPaymentAmount(payment.amount, payment.currency)} по
                   платежу {payment.id}? Подтверждённый возврат отключит доступ,
                   выданный этим платежом.
                 </p>
-                <div className={styles.actions}>
+                <div className="cluster">
                   <button
-                    className="button button-primary"
+                    className="btn"
                     disabled={busy}
                     onClick={() => void run(payment, "refund")}
                   >
                     Подтвердить полный возврат
                   </button>
                   <button
-                    className="button button-secondary"
+                    className="btn btn--quiet"
                     disabled={busy}
                     onClick={() => setConfirm(null)}
                   >
@@ -186,7 +185,7 @@ export function AdminBilling({
           </article>
         ))}
       </div>
-      <nav className={styles.actions} aria-label="Страницы платежей">
+      <nav className="cluster" aria-label="Страницы платежей">
         <button
           disabled={busy || data.page <= 1}
           onClick={() => void changePage(data.page - 1)}

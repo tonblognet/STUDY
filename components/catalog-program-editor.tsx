@@ -74,7 +74,7 @@ export function CatalogProgramEditor({
   }
   return (
     <form
-      className="catalog-review-form"
+      className="form"
       onSubmit={async (event) => {
         event.preventDefault();
         setBusy(true);
@@ -274,7 +274,7 @@ export function CatalogProgramEditor({
         value={reason}
         onChange={(event) => setReason(event.target.value)}
       />
-      <button className="button button-primary" disabled={busy}>
+      <button className="btn" disabled={busy}>
         {busy ? "Сохраняем…" : "Отправить на проверку"}
       </button>
       <p role="alert">{error}</p>

@@ -12,16 +12,15 @@ export default async function SupportAdminPage() {
   const actor = await requireRole(SUPPORT_ROLES);
   if (!actor)
     return (
-      <div className="page-shell">
+      <div className="shell page">
         <h1>Доступ ограничен</h1>
         <p>Очередь доступна сотрудникам поддержки и администраторам.</p>
         <Link href="/login?returnTo=/admin/support">Войти</Link>
       </div>
     );
   return (
-    <div className="admin-page">
-      <header className="page-title">
-        <span className="overline">Поддержка</span>
+    <div className="shell page">
+      <header className="page-head">
         <h1>Обращения пользователей</h1>
         <p>Ответы, статусы и целевые сроки в одной очереди.</p>
       </header>
