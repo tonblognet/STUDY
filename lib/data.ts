@@ -2652,8 +2652,84 @@ const reviewedContestSources: {
   review: { checkedAt: string; retrievedAt: string; nextReviewAt: string };
   creativeMinimum: number | null;
   paidOnly?: boolean;
+  commonMinimumSource?: string;
   groups: ReviewedContestGroup[];
 }[] = [
+  {
+    universitySlug: "vavt",
+    sourceUrl:
+      "https://www.vavt.ru/condition/bakalavriat/vstupitelnye-ispytaniya/perechen-s-ukazaniem-prioritetnosti/",
+    admissionsUrl: "https://www.vavt.ru/condition/bakalavriat/",
+    sourceName: "ВАВТ",
+    review: {
+      checkedAt: "2026-12-08T00:08:00Z",
+      retrievedAt: "2026-12-08T00:08:00Z",
+      nextReviewAt: "2027-01-08",
+    },
+    creativeMinimum: null,
+    commonMinimumSource:
+      "https://www.vavt.ru/upload/iblock/048/4udubx5eirp7zjb756n5i4s1w41oqdem/PRAVILA-PRIEMA-2026_2027.pdf",
+    groups: [
+      {
+        key: "digital-marketing",
+        code: "09.03.02",
+        title:
+          "Цифровой маркетинг и аналитика международной электронной торговли",
+        duration: "Уточняется",
+        faculty: "Факультет внешнеторгового менеджмента",
+        subjects: [],
+        egeOptions: [
+          [["Математика", 50]],
+          [["Информатика", 50]],
+          [["Русский язык", 55]],
+        ],
+        exams: [],
+        scope:
+          "Очный конкурс 2026 года. Перечень ЕГЭ для поступающих на базе среднего общего образования.",
+      },
+      {
+        key: "management-it",
+        code: "38.03.02",
+        title: "Информационные технологии в управлении",
+        duration: "4 года",
+        faculty: "Факультет внешнеторгового менеджмента",
+        subjects: [],
+        egeOptions: [
+          [["Математика", 50]],
+          [
+            ["Иностранный язык", 55],
+            ["Информатика", 50],
+            ["История", 50],
+            ["Обществознание", 50],
+          ],
+          [["Русский язык", 55]],
+        ],
+        exams: [],
+        scope:
+          "Очный конкурс 2026 года. Перечень ЕГЭ для поступающих на базе среднего общего образования.",
+      },
+      {
+        key: "international-projects",
+        code: "38.03.04",
+        title: "Управление международной проектной деятельностью",
+        duration: "4 года",
+        faculty: "Факультет внешнеторгового менеджмента",
+        subjects: [],
+        egeOptions: [
+          [["Обществознание", 50]],
+          [
+            ["Иностранный язык", 55],
+            ["История", 50],
+            ["Математика", 50],
+          ],
+          [["Русский язык", 55]],
+        ],
+        exams: [],
+        scope:
+          "Очный конкурс 2026 года. Перечень ЕГЭ для поступающих на базе среднего общего образования.",
+      },
+    ],
+  },
   {
     universitySlug: "glazunov",
     sourceUrl: glazunovSource,
@@ -2819,6 +2895,7 @@ for (const {
   review,
   creativeMinimum,
   paidOnly,
+  commonMinimumSource,
   groups,
 } of reviewedContestSources) {
   for (const group of groups) {
@@ -2877,22 +2954,43 @@ for (const {
       group.egeOptions ??
       group.subjects.map((subject): [string, number][] => [[subject, 40]]);
     const examRequirements: ExamRequirement[] = egeOptions.map(
-      (options, index) => ({
-        id: `ege-${index + 1}`,
-        label:
-          options.length > 1
-            ? "Один предмет по выбору"
-            : "Обязательный предмет",
-        required: true,
-        subjects: options.map(([subject]) => subject),
-        minimum: paidOnly ? unknown : minimum,
-        paidSubjectMinimums: Object.fromEntries(
+      (options, index) => {
+        const minima = Object.fromEntries(
           options.map(([subject, value]) => [
             subject,
-            sourced(value, 2026, "verified", sourceUrl, sourceName, meta),
+            sourced(
+              value,
+              2026,
+              "verified",
+              commonMinimumSource ?? sourceUrl,
+              sourceName,
+              commonMinimumSource
+                ? { ...meta, sourceSection: "Правила приёма 2026/27, п. 41" }
+                : meta,
+            ),
           ]),
-        ),
-      }),
+        );
+        return {
+          id: `ege-${index + 1}`,
+          label:
+            options.length > 1
+              ? "Один предмет по выбору"
+              : "Обязательный предмет",
+          required: true,
+          subjects: options.map(([subject]) => subject),
+          minimum: paidOnly
+            ? unknown
+            : commonMinimumSource
+              ? Object.values(minima).reduce((lowest, point) =>
+                  (point.value ?? Infinity) < (lowest.value ?? Infinity)
+                    ? point
+                    : lowest,
+                )
+              : minimum,
+          subjectMinimums: commonMinimumSource ? minima : undefined,
+          paidSubjectMinimums: minima,
+        };
+      },
     );
     programsBase.push(
       program({
@@ -2972,7 +3070,11 @@ for (const {
           sourceSection,
           note: group.scope,
         },
-        tags: paidOnly ? ["Платный приём"] : ["Искусство"],
+        tags: paidOnly
+          ? ["Платный приём"]
+          : universitySlug === "vavt"
+            ? []
+            : ["Искусство"],
       }),
     );
   }

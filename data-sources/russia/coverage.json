@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:54:23.307Z",
+  "generatedAt": "2026-12-08T00:11:42.784Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
@@ -12,10 +12,10 @@
     "universitiesWithEducationalListings": 648,
     "educationalListings": 75782,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 322,
+    "admissionPrograms": 325,
     "verifiedAdmissionPrograms": 12,
     "universitiesWithoutFaculties": 729,
-    "universitiesWithoutAdmissionPrograms": 1201
+    "universitiesWithoutAdmissionPrograms": 1200
   },
   "cities": [
     {
@@ -958,7 +958,7 @@
       "city": "Москва",
       "universities": 160,
       "universitiesWithFaculties": 91,
-      "admissionPrograms": 321
+      "admissionPrograms": 324
     },
     {
       "city": "Мурманск",
@@ -4853,10 +4853,10 @@
       "faculties": 7,
       "educationalListings": 60,
       "historicalEducationAreas": 3,
-      "admissionPrograms": 0,
+      "admissionPrograms": 3,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
+      "missing": ["admissionsEmail", "overview"]
     },
     {
       "slug": "shepkin",

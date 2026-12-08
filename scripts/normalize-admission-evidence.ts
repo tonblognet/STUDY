@@ -79,6 +79,18 @@ function base(
 }
 
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  vavt(pkg) {
+    return (pkg.rows as Draft[]).map((row) =>
+      base({
+        ...row,
+        year: 2026,
+        campus: row.code ? "Москва" : null,
+        period: row.kind === "tuition" ? "year" : null,
+        stage:
+          row.kind === "minimum_to_apply" ? "вступительные испытания" : null,
+      }),
+    );
+  },
   atiso(pkg) {
     const out: Draft[] = [];
     for (const [subject, value] of pkg.minimums)
@@ -1346,6 +1358,7 @@ const PACKAGES: Record<string, string> = {
   andriaka: "2026-12-08-andriaka-admissions.json",
   "moscow-110186": "2026-12-08-moscow-110186-admissions.json",
   atiso: "2026-12-08-atiso-admissions.json",
+  vavt: "2026-12-08-vavt-admissions.json",
 };
 
 async function main() {

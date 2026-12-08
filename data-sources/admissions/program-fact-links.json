@@ -386,5 +386,35 @@
   "moscow-110186-44-03-01-full-time": {
     "paidPlaces": ["6809df69a16b9e6d"],
     "paidPassingHistory": ["91a7010d925e3ef7"]
+  },
+  "vavt-digital-marketing": {
+    "budgetPlaces": ["e312b9457aa28fea"],
+    "general": ["d3aaef779effd426"],
+    "special": ["b31f17ba39f8f021"],
+    "separate": ["0c31ca70933d9fba"],
+    "paidPlaces": ["563bc9136163f474"],
+    "passingHistory": ["ef2894b6ca8262a5"],
+    "paidPassingHistory": ["804341ccf70b0ad5"],
+    "tuition": ["ffaf5882cee00490"]
+  },
+  "vavt-management-it": {
+    "budgetPlaces": ["0448f4834c164b9b"],
+    "general": ["d54343966ddae96a"],
+    "special": ["6275ca241de901be"],
+    "separate": ["1d79ba4b805682ce"],
+    "paidPlaces": ["803afcbccd4f5c59"],
+    "passingHistory": ["29ab4323fb624530"],
+    "paidPassingHistory": ["6cac948afaddec4a"],
+    "tuition": ["1a10edd747b9580c"]
+  },
+  "vavt-international-projects": {
+    "budgetPlaces": ["943004a59454ae2c"],
+    "general": ["69fdaa7a5a10dbf4"],
+    "special": ["1131cad51c9a2a2b"],
+    "separate": ["57cd884e980ed6a0"],
+    "paidPlaces": ["f367f35d1afc2cec"],
+    "passingHistory": ["37c494459ccac067"],
+    "paidPassingHistory": ["009c9fe796bb6b65"],
+    "tuition": ["2df44efa5b137dcc"]
   }
 }

@@ -110,6 +110,26 @@ describe("reviewed contest groups", () => {
     expect(p.passingHistory[0].sourceSection).toContain("1445");
     expect(p.paidPassingHistory?.[0].note).toContain("граждане РФ");
   });
+  it("preserves VAVT funding, quotas and annual prices without assigning an admission stage", () => {
+    const marketing = get("vavt-digital-marketing");
+    expect(marketing.passingHistory[0]).toMatchObject({
+      value: 264,
+      year: 2026,
+      note: expect.stringContaining("Этап не указан"),
+    });
+    expect(marketing.paidPassingHistory?.[0]?.value).toBe(194);
+    expect(marketing.budgetPlaces).toBe(10);
+    expect(marketing.paidPlaces).toBe(30);
+    expect(marketing.quotas.general.value).toBe(8);
+    expect(marketing.quotas.special.value).toBe(1);
+    expect(marketing.quotas.target.value).toBeNull();
+    expect(marketing.tuition).toBe(610000);
+
+    const management = get("vavt-management-it");
+    const elective = management.examRequirements[1];
+    expect(elective?.subjectMinimums?.["Иностранный язык"]?.value).toBe(55);
+    expect(elective?.subjectMinimums?.["Информатика"]?.value).toBe(50);
+  });
   it("checks the funding-specific minimum and refuses an unverified historical scale", () => {
     const p = get("ranepa-digital-systems");
     const profile = {
