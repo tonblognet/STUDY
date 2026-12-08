@@ -18,6 +18,56 @@ export function catalogChecksum(value: unknown): string {
   return createHash("sha256").update(canonicalJson(value)).digest("hex");
 }
 
+const COLLECTIONS = [
+  "programs",
+  "universities",
+  "universityFacts",
+  "directoryDetails",
+  "admissionCampaigns",
+] as const;
+type Collection = (typeof COLLECTIONS)[number];
+
+function key(item: unknown) {
+  const row = item as Record<string, unknown>;
+  return String(row.slug ?? row.universitySlug);
+}
+
+function entityPath(path: string): [Collection, string] | null {
+  const dot = path.indexOf(".");
+  const collection = path.slice(0, dot) as Collection;
+  const id = path.slice(dot + 1);
+  return dot > 0 && COLLECTIONS.includes(collection) && !id.includes(".")
+    ? [collection, id]
+    : null;
+}
+
+/**
+ * A whole new entity is already stored in the revision payload. Copying it into
+ * the change list doubled the revision (23 MB of payload plus 23 MB of changes
+ * on a first publication) and pushed the locked import transaction past its
+ * time limit. Keep a reference instead; edits and removals keep both values.
+ */
+export function referenceAdditions(changes: CatalogChange[]): CatalogChange[] {
+  return changes.map((change) =>
+    change.before === null && change.after !== null && entityPath(change.path)
+      ? { ...change, after: null, afterInPayload: true }
+      : change,
+  );
+}
+
+/** The value a reviewer sees under «Стало» for a stored change. */
+export function changeValue(
+  payload: CatalogSnapshot,
+  change: CatalogChange,
+): unknown {
+  if (!change.afterInPayload) return change.after;
+  const target = entityPath(change.path);
+  if (!target) return null;
+  const [collection, id] = target;
+  const rows = (payload[collection] ?? []) as unknown[];
+  return rows.find((row) => key(row) === id) ?? null;
+}
+
 export function catalogDiff(
   before: CatalogSnapshot | null,
   after: CatalogSnapshot,
@@ -67,17 +117,7 @@ export function catalogDiff(
           (x === 0 || y === 0 || Math.max(x, y) / Math.min(x, y) >= 2)),
     });
   }
-  for (const collection of [
-    "programs",
-    "universities",
-    "universityFacts",
-    "directoryDetails",
-    "admissionCampaigns",
-  ] as const) {
-    const key = (item: unknown) => {
-      const row = item as Record<string, unknown>;
-      return String(row.slug ?? row.universitySlug);
-    };
+  for (const collection of COLLECTIONS) {
     const old = new Map(
       (before?.[collection] ?? []).map((row) => [key(row), row]),
     );

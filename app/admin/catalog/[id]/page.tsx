@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/db";
 import { requireRole } from "@/lib/auth/session";
 import { CatalogReviewActions } from "@/components/catalog-review-actions";
-import type { CatalogChange } from "@/lib/catalog/types";
+import { changeValue } from "@/lib/catalog/diff";
+import type { CatalogChange, CatalogSnapshot } from "@/lib/catalog/types";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Проверка изменений каталога" };
@@ -41,6 +42,7 @@ export default async function CatalogRevisionPage({
   if (!revision) notFound();
   const { q = "", page = "1" } = await searchParams;
   const changes = revision.changes as unknown as CatalogChange[];
+  const payload = revision.payload as unknown as CatalogSnapshot;
   const filtered = changes.filter((change) =>
     change.path.toLowerCase().includes(q.toLowerCase()),
   );
@@ -101,7 +103,7 @@ export default async function CatalogRevisionPage({
           <div className="catalog-diff-values">
             {[
               ["Было", change.before],
-              ["Стало", change.after],
+              ["Стало", changeValue(payload, change)],
             ].map(([label, value]) => (
               <section key={String(label)}>
                 <h3>{String(label)}</h3>

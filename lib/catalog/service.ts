@@ -1,5 +1,5 @@
 import { Prisma, type PrismaClient, type Role } from "@prisma/client";
-import { catalogChecksum, catalogDiff } from "./diff";
+import { catalogChecksum, catalogDiff, referenceAdditions } from "./diff";
 import { parseCatalog } from "./schema";
 import { externalizeOfferings, type OfferingSet } from "./offering-sets";
 import { offeringTrack } from "@/lib/education-pathways";
@@ -195,7 +195,7 @@ export async function stageCatalog(
   const prepared = changes
     ? {
         payload: json(snapshot),
-        changes: json(changes),
+        changes: json(referenceAdditions(changes)),
         changeCount: changes.length,
       }
     : null;

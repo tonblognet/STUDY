@@ -18,6 +18,8 @@ export type CatalogChange = {
   before: unknown;
   after: unknown;
   suspicious: boolean;
+  /** A whole new entity: its value is read from the revision payload instead of being copied (see referenceAdditions). */
+  afterInPayload?: true;
 };
 
 export class CatalogError extends Error {
