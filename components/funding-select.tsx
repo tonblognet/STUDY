@@ -1,5 +1,6 @@
 import type { Funding } from "@/lib/admissions/types";
 
+/** Основа, с которой сравниваются баллы: бюджет или платное обучение. */
 export function FundingSelect({
   value,
   onChange,
@@ -8,17 +9,26 @@ export function FundingSelect({
   onChange: (value: Funding) => void;
 }) {
   return (
-    <label>
-      Основа для проверки баллов
-      <select
-        value={value}
-        onChange={(event) =>
-          onChange(event.target.value === "paid" ? "paid" : "budget")
-        }
-      >
-        <option value="budget">Бюджет</option>
-        <option value="paid">Платное обучение</option>
-      </select>
-    </label>
+    <fieldset className="stack stack--tight">
+      <legend className="field__label">Основа для проверки баллов</legend>
+      <div className="chips">
+        {(
+          [
+            ["budget", "Бюджет"],
+            ["paid", "Платное обучение"],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            className="chip"
+            aria-pressed={value === key}
+            onClick={() => onChange(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </fieldset>
   );
 }

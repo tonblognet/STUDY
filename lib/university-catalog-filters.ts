@@ -1,9 +1,7 @@
-import type { z } from "zod";
 import type { University } from "./data";
-import type { universityViewSchema } from "./catalog/view-state";
 import type { directoryEvidenceSummary } from "@/lib/directory/model";
 
-/** Only the values rendered or searched by the university list cross the client boundary. */
+/** Values of one university used by the list: search, filters and the row. */
 export type UniversityCatalogEntry = Pick<
   University,
   | "id"
@@ -19,7 +17,7 @@ export type UniversityCatalogEntry = Pick<
 > & {
   /** Null when the listed address no longer belongs to the university (lib/website-health.ts). */
   website: string | null;
-  // A name equal to `name` is omitted from the list payload.
+  // A name equal to `name` is omitted.
   shortName?: string;
   directory?: Pick<
     NonNullable<University["directory"]>,
@@ -29,27 +27,157 @@ export type UniversityCatalogEntry = Pick<
   offeringCount: number;
   facultyCount: number;
   campaignCount: number;
+  /** Published admission results: scores, places and prices. */
+  factCount: number;
   evidence: ReturnType<typeof directoryEvidenceSummary>;
 };
 
-export function filterUniversities(
-  entries: UniversityCatalogEntry[],
-  view: z.infer<typeof universityViewSchema>,
-): UniversityCatalogEntry[] {
-  const normalize = (value: string) =>
-    value.trim().toLocaleLowerCase("ru").replaceAll("ё", "е");
-  const query = normalize(view.query);
-  return entries.filter(
-    (u) =>
-      normalize(
-        `${u.name} ${u.shortName ?? u.name} ${u.directory ? (u.directory.legalName ?? u.name) : ""} ${u.city} ${u.address} ${u.directory?.region ?? ""}`,
-      ).includes(query) &&
-      (view.city === "all" || u.city === view.city) &&
-      (view.ownership === "all" || u.directory?.ownership === view.ownership) &&
-      (view.detailsFilter === "all" ||
-        (view.detailsFilter === "contacts" && u.evidence.hasContacts) ||
-        (view.detailsFilter === "offerings" && u.offeringCount > 0) ||
-        (view.detailsFilter === "faculties" && u.facultyCount > 0) ||
-        (view.detailsFilter === "extract" && u.evidence.licenseAsOf !== null)),
+export const UNIVERSITY_PAGE_SIZE = 24;
+
+const contents = [
+  "programs",
+  "results",
+  "listings",
+  "faculties",
+  "contacts",
+] as const;
+export type UniversityContent = (typeof contents)[number];
+
+export type UniversityQuery = {
+  q: string;
+  city: string;
+  ownership: "state" | "private" | "";
+  has: UniversityContent | "";
+  sort: "name" | "";
+  page: number;
+};
+
+type RawSearch = Record<string, string | string[] | undefined>;
+
+function single(value: string | string[] | undefined, max = 120): string {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return (raw ?? "").trim().slice(0, max);
+}
+
+export function parseUniversityQuery(search: RawSearch): UniversityQuery {
+  const ownership = single(search.ownership);
+  const has = single(search.has);
+  const page = Number.parseInt(single(search.page, 6), 10);
+  return {
+    q: single(search.q),
+    city: single(search.city),
+    ownership: ownership === "state" || ownership === "private" ? ownership : "",
+    has: (contents as readonly string[]).includes(has)
+      ? (has as UniversityContent)
+      : "",
+    sort: single(search.sort) === "name" ? "name" : "",
+    page: Number.isFinite(page) && page > 0 ? Math.min(page, 1000) : 1,
+  };
+}
+
+export function universityHref(
+  query: UniversityQuery,
+  overrides: Partial<UniversityQuery> = {},
+): string {
+  const next = { ...query, ...overrides };
+  const params = new URLSearchParams();
+  if (next.q) params.set("q", next.q);
+  if (next.city) params.set("city", next.city);
+  if (next.ownership) params.set("ownership", next.ownership);
+  if (next.has) params.set("has", next.has);
+  if (next.sort) params.set("sort", next.sort);
+  if (next.page > 1) params.set("page", String(next.page));
+  const text = params.toString();
+  return text ? `/universities?${text}` : "/universities";
+}
+
+const normalize = (value: string) =>
+  value.trim().toLocaleLowerCase("ru").replaceAll("ё", "е");
+
+function holds(entry: UniversityCatalogEntry, content: UniversityContent) {
+  switch (content) {
+    case "programs":
+      return entry.catalogProgramCount > 0 || entry.campaignCount > 0;
+    case "results":
+      return entry.factCount > 0;
+    case "listings":
+      return entry.offeringCount > 0;
+    case "faculties":
+      return entry.facultyCount > 0;
+    case "contacts":
+      return entry.evidence.hasContacts;
+  }
+}
+
+/** How much a card can tell: richer cards open the default order. */
+function richness(entry: UniversityCatalogEntry): number {
+  return (
+    Math.min(entry.catalogProgramCount, 200) * 50 +
+    (entry.factCount > 0 ? 3000 : 0) +
+    (entry.campaignCount > 0 ? 1000 : 0) +
+    Math.min(entry.offeringCount, 1000) +
+    entry.evidence.fieldCount
   );
+}
+
+export type UniversitySearchResult = {
+  query: UniversityQuery;
+  rows: UniversityCatalogEntry[];
+  matched: number;
+  total: number;
+  pages: number;
+  /** Cities of the entries matching every other filter. */
+  cities: Array<[city: string, count: number]>;
+  has: Record<UniversityContent, number>;
+};
+
+/** Server-side filtering and pagination of the university list. */
+export function searchUniversities(
+  entries: UniversityCatalogEntry[],
+  query: UniversityQuery,
+): UniversitySearchResult {
+  const terms = normalize(query.q).split(/\s+/).filter(Boolean);
+  const cities = new Map<string, number>();
+  const has = Object.fromEntries(contents.map((key) => [key, 0])) as Record<
+    UniversityContent,
+    number
+  >;
+  const matched: UniversityCatalogEntry[] = [];
+  for (const entry of entries) {
+    if (query.ownership && entry.directory?.ownership !== query.ownership)
+      continue;
+    if (terms.length) {
+      const text = normalize(
+        `${entry.name} ${entry.shortName ?? ""} ${entry.directory?.legalName ?? ""} ${entry.city} ${entry.address} ${entry.directory?.region ?? ""}`,
+      );
+      if (!terms.every((term) => text.includes(term))) continue;
+    }
+    const inCity = !query.city || entry.city === query.city;
+    const inContent = !query.has || holds(entry, query.has);
+    if (inContent) cities.set(entry.city, (cities.get(entry.city) ?? 0) + 1);
+    if (inCity)
+      for (const key of contents) if (holds(entry, key)) has[key] += 1;
+    if (inCity && inContent) matched.push(entry);
+  }
+  if (query.sort === "name")
+    matched.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+  else
+    matched.sort(
+      (a, b) =>
+        richness(b) - richness(a) || a.name.localeCompare(b.name, "ru"),
+    );
+  const pages = Math.max(1, Math.ceil(matched.length / UNIVERSITY_PAGE_SIZE));
+  const page = Math.min(query.page, pages);
+  return {
+    query: { ...query, page },
+    rows: matched.slice(
+      (page - 1) * UNIVERSITY_PAGE_SIZE,
+      page * UNIVERSITY_PAGE_SIZE,
+    ),
+    matched: matched.length,
+    total: entries.length,
+    pages,
+    cities: [...cities].sort((a, b) => a[0].localeCompare(b[0], "ru")),
+    has,
+  };
 }

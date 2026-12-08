@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./hse-score-archive.module.css";
+import { formatNumber } from "@/lib/ui/format";
 
 type ArchiveStatus =
   | "verified"
@@ -62,35 +62,37 @@ function normalize(value: string) {
 
 function FundingScore({
   label,
+  tone,
   score,
 }: {
   label: string;
+  tone: "budget" | "paid";
   score: ArchiveScore;
 }) {
   const verified = score.status === "verified" && score.value !== null;
   const raw = score.raw ?? score.rawPublishedValue?.toString();
+  // Непубликованный балл не выводится; «без числового проходного» — сведение.
+  if (!verified && score.status === "unknown" && !score.noteRu) return null;
   return (
-    <div>
-      <dt>{label}</dt>
-      <dd>
+    <div className="stack stack--tight">
+      <dt className="sr">{label}</dt>
+      <dd className="ledger__num">
         {verified ? (
           <>
-            <strong className={styles.value}>{score.value}</strong>
-            {score.maximum && (
-              <span className={styles.maximum}> из {score.maximum}</span>
-            )}
-            <span className={styles.status}>{STATUS_LABELS[score.status]}</span>
+            <b className={`mark mark--${tone}`}>{score.value}</b>
+            {score.maximum ? `из ${score.maximum}, ` : ""}
+            {label.toLocaleLowerCase("ru")}
           </>
         ) : (
-          <strong className={styles.unavailable}>
-            {STATUS_LABELS[score.status]}
-          </strong>
+          <>
+            {label}: {STATUS_LABELS[score.status].toLocaleLowerCase("ru")}
+          </>
         )}
-        {raw && raw !== score.value?.toString() && (
-          <span className={styles.note}>В источнике «{raw}».</span>
-        )}
-        {score.noteRu && <span className={styles.note}>{score.noteRu}</span>}
       </dd>
+      {raw && raw !== score.value?.toString() && (
+        <dd className="ledger__note">В источнике «{raw}».</dd>
+      )}
+      {score.noteRu && <dd className="ledger__note">{score.noteRu}</dd>}
     </div>
   );
 }
@@ -135,178 +137,222 @@ export function HseScoreArchive({
     );
 
   return (
-    <section className={styles.archive} aria-labelledby="hse-score-heading">
-      <div className={styles.intro}>
-        <h2 id="hse-score-heading">Архив проходных баллов ВШЭ</h2>
-        <p>
-          Доступные официальные итоги приёма по годам. Выберите кампус и год,
-          чтобы увидеть бюджетный и платный результаты с областью конкурса.
-          Шкала баллов сохранена по источнику каждого года.
-        </p>
+    <section
+      id="archive"
+      className="section"
+      aria-labelledby="hse-score-heading"
+    >
+      <div className="section__head">
+        <div>
+          <h2 id="hse-score-heading">
+            Архив проходных баллов ВШЭ
+            <span className="section__count">{formatNumber(rows.length)}</span>
+          </h2>
+          <p className="section__lead">
+            Доступные официальные итоги приёма по годам. Выберите кампус и год,
+            чтобы увидеть бюджетный и платный результаты с областью конкурса.
+            Шкала баллов сохранена по источнику каждого года.
+          </p>
+        </div>
       </div>
-      <div className={styles.filters}>
-        <label htmlFor="hse-score-query">
-          Поиск по программам
-          <input
-            id="hse-score-query"
-            type="search"
-            maxLength={200}
-            placeholder="Название или код направления"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setLimit(PAGE_SIZE);
-            }}
-          />
-        </label>
-        <label htmlFor="hse-score-campus">
-          Кампус
-          <select
-            id="hse-score-campus"
-            aria-label="Кампус архива ВШЭ"
-            value={campus}
-            onChange={(event) => {
-              setCampus(event.target.value);
-              setLimit(PAGE_SIZE);
-            }}
-          >
-            <option value="all">Все кампусы</option>
-            {campuses.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label htmlFor="hse-score-year">
-          Год приёма
-          <select
-            id="hse-score-year"
-            aria-label="Год приёма в архиве ВШЭ"
-            value={year}
-            onChange={(event) => {
-              setYear(event.target.value);
-              setLimit(PAGE_SIZE);
-            }}
-          >
-            <option value="all">Все годы</option>
-            {years.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label htmlFor="hse-score-level">
-          Уровень образования
-          <select
-            id="hse-score-level"
-            aria-label="Уровень образования в архиве ВШЭ"
-            value={level}
-            onChange={(event) => {
-              setLevel(event.target.value);
-              setLimit(PAGE_SIZE);
-            }}
-          >
-            <option value="all">Все уровни</option>
-            {levels.map((item) => (
-              <option key={item}>{item}</option>
-            ))}
-          </select>
-        </label>
+      <div className="tools">
+        <div className="tools__grid">
+          <div className="field">
+            <label className="field__label" htmlFor="hse-score-query">
+              Поиск по программам
+            </label>
+            <input
+              className="input"
+              id="hse-score-query"
+              type="search"
+              maxLength={200}
+              placeholder="Название или код направления"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setLimit(PAGE_SIZE);
+              }}
+            />
+          </div>
+          <div className="field">
+            <label className="field__label" htmlFor="hse-score-campus">
+              Кампус
+            </label>
+            <select
+              className="select"
+              id="hse-score-campus"
+              aria-label="Кампус архива ВШЭ"
+              value={campus}
+              onChange={(event) => {
+                setCampus(event.target.value);
+                setLimit(PAGE_SIZE);
+              }}
+            >
+              <option value="all">Все кампусы</option>
+              {campuses.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label className="field__label" htmlFor="hse-score-year">
+              Год приёма
+            </label>
+            <select
+              className="select"
+              id="hse-score-year"
+              aria-label="Год приёма в архиве ВШЭ"
+              value={year}
+              onChange={(event) => {
+                setYear(event.target.value);
+                setLimit(PAGE_SIZE);
+              }}
+            >
+              <option value="all">Все годы</option>
+              {years.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label className="field__label" htmlFor="hse-score-level">
+              Уровень образования
+            </label>
+            <select
+              className="select"
+              id="hse-score-level"
+              aria-label="Уровень образования в архиве ВШЭ"
+              value={level}
+              onChange={(event) => {
+                setLevel(event.target.value);
+                setLimit(PAGE_SIZE);
+              }}
+            >
+              <option value="all">Все уровни</option>
+              {levels.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
+            </select>
+          </div>
+        </div>
       </div>
-      <p className={styles.count} role="status" aria-live="polite">
+      <p className="result-bar__count" role="status" aria-live="polite">
         Найдено конкурсов {filtered.length} из {rows.length}
       </p>
-      <div className={styles.results}>
-        {filtered.slice(0, limit).map((row) => {
-          const codes = row.codes?.length ? row.codes : [row.code];
-          const conflicts = archive.knownConflicts.filter(
-            (conflict) =>
-              row.campus === "Москва" &&
-              row.level !== "Магистратура" &&
-              row.year === conflict.year &&
-              row.title.startsWith(conflict.title) &&
-              (codes.includes(conflict.code) ||
-                conflict.facultyUnassigned !== undefined),
-          );
-          return (
-            <article key={row.id} className={styles.record}>
-              <div className={styles.identity}>
-                <p className={styles.meta}>
-                  <span>{row.campus}</span>
-                  <span>{row.year}</span>
-                  <span>{row.level ?? "Бакалавриат и специалитет"}</span>
-                </p>
-                <h3>{row.title}</h3>
-                {codes.some(Boolean) ? (
-                  <p className={styles.codes}>
-                    {codes.filter(Boolean).join(" / ")}
+      {filtered.length > 0 && (
+        <ol className="ledger">
+          {filtered.slice(0, limit).map((row) => {
+            const codes = row.codes?.length ? row.codes : [row.code];
+            const conflicts = archive.knownConflicts.filter(
+              (conflict) =>
+                row.campus === "Москва" &&
+                row.level !== "Магистратура" &&
+                row.year === conflict.year &&
+                row.title.startsWith(conflict.title) &&
+                (codes.includes(conflict.code) ||
+                  conflict.facultyUnassigned !== undefined),
+            );
+            return (
+              <li key={row.id} className="ledger__row">
+                <div className="stack stack--tight">
+                  <h3 className="ledger__title">{row.title}</h3>
+                  <p className="ledger__meta">
+                    <b>{row.year}</b>
+                    <span>{row.campus}</span>
+                    <span>{row.level ?? "Бакалавриат и специалитет"}</span>
+                    {codes.some(Boolean) && (
+                      <span>{codes.filter(Boolean).join(" / ")}</span>
+                    )}
                   </p>
-                ) : (
-                  <p className={styles.note}>
-                    Код не указан в историческом источнике.
+                  {row.scopeNoteRu && (
+                    <p className="ledger__note">{row.scopeNoteRu}</p>
+                  )}
+                  {row.identityNoteRu && (
+                    <p className="ledger__note">{row.identityNoteRu}</p>
+                  )}
+                  {conflicts.map((conflict) => (
+                    <details
+                      className="fold"
+                      key={`${conflict.code}-${conflict.year}`}
+                    >
+                      <summary className="fold__head">
+                        Расхождение официальных источников
+                      </summary>
+                      <div className="fold__body stack stack--tight">
+                        <p className="ledger__note">{conflict.noteRu}</p>
+                        <a
+                          className="out"
+                          href={conflict.sourceUrls[1]}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Диаграмма факультета
+                        </a>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+                <div className="stack stack--tight">
+                  <dl className="stack stack--tight">
+                    <FundingScore label="Бюджет" tone="budget" score={row.budget} />
+                    <FundingScore
+                      label="Платное обучение"
+                      tone="paid"
+                      score={row.paid}
+                    />
+                  </dl>
+                  <p className="ledger__side">
+                    <a
+                      className="out"
+                      href={archive.sources[row.source].url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Официальная сводка
+                    </a>
+                    {row.programUrls[0] && (
+                      <a
+                        className="out"
+                        href={row.programUrls[0]}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Страница программы
+                      </a>
+                    )}
+                    {row.pageOneBased && (
+                      <span className="src">Страница {row.pageOneBased}</span>
+                    )}
                   </p>
-                )}
-                {row.scopeNoteRu && (
-                  <p className={styles.scope}>{row.scopeNoteRu}</p>
-                )}
-                {row.identityNoteRu && (
-                  <p className={styles.note}>{row.identityNoteRu}</p>
-                )}
-              </div>
-              <dl className={styles.scores}>
-                <FundingScore label="Бюджет" score={row.budget} />
-                <FundingScore label="Платное обучение" score={row.paid} />
-              </dl>
-              <div className={styles.sources}>
-                <a
-                  href={archive.sources[row.source].url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Официальная сводка ↗
-                </a>
-                {row.programUrls[0] && (
-                  <a href={row.programUrls[0]} target="_blank" rel="noreferrer">
-                    Страница программы ↗
-                  </a>
-                )}
-                {row.pageOneBased && <span>Страница {row.pageOneBased}</span>}
-              </div>
-              {conflicts.map((conflict) => (
-                <details
-                  className={styles.conflict}
-                  key={`${conflict.code}-${conflict.year}`}
-                >
-                  <summary>Расхождение официальных источников</summary>
-                  <p>{conflict.noteRu}</p>
-                  <a
-                    href={conflict.sourceUrls[1]}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Диаграмма факультета ↗
-                  </a>
-                </details>
-              ))}
-            </article>
-          );
-        })}
-      </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
       {filtered.length === 0 && (
-        <p className={styles.empty}>
-          Программы не найдены. Измените название, код, кампус или год.
-        </p>
+        <div className="state">
+          <h3 className="state__title">Программы не найдены</h3>
+          <p className="state__text">
+            Измените название, код, кампус или год.
+          </p>
+        </div>
       )}
       {filtered.length > limit && (
-        <button
-          type="button"
-          className={`button button-secondary ${styles.more}`}
-          onClick={() => setLimit((current) => current + PAGE_SIZE)}
-        >
-          Показать ещё {Math.min(PAGE_SIZE, filtered.length - limit)} конкурсов
-        </button>
+        <p className="more">
+          <button
+            type="button"
+            className="btn btn--quiet"
+            onClick={() => setLimit((current) => current + PAGE_SIZE)}
+          >
+            Показать ещё {Math.min(PAGE_SIZE, filtered.length - limit)}{" "}
+            конкурсов
+          </button>
+        </p>
       )}
     </section>
   );

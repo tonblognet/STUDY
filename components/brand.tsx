@@ -1,12 +1,9 @@
 import Link from "next/link";
 
-export function Brand({ compact = false }: { compact?: boolean }) {
+export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="Поступай — главная">
-      <span className="brand-mark" aria-hidden="true">
-        <i />
-      </span>
-      {!compact && <span className="brand-word">поступай</span>}
+    <Link href="/" className="brand" aria-label="Поступай — на главную">
+      <span className="brand__word">Поступай</span>
     </Link>
   );
 }

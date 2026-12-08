@@ -1,0 +1,88 @@
+@layer tokens, base, components, layout, pages, utilities;
+
+/*
+ * Дизайн-система «Поступай». Токены.
+ *
+ * Идея: конкурсный список, размеченный маркером. Бумага, чернила и три
+ * маркера, у каждого своё значение: жёлтый — главное и выбранное,
+ * зелёный — бюджет, сиреневый — платное. Маркер не украшает, а сообщает.
+ */
+@layer tokens {
+  :root {
+    /* Цвет */
+    --paper: #ffffff;
+    --mist: #f1f3f7;
+    --mist-deep: #e4e8f0;
+    --ink: #0f1b3d;
+    --ink-soft: #2b3760;
+    --graphite: #56607a;
+    --rule: #d4d9e4;
+    --marker: #ffe94d;
+    --marker-budget: #a8efc1;
+    --marker-paid: #d3ccff;
+    --budget-ink: #0a5c33;
+    --paid-ink: #3d2ea3;
+    --alert: #b3261e;
+    --alert-wash: #fdeceb;
+    --caution-ink: #6f4500;
+    --caution-wash: #fff3cf;
+
+    /* Шрифты: текст — Golos Text, заголовки и крупные числа — узкий
+       Sofia Sans Extra Condensed, таблицы и коды — Sofia Sans Condensed.
+       Узкие начертания выбраны под длинные русские названия на телефоне. */
+    --font-text: var(--font-golos), system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: var(--font-display-face), "Arial Narrow", "Roboto Condensed", sans-serif;
+    --font-data: var(--font-data-face), "Arial Narrow", "Roboto Condensed", sans-serif;
+
+    /* Кегли. Текст растёт мало, заголовки — заметно. */
+    --text-xs: 0.8125rem;
+    --text-sm: 0.875rem;
+    --text-md: 1rem;
+    --text-lg: 1.125rem;
+    --data-sm: 0.9375rem;
+    --data-md: 1.0625rem;
+    --display-xl: clamp(2.9rem, 1.6rem + 6.4vw, 5.6rem);
+    --display-lg: clamp(2.3rem, 1.5rem + 3.9vw, 4rem);
+    --display-md: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+    --display-sm: clamp(1.4rem, 1.25rem + 0.7vw, 1.75rem);
+    --numeral: clamp(2.4rem, 1.9rem + 2.2vw, 3.4rem);
+
+    /* Шаг 4 px */
+    --s1: 0.25rem;
+    --s2: 0.5rem;
+    --s3: 0.75rem;
+    --s4: 1rem;
+    --s5: 1.5rem;
+    --s6: 2rem;
+    --s7: 3rem;
+    --s8: 4rem;
+    --s9: 6rem;
+
+    /* Скругления по роли: поле и кнопка, панель, мазок маркера */
+    --r-control: 10px;
+    --r-panel: 18px;
+    --r-mark: 3px;
+
+    /* Сетка страницы */
+    --page: 73.75rem;
+    --gutter: 1rem;
+    --measure: 68ch;
+    --topbar: 3.5rem;
+    --tabbar: 3.75rem;
+
+    --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @media (min-width: 40rem) {
+    :root {
+      --gutter: 1.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --gutter: 2rem;
+      --topbar: 4rem;
+    }
+  }
+}

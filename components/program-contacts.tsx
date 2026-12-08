@@ -7,21 +7,32 @@ export function ProgramContacts({
   contact: NonNullable<Program["admissionsContact"]>;
 }) {
   return (
-    <div className="mgu-faculty-contact">
-      <h4>Приёмная комиссия факультета</h4>
-      <address>{contact.address.value ?? "Адрес уточняется"}</address>
-      {contact.address.status === "outdated" && <p>{contact.address.note}</p>}
-      <p>{contact.phone.value ?? "Телефон уточняется"}</p>
-      <p>{contact.email.value ?? "Электронная почта уточняется"}</p>
-      {contact.website.value && (
-        <a href={contact.website.value} target="_blank" rel="noreferrer">
-          Сайт приёмной комиссии ↗
-        </a>
+    <div className="panel stack stack--tight">
+      <h3 className="panel__title">Приёмная комиссия факультета</h3>
+      {contact.address.value && <address>{contact.address.value}</address>}
+      {contact.address.status === "outdated" && (
+        <p className="ledger__note">{contact.address.note}</p>
       )}
-      <DataSourceLink field={contact.address} />
-      <small>
+      {contact.phone.value && <p>{contact.phone.value}</p>}
+      {contact.email.value && <p>{contact.email.value}</p>}
+      {contact.website.value && (
+        <p>
+          <a
+            className="out"
+            href={contact.website.value}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Сайт приёмной комиссии
+          </a>
+        </p>
+      )}
+      <p>
+        <DataSourceLink field={contact.address} />
+      </p>
+      <p className="ledger__note">
         Это адрес комиссии; место проведения занятий уточните у факультета.
-      </small>
+      </p>
     </div>
   );
 }

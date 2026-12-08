@@ -1,0 +1,112 @@
+@layer pages {
+  /* Главная */
+  .hero {
+    padding-block: var(--s6) var(--s7);
+  }
+  .hero__title {
+    font-size: var(--display-xl);
+    font-weight: 900;
+    line-height: 0.92;
+    max-width: 12ch;
+  }
+  .hero__lead {
+    max-width: 44ch;
+    margin-top: var(--s4);
+    font-size: var(--text-lg);
+    color: var(--ink-soft);
+  }
+  .hero__search {
+    max-width: 46rem;
+    margin-top: var(--s5);
+  }
+  .hero__chips {
+    margin-top: var(--s4);
+  }
+  .hero__more {
+    margin-top: var(--s4);
+    font-weight: 600;
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      padding-block: var(--s8) var(--s8);
+    }
+  }
+
+  .levels {
+    border-top: 2px solid var(--ink);
+  }
+  .levels__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--s1) var(--s4);
+    padding-block: var(--s4);
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .levels__row:hover {
+    background: var(--mist);
+  }
+  .levels__row:hover .levels__name {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+  .levels__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--display-md);
+    line-height: 1;
+  }
+  .levels__count {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--display-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--graphite);
+  }
+  .levels__note {
+    grid-column: 1 / -1;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    max-width: 52ch;
+  }
+  @media (min-width: 48rem) {
+    .levels__row {
+      grid-template-columns: 22rem 8rem minmax(0, 1fr);
+      padding-inline: var(--s2);
+    }
+    .levels__count {
+      text-align: right;
+    }
+    .levels__note {
+      grid-column: auto;
+    }
+  }
+
+  .panel__action {
+    margin-top: var(--s4);
+  }
+}
+
+@layer pages {
+  .sources-fold {
+    margin-top: var(--s6);
+  }
+}
+
+@layer pages {
+  .passport__source {
+    margin-top: var(--s5);
+    max-width: var(--measure);
+  }
+  .directions__list {
+    margin-top: var(--s4);
+  }
+  .note__title {
+    font-family: var(--font-text);
+    font-size: var(--text-md);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+}

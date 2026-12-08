@@ -1,5 +1,4 @@
 import type evidenceType from "@/data-sources/release/2026-12/evidence/2026-11-16-hse-campus-services.json";
-import styles from "./hse-campus-admissions.module.css";
 
 const labels: Record<string, string> = {
   applications_open: "Начало приёма документов",
@@ -29,12 +28,20 @@ export function HseCampusAdmissions({
 }) {
   const sources: Record<string, { url: string }> = evidence.sources;
   return (
-    <section className={styles.section} aria-labelledby="hse-campus-heading">
-      <h2 id="hse-campus-heading">Сроки и условия в кампусах</h2>
-      <p>
-        Даты относятся к бакалавриату и специалитету 2026 года. Контакты
-        общежитий и военной подготовки проверены 16 ноября 2026 года.
-      </p>
+    <section
+      id="campuses"
+      className="section"
+      aria-labelledby="hse-campus-heading"
+    >
+      <div className="section__head">
+        <div>
+          <h2 id="hse-campus-heading">Сроки и условия в кампусах</h2>
+          <p className="section__lead">
+            Даты относятся к бакалавриату и специалитету 2026 года. Контакты
+            общежитий и военной подготовки проверены 16 ноября 2026 года.
+          </p>
+        </div>
+      </div>
       {evidence.campusAdmissionDeadlines.map((campus) => {
         const housing = evidence.housing.find(
           (row) => row.campus === campus.campus,
@@ -43,96 +50,115 @@ export function HseCampusAdmissions({
           (row) => row.campus === campus.campus,
         )!;
         return (
-          <details key={campus.campus} className={styles.campus}>
-            <summary>{campus.campusName}</summary>
-            <h3>Приёмная кампания {campus.admissionYear}</h3>
-            <a
-              href={sources[campus.deadlines[0].sourceKey].url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Информация приёмной комиссии ↗
-            </a>
-            <dl className={styles.deadlines}>
-              {campus.deadlines.map((event) => (
-                <div key={event.event}>
-                  <dt>{labels[event.event]}</dt>
-                  <dd>
+          <details key={campus.campus} className="fold">
+            <summary className="fold__head">{campus.campusName}</summary>
+            <div className="fold__body stack">
+              <h3>Приёмная кампания {campus.admissionYear}</h3>
+              <p>
+                <a
+                  className="out"
+                  href={sources[campus.deadlines[0].sourceKey].url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Информация приёмной комиссии
+                </a>
+              </p>
+              <dl className="spec">
+                {campus.deadlines.map((event) => (
+                  <div className="spec__row" key={event.event}>
+                    <dt className="spec__key">{labels[event.event]}</dt>
+                    <dd className="spec__val">
+                      <a
+                        href={sources[event.sourceKey].url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {dateFormat.format(
+                          new Date(event.date + "T12:00:00+03:00"),
+                        )}
+                        {event.time ? `, ${event.time} МСК` : ""}
+                      </a>
+                      <p className="ledger__note">{event.scope}</p>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="cols">
+                <article className="panel stack stack--tight">
+                  <h3 className="panel__title">Общежития</h3>
+                  <p>{housing.contactUnit}</p>
+                  {"address" in housing && housing.address && (
+                    <p>{housing.address}</p>
+                  )}
+                  <p>{housing.phoneRaw}</p>
+                  {"email" in housing && housing.email && (
+                    <p>
+                      <a href={`mailto:${housing.email}`}>{housing.email}</a>
+                    </p>
+                  )}
+                  <p>
                     <a
-                      href={sources[event.sourceKey].url}
+                      className="out"
+                      href={sources[housing.contactSourceKey].url}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      {dateFormat.format(
-                        new Date(event.date + "T12:00:00+03:00"),
-                      )}
-                      {event.time ? `, ${event.time} МСК` : ""}
+                      Контакты и адреса
                     </a>
-                    <p>{event.scope}</p>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className={styles.services}>
-              <article>
-                <h3>Общежития</h3>
-                <p>{housing.contactUnit}</p>
-                {"address" in housing && housing.address && (
-                  <p>{housing.address}</p>
-                )}
-                <p>{housing.phoneRaw}</p>
-                {"email" in housing && housing.email && (
-                  <a href={`mailto:${housing.email}`}>{housing.email}</a>
-                )}
-                <a
-                  href={sources[housing.contactSourceKey].url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Контакты и адреса ↗
-                </a>
-                <a
-                  href={housing.allocationRulesUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Порядок предоставления места ↗
-                </a>
-                <p>
-                  Заселение зависит от категории студента и правил кампуса.
-                  Тарифы и наличие мест проверяются по году поступления.
-                </p>
-              </article>
-              <article>
-                <h3>Военная подготовка</h3>
-                <p>{military.address}</p>
-                <p>{military.phoneRaw}</p>
-                {military.emails.map((email) => (
-                  <a key={email} href={`mailto:${email}`}>
-                    {email}
-                  </a>
-                ))}
-                <a
-                  href={sources[military.sourceKey].url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Военный учебный центр ↗
-                </a>
-                {military.admissionUrl && (
-                  <a
-                    href={military.admissionUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Условия конкурсного отбора ↗
-                  </a>
-                )}
-                <p>
-                  Доступность подготовки зависит от программы, здоровья и
-                  отдельного отбора. Год набора указан на странице ВУЦ.
-                </p>
-              </article>
+                  </p>
+                  <p>
+                    <a
+                      className="out"
+                      href={housing.allocationRulesUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Порядок предоставления места
+                    </a>
+                  </p>
+                  <p className="ledger__note">
+                    Заселение зависит от категории студента и правил кампуса.
+                    Тарифы и наличие мест проверяются по году поступления.
+                  </p>
+                </article>
+                <article className="panel stack stack--tight">
+                  <h3 className="panel__title">Военная подготовка</h3>
+                  <p>{military.address}</p>
+                  <p>{military.phoneRaw}</p>
+                  {military.emails.map((email) => (
+                    <p key={email}>
+                      <a href={`mailto:${email}`}>{email}</a>
+                    </p>
+                  ))}
+                  <p>
+                    <a
+                      className="out"
+                      href={sources[military.sourceKey].url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Военный учебный центр
+                    </a>
+                  </p>
+                  {military.admissionUrl && (
+                    <p>
+                      <a
+                        className="out"
+                        href={military.admissionUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Условия конкурсного отбора
+                      </a>
+                    </p>
+                  )}
+                  <p className="ledger__note">
+                    Доступность подготовки зависит от программы, здоровья и
+                    отдельного отбора. Год набора указан на странице ВУЦ.
+                  </p>
+                </article>
+              </div>
             </div>
           </details>
         );

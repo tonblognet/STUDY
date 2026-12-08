@@ -3,15 +3,13 @@
 import { useCallback, useState } from "react";
 import type { University } from "@/lib/data";
 
+/** Логотип с сайта вуза; пока он не загрузился или его нет — две буквы названия. */
 export function UniversityLogo({
   university,
-  size = "card",
+  size = "md",
 }: {
-  university: Pick<
-    University,
-    "shortName" | "color" | "logoBackground" | "logoUrl"
-  >;
-  size?: "card" | "row" | "hero";
+  university: Pick<University, "shortName" | "logoBackground" | "logoUrl">;
+  size?: "sm" | "md" | "lg";
 }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -19,39 +17,33 @@ export function UniversityLogo({
   const imageRef = useCallback((node: HTMLImageElement | null) => {
     if (node?.complete && node.naturalWidth > 0) setLoaded(true);
   }, []);
-  const fallback = university.shortName.replace(/[^А-ЯA-Z]/g, "").slice(0, 2);
+  const letters = university.shortName.replace(/[^А-ЯA-Z]/g, "").slice(0, 2);
+  const showImage = !failed && Boolean(university.logoUrl);
 
   return (
     <span
-      className={`official-university-logo ${size}`}
+      className={`logo${size === "md" ? "" : ` logo--${size}`}`}
       style={
-        {
-          "--university-color": university.color,
-          backgroundColor: university.logoBackground,
-        } as React.CSSProperties
-      }
-      title={
-        university.logoUrl
-          ? `Логотип ${university.shortName} с официального сайта`
-          : `${university.shortName}: логотип пока не получен`
+        showImage && loaded && university.logoBackground
+          ? { backgroundColor: university.logoBackground }
+          : undefined
       }
     >
-      {(!loaded || failed || !university.logoUrl) && (
-        <b role="img" aria-label={university.shortName}>
-          {fallback}
-        </b>
+      {(!loaded || !showImage) && (
+        <span aria-hidden="true">
+          {letters || university.shortName.slice(0, 2)}
+        </span>
       )}
-      {!failed && university.logoUrl && (
-        // Official university assets have different aspect ratios, so a native
-        // img keeps their marks intact without Next Image transformations.
+      {showImage && (
+        // Official marks have different aspect ratios; a native img keeps
+        // them intact without image transformations.
         // eslint-disable-next-line @next/next/no-img-element
         <img
           ref={imageRef}
-          className={loaded ? "loaded" : ""}
           src={university.logoUrl}
-          loading={size === "hero" ? "eager" : "lazy"}
-          alt={`Логотип ${university.shortName}`}
-          aria-hidden={!loaded}
+          loading={size === "lg" ? "eager" : "lazy"}
+          alt=""
+          hidden={!loaded}
           onError={() => setFailed(true)}
           onLoad={() => setLoaded(true)}
         />

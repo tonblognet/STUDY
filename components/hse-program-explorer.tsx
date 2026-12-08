@@ -19,8 +19,9 @@ import {
   hseStudyModes,
 } from "@/lib/hse-explorer-data";
 import { scoreHistory } from "@/lib/admissions/score-history";
-import { formatPrice } from "@/lib/catalog/format";
-import styles from "./hse-program-explorer.module.css";
+import { formatNumber, formatRoubles } from "@/lib/ui/format";
+
+const PAGE = 12;
 
 function latestScore(points: HseDisplayFact<number>[]) {
   return points
@@ -28,36 +29,37 @@ function latestScore(points: HseDisplayFact<number>[]) {
     .sort((left, right) => right.year - left.year)[0];
 }
 
+/** Подтверждённое число со ссылкой на документ; неизвестное не выводится. */
 function Metric({
   label,
   field,
   price = false,
+  tone,
 }: {
   label: string;
   field?: HseDisplayFact<number>;
   price?: boolean;
+  tone?: "budget" | "paid";
 }) {
-  const known = field?.status === "verified" && field.value !== null;
+  // «Не применяется» — это сведение (например, платного набора нет), а не пробел.
+  if (field?.status === "not_applicable")
+    return <span className="ledger__num">{label}: не применяется</span>;
+  if (!field || field.status !== "verified" || field.value === null)
+    return null;
   return (
-    <div>
-      <dt>{label}</dt>
-      <dd>
-        {known ? (
-          <>
-            <a href={field.sourceUrl} target="_blank" rel="noreferrer">
-              {price ? formatPrice(field.value) : field.value}
-            </a>
-            <small>{field.year} · официальный источник ↗</small>
-          </>
-        ) : (
-          <span className={styles.unknown}>
-            {field?.status === "not_applicable"
-              ? "Не применяется"
-              : "Нет данных"}
-          </span>
-        )}
-      </dd>
-    </div>
+    <span className="ledger__num">
+      <b className={tone ? `mark mark--${tone}` : undefined}>
+        <a
+          href={field.sourceUrl}
+          target="_blank"
+          rel="noreferrer"
+          title="Открыть официальный источник"
+        >
+          {price ? formatRoubles(field.value) : formatNumber(field.value)}
+        </a>
+      </b>
+      {label}, {field.year}
+    </span>
   );
 }
 
@@ -80,7 +82,7 @@ export function HseProgramExplorer({
   const [year, setYear] = useState("");
   const [conditions, setConditions] =
     useState<HseExplorerFilters["conditions"]>("");
-  const [limit, setLimit] = useState(12);
+  const [limit, setLimit] = useState(PAGE);
   const rows = useMemo(
     () => hseExplorerRows(programs, offerings, masterTuition),
     [programs, offerings, masterTuition],
@@ -109,193 +111,229 @@ export function HseProgramExplorer({
   const years = [...new Set(rows.flatMap(hseAdmissionYears))].sort(
     (a, b) => b - a,
   );
-  const activeFilters =
-    query ||
-    campus ||
-    level ||
-    faculty ||
-    form ||
-    funding ||
-    maxTuition ||
-    year ||
-    conditions;
+  const activeCount = [
+    campus,
+    level,
+    faculty,
+    form,
+    funding,
+    maxTuition,
+    year,
+    conditions,
+  ].filter(Boolean).length;
+  const change =
+    <T,>(set: (value: T) => void) =>
+    (value: T) => {
+      set(value);
+      setLimit(PAGE);
+    };
 
   return (
     <section
       id="programs"
-      className={styles.explorer}
+      className="section"
       aria-labelledby="hse-programs-heading"
     >
-      <div className={styles.heading}>
+      <div className="section__head">
         <div>
-          <h2 id="hse-programs-heading">Программы ВШЭ</h2>
-          <p>
+          <h2 id="hse-programs-heading">
+            Программы ВШЭ
+            <span className="section__count">{formatNumber(rows.length)}</span>
+          </h2>
+          <p className="section__lead">
             Программы и направления всех кампусов с официальными источниками.
+            Число ведёт на документ, рядом указан год.
           </p>
         </div>
         <a
+          className="out"
           href="https://www.hse.ru/n/education/"
           target="_blank"
           rel="noreferrer"
         >
-          Каталог ВШЭ ↗
+          Каталог ВШЭ
         </a>
       </div>
-      <div className={styles.controls}>
-        <label>
-          Найти программу ВШЭ
+      <div className="tools">
+        <div className="field">
+          <label className="field__label" htmlFor="hse-query">
+            Найти программу ВШЭ
+          </label>
           <input
+            className="input"
+            id="hse-query"
             type="search"
             value={query}
             placeholder="Название, код или факультет"
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setLimit(12);
-            }}
+            onChange={(event) => change(setQuery)(event.target.value)}
           />
-        </label>
-        <label>
-          Кампус ВШЭ
-          <select
-            aria-label="Кампус ВШЭ"
-            value={campus}
-            onChange={(event) => {
-              setCampus(event.target.value);
-              setLimit(12);
-            }}
-          >
-            <option value="">Все кампусы</option>
-            {campuses.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Уровень образования ВШЭ
-          <select
-            aria-label="Уровень образования ВШЭ"
-            value={level}
-            onChange={(event) => {
-              setLevel(event.target.value);
-              setLimit(12);
-            }}
-          >
-            <option value="">Все уровни</option>
-            {levels.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Подразделение ВШЭ
-          <select
-            aria-label="Подразделение ВШЭ"
-            value={faculty}
-            onChange={(event) => {
-              setFaculty(event.target.value);
-              setLimit(12);
-            }}
-          >
-            <option value="">Все подразделения</option>
-            {faculties.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Форма обучения ВШЭ
-          <select
-            aria-label="Форма обучения ВШЭ"
-            value={form}
-            onChange={(event) => {
-              setForm(event.target.value as HseStudyMode | "");
-              setLimit(12);
-            }}
-          >
-            <option value="">Любая форма</option>
-            {forms.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Оплата обучения ВШЭ
-          <select
-            aria-label="Оплата обучения ВШЭ"
-            value={funding}
-            onChange={(event) => {
-              setFunding(event.target.value as HseExplorerFilters["funding"]);
-              setLimit(12);
-            }}
-          >
-            <option value="">Любой вариант</option>
-            <option value="budget">Есть бюджетные места</option>
-            <option value="paid">Есть платные места</option>
-          </select>
-        </label>
-        <label>
-          Стоимость года до, ₽
-          <input
-            type="number"
-            min="0"
-            step="10000"
-            inputMode="numeric"
-            value={maxTuition}
-            placeholder="Без ограничения"
-            aria-describedby="hse-filter-evidence"
-            onChange={(event) => {
-              setMaxTuition(event.target.value);
-              setLimit(12);
-            }}
-          />
-        </label>
-        <label>
-          Год набора ВШЭ
-          <select
-            aria-label="Год набора ВШЭ"
-            value={year}
-            onChange={(event) => {
-              setYear(event.target.value);
-              setLimit(12);
-            }}
-          >
-            <option value="">Все годы, включая неуказанные</option>
-            {years.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Известные условия ВШЭ
-          <select
-            aria-label="Известные условия ВШЭ"
-            value={conditions}
-            onChange={(event) => {
-              setConditions(
-                event.target.value as HseExplorerFilters["conditions"],
-              );
-              setLimit(12);
-            }}
-          >
-            <option value="">Все записи</option>
-            <option value="known">Есть подтверждённые условия</option>
-            <option value="needs-review">Условия нужно сверить</option>
-          </select>
-        </label>
+        </div>
+        <details className="fold">
+          <summary className="fold__head">
+            Фильтры
+            {activeCount > 0 && (
+              <span className="fold__aside">выбрано: {activeCount}</span>
+            )}
+          </summary>
+          <div className="fold__body">
+            <div className="tools__grid">
+              <div className="field">
+                <label className="field__label" htmlFor="hse-campus">
+                  Кампус ВШЭ
+                </label>
+                <select
+                  className="select"
+                  id="hse-campus"
+                  value={campus}
+                  onChange={(event) => change(setCampus)(event.target.value)}
+                >
+                  <option value="">Все кампусы</option>
+                  {campuses.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="hse-level">
+                  Уровень образования ВШЭ
+                </label>
+                <select
+                  className="select"
+                  id="hse-level"
+                  value={level}
+                  onChange={(event) => change(setLevel)(event.target.value)}
+                >
+                  <option value="">Все уровни</option>
+                  {levels.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="hse-faculty">
+                  Подразделение ВШЭ
+                </label>
+                <select
+                  className="select"
+                  id="hse-faculty"
+                  value={faculty}
+                  onChange={(event) => change(setFaculty)(event.target.value)}
+                >
+                  <option value="">Все подразделения</option>
+                  {faculties.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="hse-form">
+                  Форма обучения ВШЭ
+                </label>
+                <select
+                  className="select"
+                  id="hse-form"
+                  value={form}
+                  onChange={(event) =>
+                    change(setForm)(event.target.value as HseStudyMode | "")
+                  }
+                >
+                  <option value="">Любая форма</option>
+                  {forms.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="hse-funding">
+                  Оплата обучения ВШЭ
+                </label>
+                <select
+                  className="select"
+                  id="hse-funding"
+                  value={funding}
+                  onChange={(event) =>
+                    change(setFunding)(
+                      event.target.value as HseExplorerFilters["funding"],
+                    )
+                  }
+                >
+                  <option value="">Любой вариант</option>
+                  <option value="budget">Есть бюджетные места</option>
+                  <option value="paid">Есть платные места</option>
+                </select>
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="hse-max-tuition">
+                  Стоимость года до, ₽
+                </label>
+                <input
+                  className="input input--num"
+                  id="hse-max-tuition"
+                  type="number"
+                  min="0"
+                  step="10000"
+                  inputMode="numeric"
+                  value={maxTuition}
+                  placeholder="Без ограничения"
+                  aria-describedby="hse-filter-evidence"
+                  onChange={(event) =>
+                    change(setMaxTuition)(event.target.value)
+                  }
+                />
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="hse-year">
+                  Год набора ВШЭ
+                </label>
+                <select
+                  className="select"
+                  id="hse-year"
+                  value={year}
+                  onChange={(event) => change(setYear)(event.target.value)}
+                >
+                  <option value="">Все годы, включая неуказанные</option>
+                  {years.map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label className="field__label" htmlFor="hse-conditions">
+                  Известные условия ВШЭ
+                </label>
+                <select
+                  className="select"
+                  id="hse-conditions"
+                  value={conditions}
+                  onChange={(event) =>
+                    change(setConditions)(
+                      event.target.value as HseExplorerFilters["conditions"],
+                    )
+                  }
+                >
+                  <option value="">Все записи</option>
+                  <option value="known">Есть подтверждённые условия</option>
+                  <option value="needs-review">Условия нужно сверить</option>
+                </select>
+              </div>
+            </div>
+            <p id="hse-filter-evidence" className="field__hint">
+              Места, стоимость года и год набора фильтруются по подтверждённым
+              данным. Цены отдельных курсов не считаются годовой стоимостью.
+              Неизвестные значения остаются в общей выдаче. Онлайн может
+              сочетаться с очной формой.
+            </p>
+          </div>
+        </details>
       </div>
-      <p id="hse-filter-evidence" className={styles.filterNote}>
-        Места, стоимость года и год набора фильтруются по подтверждённым данным.
-        Цены отдельных курсов не считаются годовой стоимостью. Неизвестные
-        значения остаются в общей выдаче. Онлайн может сочетаться с очной
-        формой.
-      </p>
-      <div className={styles.results}>
-        <p role="status">
+      <div className="result-bar">
+        <p className="result-bar__count" role="status">
           Найдено программ и направлений {filtered.length} из {rows.length}
         </p>
-        {activeFilters && (
+        {(query || activeCount > 0) && (
           <button
             type="button"
+            className="link-btn"
             onClick={() => {
               setQuery("");
               setCampus("");
@@ -306,217 +344,192 @@ export function HseProgramExplorer({
               setMaxTuition("");
               setYear("");
               setConditions("");
-              setLimit(12);
+              setLimit(PAGE);
             }}
           >
             Сбросить фильтры
           </button>
         )}
       </div>
-      <div className={styles.cards}>
-        {filtered.slice(0, limit).map((row) => (
-          <article className={styles.card} key={row.id}>
-            <div className={styles.identity}>
-              <p className={styles.classification}>
-                {row.campus} · {row.level} · {row.code}
-              </p>
-              <h3>{row.title}</h3>
-              {row.faculty && <p>{row.faculty}</p>}
-              <p className={styles.conditionStatus}>
-                {hseHasKnownConditions(row)
-                  ? "Есть подтверждённые условия"
-                  : "Условия приёма нужно сверить"}
-              </p>
-              <p>
-                {row.form}
-                {row.duration && ` · ${row.duration}`}
-              </p>
-            </div>
-            {row.program ? (
-              <>
-                <dl className={styles.metrics}>
-                  <Metric
-                    label="Стоимость года"
-                    field={row.program.tuitionValue}
-                    price
-                  />
-                  <Metric
-                    label="Бюджетные места"
-                    field={row.program.budgetPlacesValue}
-                  />
-                  <Metric
-                    label="Платные места"
-                    field={row.program.paidPlacesValue}
-                  />
-                  <Metric
-                    label="Проходной на бюджет"
-                    field={latestScore(scoreHistory(row.program, "budget"))}
-                  />
-                  <Metric
-                    label="Проходной на платное"
-                    field={latestScore(scoreHistory(row.program, "paid"))}
-                  />
-                </dl>
-                <Link
-                  className={styles.action}
-                  href={`/programs/${row.program.slug}`}
-                  aria-label={`Условия поступления и проверка баллов — ${row.title}`}
-                >
-                  Условия поступления и проверка баллов{" "}
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </>
-            ) : (
-              <>
-                {row.offering?.profile &&
-                  row.offering.profile !== row.title && (
-                    <p className={styles.note}>{row.offering.profile}</p>
-                  )}
-                {row.masterTuition || row.admission ? (
-                  <dl className={styles.metrics}>
-                    <Metric
-                      label="Стоимость года"
-                      field={
-                        row.masterTuition?.tuition ??
-                        row.admission?.annualTuition
-                      }
-                      price
-                    />
-                    <Metric
-                      label="Бюджетные места"
-                      field={
-                        row.masterTuition?.budgetPlaces ??
-                        row.admission?.budgetPlaces
-                      }
-                    />
-                    <Metric
-                      label="Платные места"
-                      field={
-                        row.masterTuition?.paidPlaces ??
-                        row.admission?.paidPlaces
-                      }
-                    />
-                  </dl>
-                ) : (
-                  <p className={styles.unknown}>Условия приёма проверяются.</p>
-                )}
-                {!row.masterTuition && row.offering?.publishedPrice && (
-                  <p className={styles.note}>
-                    Стоимость в каталоге —{" "}
-                    <a
-                      href={row.offering.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {new Intl.NumberFormat("ru-RU").format(
-                        row.offering.publishedPrice.amount,
-                      )}{" "}
-                      {row.offering.publishedPrice.currency}
-                      {row.offering.publishedPrice.period
-                        ? ` · ${row.offering.publishedPrice.period}`
-                        : " · период оплаты не указан"}
-                    </a>
-                  </p>
-                )}
-                {row.masterTuition?.exams.status === "verified" &&
-                  row.masterTuition.exams.value && (
-                    <p className={styles.note}>
-                      Испытания {row.masterTuition.exams.year} года —{" "}
-                      <a
-                        href={row.masterTuition.exams.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
+      {filtered.length > 0 && (
+        <ol className="ledger">
+          {filtered.slice(0, limit).map((row) => {
+            const tuition =
+              row.program?.tuitionValue ??
+              row.masterTuition?.tuition ??
+              row.admission?.annualTuition;
+            const budgetPlaces =
+              row.program?.budgetPlacesValue ??
+              row.masterTuition?.budgetPlaces ??
+              row.admission?.budgetPlaces;
+            const paidPlaces =
+              row.program?.paidPlacesValue ??
+              row.masterTuition?.paidPlaces ??
+              row.admission?.paidPlaces;
+            const exams =
+              row.masterTuition?.exams.status === "verified" &&
+              row.masterTuition.exams.value
+                ? row.masterTuition.exams
+                : !row.masterTuition &&
+                    row.admission?.exams?.status === "verified" &&
+                    row.admission.exams.value
+                  ? row.admission.exams
+                  : null;
+            const prior = row.admission?.priorEducation;
+            return (
+              <li className="ledger__row" key={row.id}>
+                <div className="stack stack--tight">
+                  <h3 className="ledger__title">
+                    {row.program ? (
+                      <Link
+                        href={`/programs/${row.program.slug}`}
+                        aria-label={`Условия поступления и проверка баллов — ${row.title}`}
                       >
-                        {row.masterTuition.exams.value}
-                      </a>
-                    </p>
-                  )}
-                {!row.masterTuition &&
-                  row.admission?.exams?.status === "verified" &&
-                  row.admission.exams.value && (
-                    <p className={styles.note}>
-                      Испытания {row.admission.exams.year} года —{" "}
-                      <a
-                        href={row.admission.exams.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {row.admission.exams.value}
-                      </a>
-                    </p>
-                  )}
-                {row.admission?.priorEducation && (
-                  <p className={styles.note}>
-                    Предыдущее образование —{" "}
-                    {row.admission.priorEducation.status === "verified" &&
-                    row.admission.priorEducation.value ? (
-                      <a
-                        href={row.admission.priorEducation.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {row.admission.priorEducation.value}
-                      </a>
+                        {row.title}
+                      </Link>
                     ) : (
-                      "требуется сверка"
+                      row.title
+                    )}
+                  </h3>
+                  {row.faculty && <p className="ledger__sub">{row.faculty}</p>}
+                  {!row.program &&
+                    row.offering?.profile &&
+                    row.offering.profile !== row.title && (
+                      <p className="ledger__sub">{row.offering.profile}</p>
+                    )}
+                  <p className="ledger__meta">
+                    <b>{row.code}</b>
+                    <span>{row.level}</span>
+                    <span>{row.campus}</span>
+                    <span>{row.form}</span>
+                    {row.duration && <span>{row.duration}</span>}
+                  </p>
+                  {exams && (
+                    <p className="ledger__note">
+                      Испытания {exams.year} года:{" "}
+                      <a href={exams.sourceUrl} target="_blank" rel="noreferrer">
+                        {exams.value}
+                      </a>
+                    </p>
+                  )}
+                  {prior?.status === "verified" && prior.value && (
+                    <p className="ledger__note">
+                      Предыдущее образование:{" "}
+                      <a href={prior.sourceUrl} target="_blank" rel="noreferrer">
+                        {prior.value}
+                      </a>
+                    </p>
+                  )}
+                  {row.admission?.schoolBase && (
+                    <p className="ledger__note">
+                      На базе {row.admission.schoolBase} классов.
+                    </p>
+                  )}
+                  {row.admission?.note && (
+                    <p className="ledger__note">{row.admission.note}</p>
+                  )}
+                  {row.masterTuition && (
+                    <p className="ledger__note">
+                      Перечень стоимости для поступающих в{" "}
+                      {row.masterTuition.tuition.year} году.
+                    </p>
+                  )}
+                  {!row.program &&
+                    !row.masterTuition &&
+                    row.offering?.publishedPrice && (
+                      <p className="ledger__note">
+                        Стоимость в каталоге вуза:{" "}
+                        <a
+                          href={row.offering.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {formatNumber(row.offering.publishedPrice.amount)}{" "}
+                          {row.offering.publishedPrice.currency}
+                          {row.offering.publishedPrice.period
+                            ? `, ${row.offering.publishedPrice.period}`
+                            : ", период оплаты не указан"}
+                        </a>
+                      </p>
+                    )}
+                </div>
+                <div className="stack stack--tight">
+                  <p className="ledger__nums">
+                    <Metric label="в год" field={tuition} price />
+                    <Metric label="мест, бюджет" field={budgetPlaces} />
+                    <Metric label="мест, платное" field={paidPlaces} />
+                    {row.program && (
+                      <>
+                        <Metric
+                          label="проходной, бюджет"
+                          tone="budget"
+                          field={latestScore(
+                            scoreHistory(row.program, "budget"),
+                          )}
+                        />
+                        <Metric
+                          label="проходной, платное"
+                          tone="paid"
+                          field={latestScore(scoreHistory(row.program, "paid"))}
+                        />
+                      </>
                     )}
                   </p>
-                )}
-                {row.admission?.schoolBase && (
-                  <p className={styles.note}>
-                    На базе {row.admission.schoolBase} классов.
+                  <p className="ledger__side">
+                    {hseHasKnownConditions(row) && (
+                      <span className="tag tag--main">
+                        Есть подтверждённые условия
+                      </span>
+                    )}
+                    {row.program ? (
+                      <Link href={`/programs/${row.program.slug}`}>
+                        Условия и проверка баллов
+                      </Link>
+                    ) : (
+                      <>
+                        {row.programUrl && (
+                          <a
+                            className="out"
+                            href={row.programUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Страница программы
+                          </a>
+                        )}
+                        <a
+                          className="out"
+                          href={row.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Официальный перечень
+                        </a>
+                      </>
+                    )}
                   </p>
-                )}
-                {row.admission?.note && (
-                  <p className={styles.note}>{row.admission.note}</p>
-                )}
-                {!hseAdmissionYears(row).length && (
-                  <p className={styles.note}>
-                    Год набора в общем каталоге не указан.
-                  </p>
-                )}
-                {row.masterTuition && (
-                  <p className={styles.note}>
-                    Перечень стоимости для поступающих в{" "}
-                    {row.masterTuition.tuition.year} году.
-                  </p>
-                )}
-                {row.programUrl && (
-                  <a
-                    className={styles.action}
-                    href={row.programUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Страница программы ↗
-                  </a>
-                )}
-                <a
-                  className={styles.source}
-                  href={row.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Официальный перечень ↗
-                </a>
-              </>
-            )}
-          </article>
-        ))}
-      </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
       {filtered.length === 0 && (
-        <p className={styles.empty}>
-          Программы не найдены. Измените запрос или фильтры.
-        </p>
+        <div className="state">
+          <h3 className="state__title">Программы не найдены</h3>
+          <p className="state__text">Измените запрос или фильтры.</p>
+        </div>
       )}
       {filtered.length > limit && (
-        <button
-          className="button button-secondary"
-          type="button"
-          onClick={() => setLimit((current) => current + 12)}
-        >
-          Показать ещё {Math.min(12, filtered.length - limit)}
-        </button>
+        <p className="more">
+          <button
+            className="btn btn--quiet"
+            type="button"
+            onClick={() => setLimit((current) => current + PAGE)}
+          >
+            Показать ещё {Math.min(PAGE, filtered.length - limit)}
+          </button>
+        </p>
       )}
     </section>
   );

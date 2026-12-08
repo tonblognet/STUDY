@@ -1,42 +1,66 @@
 import Link from "next/link";
-import { Brand } from "@/components/brand";
 
 export function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-grid">
-        <div>
-          <Brand />
-          <p>
-            Образовательные программы и условия поступления с официальными
-            источниками.
-          </p>
+    <footer className="foot">
+      <div className="shell">
+        <div className="foot__grid">
+          <div>
+            <p className="foot__brand">Поступай</p>
+            <p className="foot__lead">
+              Вузы, колледжи и программы России. У каждой цифры указаны год и
+              источник.
+            </p>
+          </div>
+          <nav aria-label="Каталог">
+            <h2 className="foot__title">Каталог</h2>
+            <ul className="foot__list">
+              <li>
+                <Link href="/programs">Программы и направления</Link>
+              </li>
+              <li>
+                <Link href="/universities">Вузы</Link>
+              </li>
+              <li>
+                <Link href="/colleges">Колледжи</Link>
+              </li>
+              <li>
+                <Link href="/match">Шансы по ЕГЭ</Link>
+              </li>
+              <li>
+                <Link href="/compare">Сравнение программ</Link>
+              </li>
+            </ul>
+          </nav>
+          <nav aria-label="О сервисе">
+            <h2 className="foot__title">О сервисе</h2>
+            <ul className="foot__list">
+              <li>
+                <Link href="/methodology">Как устроены данные</Link>
+              </li>
+              <li>
+                <Link href="/faq">Вопросы и ответы</Link>
+              </li>
+              <li>
+                <Link href="/pricing">Тарифы</Link>
+              </li>
+              <li>
+                <Link href="/support">Поддержка</Link>
+              </li>
+              <li>
+                <Link href="/about">О проекте</Link>
+              </li>
+              <li>
+                <Link href="/privacy">Конфиденциальность</Link>
+              </li>
+            </ul>
+          </nav>
         </div>
-        <div>
-          <strong>Поступление</strong>
-          <Link href="/programs">Программы</Link>
-          <Link href="/universities">Вузы</Link>
-          <Link href="/pricing">Тарифы</Link>
-        </div>
-        <div>
-          <strong>Сервис</strong>
-          <Link href="/about">О проекте</Link>
-          <Link href="/methodology">Методология данных</Link>
-          <Link href="/faq">FAQ</Link>
-          <Link href="/support">Поддержка</Link>
-          <Link href="/privacy">Конфиденциальность</Link>
-        </div>
-        <div>
-          <strong>Важно</strong>
-          <p>
-            Данные носят справочный характер. Перед подачей документов
-            сверяйтесь с сайтом учебного заведения.
-          </p>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <span>© 2026 Поступай</span>
-        <span>Обновления публикуются после проверки</span>
+        <p className="foot__note">
+          Сведения справочные. Перед подачей документов сверяйте условия на
+          сайте учебного заведения: ссылка на источник стоит рядом с каждым
+          значением. © 2026 Поступай
+        </p>
       </div>
     </footer>
   );

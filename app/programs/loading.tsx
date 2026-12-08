@@ -1,4 +1,5 @@
-import { PageLoading } from "@/components/page-state";
+import { ListLoading } from "@/components/page-state";
+
 export default function Loading() {
-  return <PageLoading label="Загружаем программы" />;
+  return <ListLoading label="Загружаем программы" />;
 }

@@ -1,0 +1,331 @@
+import { prisma } from "@/db";
+import type { UniversityOffering } from "@/lib/directory/model";
+import { generatedSearchRows } from "./generated";
+import {
+  buildSearchRows,
+  listingForms,
+  listingLevels,
+  normalizeSearchText,
+  type ListingForm,
+  type ListingLevel,
+  type SearchRow,
+} from "./search-index";
+import { catalogStorage, getCatalogPublication } from "./server";
+import { directionGroupOf } from "./direction-groups";
+import type { CatalogSnapshot } from "./types";
+
+/**
+ * Server-side search over programs and directory listings. The whole index
+ * stays in the server process; a request receives one page of rows, the
+ * totals and the filter options.
+ */
+export const SEARCH_PAGE_SIZE = 20;
+
+export type SearchQuery = {
+  q: string;
+  level: ListingLevel | "";
+  form: ListingForm | "";
+  funding: "budget" | "paid" | "";
+  city: string;
+  group: string;
+  university: string;
+  /** Only programs with reviewed admission conditions. */
+  detailed: boolean;
+  page: number;
+};
+
+type RawSearch = Record<string, string | string[] | undefined>;
+
+function single(value: string | string[] | undefined, max = 120): string {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return (raw ?? "").trim().slice(0, max);
+}
+
+function oneOf<T extends string>(value: string, allowed: readonly T[]): T | "" {
+  return (allowed as readonly string[]).includes(value) ? (value as T) : "";
+}
+
+/** Old links used `track`; they keep opening the matching level. */
+const trackLevels: Record<string, ListingLevel> = {
+  master: "master",
+  aspirantura: "postgraduate",
+  doctorate: "postgraduate",
+  college: "college",
+};
+
+export function parseSearchQuery(search: RawSearch): SearchQuery {
+  const page = Number.parseInt(single(search.page, 6), 10);
+  const group = single(search.group, 2);
+  return {
+    q: single(search.q),
+    level:
+      oneOf(
+        single(search.level),
+        listingLevels.map((item) => item.key),
+      ) ||
+      (trackLevels[single(search.track)] ?? ""),
+    form: oneOf(
+      single(search.form),
+      listingForms.map((item) => item.key),
+    ),
+    funding: oneOf(single(search.funding), ["budget", "paid"] as const),
+    city: single(search.city),
+    group: /^\d{2}$/.test(group) ? group : "",
+    university: single(search.university),
+    detailed: single(search.detailed) === "1",
+    page: Number.isFinite(page) && page > 0 ? Math.min(page, 5000) : 1,
+  };
+}
+
+/** Query string of a search; empty values and the first page are omitted. */
+export function searchHref(
+  query: SearchQuery,
+  overrides: Partial<SearchQuery> = {},
+  path = "/programs",
+): string {
+  const next = { ...query, ...overrides };
+  const params = new URLSearchParams();
+  if (next.q) params.set("q", next.q);
+  if (next.level) params.set("level", next.level);
+  if (next.form) params.set("form", next.form);
+  if (next.funding) params.set("funding", next.funding);
+  if (next.city) params.set("city", next.city);
+  if (next.group) params.set("group", next.group);
+  if (next.university) params.set("university", next.university);
+  if (next.detailed) params.set("detailed", "1");
+  if (next.page > 1) params.set("page", String(next.page));
+  const text = params.toString();
+  return text ? `${path}?${text}` : path;
+}
+
+export type IndexedRow = SearchRow & {
+  href: string;
+  /** Normalised text the query is matched against. */
+  text: string;
+  city: string;
+  universityName: string;
+  group: string;
+  titleText: string;
+};
+
+type SearchIndex = {
+  rows: IndexedRow[];
+  cities: Array<[city: string, count: number]>;
+  universities: Map<string, { name: string; shortName: string; city: string }>;
+};
+
+function prepare(
+  rows: SearchRow[],
+  catalog: Pick<CatalogSnapshot, "universities">,
+): SearchIndex {
+  const universities = new Map(
+    catalog.universities.map((row) => [
+      row.slug,
+      { name: row.name, shortName: row.shortName, city: row.city },
+    ]),
+  );
+  const cityCounts = new Map<string, number>();
+  const indexed: IndexedRow[] = [];
+  for (const row of rows) {
+    const university = universities.get(row.universitySlug);
+    if (!university) continue;
+    cityCounts.set(university.city, (cityCounts.get(university.city) ?? 0) + 1);
+    indexed.push({
+      ...row,
+      href:
+        row.kind === "program"
+          ? `/programs/${row.id.slice(2)}`
+          : `/universities/${row.universitySlug}?code=${encodeURIComponent(row.code)}#directions`,
+      text: normalizeSearchText(
+        `${row.code} ${row.title} ${row.profile ?? ""} ${university.shortName} ${university.name} ${university.city}`,
+      ),
+      city: university.city,
+      universityName: university.shortName,
+      group: directionGroupOf(row.code) ?? "",
+      titleText: normalizeSearchText(row.title),
+    });
+  }
+  // Default order: records with published conditions first, then by title.
+  const weight = (row: IndexedRow) =>
+    (row.kind === "program" ? 0 : 2) + (row.budget || row.paid ? 0 : 1);
+  indexed.sort(
+    (a, b) =>
+      weight(a) - weight(b) ||
+      a.titleText.localeCompare(b.titleText, "ru") ||
+      a.universityName.localeCompare(b.universityName, "ru"),
+  );
+  return {
+    rows: indexed,
+    universities,
+    cities: [...cityCounts].sort((a, b) => a[0].localeCompare(b[0], "ru")),
+  };
+}
+
+const prepared = new WeakMap<SearchRow[], SearchIndex>();
+const databaseIndexes = new Map<string, Promise<SearchIndex>>();
+
+async function databaseIndex(
+  key: string,
+  catalog: CatalogSnapshot,
+): Promise<SearchIndex> {
+  const cached = databaseIndexes.get(key);
+  if (cached) return cached;
+  const building = (async () => {
+    const external = catalog.directoryDetails.filter((row) => row.offeringSet);
+    const slugByDigest = new Map(
+      external.map((row) => [row.offeringSet!.digest, row.universitySlug]),
+    );
+    const stored = external.length
+      ? await prisma.catalogOffering.findMany({
+          where: { setDigest: { in: [...slugByDigest.keys()] } },
+          orderBy: [{ setDigest: "asc" }, { position: "asc" }],
+          select: { setDigest: true, data: true },
+        })
+      : [];
+    const sets = new Map<string, UniversityOffering[]>();
+    for (const row of stored) {
+      const slug = slugByDigest.get(row.setDigest)!;
+      const list = sets.get(slug) ?? [];
+      list.push(row.data as UniversityOffering);
+      sets.set(slug, list);
+    }
+    return prepare(
+      buildSearchRows(
+        catalog,
+        [...sets].map(([universitySlug, offerings]) => ({
+          universitySlug,
+          offerings,
+        })),
+      ),
+      catalog,
+    );
+  })();
+  databaseIndexes.set(key, building);
+  while (databaseIndexes.size > 2)
+    databaseIndexes.delete(databaseIndexes.keys().next().value!);
+  building.catch(() => databaseIndexes.delete(key));
+  return building;
+}
+
+async function searchIndex(): Promise<SearchIndex> {
+  const publication = await getCatalogPublication();
+  if (catalogStorage() === "snapshot") {
+    const rows = generatedSearchRows();
+    let index = prepared.get(rows);
+    if (!index) {
+      index = prepare(rows, publication.snapshot);
+      prepared.set(rows, index);
+    }
+    return index;
+  }
+  return databaseIndex(
+    publication.revisionId ?? "unpublished",
+    publication.snapshot,
+  );
+}
+
+export type SearchResult = {
+  query: SearchQuery;
+  rows: IndexedRow[];
+  matched: number;
+  total: number;
+  pages: number;
+  /** Matches per level with every other filter applied. */
+  levels: Array<{ key: ListingLevel; label: string; count: number }>;
+  funding: { budget: number; paid: number };
+  detailed: number;
+  cities: Array<[city: string, count: number]>;
+  groups: Array<[group: string, count: number]>;
+  university: { slug: string; name: string } | null;
+};
+
+export async function searchCatalog(query: SearchQuery): Promise<SearchResult> {
+  const index = await searchIndex();
+  const terms = normalizeSearchText(query.q).split(" ").filter(Boolean);
+  const levelCounts = new Map<ListingLevel, number>();
+  const groupCounts = new Map<string, number>();
+  const cityCounts = new Map<string, number>();
+  let budget = 0;
+  let paid = 0;
+  let detailed = 0;
+  const leading: IndexedRow[] = [];
+  const rest: IndexedRow[] = [];
+  const phrase = terms.join(" ");
+
+  for (const row of index.rows) {
+    if (query.university && row.universitySlug !== query.university) continue;
+    if (query.form && !row.forms.includes(query.form)) continue;
+    if (terms.length && !terms.every((term) => row.text.includes(term)))
+      continue;
+    const inCity = !query.city || row.city === query.city;
+    const inGroup = !query.group || row.group === query.group;
+    const inLevel = !query.level || row.level === query.level;
+    const inFunding =
+      !query.funding ||
+      (query.funding === "budget" ? Boolean(row.budget) : Boolean(row.paid));
+    const inDetailed = !query.detailed || row.kind === "program";
+    // Each facet counts rows matching every other filter.
+    if (inCity && inGroup && inFunding && inDetailed)
+      levelCounts.set(row.level, (levelCounts.get(row.level) ?? 0) + 1);
+    if (inLevel && inGroup && inFunding && inDetailed)
+      cityCounts.set(row.city, (cityCounts.get(row.city) ?? 0) + 1);
+    if (inLevel && inCity && inFunding && inDetailed && row.group)
+      groupCounts.set(row.group, (groupCounts.get(row.group) ?? 0) + 1);
+    if (inLevel && inCity && inGroup && inDetailed) {
+      if (row.budget) budget += 1;
+      if (row.paid) paid += 1;
+    }
+    if (inLevel && inCity && inGroup && inFunding && row.kind === "program")
+      detailed += 1;
+    if (!(inCity && inGroup && inLevel && inFunding && inDetailed)) continue;
+    if (phrase && (row.titleText.startsWith(phrase) || row.code === phrase))
+      leading.push(row);
+    else rest.push(row);
+  }
+
+  const matchedRows = leading.concat(rest);
+  const pages = Math.max(1, Math.ceil(matchedRows.length / SEARCH_PAGE_SIZE));
+  const page = Math.min(query.page, pages);
+  const university = query.university
+    ? index.universities.get(query.university)
+    : undefined;
+  return {
+    query: { ...query, page },
+    rows: matchedRows.slice(
+      (page - 1) * SEARCH_PAGE_SIZE,
+      page * SEARCH_PAGE_SIZE,
+    ),
+    matched: matchedRows.length,
+    total: index.rows.length,
+    pages,
+    levels: listingLevels.map((level) => ({
+      ...level,
+      count: levelCounts.get(level.key) ?? 0,
+    })),
+    funding: { budget, paid },
+    detailed,
+    cities: [...cityCounts].sort((a, b) => a[0].localeCompare(b[0], "ru")),
+    groups: [...groupCounts].sort((a, b) => a[0].localeCompare(b[0])),
+    university: university
+      ? { slug: query.university, name: university.shortName }
+      : null,
+  };
+}
+
+/** Totals for the home page and navigation. */
+export async function searchTotals(): Promise<{
+  total: number;
+  levels: Array<{ key: ListingLevel; label: string; count: number }>;
+}> {
+  const index = await searchIndex();
+  const counts = new Map<ListingLevel, number>();
+  for (const row of index.rows)
+    counts.set(row.level, (counts.get(row.level) ?? 0) + 1);
+  return {
+    total: index.rows.length,
+    levels: listingLevels.map((level) => ({
+      ...level,
+      count: counts.get(level.key) ?? 0,
+    })),
+  };
+}

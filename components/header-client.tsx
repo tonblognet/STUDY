@@ -2,8 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useLayoutEffect, useRef, useState } from "react";
 import { Brand } from "@/components/brand";
+import { Icon, type IconName } from "@/components/icon";
+import { useUserState } from "@/components/user-state-provider";
+
+const sections: Array<{
+  href: string;
+  label: string;
+  short: string;
+  icon: IconName;
+}> = [
+  { href: "/programs", label: "Программы", short: "Программы", icon: "search" },
+  { href: "/universities", label: "Вузы", short: "Вузы", icon: "university" },
+  { href: "/colleges", label: "Колледжи", short: "Колледжи", icon: "college" },
+  { href: "/match", label: "Шансы по ЕГЭ", short: "Шансы", icon: "chances" },
+];
 
 export function HeaderClient({
   signedIn,
@@ -12,96 +25,110 @@ export function HeaderClient({
   signedIn: boolean;
   displayName?: string | null;
 }) {
-  const [open, setOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const navigation = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    if (!open) return;
-    navigation.current
-      ?.querySelector<HTMLAnchorElement>("a[href]")
-      ?.focus({ preventScroll: true });
-    const desktop = window.matchMedia("(min-width: 761px)");
-    function closeOnDesktop(event: MediaQueryListEvent) {
-      if (event.matches) setOpen(false);
-    }
-    function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-        menuButton.current?.focus({ preventScroll: true });
-      }
-    }
-    desktop.addEventListener("change", closeOnDesktop);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      desktop.removeEventListener("change", closeOnDesktop);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
   const pathname = usePathname();
-  const links = [
-    ["/universities", "Вузы"],
-    ["/colleges", "Колледжи"],
-    ["/programs", "Программы"],
-    ["/match", "Подбор по ЕГЭ"],
-    ["/compare", "Сравнение"],
-    ["/methodology", "Как это работает"],
-    ["/faq", "FAQ"],
-  ] as const;
+  const { comparisonIds } = useUserState();
+  const current = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
+  const accountHref = signedIn ? "/account" : "/login";
+  const accountActive = ["/account", "/login", "/register"].some(
+    (href) => pathname === href || pathname.startsWith(`${href}/`),
+  );
+  const compareLabel = comparisonIds.length
+    ? `Сравнение, программ: ${comparisonIds.length}`
+    : "Сравнение";
 
   return (
-    <header className="site-header">
-      <div className="nav-wrap">
-        <Brand />
-        <nav
-          ref={navigation}
-          id="main-navigation"
-          className={open ? "nav-links open" : "nav-links"}
-          aria-label="Главная навигация"
-        >
-          {links.map(([href, label]) => (
+    <>
+      <header className="top">
+        <div className="shell top__in">
+          <Brand />
+          <nav className="top__nav" aria-label="Разделы сайта">
+            {sections.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="top__link"
+                aria-current={current(item.href)}
+              >
+                {item.label}
+              </Link>
+            ))}
             <Link
-              key={href}
-              href={href}
-              aria-current={pathname.startsWith(href) ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              href="/compare"
+              className="top__link"
+              aria-current={current("/compare")}
             >
-              {label}
+              Сравнение
+              {comparisonIds.length > 0 && (
+                <span className="top__badge">{comparisonIds.length}</span>
+              )}
             </Link>
-          ))}
-          <Link
-            className="mobile-nav-account"
-            href={signedIn ? "/account" : "/login"}
-            onClick={() => setOpen(false)}
-          >
-            {signedIn ? "Личный кабинет" : "Войти"}
-          </Link>
-        </nav>
-        <div className="nav-actions">
-          <Link
-            href={signedIn ? "/account" : "/login"}
-            className="login-link"
-            title={displayName ?? undefined}
-          >
-            {signedIn ? "Кабинет" : "Войти"}
-          </Link>
-          <Link href="/programs" className="button button-primary nav-cta">
-            Выбрать программу
-          </Link>
-          <button
-            ref={menuButton}
-            className="menu-button"
-            type="button"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-controls="main-navigation"
-            aria-label={open ? "Закрыть меню" : "Открыть меню"}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
+          </nav>
+          <div className="top__tools">
+            <form
+              className="search search--compact top__search"
+              action="/programs"
+              role="search"
+            >
+              <input
+                className="search__input"
+                type="search"
+                name="q"
+                maxLength={120}
+                placeholder="Программа, код или вуз"
+                aria-label="Поиск по программам и вузам"
+              />
+              <button className="search__go" type="submit" aria-label="Найти">
+                <Icon name="search" />
+              </button>
+            </form>
+            <Link
+              href="/compare"
+              className="btn btn--icon only-narrow top__compare"
+              aria-label={compareLabel}
+            >
+              <Icon name="compare" />
+              {comparisonIds.length > 0 && (
+                <span className="top__badge" aria-hidden="true">
+                  {comparisonIds.length}
+                </span>
+              )}
+            </Link>
+            <Link
+              href={accountHref}
+              className="btn btn--quiet btn--small only-wide"
+              title={displayName ?? undefined}
+            >
+              {signedIn ? "Кабинет" : "Войти"}
+            </Link>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <nav className="tabbar" aria-label="Основные разделы">
+        {sections.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="tabbar__item"
+            aria-current={current(item.href)}
+          >
+            <span className="tabbar__icon">
+              <Icon name={item.icon} />
+            </span>
+            {item.short}
+          </Link>
+        ))}
+        <Link
+          href={accountHref}
+          className="tabbar__item"
+          aria-current={accountActive ? "page" : undefined}
+        >
+          <span className="tabbar__icon">
+            <Icon name="user" />
+          </span>
+          {signedIn ? "Кабинет" : "Войти"}
+        </Link>
+      </nav>
+    </>
   );
 }

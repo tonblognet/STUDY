@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { MguPassingScoreRecord } from "@/lib/mgu-data";
 import type { ExamRequirement, SourcedValue } from "@/lib/admissions/types";
 import type { Program } from "@/lib/data";
+import { formatRoubles } from "@/lib/ui/format";
 import { SourcedMetric } from "./data-status";
 import { ProgramRequirement } from "./program-requirement";
 import { ProgramContacts } from "./program-contacts";
@@ -40,10 +41,12 @@ const matches = (value: string, query: string) =>
     .replaceAll("ё", "е")
     .includes(query.trim().toLocaleLowerCase("ru-RU").replaceAll("ё", "е"));
 
+const PAGE = 12;
+
 export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
   const [query, setQuery] = useState("");
   const [faculty, setFaculty] = useState("");
-  const [limit, setLimit] = useState(12);
+  const [limit, setLimit] = useState(PAGE);
   const faculties = [...new Set(rows.map((row) => row.faculty))].sort((a, b) =>
     a.localeCompare(b, "ru"),
   );
@@ -56,199 +59,237 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
       ),
   );
   return (
-    <section id="programs" className="mgu-section">
-      <div className="university-section-head">
+    <section
+      id="programs"
+      className="section"
+      aria-labelledby="mgu-programs-heading"
+    >
+      <div className="section__head">
         <div>
-          <span className="overline">
-            Приём 2026 · бакалавриат и специалитет
-          </span>
-          <h2>Найдите своё направление</h2>
+          <h2 id="mgu-programs-heading">
+            Найдите своё направление
+            <span className="section__count">{rows.length}</span>
+          </h2>
+          <p className="section__lead">
+            Приём 2026 года, бакалавриат и специалитет: {rows.length}{" "}
+            конкурсных групп, включая объединённые конкурсы. Число мест
+            относится ко всей указанной группе. Магистратура, второе высшее и
+            филиалы сюда не входят.
+          </p>
         </div>
-        <a href={catalogSource} target="_blank" rel="noreferrer">
-          План приёма МГУ ↗
+        <a className="out" href={catalogSource} target="_blank" rel="noreferrer">
+          План приёма МГУ
         </a>
       </div>
-      <p className="mgu-note">
-        {rows.length} конкурсных групп, включая объединённые конкурсы. Число
-        мест относится ко всей указанной группе. Магистратура, второе высшее и
-        филиалы в этот каталог не входят.
-      </p>
-      <div className="mgu-controls">
-        <label>
-          Программа или код
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setLimit(12);
-            }}
-            placeholder="Например, физика или 38.03.01"
-          />
-        </label>
-        <label>
-          Факультет
-          <select
-            value={faculty}
-            onChange={(e) => {
-              setFaculty(e.target.value);
-              setLimit(12);
+      <div className="tools">
+        <div className="tools__grid">
+          <div className="field">
+            <label className="field__label" htmlFor="mgu-query">
+              Программа или код
+            </label>
+            <input
+              className="input"
+              id="mgu-query"
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setLimit(PAGE);
+              }}
+              placeholder="Например, физика или 38.03.01"
+            />
+          </div>
+          <div className="field">
+            <label className="field__label" htmlFor="mgu-faculty">
+              Факультет
+            </label>
+            <select
+              className="select"
+              id="mgu-faculty"
+              value={faculty}
+              onChange={(e) => {
+                setFaculty(e.target.value);
+                setLimit(PAGE);
+              }}
+            >
+              <option value="">Все факультеты и школы</option>
+              {faculties.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+      <div className="result-bar">
+        <p className="result-bar__count" role="status">
+          Найдено групп: {visible.length} из {rows.length}
+        </p>
+        {(query || faculty) && (
+          <button
+            type="button"
+            className="link-btn"
+            onClick={() => {
+              setQuery("");
+              setFaculty("");
+              setLimit(PAGE);
             }}
           >
-            <option value="">Все факультеты и школы</option>
-            {faculties.map((item) => (
-              <option key={item}>{item}</option>
-            ))}
-          </select>
-        </label>
-        <button
-          className="button button-secondary"
-          onClick={() => {
-            setQuery("");
-            setFaculty("");
-            setLimit(12);
-          }}
-        >
-          Сбросить
-        </button>
+            Сбросить
+          </button>
+        )}
       </div>
-      <p className="mgu-count" role="status">
-        Найдено групп: {visible.length} из {rows.length}
-      </p>
-      <div className="mgu-programs">
-        {visible.slice(0, limit).map((row) => (
-          <details className="mgu-program" key={row.slug}>
-            <summary>
-              <div>
-                <small>
-                  {row.faculty} · {row.code}
-                </small>
-                <h3>{row.title}</h3>
-                <span>{row.level} · очная форма</span>
-              </div>
-              <div className="mgu-places">
-                <span>
-                  <b>{row.budget ?? "—"}</b>бюджет
+      {visible.slice(0, limit).map((row) => {
+        const quotas = [
+          ["Особая квота", row.special],
+          ["Отдельная квота", row.separate],
+          ["Детализированная целевая квота", row.target],
+        ].filter((entry): entry is [string, number] => entry[1] !== null);
+        return (
+          <details className="fold mgu-program" key={row.slug}>
+            <summary className="fold__head">
+              <span className="stack stack--tight">
+                <span className="ledger__title">{row.title}</span>
+                <span className="ledger__meta">
+                  <b>{row.code}</b>
+                  <span>{row.faculty}</span>
+                  <span>{row.level}, очная</span>
                 </span>
-                <span>
-                  <b>{row.paid ?? "—"}</b>платно
+                <span className="ledger__nums">
+                  {row.budget !== null && (
+                    <span className="ledger__num">
+                      <b className="mark mark--budget">{row.budget}</b>мест,
+                      бюджет
+                    </span>
+                  )}
+                  {row.paid !== null && (
+                    <span className="ledger__num">
+                      <b className="mark mark--paid">{row.paid}</b>мест,
+                      платное
+                    </span>
+                  )}
                 </span>
-                <i aria-hidden="true">+</i>
-              </div>
+              </span>
             </summary>
-            <div className="mgu-program-body">
+            <div className="fold__body stack">
               <p>{row.description}</p>
-              <div className="mgu-detail-grid">
-                <div>
+              <div className="cols">
+                <div className="stack stack--tight">
                   <h4>Вступительные испытания</h4>
-                  <ol>
+                  <ol className="bullets">
                     {row.exams.map((exam, index) => (
                       <li key={index}>{exam}</li>
                     ))}
                   </ol>
-                  <p className="mgu-note">
+                  <p className="ledger__note">
                     Числа в скобках — приоритеты испытаний. Минимальные баллы
                     установлены{" "}
                     <a
+                      className="out"
                       href="https://cpk.msu.ru/files/2026/minimum.pdf"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      отдельным документом МГУ ↗
+                      отдельным документом МГУ
                     </a>
                     .
                   </p>
                 </div>
-                <div>
-                  <h4>Квоты внутри бюджета</h4>
-                  <dl className="mgu-quota-list">
-                    <div>
-                      <dt>Особая</dt>
-                      <dd>{row.special ?? "Не выделена"}</dd>
-                    </div>
-                    <div>
-                      <dt>Отдельная</dt>
-                      <dd>{row.separate ?? "Не выделена"}</dd>
-                    </div>
-                    <div>
-                      <dt>Детализированная целевая</dt>
-                      <dd>{row.target ?? "Не выделена"}</dd>
-                    </div>
-                  </dl>
-                  <p className="mgu-note">
-                    Квоты входят в бюджетные места. Итоговое число мест общего
-                    конкурса требует отдельной сверки.
-                  </p>
-                </div>
+                {quotas.length > 0 && (
+                  <div className="stack stack--tight">
+                    <h4>Квоты внутри бюджета</h4>
+                    <dl className="spec">
+                      {quotas.map(([label, value]) => (
+                        <div className="spec__row" key={label}>
+                          <dt className="spec__key">{label}</dt>
+                          <dd className="spec__val">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="ledger__note">
+                      Квоты входят в бюджетные места. Итоговое число мест общего
+                      конкурса требует отдельной сверки.
+                    </p>
+                  </div>
+                )}
               </div>
-              <div className="mgu-detail-grid">
+              <dl className="facts">
                 <SourcedMetric
                   label="Бюджетные места"
                   field={row.budgetSource}
+                  tone="budget"
                 />
-                <SourcedMetric label="Платные места" field={row.paidSource} />
-              </div>
-              <div className="mgu-detail-grid">
                 <SourcedMetric
-                  label="Стоимость года · граждане РФ"
-                  field={row.tuition}
-                  format={(value) => `${value.toLocaleString("ru-RU")} ₽ / год`}
+                  label="Платные места"
+                  field={row.paidSource}
+                  tone="paid"
                 />
-                {row.duration ? (
+                <SourcedMetric
+                  label="Стоимость года, граждане РФ"
+                  field={row.tuition}
+                  format={formatRoubles}
+                />
+                {row.duration && (
                   <SourcedMetric
                     label="Срок очного обучения"
                     field={row.duration}
                   />
-                ) : (
-                  <p>Срок уточняется</p>
                 )}
-              </div>
-              <h4>Минимальные баллы для участия в конкурсе</h4>
-              <div className="requirements-list">
-                {row.requirements.map((requirement) => (
-                  <ProgramRequirement
-                    key={requirement.id}
-                    requirement={requirement}
-                  />
-                ))}
-              </div>
-              {row.dviMinimum && (
-                <SourcedMetric label="Минимум ДВИ" field={row.dviMinimum} />
+                {row.dviMinimum && (
+                  <SourcedMetric label="Минимум ДВИ" field={row.dviMinimum} />
+                )}
+              </dl>
+              {row.requirements.length > 0 && (
+                <>
+                  <h4>Минимальные баллы для участия в конкурсе</h4>
+                  <div className="req-list">
+                    {row.requirements.map((requirement) => (
+                      <ProgramRequirement
+                        key={requirement.id}
+                        requirement={requirement}
+                      />
+                    ))}
+                  </div>
+                </>
               )}
               {row.contact && <ProgramContacts contact={row.contact} />}
-              <div className="mgu-links">
+              <p className="cluster">
                 <Link
                   prefetch={false}
                   href={`/programs/${row.slug}`}
-                  className="button button-primary"
+                  className="btn btn--small"
                 >
-                  Карточка программы →
+                  Открыть страницу программы
                 </Link>
                 <a
+                  className="out"
                   href={`${row.sourceUrl}#page=${row.page}`}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Источник · страница {row.page} ↗
+                  Источник, страница {row.page}
                 </a>
-              </div>
+              </p>
             </div>
           </details>
-        ))}
-      </div>
+        );
+      })}
       {visible.length > limit && (
-        <button
-          type="button"
-          className="button button-secondary catalog-more"
-          onClick={() => setLimit(limit + 12)}
-        >
-          Показать ещё программы · {Math.min(12, visible.length - limit)}
-        </button>
+        <p className="more">
+          <button
+            type="button"
+            className="btn btn--quiet"
+            onClick={() => setLimit(limit + PAGE)}
+          >
+            Показать ещё программы: {Math.min(PAGE, visible.length - limit)}
+          </button>
+        </p>
       )}
       {!visible.length && (
-        <div className="mgu-empty">
-          По этому запросу программ нет. Попробуйте другой факультет или более
-          короткое название.
+        <div className="state">
+          <h3 className="state__title">По этому запросу программ нет</h3>
+          <p className="state__text">
+            Попробуйте другой факультет или более короткое название.
+          </p>
         </div>
       )}
     </section>
@@ -272,114 +313,158 @@ export function MguScoreArchive({
       matches(`${row.program} ${row.faculty} ${row.code ?? ""}`, query),
   );
   return (
-    <section id="history" className="mgu-section mgu-history">
-      <div className="university-section-head">
+    <section
+      id="archive"
+      className="section"
+      aria-labelledby="mgu-archive-heading"
+    >
+      <div className="section__head">
         <div>
-          <span className="overline">Официальный архив · 2011–2025</span>
-          <h2>Как менялись проходные баллы</h2>
+          <h2 id="mgu-archive-heading">Как менялись проходные баллы</h2>
+          <p className="section__lead">
+            Официальный архив 2011–2025. Это результаты прошлых кампаний на
+            бюджет, а не гарантия поступления. Названия, состав испытаний и
+            шкалы менялись. Сохраняем названия соответствующего года;
+            сопоставлять разные шкалы напрямую нельзя. Итоги 2026 года пока не
+            внесены.
+          </p>
         </div>
-        <a href="https://cpk.msu.ru/legal" target="_blank" rel="noreferrer">
-          Архив МГУ ↗
+        <a
+          className="out"
+          href="https://cpk.msu.ru/legal"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Архив МГУ
         </a>
       </div>
-      <p className="mgu-note">
-        Это результаты прошлых кампаний на бюджет, а не гарантия поступления.
-        Названия, состав испытаний и шкалы менялись. Сохраняем названия
-        соответствующего года; сопоставлять разные шкалы напрямую нельзя. Итоги
-        2026 года пока не внесены.
-      </p>
-      <div className="mgu-controls">
-        <label>
-          Год поступления
-          <select
-            value={year}
-            onChange={(e) => {
-              setYear(Number(e.target.value));
-              setLimit(30);
-            }}
-          >
-            {years.map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Поиск в архиве
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setLimit(30);
-            }}
-            placeholder="Программа или факультет"
-          />
-        </label>
+      <div className="tools">
+        <div className="tools__grid">
+          <div className="field">
+            <label className="field__label" htmlFor="mgu-archive-year">
+              Год поступления
+            </label>
+            <select
+              className="select"
+              id="mgu-archive-year"
+              value={year}
+              onChange={(e) => {
+                setYear(Number(e.target.value));
+                setLimit(30);
+              }}
+            >
+              {years.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label className="field__label" htmlFor="mgu-archive-query">
+              Поиск в архиве
+            </label>
+            <input
+              className="input"
+              id="mgu-archive-query"
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setLimit(30);
+              }}
+              placeholder="Программа или факультет"
+            />
+          </div>
+        </div>
       </div>
-      <p className="mgu-count" role="status">
+      <p className="result-bar__count" role="status">
         Записей за {year}: {found.length}
       </p>
-      <div className="mgu-archive-rows">
-        {found.slice(0, limit).map((row, index) => (
-          <article
-            className="mgu-score-row"
-            key={`${year}-${index}-${row.program}`}
-          >
-            <div>
-              <small>{row.faculty}</small>
-              <h3>{row.program}</h3>
-              {row.code && <span>{row.code}</span>}
-              {row.firstWaveScore !== null && (
-                <p className="mgu-note">
-                  Первая волна: {row.firstWaveScore} · Вторая волна:{" "}
-                  {row.secondWaveScore ?? "нет значения"}
-                </p>
-              )}
-              {row.program === "МАТЕМАТИКА" && year === 2025 && (
-                <p className="mgu-note">
-                  В сводке МГУ — 322,{" "}
-                  <a
-                    href="https://pk.math.msu.ru/abiturientam/speczialitet/prohodnye-bally-proshlyh-let/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    на сайте мехмата — 324 ↗
-                  </a>
-                  . Есть расхождение источников.
-                </p>
-              )}
-            </div>
-            <div className="mgu-score-value">
-              <strong>{row.score ?? "—"}</strong>
-              <span>
-                {row.maxScore ? `шкала ${row.maxScore}` : "шкала не указана"}
-              </span>
-              {row.score === null && (
-                <small>{row.rawScore || "Нет значения в таблице"}</small>
-              )}
-              <a href={row.sourceUrl} target="_blank" rel="noreferrer">
-                Источник {year} ↗
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
+      {found.length > 0 && (
+        <div className="tbl-wrap">
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th scope="col">Программа</th>
+                <th scope="col" className="num">
+                  Балл
+                </th>
+                <th scope="col">Шкала и источник</th>
+              </tr>
+            </thead>
+            <tbody>
+              {found.slice(0, limit).map((row, index) => (
+                <tr key={`${year}-${index}-${row.program}`}>
+                  <th scope="row">
+                    {row.program}
+                    <small>
+                      {row.faculty}
+                      {row.code ? `, ${row.code}` : ""}
+                    </small>
+                    {row.firstWaveScore !== null && (
+                      <small>
+                        Первая волна: {row.firstWaveScore}
+                        {row.secondWaveScore !== null
+                          ? `, вторая волна: ${row.secondWaveScore}`
+                          : ""}
+                      </small>
+                    )}
+                    {row.program === "МАТЕМАТИКА" && year === 2025 && (
+                      <small>
+                        В сводке МГУ — 322,{" "}
+                        <a
+                          href="https://pk.math.msu.ru/abiturientam/speczialitet/prohodnye-bally-proshlyh-let/"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          на сайте мехмата — 324
+                        </a>
+                        . Есть расхождение источников.
+                      </small>
+                    )}
+                  </th>
+                  <td className="num">
+                    {row.score !== null ? (
+                      <strong>
+                        <span className="mark mark--budget">{row.score}</span>
+                      </strong>
+                    ) : (
+                      row.rawScore || "нет значения в таблице"
+                    )}
+                  </td>
+                  <td>
+                    {row.maxScore ? `из ${row.maxScore}` : ""}
+                    <small>
+                      <a href={row.sourceUrl} target="_blank" rel="noreferrer">
+                        Источник {year}
+                      </a>
+                    </small>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {!found.length && (
-        <div className="mgu-empty">
-          В выбранном году такой записи нет. Измените запрос или год.
+        <div className="state">
+          <h3 className="state__title">В выбранном году такой записи нет</h3>
+          <p className="state__text">Измените запрос или год.</p>
         </div>
       )}
       {found.length > limit && (
-        <button
-          className="button button-secondary"
-          onClick={() => setLimit(limit + 30)}
-        >
-          Показать ещё · осталось {found.length - limit}
-        </button>
+        <p className="more">
+          <button
+            type="button"
+            className="btn btn--quiet"
+            onClick={() => setLimit(limit + 30)}
+          >
+            Показать ещё, осталось {found.length - limit}
+          </button>
+        </p>
       )}
-      <p className="mgu-note">
+      <p className="ledger__note more">
         В 2015–2016 годах итоговый ориентир — вторая волна, а при отсутствии её
         значения — первая. В ряде старых строк объединены несколько направлений;
         исходная запись сохранена. В шкале источника балл может превышать число
@@ -396,66 +481,88 @@ export function MguMap() {
   // Keep the viewport on the building, not the provider's default regional zoom.
   const mapQuery = `ll=37.530768%2C55.702936&z=16&mode=search&text=${address}`;
   return (
-    <section id="map" className="mgu-section mgu-map-section">
-      <div>
-        <span className="overline">Ленинские горы</span>
-        <h2>Кампус на карте</h2>
-        <address>119991, Москва, Ленинские горы, д. 1</address>
-        <p>
-          На карте показано Главное здание. Факультеты и приёмные комиссии
-          располагаются в разных корпусах — перед поездкой уточните нужный
-          адрес.
-        </p>
-        <div className="mgu-links">
-          <a
-            href={`https://yandex.ru/maps/?text=${address}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Построить маршрут ↗
-          </a>
-          <a href="https://cpk.msu.ru/pk" target="_blank" rel="noreferrer">
-            Адреса всех комиссий ↗
-          </a>
-          <a
-            href="https://pk.math.msu.ru/informacziya/shema-proezda/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Как пройти в Главное здание ↗
-          </a>
+    <section id="map" className="section" aria-labelledby="mgu-map-heading">
+      <div className="split split--even">
+        <div className="stack">
+          <h2 id="mgu-map-heading">Кампус на карте</h2>
+          <address>119991, Москва, Ленинские горы, д. 1</address>
+          <p>
+            На карте показано Главное здание. Факультеты и приёмные комиссии
+            располагаются в разных корпусах — перед поездкой уточните нужный
+            адрес.
+          </p>
+          <ul className="plain-list">
+            <li>
+              <a
+                className="out"
+                href={`https://yandex.ru/maps/?text=${address}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Построить маршрут
+              </a>
+            </li>
+            <li>
+              <a
+                className="out"
+                href="https://cpk.msu.ru/pk"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Адреса всех комиссий
+              </a>
+            </li>
+            <li>
+              <a
+                className="out"
+                href="https://pk.math.msu.ru/informacziya/shema-proezda/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Как пройти в Главное здание
+              </a>
+            </li>
+          </ul>
         </div>
-      </div>
-      <div className="mgu-map">
-        {loaded ? (
-          <>
-            <iframe
-              title="Карта Главного здания МГУ на Ленинских горах"
-              src={`https://yandex.ru/map-widget/v1/?${mapQuery}`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-            />
-            <a
-              href={`https://yandex.ru/maps/?text=${address}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Если карта не загрузилась, открыть Яндекс Карты ↗
-            </a>
-          </>
-        ) : (
-          <div className="mgu-map-placeholder">
-            <span aria-hidden="true">↗</span>
-            <strong>Главное здание МГУ</strong>
-            <p>Интерактивная карта от Яндекса</p>
-            <button
-              className="button button-primary"
-              onClick={() => setLoaded(true)}
-            >
-              Загрузить карту
-            </button>
-          </div>
-        )}
+        <div className="map">
+          {loaded ? (
+            <>
+              <iframe
+                className="map__frame"
+                title="Карта Главного здания МГУ на Ленинских горах"
+                src={`https://yandex.ru/map-widget/v1/?${mapQuery}`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+              <p className="src">
+                <a
+                  href={`https://yandex.ru/maps/?text=${address}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Если карта не загрузилась, открыть Яндекс Карты
+                </a>
+              </p>
+            </>
+          ) : (
+            <div className="panel stack">
+              <h3 className="panel__title">Главное здание МГУ</h3>
+              <p>
+                Интерактивная карта от Яндекса. Загружается только по нажатию:
+                до этого Яндекс не получает сведений о посещении.
+              </p>
+              <p>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setLoaded(true)}
+                >
+                  Загрузить карту
+                </button>
+              </p>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

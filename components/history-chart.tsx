@@ -1,6 +1,12 @@
 import type { HistoricalPoint } from "@/lib/admissions/types";
 import { DataStatusBadge } from "@/components/data-status";
+import { formatNumber, sourceHost } from "@/lib/ui/format";
 
+/**
+ * Значения одного показателя по годам. Каждая строка — год, число и источник.
+ * Неопубликованные годы не рисуются и не соединяются линией. Если значений
+ * нет вовсе, блок не выводится.
+ */
 export function HistoryChart({
   title,
   points,
@@ -8,6 +14,7 @@ export function HistoryChart({
   warning = true,
   comparable = true,
   archiveDescription,
+  tone,
 }: {
   title: string;
   points: HistoricalPoint[];
@@ -15,97 +22,75 @@ export function HistoryChart({
   warning?: boolean;
   comparable?: boolean;
   archiveDescription?: string;
+  tone?: "budget" | "paid";
 }) {
-  const sorted = [...points].sort((a, b) => a.year - b.year);
-  const values = sorted
+  const known = points
     .filter((point) => point.value !== null)
-    .map((point) => point.value!);
-  const max = Math.max(...values, 1);
-  const known = sorted.filter((point) => point.value !== null);
-  const first = known[0]?.value ?? null;
-  const last = known.at(-1)?.value ?? null;
-  const delta =
-    first !== null && last !== null && known.length > 1 ? last - first : null;
+    .sort((a, b) => b.year - a.year);
+  if (!known.length) return null;
+  const max = Math.max(...known.map((point) => point.value!), 1);
+  const first = known.at(-1)!.value!;
+  const last = known[0].value!;
+  const delta = known.length > 1 ? last - first : null;
   const description =
-    known.length < 2
-      ? "Недостаточно опубликованных лет для вывода о тренде."
+    delta === null
+      ? "Опубликован один год: о тренде судить рано."
       : delta === 0
         ? "Опубликованные значения не изменились."
-        : `За доступный период значение ${delta! > 0 ? "выросло" : "снизилось"} на ${Math.abs(delta!)}${unit}.`;
+        : `За доступный период значение ${delta > 0 ? "выросло" : "снизилось"} на ${formatNumber(Math.abs(delta))}${unit}.`;
 
   return (
-    <figure className="history-chart">
-      <figcaption>
-        <div>
-          <span>История показателя</span>
-          <h3>{title}</h3>
-        </div>
-        <p>
+    <figure className="history">
+      <figcaption className="history__cap">
+        <h3>{title}</h3>
+        <p className="ledger__note">
           {comparable
             ? description
             : (archiveDescription ??
               "Шкалы и состав испытаний менялись: прямое сравнение и тренд не рассчитываются.")}
         </p>
       </figcaption>
-      {sorted.length === 0 ? (
-        <div className="chart-empty">
-          <b>История не опубликована</b>
-          <span>Мы не соединяем отсутствующие годы предполагаемой линией.</span>
-        </div>
-      ) : !comparable ? (
-        <div className="mgu-point-history">
-          {sorted.map((point) => (
-            <div key={`${point.year}-${point.sourceUrl}`}>
-              <b>
-                {point.year} · {point.value ?? "Нет данных"}
-                {unit}
-              </b>
-              <DataStatusBadge status={point.status} />
-              <p>{point.note}</p>
+      <ol
+        className={
+          comparable ? "history__rows" : "history__rows mgu-point-history"
+        }
+      >
+        {known.map((point) => (
+          <li className="history__row" key={`${point.year}-${point.sourceUrl}`}>
+            <span className="history__year">{point.year}</span>
+            <span className="history__bar" aria-hidden="true">
+              {comparable && (
+                <span
+                  className={
+                    tone ? `history__fill history__fill--${tone}` : "history__fill"
+                  }
+                  style={{
+                    width: `${Math.max(4, Math.round((point.value! / max) * 100))}%`,
+                  }}
+                />
+              )}
+            </span>
+            <span className="history__value">
+              {formatNumber(point.value!)}
+              {unit}
+            </span>
+            <span className="history__src src">
               <a href={point.sourceUrl} target="_blank" rel="noreferrer">
-                Официальный источник ↗
-              </a>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div
-          className="chart-bars"
-          role="img"
-          aria-label={`${title}. ${sorted.map((point) => `${point.year}: ${point.value ?? "нет данных"}`).join("; ")}`}
-        >
-          {sorted.map((point) => (
-            <div
-              className="chart-column"
-              key={`${point.year}-${point.sourceUrl}`}
-            >
-              <span className="chart-value">
-                {point.value === null
-                  ? "Нет данных"
-                  : `${new Intl.NumberFormat("ru-RU").format(point.value)}${unit}`}
-              </span>
-              <div
-                className={
-                  point.value === null ? "chart-bar missing" : "chart-bar"
-                }
-                style={{
-                  height:
-                    point.value === null
-                      ? 8
-                      : `${Math.max(14, Math.round((point.value / max) * 100))}%`,
-                }}
-                aria-hidden="true"
-              />
-              <b>{point.year}</b>
-              <DataStatusBadge status={point.status} />
-            </div>
-          ))}
-        </div>
-      )}
+                {sourceHost(point.sourceUrl) ?? "источник"}
+              </a>{" "}
+              {point.status !== "verified" && (
+                <DataStatusBadge status={point.status} />
+              )}
+              {point.examScale ? ` шкала проходного балла: ${point.examScale}` : ""}
+              {point.note ? ` ${point.note}` : ""}
+            </span>
+          </li>
+        ))}
+      </ol>
       {warning && (
-        <p className="chart-warning">
-          Исторические показатели помогают оценить контекст, но не гарантируют
-          результат будущей приёмной кампании.
+        <p className="src">
+          Значения прошлых лет помогают оценить конкурс, но не гарантируют
+          результат будущей кампании.
         </p>
       )}
     </figure>

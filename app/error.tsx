@@ -1,13 +1,15 @@
 "use client";
+
 import { PageState } from "@/components/page-state";
+
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
     <PageState
-      title="Не удалось загрузить страницу"
-      description="Повторите попытку. Если ошибка сохраняется, вернитесь к каталогу или откройте страницу позже."
+      title="Страница не загрузилась"
+      description="Сервер не ответил или в данных ошибка. Повторите попытку; если не помогло, откройте каталог и вернитесь позже."
     >
-      <button onClick={reset} className="button button-primary">
-        Попробовать снова
+      <button type="button" onClick={reset} className="btn">
+        Повторить
       </button>
     </PageState>
   );

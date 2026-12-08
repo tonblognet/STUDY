@@ -62,6 +62,7 @@ export function universityCatalogEntries(
       evidence: directoryEvidenceSummary(profile),
       offeringCount: offeringCount(profile),
       facultyCount: profile?.faculties?.length ?? 0,
+      factCount: profile?.admissionFacts?.length ?? 0,
       catalogProgramCount: programCounts.get(university.slug) ?? 0,
     };
   });

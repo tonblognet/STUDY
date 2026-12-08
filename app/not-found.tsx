@@ -1,9 +1,10 @@
 import { PageState } from "@/components/page-state";
+
 export default function NotFound() {
   return (
     <PageState
-      title="Страница не найдена"
-      description="Возможно, ссылка устарела. Найдите вуз или программу в каталоге."
+      title="Такой страницы нет"
+      description="Ссылка устарела или в адресе ошибка. Вуз или программу можно найти в каталоге."
     />
   );
 }

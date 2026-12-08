@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/icon";
 import { useUserState } from "@/components/user-state-provider";
 
 export function SavedProgramActions({
@@ -35,7 +36,7 @@ export function SavedProgramActions({
       ? "Сравнение заполнено: максимум 20 программ"
       : "Добавить в сравнение";
   return (
-    <span className="saved-actions">
+    <span className="cluster">
       <button
         type="button"
         disabled={
@@ -43,14 +44,14 @@ export function SavedProgramActions({
           storageMode === "unavailable" ||
           Boolean(error)
         }
-        className={favorite ? "active" : ""}
+        className="chip"
         onClick={() => toggleFavorite(id)}
         aria-pressed={favorite}
         aria-label={
           compact ? favoriteAction : `${favoriteText}. ${favoriteAction}`
         }
       >
-        {favorite ? "♥" : "♡"}
+        <Icon name="bookmark" />
         {!compact && <span>{favoriteText}</span>}
       </button>
       <button
@@ -61,7 +62,7 @@ export function SavedProgramActions({
           Boolean(error) ||
           comparisonFull
         }
-        className={compared ? "active" : ""}
+        className="chip"
         onClick={() => toggleComparison(id)}
         aria-pressed={compared}
         aria-label={
@@ -79,7 +80,8 @@ export function SavedProgramActions({
             : undefined
         }
       >
-        ⇄{!compact && <span>{comparisonText}</span>}
+        <Icon name="compare" />
+        {!compact && <span>{comparisonText}</span>}
       </button>
     </span>
   );

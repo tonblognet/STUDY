@@ -12,6 +12,10 @@ import {
   type TrackListing,
 } from "../lib/catalog/offering-sets";
 import { parseCatalog } from "../lib/catalog/schema";
+import {
+  buildSearchRows,
+  packSearchRows,
+} from "../lib/catalog/search-index";
 import { offeringTrack } from "../lib/education-pathways";
 import { directoryDetails } from "../lib/university-directory-details";
 
@@ -19,7 +23,8 @@ import { directoryDetails } from "../lib/university-directory-details";
  * Prepares the repository catalog for runtime reading (ADR 0006):
  *   catalog.json               light snapshot, listings referenced by digest
  *   offerings/<digest>.json    one immutable listing set per university
- *   tracks/<track>.json        listings of one education track, for search
+ *   tracks/<track>.json        listings of one education track
+ *   search.json                compact rows of every program and listing, for search
  *   directory-sources.json     reviewed source summary for validation
  *   manifest.json              counts and checksums of this generation
  * Runtime pages read these files lazily instead of bundling the evidence.
@@ -64,6 +69,12 @@ async function main() {
       tracks.get(track) ?? [],
     );
 
+  const searchRows = buildSearchRows(snapshot, sets);
+  await writeJson(
+    path.join(GENERATED_CATALOG_DIR, "search.json"),
+    packSearchRows(searchRows),
+  );
+
   await writeJson(
     path.join(GENERATED_CATALOG_DIR, "directory-sources.json"),
     summarizeDirectorySources(directoryDetails),
@@ -76,6 +87,7 @@ async function main() {
     universities: snapshot.universities.length,
     offeringSets: sets.length,
     offerings: sets.reduce((sum, set) => sum + set.offerings.length, 0),
+    searchRows: searchRows.length,
     tracks: Object.fromEntries(
       [...tracks].map(([track, rows]) => [track, rows.length]),
     ),

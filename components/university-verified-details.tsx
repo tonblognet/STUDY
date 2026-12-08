@@ -1,9 +1,8 @@
 import {
-  formatDirectoryDate,
   directoryEvidenceSummary,
   type DirectoryDetails,
 } from "@/lib/directory/model";
-import { UniversityFaculties } from "./university-faculties";
+import { formatDate, sourceHost } from "@/lib/ui/format";
 
 const labels = {
   overview: "О вузе",
@@ -18,161 +17,161 @@ const labels = {
   admissionsEmail: "Электронная почта приёмной комиссии",
 } as const;
 
+/** Названия сведений, которых в карточке пока нет. */
+export function missingDirectoryFields(details?: DirectoryDetails): string[] {
+  return Object.entries(labels)
+    .filter(([key]) => !details?.fields[key as keyof typeof labels])
+    .map(([, label]) => label.toLocaleLowerCase("ru"));
+}
+
+/** Сведения с сайта вуза и реестров: значение, источник и дата проверки. */
 export function UniversityVerifiedDetails({
   details,
 }: {
   details: DirectoryDetails;
 }) {
   const evidence = directoryEvidenceSummary(details);
-  const missing = Object.entries(labels).filter(
-    ([key]) => !details.fields[key as keyof typeof labels],
+  const fields = Object.entries(labels).filter(
+    ([key]) => details.fields[key as keyof typeof labels],
   );
+  const hasLicense = Boolean(details.licenseExtract);
+  if (
+    !fields.length &&
+    !hasLicense &&
+    !details.documents.length &&
+    !details.educationAreas.length
+  )
+    return null;
   return (
-    <section className="university-verified-details">
-      <h2>Сведения и документы вуза</h2>
-      <p className="university-evidence-overview">
-        {evidence.checkedAt
-          ? `Последняя проверка основных сведений: ${formatDirectoryDate(evidence.checkedAt)}.`
-          : "Основные сведения в этом разделе ещё уточняются."}{" "}
-        Проверка контактов и адреса не подтверждает текущую лицензию или набор.
-      </p>
-      {missing.length > 0 && (
-        <details className="university-missing-fields">
-          <summary>
-            Что ещё нужно уточнить в этом разделе · {missing.length}
-          </summary>
-          <ul>
-            {missing.map(([key, label]) => (
-              <li key={key}>{label}</li>
-            ))}
-          </ul>
-        </details>
-      )}
-      {(details.faculties?.length ?? 0) > 0 && (
-        <UniversityFaculties
-          title={
-            details.universitySlug === "hse"
-              ? "Учебные подразделения и аспирантские школы"
-              : undefined
-          }
-          rows={details.faculties!.map(
-            ({ name, url, sourceUrl, checkedAt }) => ({
-              name,
-              url,
-              sourceUrl,
-              checkedAt,
-            }),
-          )}
-        />
-      )}
-      {details.educationAreas.length > 0 && (
-        <details className="university-education-areas">
-          <summary>
-            Области образования по мониторингу 2025 (
-            {details.educationAreas.length})
-          </summary>
-          <p>
-            Укрупнённые группы из отчёта Минобрнауки. Они описывают профиль вуза
-            в период мониторинга и не подтверждают текущий набор.
+    <section id="about" className="section" aria-labelledby="about-heading">
+      <div className="section__head">
+        <div>
+          <h2 id="about-heading">Сведения и документы вуза</h2>
+          <p className="section__lead">
+            {evidence.checkedAt
+              ? `Последняя проверка основных сведений: ${formatDate(evidence.checkedAt)}. `
+              : ""}
+            Проверка контактов и адреса не подтверждает текущую лицензию или
+            набор.
           </p>
-          <ul>
-            {details.educationAreas.map((area) => (
-              <li key={area.code}>
-                {area.code} — {area.title}
+        </div>
+      </div>
+      {fields.length > 0 && (
+        <dl className="spec">
+          {fields.map(([key, label]) => {
+            const field = details.fields[key as keyof typeof labels]!;
+            return (
+              <div className="spec__row" key={key}>
+                <dt className="spec__key">{label}</dt>
+                <dd className="spec__val stack stack--tight">
+                  {key === "admissionsUrl" && /^https?:\/\//.test(field.value) ? (
+                    <a
+                      className="out"
+                      href={field.value}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Открыть раздел для поступающих
+                    </a>
+                  ) : (
+                    <span className={key === "overview" ? "spec__long" : undefined}>
+                      {field.value}
+                    </span>
+                  )}
+                  <span className="src">
+                    <a href={field.sourceUrl} target="_blank" rel="noreferrer">
+                      {sourceHost(field.sourceUrl) ?? "Источник"}
+                    </a>
+                    , {key === "overview" ? "снимок источника, " : ""}
+                    {field.sourceYear} год, проверено{" "}
+                    {formatDate(field.checkedAt)}
+                  </span>
+                </dd>
+              </div>
+            );
+          })}
+          {details.licenseExtract && (
+            <div className="spec__row">
+              <dt className="spec__key">
+                Лицензия на образовательную деятельность
+              </dt>
+              <dd className="spec__val stack stack--tight">
+                <strong>{details.licenseExtract.number}</strong>
+                <span>
+                  Статус в выписке: {details.licenseExtract.statusAsPublished}.
+                  Дата выписки: {formatDate(details.licenseExtract.asOf)}.
+                </span>
+                <span className="src">
+                  <a
+                    href={details.licenseExtract.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Выписка из реестра
+                  </a>
+                  . {details.licenseRegistry.note}
+                </span>
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
+      {details.documents.length > 0 && (
+        <details className="fold">
+          <summary className="fold__head">
+            Документы, опубликованные вузом
+            <span className="fold__aside">{details.documents.length}</span>
+          </summary>
+          <ul className="fold__body bullets">
+            {details.documents.map((document) => (
+              <li key={document.url}>
+                <a
+                  className="out"
+                  href={document.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {document.label ||
+                    (document.kind === "accreditationDocLink"
+                      ? "Документ об аккредитации"
+                      : "Документ о лицензии")}
+                </a>
               </li>
             ))}
           </ul>
-          <a
-            href={details.educationAreas[0].sourceUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Открыть отчёт мониторинга ↗
-          </a>
         </details>
       )}
-      {Object.keys(details.fields).length > 0 ? (
-        <dl className="university-details-grid">
-          {Object.entries(labels).map(([key, label]) => {
-            const field = details.fields[key as keyof typeof labels];
-            return field ? (
-              <div key={key}>
-                <dt>{label}</dt>
-                <dd>
-                  {key === "admissionsUrl" &&
-                  /^https?:\/\//.test(field.value) ? (
-                    <a href={field.value} target="_blank" rel="noreferrer">
-                      Открыть раздел для поступающих ↗
-                    </a>
-                  ) : (
-                    field.value
-                  )}
-                </dd>
-                <dd>
-                  <a href={field.sourceUrl} target="_blank" rel="noreferrer">
-                    Источник ↗
-                  </a>{" "}
-                  · {key === "overview" ? "снимок источника, " : ""}
-                  проверено {formatDirectoryDate(field.checkedAt)}
-                </dd>
-              </div>
-            ) : null;
-          })}
-        </dl>
-      ) : (
-        <p>
-          Подробные сведения ещё не подтверждены по доступным официальным
-          страницам.
-        </p>
-      )}
-      <div className="university-license-evidence">
-        <h3>Лицензия на образовательную деятельность</h3>
-        {details.licenseExtract ? (
-          <>
-            <p>
-              <strong>{details.licenseExtract.number}</strong>
+      {details.educationAreas.length > 0 && (
+        <details className="fold">
+          <summary className="fold__head">
+            Области образования по мониторингу 2025
+            <span className="fold__aside">{details.educationAreas.length}</span>
+          </summary>
+          <div className="fold__body stack stack--tight">
+            <p className="ledger__note">
+              Укрупнённые группы из отчёта Минобрнауки. Они описывают профиль
+              вуза в период мониторинга и не подтверждают текущий набор.
             </p>
-            <p>
-              Статус в выписке: {details.licenseExtract.statusAsPublished}. Дата
-              выписки:{" "}
-              <strong>
-                {formatDirectoryDate(details.licenseExtract.asOf)}
-              </strong>
-              .
-            </p>
-            <a
-              href={details.licenseExtract.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Открыть выписку из реестра ↗
-            </a>
-          </>
-        ) : (
-          <p>Выписка с номером, статусом и датой пока не проверена.</p>
-        )}
-        <p className="university-muted">{details.licenseRegistry.note}</p>
-        {details.documents.length > 0 && (
-          <details>
-            <summary>
-              Документы, опубликованные вузом ({details.documents.length})
-            </summary>
-            <ul>
-              {details.documents.map((document) => (
-                <li key={document.url}>
-                  <a href={document.url} target="_blank" rel="noreferrer">
-                    {document.label ||
-                      (document.kind === "accreditationDocLink"
-                        ? "Документ об аккредитации"
-                        : "Документ о лицензии")}{" "}
-                    ↗
-                  </a>
+            <ul className="bullets">
+              {details.educationAreas.map((area) => (
+                <li key={area.code}>
+                  {area.code} — {area.title}
                 </li>
               ))}
             </ul>
-          </details>
-        )}
-      </div>
+            <p>
+              <a
+                className="out"
+                href={details.educationAreas[0].sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Открыть отчёт мониторинга
+              </a>
+            </p>
+          </div>
+        </details>
+      )}
     </section>
   );
 }
