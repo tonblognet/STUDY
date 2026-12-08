@@ -6,9 +6,9 @@ export const metadata = { title: "Регистрация" };
 export default function RegisterPage() {
   return (
     <div className="shell--form page">
-      <section>
-        <h1>Соберите свой маршрут</h1>
-        <p>
+      <section className="stack">
+        <h1>Регистрация</h1>
+        <p className="page-head__lead">
           Сохраняйте программы, расставляйте приоритеты и не теряйте важные
           даты. После регистрации подтвердите адрес электронной почты.
         </p>
@@ -18,14 +18,9 @@ export default function RegisterPage() {
           <Link href="/login">Войти</Link>
         </div>
       </section>
-      <aside>
-        <b>02</b>
-        <blockquote>
-          Мы собираем только те данные, которые нужны для выбора и сопровождения
-          поступления.
-        </blockquote>
-        <span>Privacy by design</span>
-      </aside>
+      <p className="note">
+        Мы собираем только те данные, которые нужны для выбора и сопровождения поступления.
+      </p>
     </div>
   );
 }

@@ -199,3 +199,53 @@
     right: 0;
   }
 }
+
+@layer pages {
+  /* Тарифы */
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+  }
+  .plan__name {
+    font-family: var(--font-text);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .plan__price {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--display-lg);
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan__action {
+    margin-top: auto;
+  }
+}
+
+@layer pages {
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s6);
+    margin-inline: 0;
+    width: auto;
+    max-width: 46rem;
+  }
+  .faq .fold__body {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+  }
+}
+
+@layer pages {
+  .compare {
+    margin-top: var(--s2);
+  }
+  .map {
+    display: grid;
+    gap: var(--s2);
+  }
+}

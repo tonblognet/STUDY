@@ -89,50 +89,48 @@ export default function FaqPage() {
   return (
     <div className="shell page">
       <header className="page-head">
-        <h1>Частые вопросы — честные ответы</h1>
+        <h1>Вопросы и ответы</h1>
         <p className="page-head__lead">
           Как читать данные, пользоваться подбором и не принять прошлогодний
           проходной балл за обещание поступления.
         </p>
       </header>
 
-      <div className="split">
-        <nav className="linkbar linkbar--col" aria-label="Разделы FAQ">
-          <strong>На этой странице</strong>
-          {sections.map((section, index) => (
-            <a href={`#faq-${index + 1}`} key={section.title}>
-              {String(index + 1).padStart(2, "0")} · {section.title}
-            </a>
-          ))}
-          <div>
-            <span>Не нашли ответ?</span>
-            <Link className="btn" href="/support">
-              Написать в поддержку
-            </Link>
-          </div>
-        </nav>
+      <nav className="linkbar" aria-label="Разделы страницы">
+        {sections.map((section, index) => (
+          <a href={`#faq-${index + 1}`} key={section.title}>
+            {section.title}
+          </a>
+        ))}
+      </nav>
 
-        <div className="stack stack--loose">
-          {sections.map((section, index) => (
-            <section id={`faq-${index + 1}`} key={section.title}>
-              <div className="stack stack--tight">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h2>{section.title}</h2>
-              </div>
-              <div className="stack">
-                {section.questions.map((item, questionIndex) => (
-                  <details
-                    key={item.question}
-                    open={index === 0 && questionIndex === 0}
-                  >
-                    <summary>{item.question}</summary>
-                    <p>{item.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+      <div className="shell--narrow faq">
+        {sections.map((section, index) => (
+          <section
+            className="stack"
+            id={`faq-${index + 1}`}
+            key={section.title}
+            aria-labelledby={`faq-title-${index + 1}`}
+          >
+            <h2 id={`faq-title-${index + 1}`}>{section.title}</h2>
+            <div>
+              {section.questions.map((item, questionIndex) => (
+                <details
+                  className="fold"
+                  key={item.question}
+                  open={index === 0 && questionIndex === 0}
+                >
+                  <summary className="fold__head">{item.question}</summary>
+                  <p className="fold__body">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p className="note">
+          Не нашли ответ? <Link href="/support">Напишите в поддержку</Link>:
+          укажите вуз, программу и ссылку на документ.
+        </p>
       </div>
     </div>
   );

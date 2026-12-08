@@ -1375,3 +1375,23 @@
     }
   }
 }
+
+@layer components {
+  .saved__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  /* Списки без собственного оформления внутри содержимого */
+  .stack > ul:not([class]),
+  .stack > ol:not([class]),
+  .panel > ul:not([class]),
+  .note > ul:not([class]) {
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--s2);
+  }
+  details:not([class]) > summary {
+    font-weight: 600;
+    padding-block: var(--s2);
+  }
+}

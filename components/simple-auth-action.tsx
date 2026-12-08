@@ -139,7 +139,7 @@ export function VerifyEmailAction({ token }: { token: string }) {
     }
   }
   return (
-    <div>
+    <div className="stack">
       {token && !ok && (
         <form className="form form--stack" onSubmit={verify}>
           <label>
@@ -160,7 +160,7 @@ export function VerifyEmailAction({ token }: { token: string }) {
       )}
       {status && (
         <p
-          className={ok ? "form-success" : "form-error"}
+          className={ok ? "note note--ok" : "note note--alert"}
           role={ok ? "status" : "alert"}
         >
           {status}

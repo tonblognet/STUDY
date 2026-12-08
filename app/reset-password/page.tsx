@@ -8,18 +8,14 @@ export default async function ResetPasswordPage({
   const { token = "" } = await searchParams;
   return (
     <div className="shell--form page">
-      <section>
+      <section className="stack">
         <h1>Новый пароль</h1>
-        <p>Используйте уникальную фразу длиной не менее 12 символов.</p>
+        <p className="page-head__lead">Используйте уникальную фразу длиной не менее 12 символов.</p>
         <ResetPasswordForm token={token} />
       </section>
-      <aside>
-        <b>12+</b>
-        <blockquote>
-          Надёжный пароль и двухэтапный вход защищают ваш маршрут поступления.
-        </blockquote>
-        <span>Пароли хранятся только в виде hash</span>
-      </aside>
+      <p className="note">
+        Надёжный пароль и двухэтапный вход защищают ваш маршрут поступления. Пароли хранятся только в виде хеша.
+      </p>
     </div>
   );
 }

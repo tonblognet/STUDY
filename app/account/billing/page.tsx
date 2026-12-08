@@ -15,12 +15,14 @@ export default async function AccountBillingPage() {
   const initial = await getAccountBilling(user.id);
   return (
     <div className="shell page">
-      <div className="page-head">
+      <header className="page-head">
         <h1>Оплаты и доступ</h1>
-        <p>История попыток оплаты и подтверждений банка.</p>
-      </div>
+        <p className="page-head__lead">
+          История попыток оплаты и подтверждений банка.
+        </p>
+      </header>
       <nav className="linkbar" aria-label="Разделы кабинета">
-        <Link href="/account">Мой маршрут</Link>
+        <Link href="/account">Личный кабинет</Link>
         <Link href="/support#history">Поддержка</Link>
       </nav>
       <BillingHistory accountId={user.id} initial={initial} />

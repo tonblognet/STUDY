@@ -21,7 +21,7 @@ export function LogoutButton({ all = false }: { all?: boolean }) {
     }
   }
   return (
-    <div>
+    <div className="stack stack--tight">
       <button
         type="button"
         className="btn btn--quiet"

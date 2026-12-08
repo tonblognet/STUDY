@@ -2,7 +2,7 @@ export const metadata = { title: "Конфиденциальность" };
 
 export default function Privacy() {
   return (
-    <article className="shell--narrow page prose shell">
+    <article className="shell--narrow page prose">
       <h1>Конфиденциальность</h1>
       <h2>Данные в браузере и аккаунте</h2>
       <p>

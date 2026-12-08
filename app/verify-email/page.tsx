@@ -12,7 +12,7 @@ export default async function VerifyEmailPage({
   const { token = "" } = await searchParams;
   return (
     <div className="shell--form page">
-      <section>
+      <section className="stack">
         <h1>Подтверждение email</h1>
         {token && (
           <p>
@@ -30,14 +30,9 @@ export default async function VerifyEmailPage({
           <Link href="/login">Перейти ко входу</Link>
         </div>
       </section>
-      <aside>
-        <b>✓</b>
-        <blockquote>
-          Подтверждённый адрес нужен для восстановления доступа и
-          security-уведомлений.
-        </blockquote>
-        <span>Одноразовая ссылка</span>
-      </aside>
+      <p className="note">
+        Подтверждённый адрес нужен для восстановления доступа и уведомлений о безопасности. Ссылка из письма одноразовая.
+      </p>
     </div>
   );
 }

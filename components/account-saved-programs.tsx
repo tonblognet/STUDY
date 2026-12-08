@@ -25,12 +25,39 @@ export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
   const unavailable = storageMode === "unavailable";
   const cannotChange = loading || unavailable || Boolean(error);
 
+  const lists = [
+    {
+      key: "favorites",
+      title: "Избранное",
+      rows: favorites,
+      remove: toggleFavorite,
+      from: "избранного",
+      loadingText: "Загружаем избранное…",
+      failed: "Не удалось получить избранное. Повторите загрузку данных выше.",
+      empty:
+        "Здесь появятся программы, которые вы отметили закладкой в поиске или на странице программы.",
+      href: "/programs",
+      action: "Найти программу",
+    },
+    {
+      key: "comparison",
+      title: "Сравнение",
+      rows: comparison,
+      remove: removeFromComparison,
+      from: "сравнения",
+      loadingText: "Загружаем сравнение…",
+      failed: "Не удалось получить сравнение. Повторите загрузку данных выше.",
+      empty:
+        "Выберите две или больше программы, чтобы увидеть различия в одной таблице.",
+      href: "/compare",
+      action: "Открыть сравнение",
+    },
+  ];
+
   return (
-    <section className="stack" aria-labelledby="saved-programs-title">
-      <header>
-        <div>
-          <h2 id="saved-programs-title">Сохранённые программы</h2>
-        </div>
+    <div className="stack" aria-labelledby="saved-programs-title">
+      <div className="section__head">
+        <h2 id="saved-programs-title">Сохранённые программы</h2>
         <span className="tag">
           {storageMode === "account"
             ? "В аккаунте"
@@ -40,118 +67,68 @@ export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
                 ? "Хранилище недоступно"
                 : "Загрузка…"}
         </span>
-      </header>
-      <div className="cols">
-        <article>
-          <div className="cluster">
-            <h3>Избранное</h3>
-            <b>{favorites.length}</b>
-          </div>
-          {loading ? (
-            <p role="status">Загружаем избранное…</p>
-          ) : unavailable ? (
-            <p>
-              Не удалось получить избранное. Повторите загрузку данных выше.
-            </p>
-          ) : favorites.length ? (
-            <ul>
-              {favorites.map(({ id, program }) => (
-                <li key={id}>
-                  <div>
-                    {program ? (
-                      <>
-                        <Link href={`/programs/${program.slug}`}>
-                          {program.title}
-                        </Link>
-                        <span>
-                          {program.universityShort} · {program.code}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <strong>
-                          Программа отсутствует в текущем каталоге
-                        </strong>
-                        <span>Сохранённый ключ: {id}</span>
-                      </>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleFavorite(id)}
-                    disabled={cannotChange}
-                    aria-label={`Удалить ${program?.title ?? id} из избранного`}
-                  >
-                    Удалить
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>
-              Добавьте программы из каталога, чтобы быстро возвращаться к ним.
-            </p>
-          )}
-          <Link className="link-btn" href="/programs">
-            Открыть каталог →
-          </Link>
-        </article>
-        <article>
-          <div className="cluster">
-            <h3>Сравнение</h3>
-            <b>{comparison.length}</b>
-          </div>
-          {loading ? (
-            <p role="status">Загружаем сравнение…</p>
-          ) : unavailable ? (
-            <p>
-              Не удалось получить сравнение. Повторите загрузку данных выше.
-            </p>
-          ) : comparison.length ? (
-            <ul>
-              {comparison.map(({ id, program }) => (
-                <li key={id}>
-                  <div>
-                    {program ? (
-                      <>
-                        <Link href={`/programs/${program.slug}`}>
-                          {program.title}
-                        </Link>
-                        <span>
-                          {program.universityShort} · {program.code}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <strong>
-                          Программа отсутствует в текущем каталоге
-                        </strong>
-                        <span>Сохранённый ключ: {id}</span>
-                      </>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => removeFromComparison(id)}
-                    disabled={cannotChange}
-                    aria-label={`Удалить ${program?.title ?? id} из сравнения`}
-                  >
-                    Удалить
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>
-              Выберите две или больше программы, чтобы увидеть различия в одной
-              таблице.
-            </p>
-          )}
-          <Link className="link-btn" href="/compare">
-            Перейти к сравнению →
-          </Link>
-        </article>
       </div>
-    </section>
+      <div className="cols">
+        {lists.map((list) => (
+          <article className="stack stack--tight" key={list.key}>
+            <h3>
+              {list.title}
+              <span className="section__count">{list.rows.length}</span>
+            </h3>
+            {loading ? (
+              <p role="status">{list.loadingText}</p>
+            ) : unavailable ? (
+              <p className="note note--alert">{list.failed}</p>
+            ) : list.rows.length ? (
+              <ul className="ledger">
+                {list.rows.map(({ id, program }) => (
+                  <li className="ledger__row saved__row" key={id}>
+                    <div className="stack stack--tight">
+                      {program ? (
+                        <>
+                          <Link
+                            className="ledger__title"
+                            href={`/programs/${program.slug}`}
+                          >
+                            {program.title}
+                          </Link>
+                          <span className="ledger__meta">
+                            <b>{program.universityShort}</b>
+                            <span>{program.code}</span>
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <strong>
+                            Программа отсутствует в текущем каталоге
+                          </strong>
+                          <span className="src">Сохранённый ключ: {id}</span>
+                        </>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      className="link-btn"
+                      onClick={() => list.remove(id)}
+                      disabled={cannotChange}
+                      aria-label={`Удалить ${program?.title ?? id} из ${list.from}`}
+                    >
+                      Удалить
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="ledger__note">{list.empty}</p>
+            )}
+            <p>
+              <Link className="btn btn--quiet btn--small" href={list.href}>
+                {list.action}
+              </Link>
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
   );
 }

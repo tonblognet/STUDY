@@ -134,31 +134,40 @@ export function PricingClient({
   }
 
   return (
-    <>
+    <div className="stack stack--loose">
       <div className="cols cols--3">
         {products.map((product) => (
           <article
             key={product.code}
-            className={product.code === "default_12" ? "featured-plan" : ""}
+            className={
+              product.code === "default_12"
+                ? "panel panel--mark plan"
+                : "panel panel--line plan"
+            }
           >
-            <span className="panel__title">{product.name}</span>
-            <h2>
+            <h2 className="plan__name">{product.name}</h2>
+            <p className="plan__price">
               {new Intl.NumberFormat("ru-RU").format(
                 product.amountKopecks / 100,
               )}{" "}
               ₽
-            </h2>
-            <p>{product.description}</p>
+            </p>
+            {product.description && <p>{product.description}</p>}
             {product.durationDays && (
-              <p>Срок доступа: {product.durationDays} дней.</p>
+              <p className="ledger__note">
+                Срок доступа: {product.durationDays} дней.
+              </p>
             )}
-            {product.features.map((feature) => (
-              <div className="bullets" key={feature}>
-                ✓ {featureLabels[feature] ?? feature}
-              </div>
-            ))}
+            {product.features.length > 0 && (
+              <ul className="bullets">
+                {product.features.map((feature) => (
+                  <li key={feature}>{featureLabels[feature] ?? feature}</li>
+                ))}
+              </ul>
+            )}
             <button
-              className="btn"
+              type="button"
+              className="btn btn--wide plan__action"
               onClick={() => checkout(product.code)}
               disabled={
                 !product.purchasable || !checkoutEnabled || loading !== null
@@ -177,34 +186,37 @@ export function PricingClient({
           </article>
         ))}
       </div>
-      <div className="note">
-        <b>Доступ появится после подтверждения оплаты банком.</b>
-        <span>
-          Автопродление выключено. Новый срок можно оплатить после окончания
-          действующего доступа.
-        </span>
-      </div>
-      {environment === "sandbox" && (
-        <p>Тестовый режим: платный доступ не активируется.</p>
+      {message && (
+        <p className="note note--ok" role="status" aria-live="polite">
+          {message}
+        </p>
       )}
-      <p>
-        <Link href="/account/billing">История платежей и доступ</Link> ·{" "}
+      {completedPlan && (
+        <p>
+          <button
+            type="button"
+            className="btn btn--quiet"
+            onClick={newAttempt}
+            disabled={loading !== null}
+          >
+            Начать новую попытку оплаты
+          </button>
+        </p>
+      )}
+      <p className="note">
+        <strong>Доступ появится после подтверждения оплаты банком.</strong>{" "}
+        Автопродление выключено. Новый срок можно оплатить после окончания
+        действующего доступа.
+      </p>
+      {environment === "sandbox" && (
+        <p className="note note--caution">
+          Тестовый режим: платный доступ не активируется.
+        </p>
+      )}
+      <p className="cluster">
+        <Link href="/account/billing">История платежей и доступ</Link>
         <Link href="/support#history">Поддержка</Link>
       </p>
-      {completedPlan && (
-        <button
-          className="btn btn--quiet"
-          onClick={newAttempt}
-          disabled={loading !== null}
-        >
-          Начать новую попытку оплаты
-        </button>
-      )}
-      {message && (
-        <div className="note note--ok" role="status" aria-live="polite">
-          {message}
-        </div>
-      )}
-    </>
+    </div>
   );
 }

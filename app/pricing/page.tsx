@@ -53,13 +53,13 @@ export default async function PricingPage() {
   }
   return (
     <div className="shell page">
-      <div className="page-head">
-        <h1>Тарифы без скрытых условий</h1>
-        <p>
-          Выберите срок доступа. Оплата откроется на защищённой странице банка.
-          Полноценные AI-функции появятся на следующем этапе.
+      <header className="page-head">
+        <h1>Тарифы</h1>
+        <p className="page-head__lead">
+          Выберите срок доступа. Оплата проходит на защищённой странице банка,
+          автопродления нет. Каталог, поиск и расчёт шансов бесплатны.
         </p>
-      </div>
+      </header>
       <PricingClient
         accountId={user?.id ?? null}
         checkoutEnabled={!!settings}
