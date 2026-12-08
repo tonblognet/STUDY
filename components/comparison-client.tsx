@@ -9,7 +9,7 @@ import { scoreHistory } from "@/lib/admissions/score-history";
 import type { SourcedValue } from "@/lib/admissions/types";
 import type { Program } from "@/lib/data";
 import { formatNumber, formatRoubles } from "@/lib/ui/format";
-import { PageLoading, PageState } from "./page-state";
+import { EmptyState } from "./page-state";
 
 type Row = {
   label: string;
@@ -206,14 +206,34 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
   );
 
   if (storageMode === "loading")
-    return <PageLoading label="Проверяем сохранённые программы" />;
+    return (
+      <div className="stack" role="status" aria-busy="true">
+        <p className="sr">Проверяем сохранённые программы…</p>
+        <span className="skel skel--row" aria-hidden="true" />
+        <span className="skel skel--row" aria-hidden="true" />
+      </div>
+    );
 
   if (!selected.length)
     return (
-      <PageState
+      <EmptyState
         title="Добавьте программы для сравнения"
-        description="Найдите программу и нажмите «Сравнить» в результатах поиска или на её странице. Здесь появится таблица условий с источниками."
-      />
+        actions={
+          <>
+            <Link className="btn btn--small" href="/programs">
+              Найти программу
+            </Link>
+            <Link className="btn btn--quiet btn--small" href="/match">
+              Подобрать по баллам ЕГЭ
+            </Link>
+          </>
+        }
+      >
+        <p>
+          Нажмите «Сравнить» в результатах поиска или на странице программы.
+          Здесь появится таблица условий с источниками.
+        </p>
+      </EmptyState>
     );
 
   const shown = rows
@@ -224,23 +244,15 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
     .filter(({ cells }) => cells.some((cell) => cell !== null));
 
   return (
-    <div className="shell">
-      <header className="page-head">
-        <h1>Сравнение программ</h1>
-        <p className="page-head__lead">
-          Условия рядом, у каждого значения — год и источник. Строки, где
-          программы различаются, отмечены жёлтой полосой слева. Показатель
-          появляется в таблице, если он известен хотя бы у одной программы.
-        </p>
-        <div className="cluster page-head__meta">
-          <Link className="btn btn--quiet btn--small" href="/programs">
-            Добавить программы
-          </Link>
-          <Link className="btn btn--small" href="/match">
-            Проверить мои баллы
-          </Link>
-        </div>
-      </header>
+    <>
+      <p className="cluster">
+        <Link className="btn btn--quiet btn--small" href="/programs">
+          Добавить программы
+        </Link>
+        <Link className="btn btn--small" href="/match">
+          Проверить мои баллы
+        </Link>
+      </p>
       <div
         role="region"
         className="tbl-wrap compare"
@@ -299,6 +311,6 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
         Перед подачей документов сверьте условия на странице программы и на
         официальном сайте вуза. «Не опубликовано» не означает, что мест нет.
       </p>
-    </div>
+    </>
   );
 }

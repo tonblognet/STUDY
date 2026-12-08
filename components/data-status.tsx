@@ -45,12 +45,18 @@ export function DataSourceLink<T>({
   );
 }
 
-/** Значение показывается только когда оно известно или прямо «не применяется». */
+/**
+ * Значение показывается, когда оно известно. Без значения показываются только
+ * сведения: «не применяется» и расхождение источников с пояснением.
+ */
 export function hasSourcedValue<T>(
   field: SourcedValue<T> | undefined | null,
 ): field is SourcedValue<T> {
   return Boolean(
-    field && (field.value !== null || field.status === "not_applicable"),
+    field &&
+      (field.value !== null ||
+        field.status === "not_applicable" ||
+        field.status === "conflicting_sources"),
   );
 }
 
@@ -74,9 +80,15 @@ export function SourcedMetric<T>({
         : tone === "main"
           ? "mark"
           : undefined;
-  const text = field.value === null ? "Не применяется" : format(field.value);
+  const text =
+    field.value !== null
+      ? format(field.value)
+      : field.status === "conflicting_sources"
+        ? "Источники расходятся"
+        : "Не применяется";
   return (
     <div className={`fact sourced-metric-${field.status}`}>
+      <dt className="fact__label">{label}</dt>
       <dd
         className={
           text.length > 12 ? "fact__value fact__value--text" : "fact__value"
@@ -84,7 +96,6 @@ export function SourcedMetric<T>({
       >
         <span className={mark}>{text}</span>
       </dd>
-      <dt className="fact__label">{label}</dt>
       <dd>
         <DataSourceLink field={field} />
       </dd>

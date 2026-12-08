@@ -106,25 +106,25 @@ export default async function AdminPage({
       <AdminNavigation role={user.role} />
       <dl className="facts">
         <div className="fact">
-          <dd className="fact__value">{universities.length}</dd>
           <dt className="fact__label">вузов</dt>
+          <dd className="fact__value">{universities.length}</dd>
           <dd className="fact__note">в текущем снимке</dd>
         </div>
         <div className="fact">
-          <dd className="fact__value">{programs.length}</dd>
           <dt className="fact__label">программ</dt>
+          <dd className="fact__value">{programs.length}</dd>
           <dd className="fact__note">{verified} проверено</dd>
         </div>
         <div className="fact">
+          <dt className="fact__label">требуют проверки</dt>
           <dd className="fact__value">
             <span className="mark">{needsReview}</span>
           </dd>
-          <dt className="fact__label">требуют проверки</dt>
           <dd className="fact__note">не публикуются как полные</dd>
         </div>
         <div className="fact">
-          <dd className="fact__value">{conflicts}</dd>
           <dt className="fact__label">конфликтов источников</dt>
+          <dd className="fact__value">{conflicts}</dd>
           <dd className="fact__note">программ с противоречивыми данными</dd>
         </div>
       </dl>

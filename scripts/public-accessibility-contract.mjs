@@ -4,11 +4,12 @@ export const axeVersion = "4.14.0";
 export const publicRoutes = [
   "/",
   "/programs",
-  "/programs?track=master",
-  "/programs?track=aspirantura",
-  "/programs?track=doctorate",
-  "/programs?track=college",
+  "/programs?level=master",
+  "/programs?level=postgraduate",
+  "/programs?level=college",
   "/universities",
+  "/colleges",
+  "/colleges/college-109606",
   "/programs/mpei-applied-informatics",
   "/programs/rudn-applied-math",
   "/universities/rudn",
@@ -34,17 +35,10 @@ export function accessibilityCases(width) {
   assert.ok([1440, 390].includes(width), "Unsupported audit viewport");
   return publicRoutes.flatMap((route) => {
     const states = ["page"];
-    if (route === "/")
-      states.push(
-        "home-level-college",
-        "home-level-undergraduate",
-        "home-level-aspirantura",
-        "home-level-doctorate",
-      );
     if (route === "/universities/hse") states.push("hse-campus-open");
-    if (route === "/programs") states.push("ege-dialog");
-    if (width === 390 && route === "/programs") states.push("filters-dialog");
-    if (width === 390 && route === "/") states.push("navigation-open");
+    // On a phone the filters are a panel that opens from a button.
+    if (width === 390 && ["/programs", "/universities"].includes(route))
+      states.push("filters-open");
     return states.map((state) => ({ route, state, width }));
   });
 }

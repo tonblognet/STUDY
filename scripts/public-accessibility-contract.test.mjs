@@ -15,28 +15,30 @@ const complete = () =>
     violations: [],
     incomplete: [],
   }));
-test("audit covers public pages and rendered dialogs at both viewport widths", () => {
+test("audit covers public pages and opened panels at both viewport widths", () => {
   const reports = complete();
-  assert.equal(reports.length, 66);
+  // 27 routes at two widths, the opened HSE campus at both and the filter
+  // panel of two catalogs on a phone.
+  assert.equal(reports.length, 27 * 2 + 2 + 2);
   validateAccessibilityReports(reports);
   reports[0].incomplete.push({ id: "manual-review-required" });
   validateAccessibilityReports(reports);
 });
-test("home audit covers all five native level selections and keeps mobile navigation", () => {
+test("the filter panel is audited open on a phone only", () => {
   for (const width of [1440, 390]) {
     const states = accessibilityCases(width)
-      .filter((item) => item.route === "/")
+      .filter((item) => item.route === "/programs")
       .map((item) => item.state);
-    for (const state of [
-      "page",
-      "home-level-college",
-      "home-level-undergraduate",
-      "home-level-aspirantura",
-      "home-level-doctorate",
-    ])
-      assert.ok(states.includes(state), `${state} at ${width}`);
-    assert.equal(states.includes("navigation-open"), width === 390);
-    assert.equal(states.length, width === 390 ? 6 : 5);
+    assert.deepEqual(
+      states,
+      width === 390 ? ["page", "filters-open"] : ["page"],
+    );
+    assert.deepEqual(
+      accessibilityCases(width)
+        .filter((item) => item.route === "/")
+        .map((item) => item.state),
+      ["page"],
+    );
   }
 });
 test("partial, duplicated, unexpected and failed browser evidence cannot pass", () => {

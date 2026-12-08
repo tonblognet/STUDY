@@ -213,34 +213,34 @@ test("program search filters by level, form, city, direction and funding and pag
 });
 
 for (const [query, label, evidence] of [
-  ["level=master", "Магистратура", "ma.hse.ru"],
-  ["track=master", "Магистратура", "ma.hse.ru"],
-  ["level=postgraduate", "Аспирантура", "aspirantura.hse.ru"],
-  ["track=aspirantura", "Аспирантура", "aspirantura.hse.ru"],
+  ["level=master", "Магистратура", /href="https:\/\/www\.hse\.ru\/[^"]*"/],
+  ["track=master", "Магистратура", /href="https:\/\/www\.hse\.ru\/[^"]*"/],
+  ["level=postgraduate", "Аспирантура", /aspirantura\.hse\.ru/],
+  ["track=aspirantura", "Аспирантура", /aspirantura\.hse\.ru/],
   [
     "level=college&q=" + encodeURIComponent("бухгалтерский"),
     "СПО в вузах",
-    "Экономика и бухгалтерский учет",
+    /Экономика и бухгалтерский учет/,
   ],
 ]) {
   test(`server-renders the ${query} level with its own records`, async () => {
-    const { response, html } = await page(
-      `/programs?${query}${query.includes("hse") ? "" : ""}`,
-    );
+    const { response, html } = await page(`/programs?${query}`);
     assert.equal(response.status, 200);
     assert.match(
       html,
       new RegExp(`aria-current="true"[^>]*>${label}<span class="chip__count">`),
     );
-    const scoped = await page(
-      `/programs?${query}&university=hse`.replace("&q=", "&q="),
-    );
-    assert.ok(
-      query.includes("college")
-        ? html.includes(evidence)
-        : scoped.html.includes(evidence),
-      evidence,
-    );
+    // The same level inside one university keeps that university's sources.
+    const scoped = query.includes("college")
+      ? html
+      : (await page(`/programs?${query}&university=hse`)).html;
+    assert.match(scoped, evidence);
+    if (query.includes("master")) {
+      // HSE master's programs carry their published price and places.
+      assert.match(scoped, /в год, \d{4}/);
+      assert.match(scoped, /мест, (бюджет|платное)/);
+      assert.match(scoped, /Убрать фильтр по вузу: ВШЭ/);
+    }
     assert.doesNotMatch(html, /Doctor in\/of/);
   });
 }
@@ -412,7 +412,10 @@ test("server-renders the home search, education levels and source-backed example
   const { response, html } = await page("/");
   assert.equal(response.status, 200);
   assert.match(html, /<h1\b[^>]*id="home-title"[^>]*>Найдите, куда поступать/);
-  assert.match(html, /<form[^>]*action="\/programs"[^>]*role="search"/);
+  assert.match(
+    html,
+    /<form(?=[^>]*action="\/programs")(?=[^>]*role="search")[^>]*>/,
+  );
   assert.match(html, /У каждой цифры указаны год и источник/);
   for (const level of [
     "bachelor",
@@ -498,7 +501,12 @@ test("MGU program retains mixed-scale history without a misleading chart", async
   assert.equal(response.status, 200);
   assert.match(html, /Шкалы и состав испытаний менялись/);
   assert.match(html, /mgu-point-history/);
-  assert.doesNotMatch(html, /history__fill/);
+  // Scores of different scales are listed, never drawn as comparable bars.
+  const scores = html.match(
+    /<ol class="history__rows mgu-point-history">.*?<\/ol>/s,
+  )?.[0];
+  assert.ok(scores, "mixed-scale score list");
+  assert.doesNotMatch(scores, /history__fill/);
   assert.match(html, /Приёмная комиссия факультета/);
   assert.match(html, /Математика.*минимум/s);
   assert.match(html, /minimum.pdf/);
@@ -596,11 +604,16 @@ test("persistent user state requires authentication", async () => {
   assert.deepEqual(await response.json(), { error: "authentication_required" });
 });
 
-test("account, tracker and admin pages send a guest to sign in", async () => {
-  for (const route of ["/account", "/account/billing", "/admin"]) {
+test("account pages send a guest to sign in and the admin area stays closed", async () => {
+  for (const route of ["/account", "/account/billing"]) {
     const response = await fetch(`${base}${route}`, { redirect: "manual" });
     assert.ok([302, 303, 307, 308].includes(response.status), route);
     assert.match(response.headers.get("location") ?? "", /\/login/);
+  }
+  for (const route of ["/admin", "/admin/users", "/admin/billing"]) {
+    const { html } = await page(route);
+    assert.match(html, /Доступ ограничен|Вход/, route);
+    assert.doesNotMatch(html, /Очередь проверки|Роли сотрудников<\/h1>/, route);
   }
 });
 

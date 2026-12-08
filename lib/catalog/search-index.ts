@@ -2,6 +2,7 @@ import type { AdmissionFact } from "@/lib/admissions/facts";
 import { scoreHistory } from "@/lib/admissions/score-history";
 import type { UniversityOffering } from "@/lib/directory/model";
 import { offeringTrack } from "@/lib/education-pathways";
+import { hseExplorerData, hseExplorerRows } from "@/lib/hse-explorer-data";
 import type { CatalogSnapshot } from "./types";
 
 /**
@@ -52,8 +53,10 @@ export type SearchRow = {
   paid: FundingSummary | null;
   sourceUrl: string;
   sourceYear: number | null;
-  /** Date of the last check, YYYY-MM-DD. */
+  /** Date of the last check, YYYY-MM-DD; empty when the source gives none. */
   checkedAt: string;
+  /** Section of the university page that shows the record, when not the listing. */
+  section?: "programs";
 };
 
 /** Stored form: source addresses repeat on every row of a university. */
@@ -271,8 +274,107 @@ export function buildSearchRows(
     factsByUniversity.set(details.universitySlug, byCode);
   }
 
+  const verified = <T>(field?: { value: T | null; status: string }) =>
+    field && field.status === "verified" && field.value !== null
+      ? field.value
+      : null;
+
+  // A university with its own admission resources (HSE) publishes master's
+  // prices, places and exams next to its listings: the same projection as its
+  // page, so the search shows what the page shows.
+  for (const details of catalog.directoryDetails) {
+    const resources = details.admissionResources;
+    if (!resources || !universities.has(details.universitySlug)) continue;
+    const data = hseExplorerData(
+      [],
+      details.offerings,
+      resources.masterTuition,
+    );
+    const published = new Map(
+      details.offerings.map((offering) => [offering.id, offering]),
+    );
+    const merged = new Map<string, SearchRow>();
+    for (const row of hseExplorerRows([], data.offerings, data.masterTuition)) {
+      const source = published.get(row.id);
+      const level = listingLevel(row.level, row.code);
+      if (covered.has(`${details.universitySlug}|${row.code}|${level}`))
+        continue;
+      const profile =
+        row.offering?.profile &&
+        normalizeSearchText(row.offering.profile) !==
+          normalizeSearchText(row.title)
+          ? row.offering.profile
+          : (row.faculty ?? null);
+      const forms = listingFormKeys(row.form);
+      const key = JSON.stringify([
+        level,
+        row.code,
+        normalizeSearchText(row.title),
+        row.campus,
+      ]);
+      const existing = merged.get(key);
+      if (existing) {
+        existing.forms = listingForms
+          .map((form) => form.key)
+          .filter(
+            (form) => existing.forms.includes(form) || forms.includes(form),
+          );
+        continue;
+      }
+      const tuitionFact =
+        row.masterTuition?.tuition ?? row.admission?.annualTuition;
+      const budgetFact =
+        row.masterTuition?.budgetPlaces ?? row.admission?.budgetPlaces;
+      const paidFact =
+        row.masterTuition?.paidPlaces ?? row.admission?.paidPlaces;
+      const budget: FundingSummary = {};
+      const paid: FundingSummary = {};
+      const budgetPlaces = verified(budgetFact);
+      if (budgetPlaces !== null && budgetPlaces > 0)
+        budget.places = { year: budgetFact!.year, value: budgetPlaces };
+      const paidPlaces = verified(paidFact);
+      if (paidPlaces !== null && paidPlaces > 0)
+        paid.places = { year: paidFact!.year, value: paidPlaces };
+      const tuition = verified(tuitionFact);
+      if (tuition !== null)
+        paid.tuition = { year: tuitionFact!.year, min: tuition, max: tuition };
+      merged.set(key, {
+        id: `l:${details.universitySlug}:${row.id}`,
+        kind: "listing",
+        universitySlug: details.universitySlug,
+        code: row.code,
+        title:
+          row.campus && row.campus !== "Кампус уточняется"
+            ? `${row.title} (${row.campus})`
+            : row.title,
+        profile,
+        level,
+        forms,
+        duration: row.duration,
+        budget: Object.keys(budget).length ? budget : null,
+        paid:
+          Object.keys(paid).length || row.offering?.publishedPrice
+            ? paid
+            : null,
+        sourceUrl: row.sourceUrl,
+        sourceYear:
+          (tuition !== null ? tuitionFact!.year : null) ??
+          source?.sourceYear ??
+          null,
+        checkedAt: (source?.checkedAt ?? "").slice(0, 10),
+        section: "programs",
+      });
+    }
+    rows.push(...merged.values());
+  }
+
   const inline = catalog.directoryDetails
-    .filter((details) => !details.offeringSet && details.offerings.length)
+    .filter(
+      (details) =>
+        !details.offeringSet &&
+        !details.admissionResources &&
+        details.offerings.length,
+    )
     .map((details) => ({
       universitySlug: details.universitySlug,
       offerings: details.offerings,

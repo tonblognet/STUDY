@@ -135,7 +135,9 @@ function prepare(
       href:
         row.kind === "program"
           ? `/programs/${row.id.slice(2)}`
-          : `/universities/${row.universitySlug}?code=${encodeURIComponent(row.code)}#directions`,
+          : row.section === "programs"
+            ? `/universities/${row.universitySlug}#programs`
+            : `/universities/${row.universitySlug}?code=${encodeURIComponent(row.code)}#directions`,
       text: normalizeSearchText(
         `${row.code} ${row.title} ${row.profile ?? ""} ${university.shortName} ${university.name} ${university.city}`,
       ),

@@ -54,12 +54,12 @@ function ScoreFact({
   if (!point || point.value === null) return null;
   return (
     <div className="fact">
+      <dt className="fact__label">{label}</dt>
       <dd className="fact__value">
         <span className={`mark mark--${tone}`}>
           {formatNumber(point.value)}
         </span>
       </dd>
-      <dt className="fact__label">{label}</dt>
       <dd>
         <DataSourceLink field={point} compact />
       </dd>

@@ -2,9 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import checkCatalog from "../tests/catalog-browser.mjs";
-import checkEducationPathways from "../tests/education-pathways-browser.mjs";
-import checkHome from "../tests/home-browser.mjs";
+import checkSite from "../tests/site-browser.mjs";
 
 const cli = process.env.BROWSER_CLI;
 assert.ok(
@@ -30,11 +28,6 @@ const codeFile = resolve("tmp/catalog-browser-code.js");
 const catalog = JSON.parse(
   readFileSync("generated/catalog/catalog.json", "utf8"),
 );
-const rudn = catalog.directoryDetails.find(
-  (row) => row.universitySlug === "rudn",
-);
-const rudnCount = rudn?.offeringSet?.count ?? rudn?.offerings.length;
-const rudnFaculties = rudn?.faculties.length;
 const math = catalog.programs.find((program) => program.slug === "hse-math");
 const verifiedScores = (points) =>
   points
@@ -51,17 +44,44 @@ assert.ok(
   ),
   "HSE math fixture needs budget and paid results from multiple years",
 );
-assert.ok(
-  Number.isInteger(rudnFaculties) && rudnFaculties > 0,
-  "RUDN fixture needs published faculties",
+// A university that has neither listings nor admission programs: its page
+// must say what is missing instead of rendering empty sections.
+const coverage = JSON.parse(
+  readFileSync("data-sources/russia/coverage.json", "utf8"),
 );
-assert.ok(
-  Number.isInteger(rudnCount) && rudnCount >= 24,
-  "RUDN fixture needs at least two pages of listings",
-);
+const sparseUniversity = coverage.universities.find(
+  (row) => row.educationalListings === 0 && row.admissionPrograms === 0,
+)?.slug;
+assert.ok(sparseUniversity, "fixture needs a university without listings");
+const routes = [
+  "/",
+  "/programs",
+  "/programs?level=master",
+  "/programs?level=postgraduate",
+  "/programs?level=college",
+  "/universities",
+  "/universities/hse",
+  "/universities/mgu",
+  "/universities/rudn",
+  `/universities/${sparseUniversity}`,
+  "/programs/hse-math",
+  "/programs/mpei-applied-informatics",
+  "/programs/rudn-applied-math",
+  "/colleges",
+  "/colleges/college-109606",
+  "/match",
+  "/compare",
+];
+const flows = [
+  "search-filters",
+  "pagination",
+  "university",
+  "sparse-university",
+  "program-compare",
+];
 writeFileSync(
   codeFile,
-  `(page) => (${checkCatalog.toString()})(page, ${JSON.stringify({ rudnCount, rudnFaculties, mathHistory })})\n`,
+  `(page) => (${checkSite.toString()})(page, ${JSON.stringify({ routes, sparseUniversity, mathHistory })})\n`,
 );
 const session = `catalog-ci-${process.pid}`;
 const call = (args) =>
@@ -78,50 +98,15 @@ try {
   const match = result.match(/### Result\r?\n\s*(\[.*?\])(?=\s*###|\s*$)/s);
   assert.ok(match, "Playwright must return a structured result");
   const reports = JSON.parse(match[1]);
-  const pathwayFile = resolve("tmp/pathway-browser-code.js");
-  writeFileSync(pathwayFile, `(${checkEducationPathways.toString()})\n`);
-  const pathwayResult = call(["run-code", `--filename=${pathwayFile}`]);
-  writeFileSync("output/playwright/pathway-browser.log", pathwayResult);
-  const pathwayMatch = pathwayResult.match(
-    /### Result\r?\n\s*(\[.*?\])(?=\s*###|\s*$)/s,
-  );
-  assert.ok(
-    pathwayMatch,
-    "Education pathway checks must return structured results",
-  );
-  reports.push(...JSON.parse(pathwayMatch[1]));
-  const homeFile = resolve("tmp/home-browser-code.js");
-  writeFileSync(homeFile, `(${checkHome.toString()})\n`);
-  const homeResult = call(["run-code", `--filename=${homeFile}`]);
-  writeFileSync("output/playwright/home-browser.log", homeResult);
-  const homeMatch = homeResult.match(
-    /### Result\r?\n\s*(\[.*?\])(?=\s*###|\s*$)/s,
-  );
-  assert.ok(homeMatch, "Home checks must return structured results");
-  reports.push(...JSON.parse(homeMatch[1]));
-  assert.equal(reports.length, 20);
-  for (const width of [1440, 390]) {
-    for (const route of [
-      "/",
-      "/programs/mpei-applied-informatics",
-      "/programs/rudn-applied-math",
-      "/universities/rudn",
-      "/universities/hse",
-      "/programs/hse-math",
-      "/programs?track=master",
-      "/programs?track=aspirantura",
-      "/programs?track=doctorate",
-      "/programs?track=college",
-    ]) {
-      assert.ok(
-        reports.some(
-          (report) =>
-            report.width === width && report.route === route && report.passed,
-        ),
-        `${route} at ${width}`,
+  assert.equal(reports.length, 2 * (routes.length + flows.length));
+  for (const width of [1440, 390])
+    for (const route of [...routes, ...flows.map((name) => `flow:${name}`)]) {
+      const report = reports.find(
+        (item) => item.width === width && item.route === route,
       );
+      assert.ok(report, `${route} at ${width}: no report`);
+      assert.ok(report.passed, `${route} at ${width}: ${report.error}`);
     }
-  }
   const report = {
     revision: process.env.GITHUB_SHA ?? null,
     buildId: readFileSync(".next/BUILD_ID", "utf8").trim(),

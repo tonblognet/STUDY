@@ -83,21 +83,21 @@ export default async function CollegePage({ params }: Props) {
             <dl className="facts passport__facts">
               {programs.length > 0 && (
                 <div className="fact">
+                  <dt className="fact__label">специальностей и профессий</dt>
                   <dd className="fact__value">
                     <span className="mark">
                       {formatNumber(programs.length)}
                     </span>
                   </dd>
-                  <dt className="fact__label">специальностей и профессий</dt>
                   <dd className="fact__note">по сайту колледжа</dd>
                 </div>
               )}
               {college.studentsAsPublished !== null && (
                 <div className="fact">
+                  <dt className="fact__label">студентов</dt>
                   <dd className="fact__value">
                     {formatNumber(college.studentsAsPublished)}
                   </dd>
-                  <dt className="fact__label">студентов</dt>
                   <dd className="fact__note">
                     мониторинг СПО, {college.directory.sourceYear} год
                   </dd>
@@ -105,8 +105,8 @@ export default async function CollegePage({ params }: Props) {
               )}
               {branches.length > 0 && (
                 <div className="fact">
-                  <dd className="fact__value">{branches.length}</dd>
                   <dt className="fact__label">филиалов</dt>
+                  <dd className="fact__value">{branches.length}</dd>
                   <dd className="fact__note">
                     мониторинг СПО, {college.directory.sourceYear} год
                   </dd>

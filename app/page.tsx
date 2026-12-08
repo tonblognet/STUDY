@@ -58,57 +58,94 @@ export default async function HomePage() {
   return (
     <>
       <section className="shell hero" aria-labelledby="home-title">
-        <h1 id="home-title" className="hero__title">
-          Найдите, куда поступать
-        </h1>
-        <p className="hero__lead">
-          {counted(catalog.universities.length, ["вуз", "вуза", "вузов"])} и
-          филиалов, {counted(colleges, ["колледж", "колледжа", "колледжей"])},{" "}
-          {counted(totals.total, ["программа", "программы", "программ"])} и
-          направлений. У каждой цифры указаны год и источник.
-        </p>
-        <form
-          className="search search--hero hero__search"
-          action="/programs"
-          role="search"
-        >
-          <input
-            className="search__input"
-            type="search"
-            name="q"
-            maxLength={120}
-            placeholder="Программа, код направления или вуз"
-            aria-label="Программа, код направления или вуз"
-            autoComplete="off"
-            enterKeyHint="search"
-          />
-          <button className="search__go" type="submit">
-            <Icon name="search" />
-            Найти
-          </button>
-        </form>
-        <ul className="chips hero__chips" aria-label="Быстрый выбор">
-          <li>
-            <Link className="chip" href="/universities">
-              Все вузы
-            </Link>
-          </li>
-          <li>
-            <Link className="chip" href="/colleges">
-              Колледжи
-            </Link>
-          </li>
-          <li>
-            <Link className="chip" href="/match">
-              Шансы по ЕГЭ
-            </Link>
-          </li>
-          <li>
-            <Link className="chip" href="/programs?funding=budget">
-              С данными о бюджете
-            </Link>
-          </li>
-        </ul>
+        <div className="hero__main">
+          <h1 id="home-title" className="hero__title">
+            Найдите, куда поступать
+          </h1>
+          <p className="hero__lead">
+            {counted(catalog.universities.length, ["вуз", "вуза", "вузов"])} и
+            филиалов, {counted(colleges, ["колледж", "колледжа", "колледжей"])},{" "}
+            {counted(totals.total, ["программа", "программы", "программ"])} и
+            направлений. У каждой цифры указаны год и источник.
+          </p>
+          <form
+            className="search search--hero hero__search"
+            action="/programs"
+            role="search"
+          >
+            <input
+              className="search__input"
+              type="search"
+              name="q"
+              maxLength={120}
+              placeholder="Программа, код направления или вуз"
+              aria-label="Программа, код направления или вуз"
+              autoComplete="off"
+              enterKeyHint="search"
+            />
+            <button className="search__go" type="submit">
+              <Icon name="search" />
+              Найти
+            </button>
+          </form>
+          <ul className="chips hero__chips" aria-label="Быстрый выбор">
+            <li>
+              <Link className="chip" href="/universities">
+                Все вузы
+              </Link>
+            </li>
+            <li>
+              <Link className="chip" href="/colleges">
+                Колледжи
+              </Link>
+            </li>
+            <li>
+              <Link className="chip" href="/match">
+                Шансы по ЕГЭ
+              </Link>
+            </li>
+            <li>
+              <Link className="chip" href="/programs?funding=budget">
+                С данными о бюджете
+              </Link>
+            </li>
+          </ul>
+        </div>
+        <nav className="hero__levels" aria-labelledby="home-levels-title">
+          <h2 id="home-levels-title" className="hero__levels-title">
+            Или выберите уровень
+          </h2>
+          <ul className="levels">
+            {totals.levels
+              .filter((level) => level.count > 0 && level.key !== "other")
+              .map((level) => (
+                <li key={level.key}>
+                  <Link
+                    className="levels__row"
+                    href={`/programs?level=${level.key}`}
+                  >
+                    <span className="levels__name">{level.label}</span>
+                    <span className="levels__count">
+                      {formatNumber(level.count)}
+                    </span>
+                    <span className="levels__note">
+                      {levelNotes[level.key]}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            <li>
+              <Link className="levels__row" href="/colleges">
+                <span className="levels__name">Колледжи</span>
+                <span className="levels__count">{formatNumber(colleges)}</span>
+                <span className="levels__note">
+                  Справочник колледжей России и {formatNumber(collegeBranches)}{" "}
+                  филиалов по мониторингу СПО.
+                </span>
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </section>
 
       {examples.rows.length > 0 && (
@@ -143,40 +180,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="shell section" aria-labelledby="home-levels-title">
-        <div className="section__head">
-          <h2 id="home-levels-title">Уровни образования</h2>
-        </div>
-        <ul className="levels">
-          {totals.levels
-            .filter((level) => level.count > 0 && level.key !== "other")
-            .map((level) => (
-              <li key={level.key}>
-                <Link
-                  className="levels__row"
-                  href={`/programs?level=${level.key}`}
-                >
-                  <span className="levels__name">{level.label}</span>
-                  <span className="levels__count">
-                    {formatNumber(level.count)}
-                  </span>
-                  <span className="levels__note">{levelNotes[level.key]}</span>
-                </Link>
-              </li>
-            ))}
-          <li>
-            <Link className="levels__row" href="/colleges">
-              <span className="levels__name">Колледжи</span>
-              <span className="levels__count">{formatNumber(colleges)}</span>
-              <span className="levels__note">
-                Справочник колледжей России и {formatNumber(collegeBranches)}{" "}
-                филиалов по мониторингу СПО.
-              </span>
-            </Link>
-          </li>
-        </ul>
-      </section>
-
       <section className="shell section" aria-labelledby="home-coverage-title">
         <div className="section__head">
           <div>
@@ -189,46 +192,46 @@ export default async function HomePage() {
         </div>
         <dl className="facts">
           <div className="fact">
+            <dt className="fact__label">вузов и филиалов</dt>
             <dd className="fact__value">
               {formatNumber(catalog.universities.length)}
             </dd>
-            <dt className="fact__label">вузов и филиалов</dt>
             <dd className="fact__note">
               в {counted(cities, ["городе", "городах", "городах"])}; сведения и
               контакты есть у {formatNumber(withFields)}
             </dd>
           </div>
           <div className="fact">
-            <dd className="fact__value">{formatNumber(withListings)}</dd>
             <dt className="fact__label">вузов с перечнем направлений</dt>
+            <dd className="fact__value">{formatNumber(withListings)}</dd>
             <dd className="fact__note">
               всего {formatNumber(totals.total)} программ и направлений
             </dd>
           </div>
           <div className="fact">
+            <dt className="fact__label">программ с проверенными условиями</dt>
             <dd className="fact__value">
               <span className="mark">
                 {formatNumber(catalog.programs.length)}
               </span>
             </dd>
-            <dt className="fact__label">программ с проверенными условиями</dt>
             <dd className="fact__note">
               экзамены, места, стоимость и проходные баллы по годам
             </dd>
           </div>
           <div className="fact">
-            <dd className="fact__value">{formatNumber(facts)}</dd>
             <dt className="fact__label">результатов приёма</dt>
+            <dd className="fact__value">{formatNumber(facts)}</dd>
             <dd className="fact__note">
               баллы, места и цены из документов{" "}
               {counted(withResults.length, ["вуза", "вузов", "вузов"])}
             </dd>
           </div>
           <div className="fact">
+            <dt className="fact__label">колледжей и филиалов</dt>
             <dd className="fact__value">
               {formatNumber(collegeDirectoryEntries.length)}
             </dd>
-            <dt className="fact__label">колледжей и филиалов</dt>
             <dd className="fact__note">
               подробные профили пока у {formatNumber(collegeProfiles.length)}
             </dd>

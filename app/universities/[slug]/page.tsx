@@ -235,10 +235,10 @@ export default async function UniversityPage({
             <dl className="facts passport__facts">
               {related.length > 0 && (
                 <div className="fact">
+                  <dt className="fact__label">программ с условиями приёма</dt>
                   <dd className="fact__value">
                     <span className="mark">{formatNumber(related.length)}</span>
                   </dd>
-                  <dt className="fact__label">программ с условиями приёма</dt>
                   <dd className="fact__note">
                     из них полностью проверено{" "}
                     {
@@ -250,25 +250,25 @@ export default async function UniversityPage({
               )}
               {allDirections.matched > 0 && (
                 <div className="fact">
+                  <dt className="fact__label">программ и направлений всего</dt>
                   <dd className="fact__value">
                     {formatNumber(allDirections.matched)}
                   </dd>
-                  <dt className="fact__label">программ и направлений всего</dt>
                 </div>
               )}
               {facts.length > 0 && (
                 <div className="fact">
-                  <dd className="fact__value">{formatNumber(facts.length)}</dd>
                   <dt className="fact__label">результатов приёма</dt>
+                  <dd className="fact__value">{formatNumber(facts.length)}</dd>
                   <dd className="fact__note">баллы, места и цены по годам</dd>
                 </div>
               )}
               {faculties.length > 0 && (
                 <div className="fact">
+                  <dt className="fact__label">факультетов и институтов</dt>
                   <dd className="fact__value">
                     {formatNumber(faculties.length)}
                   </dd>
-                  <dt className="fact__label">факультетов и институтов</dt>
                 </div>
               )}
             </dl>

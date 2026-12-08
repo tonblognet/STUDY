@@ -22,6 +22,7 @@ function Fact({
   const text = `${typeof fact.value === "number" ? formatNumber(fact.value) : fact.value}${suffix}`;
   return (
     <div className="fact">
+      <dt className="fact__label">{label}</dt>
       <dd
         className={
           text.length > 12 ? "fact__value fact__value--text" : "fact__value"
@@ -29,7 +30,6 @@ function Fact({
       >
         <span className={tone ? `mark mark--${tone}` : undefined}>{text}</span>
       </dd>
-      <dt className="fact__label">{label}</dt>
       {source && (
         <dd className="src">
           {campaign.year} год,{" "}
