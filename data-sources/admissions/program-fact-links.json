@@ -286,5 +286,135 @@
   },
   "rea-international-law": {
     "tuition": ["6b9ede111e09c365"]
+  },
+  "academy-gps-20-05-01-full-time": {
+    "paidPlaces": ["4f2c7a0b178d450d"],
+    "tuition": ["768314991711d74a"]
+  },
+  "academy-gps-20-03-01-full-time": {
+    "paidPlaces": ["f7df1b567a039d3f"],
+    "tuition": ["dcbfbc73c107e64f"]
+  },
+  "academy-gps-40-05-03-full-time": {
+    "paidPlaces": ["c8213e3a63c04fd4"],
+    "tuition": ["25b9666a5f48b210"]
+  },
+  "academy-gps-38-03-04-full-time": {
+    "paidPlaces": ["6b81c574d9c0d1d2"],
+    "tuition": ["e5f26ba8734399ab"]
+  },
+  "academy-gps-20-05-01-part-time": {
+    "paidPlaces": ["1148a1bebff5724f"],
+    "tuition": ["998c6681b817327d"]
+  },
+  "academy-gps-20-03-01-part-time": {
+    "paidPlaces": ["af927fbe91de6591"],
+    "tuition": ["0020e521037a016c"]
+  },
+  "glazunov-architecture": {
+    "budgetPlaces": ["22530dd5d25e66e4"],
+    "special": ["ccfb309186d67299"],
+    "separate": ["c1faa2c6f8c0549e"],
+    "paidPlaces": ["1eccddeda5f01cdc"],
+    "tuition": ["419232b7a41bc207"],
+    "passingHistory": ["7b2f96a5de25d837", "dedae953974d38b1"],
+    "paidPassingHistory": ["0e179865a7620e5d", "78cf89908ac11a8d"]
+  },
+  "glazunov-art-history": {
+    "budgetPlaces": ["1f3d1f2f577ef175"],
+    "special": ["21be5e513a30cff9"],
+    "separate": ["fb8a690bec1a8d4c"],
+    "paidPlaces": ["678d096b9809fbbf"],
+    "tuition": ["061d3fd4240ca371"],
+    "passingHistory": ["f4f141dbb5558b33", "999fee0d07f28351"],
+    "paidPassingHistory": ["08847c93ea41a97c", "f2a98bfc4feca2dd"]
+  },
+  "glazunov-painting": {
+    "budgetPlaces": ["2c829643981ec999"],
+    "special": ["bc9d95975bf9968d"],
+    "separate": ["48a0ffd4337dc2c5"],
+    "target": ["80a6dc8c4d54b387"],
+    "paidPlaces": ["411dc4444635bbd4"],
+    "tuition": ["861b75e733261793"],
+    "passingHistory": ["d512f0637e5e58d6", "2b3c29afc823189d"],
+    "paidPassingHistory": ["3d5b2accf3910e0f", "a392b474382e51c8"]
+  },
+  "glazunov-painting-restoration": {
+    "budgetPlaces": ["440fae0a018bc14e"],
+    "special": ["a0583b21d15ad1ce"],
+    "separate": ["fcd1f14e3b1ca249"],
+    "paidPlaces": ["d0a90ccae5d2dfd0"],
+    "tuition": ["a40e014079a03322"],
+    "passingHistory": ["73cd186b2b857625", "1150fd49634d917f"],
+    "paidPassingHistory": ["bf65fd857667bccf", "b9e5ef1c965dd311"]
+  },
+  "glazunov-sculpture": {
+    "budgetPlaces": ["41b8119d1fa4ad72"],
+    "special": ["370e9ee59a48c177"],
+    "separate": ["f25d9f2996b05668"],
+    "target": ["93bb8957d767c6e9"],
+    "paidPlaces": ["12cb09b16dd8f984"],
+    "tuition": ["222818017fba91fe"],
+    "passingHistory": ["69ad0d3b65d036a7", "7b519ef08b142790"]
+  },
+  "andriaka-fine-arts": {
+    "budgetPlaces": ["9617bb1a23f8278b"],
+    "special": ["67a9f1767c0e20f7"],
+    "separate": ["ac4bacde122d0785"],
+    "target": ["ea1aae0b1db35242"],
+    "paidPlaces": ["2cce36265aebfd12"],
+    "tuition": ["e4e8ff8fb0c56ea8"],
+    "passingHistory": ["6b8a8716aa3f5b53"],
+    "paidPassingHistory": ["67b9cfd7f56bb4e1"]
+  },
+  "moscow-110186-09-03-02-full-time": {
+    "paidPlaces": ["66d39ccfcbd0176c"],
+    "paidPassingHistory": ["ab6d79e1e7521f35"]
+  },
+  "moscow-110186-13-03-02-full-time": {
+    "paidPlaces": ["aeb39bdfacbbec9f"],
+    "paidPassingHistory": ["f28abac3a8f6974d"]
+  },
+  "moscow-110186-38-03-02-full-time": {
+    "paidPlaces": ["68e1385709ff851c"],
+    "paidPassingHistory": ["bf0566d152d112cf"]
+  },
+  "moscow-110186-40-03-01-full-time": {
+    "paidPlaces": ["72b83fe6f145dc5f"],
+    "paidPassingHistory": ["3b20f6d4889ca229"]
+  },
+  "moscow-110186-44-03-01-full-time": {
+    "paidPlaces": ["6809df69a16b9e6d"],
+    "paidPassingHistory": ["91a7010d925e3ef7"]
+  },
+  "vavt-digital-marketing": {
+    "budgetPlaces": ["e312b9457aa28fea"],
+    "general": ["d3aaef779effd426"],
+    "special": ["b31f17ba39f8f021"],
+    "separate": ["0c31ca70933d9fba"],
+    "paidPlaces": ["563bc9136163f474"],
+    "passingHistory": ["ef2894b6ca8262a5"],
+    "paidPassingHistory": ["804341ccf70b0ad5"],
+    "tuition": ["ffaf5882cee00490"]
+  },
+  "vavt-management-it": {
+    "budgetPlaces": ["0448f4834c164b9b"],
+    "general": ["d54343966ddae96a"],
+    "special": ["6275ca241de901be"],
+    "separate": ["1d79ba4b805682ce"],
+    "paidPlaces": ["803afcbccd4f5c59"],
+    "passingHistory": ["29ab4323fb624530"],
+    "paidPassingHistory": ["6cac948afaddec4a"],
+    "tuition": ["1a10edd747b9580c"]
+  },
+  "vavt-international-projects": {
+    "budgetPlaces": ["943004a59454ae2c"],
+    "general": ["69fdaa7a5a10dbf4"],
+    "special": ["1131cad51c9a2a2b"],
+    "separate": ["57cd884e980ed6a0"],
+    "paidPlaces": ["f367f35d1afc2cec"],
+    "passingHistory": ["37c494459ccac067"],
+    "paidPassingHistory": ["009c9fe796bb6b65"],
+    "tuition": ["2df44efa5b137dcc"]
   }
 }

@@ -1,0 +1,763 @@
+{
+  "schemaVersion": 1,
+  "universitySlug": "glazunov",
+  "scope": "Приём 2026, архив планов 2023–2025 и приказов 2025–2026. Москва и подтверждённый платный приказ Перми.",
+  "sources": {
+    "plan": {
+      "url": "https://glazunov-academy.ru/abitur/bachelor/",
+      "locator": "Таблицы мест и стоимости 2023–2026, Москва",
+      "year": null,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "3c170df1be3826ef0dbf7d6183ec66e4a872c022781d9d42e8b78d639c5c8b4a",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "plan и excluded"
+    },
+    "rules": {
+      "url": "https://glazunov-academy.ru/sveden/files/Pravila_priema_2026_070526_c.pdf",
+      "locator": "Правила 2026/27 в редакции от 07.05.2026",
+      "year": 2026,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "703738641e5650ee5a961218dc6591dc47af095914a99c1cb3614ebbc9dfa072",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "campaign"
+    },
+    "b26": {
+      "url": "https://glazunov-academy.ru/abitur/files/priem/priem2026/Prikaz_budzhet_Mos_2026.pdf",
+      "locator": "Приказ от 07.08.2026 № 196-с, основной этап",
+      "year": 2026,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "4c9aa5e2b22c541bb3da9a9b93e4d6aeb9df6c0f041f2c8c655b41b07b0a8ba7",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "scores с данным source"
+    },
+    "q26": {
+      "url": "https://glazunov-academy.ru/abitur/files/priem/priem2026/Prikaz_kvota_Mos_2026.pdf",
+      "locator": "Приказ от 03.08.2026 № 190-с, приоритетный этап",
+      "year": 2026,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "d83642c45d500c297d4dfc30e721abf68f787bb303d9c181a5960d78e3c88d11",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "scores с данным source"
+    },
+    "p26": {
+      "url": "https://glazunov-academy.ru/abitur/files/priem/priem2026/201_.pdf",
+      "locator": "Приказ от 14.08.2026 № 201-с, Москва, договор",
+      "year": 2026,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "4ed1027151af2d878c5afafeae98fb3c279eccdb9487b9af4ed9f6caa395f31a",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "scores с данным source"
+    },
+    "pp26": {
+      "url": "https://glazunov-academy.ru/abitur/files/priem/priem2026/202_perm.pdf",
+      "locator": "Приказ от 14.08.2026 № 202-с, Пермь, договор",
+      "year": 2026,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "bb4b692a4ec8a085c9477ed4b88e14708b730515cc9f1808414ebaf71605628b",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "scores с данным source"
+    },
+    "b25": {
+      "url": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_budzhet_Mos_2025_08_07.pdf",
+      "locator": "Приказ от 07.08.2025 № 179-с, приложения 1–5",
+      "year": 2025,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "fcb349d431728ebd88244218eb344d6d15c3d0805f8e099c1ce0672e95b6e337",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "scores с данным source"
+    },
+    "b25later": {
+      "url": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_budzhet_Mos_2025_08_10.pdf",
+      "locator": "Приказ от 10.08.2025 № 185-с, приложения 1–2",
+      "year": 2025,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "e168e96b08487f50e8b66568acfb93230d4ae7e84bfb3fc4c5b87c7b8cce6364",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "scores с данным source"
+    },
+    "p25": {
+      "url": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_dogovor_Mos_2025_08_15.pdf",
+      "locator": "Приказ от 15.08.2025 № 195-с, приложения 1–4",
+      "year": 2025,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "769a71883c62f7488de65a8eed9adfccba7526bb699c66fc5b23a55c81348b64",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "scores с данным source"
+    },
+    "graduate": {
+      "url": "https://glazunov-academy.ru/abitur/aspirant/",
+      "locator": "Разделы приёма в аспирантуру и ассистентуру-стажировку 2026–2027",
+      "year": 2026,
+      "checkedAt": "2026-12-07T23:36:50+00:00",
+      "sourceSha256": "2592607ba6585cb420cbb2ba2158e990a4c9af31be199a6428718e9af5433227",
+      "sourceSha256Basis": "extract-only (UTF-8; JSON по ключам в алфавитном порядке, без пробелов)",
+      "extractFields": "locator"
+    }
+  },
+  "campaign": {
+    "year": 2026,
+    "source": "rules",
+    "internalExamApplications": ["2026-06-20", "2026-07-10"],
+    "applicationPeriodSource": "plan",
+    "scope": "Москва, бакалавриат и специалитет. Направления и общие конкурсные группы приведены в плане; бюджет и договор, профильные испытания и категории рассматриваются отдельно."
+  },
+  "plan": [
+    {
+      "year": 2023,
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "budget": 20,
+      "special": 2,
+      "separate": 2,
+      "target": 4,
+      "paid": 10,
+      "tuition": 272030
+    },
+    {
+      "year": 2023,
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "budget": 12,
+      "special": 2,
+      "separate": 2,
+      "target": 1,
+      "paid": 4,
+      "tuition": 240509
+    },
+    {
+      "year": 2023,
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "budget": 22,
+      "special": 3,
+      "separate": 3,
+      "target": 7,
+      "paid": 5,
+      "tuition": 470340
+    },
+    {
+      "year": 2023,
+      "code": "54.05.02",
+      "label": "Живопись · художник-реставратор",
+      "budget": 12,
+      "special": 2,
+      "separate": 2,
+      "target": 4,
+      "paid": 4,
+      "tuition": 470340
+    },
+    {
+      "year": 2023,
+      "code": "54.05.04",
+      "label": "Скульптура",
+      "budget": 7,
+      "special": 1,
+      "separate": 1,
+      "target": 3,
+      "paid": 1,
+      "tuition": 470340
+    },
+    {
+      "year": 2024,
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "budget": 13,
+      "special": 2,
+      "separate": 2,
+      "target": 1,
+      "paid": 10,
+      "tuition": 272030
+    },
+    {
+      "year": 2024,
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "budget": 13,
+      "special": 2,
+      "separate": 2,
+      "target": 1,
+      "paid": 10,
+      "tuition": 240509
+    },
+    {
+      "year": 2024,
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "budget": 22,
+      "special": 3,
+      "separate": 3,
+      "target": 6,
+      "paid": 5,
+      "tuition": 470340
+    },
+    {
+      "year": 2024,
+      "code": "54.05.02",
+      "label": "Живопись · художник-реставратор",
+      "budget": 12,
+      "special": 2,
+      "separate": 2,
+      "target": 3,
+      "paid": 5,
+      "tuition": 470340
+    },
+    {
+      "year": 2024,
+      "code": "54.05.04",
+      "label": "Скульптура",
+      "budget": 7,
+      "special": 1,
+      "separate": 1,
+      "target": 2,
+      "paid": 2,
+      "tuition": 470340
+    },
+    {
+      "year": 2024,
+      "code": "07.04.01",
+      "label": "Реконструкция и реставрация архитектурного наследия",
+      "budget": 3,
+      "special": null,
+      "separate": null,
+      "target": 1,
+      "paid": 5,
+      "tuition": 290895
+    },
+    {
+      "year": 2024,
+      "code": "50.04.04",
+      "label": "Теория и история искусств",
+      "budget": 4,
+      "special": null,
+      "separate": null,
+      "target": null,
+      "paid": 3,
+      "tuition": 258173
+    },
+    {
+      "year": 2025,
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "budget": 5,
+      "special": 1,
+      "separate": 1,
+      "target": 1,
+      "paid": 15,
+      "tuition": 339700
+    },
+    {
+      "year": 2025,
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "budget": 13,
+      "special": 2,
+      "separate": 2,
+      "target": null,
+      "paid": 10,
+      "tuition": 305900
+    },
+    {
+      "year": 2025,
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "budget": 24,
+      "special": 3,
+      "separate": 3,
+      "target": null,
+      "paid": 5,
+      "tuition": 613500
+    },
+    {
+      "year": 2025,
+      "code": "54.05.02",
+      "label": "Живопись · художник-реставратор",
+      "budget": 12,
+      "special": 2,
+      "separate": 2,
+      "target": null,
+      "paid": 5,
+      "tuition": 613500
+    },
+    {
+      "year": 2025,
+      "code": "54.05.04",
+      "label": "Скульптура",
+      "budget": 7,
+      "special": 1,
+      "separate": 1,
+      "target": null,
+      "paid": 5,
+      "tuition": 613500
+    },
+    {
+      "year": 2025,
+      "code": "50.04.04",
+      "label": "Теория и история искусств",
+      "budget": 4,
+      "special": null,
+      "separate": null,
+      "target": null,
+      "paid": 3,
+      "tuition": 332400
+    },
+    {
+      "year": 2026,
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "budget": 6,
+      "special": 1,
+      "separate": 1,
+      "target": null,
+      "paid": 6,
+      "tuition": 376530
+    },
+    {
+      "year": 2026,
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "budget": 15,
+      "special": 2,
+      "separate": 2,
+      "target": null,
+      "paid": 7,
+      "tuition": 340550
+    },
+    {
+      "year": 2026,
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "budget": 24,
+      "special": 3,
+      "separate": 3,
+      "target": 1,
+      "paid": 10,
+      "tuition": 708330
+    },
+    {
+      "year": 2026,
+      "code": "54.05.02",
+      "label": "Живопись · художник-реставратор",
+      "budget": 12,
+      "special": 2,
+      "separate": 2,
+      "target": null,
+      "paid": 10,
+      "tuition": 708330
+    },
+    {
+      "year": 2026,
+      "code": "54.05.04",
+      "label": "Скульптура",
+      "budget": 7,
+      "special": 1,
+      "separate": 1,
+      "target": 1,
+      "paid": 6,
+      "tuition": 708330
+    },
+    {
+      "year": 2026,
+      "code": "07.04.02",
+      "label": "Реконструкция и реставрация архитектурного наследия",
+      "budget": 1,
+      "special": null,
+      "separate": null,
+      "target": null,
+      "paid": 5,
+      "tuition": 406580
+    },
+    {
+      "year": 2026,
+      "code": "50.04.04",
+      "label": "Теория и история искусств",
+      "budget": 4,
+      "special": null,
+      "separate": null,
+      "target": null,
+      "paid": 3,
+      "tuition": 369950
+    }
+  ],
+  "scores": [
+    {
+      "source": "b26",
+      "year": 2026,
+      "stage": "основной этап",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "общий конкурс",
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "section": "Стр. 1 · оба профиля",
+      "ratings": [489, 467, 375, 464, 439],
+      "profiles": {
+        "architecture": 375,
+        "restoration": 439
+      }
+    },
+    {
+      "source": "b26",
+      "year": 2026,
+      "stage": "основной этап",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "общий конкурс",
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "section": "Стр. 2",
+      "ratings": [
+        303, 283, 264, 258, 249, 243, 242, 240, 235, 231, 229, 226, 221, 218,
+        218
+      ]
+    },
+    {
+      "source": "b26",
+      "year": 2026,
+      "stage": "основной этап",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "общий конкурс",
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "section": "Стр. 2–3",
+      "ratings": [
+        483, 480, 463, 461, 459, 447, 444, 440, 439, 436, 434, 432, 430, 429,
+        429, 429, 428, 427, 426, 423, 408, 400, 397
+      ]
+    },
+    {
+      "source": "b26",
+      "year": 2026,
+      "stage": "основной этап",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "общий конкурс",
+      "code": "54.05.02",
+      "label": "Живопись · художник-реставратор",
+      "section": "Стр. 3–4 · обе специализации",
+      "ratings": [465, 460, 445, 439, 427, 421, 419, 475, 451, 446, 402, 393],
+      "profiles": {
+        "oil": 419,
+        "tempera": 393
+      }
+    },
+    {
+      "source": "b26",
+      "year": 2026,
+      "stage": "основной этап",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "общий конкурс",
+      "code": "54.05.04",
+      "label": "Скульптура",
+      "section": "Стр. 4",
+      "ratings": [458, 448, 447, 437, 435, 426, 421]
+    },
+    {
+      "source": "q26",
+      "year": 2026,
+      "stage": "приоритетный этап",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "отдельная квота",
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "section": "Стр. 1 · реставрационное проектирование",
+      "ratings": [425]
+    },
+    {
+      "source": "q26",
+      "year": 2026,
+      "stage": "приоритетный этап",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "особая квота",
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "section": "Стр. 2 · особое право",
+      "ratings": [378]
+    },
+    {
+      "source": "p26",
+      "year": 2026,
+      "stage": "зачисление 14.08.2026",
+      "funding": "paid",
+      "campus": "Москва",
+      "competition": "договор",
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "section": "Стр. 1 · оба профиля",
+      "ratings": [372, 254, 373, 336],
+      "profiles": {
+        "architecture": 254,
+        "restoration": 336
+      }
+    },
+    {
+      "source": "p26",
+      "year": 2026,
+      "stage": "зачисление 14.08.2026",
+      "funding": "paid",
+      "campus": "Москва",
+      "competition": "договор",
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "section": "Стр. 2",
+      "ratings": [160, 158, 134]
+    },
+    {
+      "source": "p26",
+      "year": 2026,
+      "stage": "зачисление 14.08.2026",
+      "funding": "paid",
+      "campus": "Москва",
+      "competition": "договор",
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "section": "Стр. 2",
+      "ratings": [351, 341, 316, 302]
+    },
+    {
+      "source": "p26",
+      "year": 2026,
+      "stage": "зачисление 14.08.2026",
+      "funding": "paid",
+      "campus": "Москва",
+      "competition": "договор",
+      "code": "54.05.02",
+      "label": "Живопись · художник-реставратор",
+      "section": "Стр. 2 · обе специализации",
+      "ratings": [386, 386, 360, 350, 298, 377, 336],
+      "profiles": {
+        "oil": 298,
+        "tempera": 336
+      }
+    },
+    {
+      "source": "pp26",
+      "year": 2026,
+      "stage": "зачисление 14.08.2026",
+      "funding": "paid",
+      "campus": "Пермь",
+      "competition": "договор",
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "section": "Стр. 1",
+      "ratings": [316]
+    },
+    {
+      "source": "pp26",
+      "year": 2026,
+      "stage": "зачисление 14.08.2026",
+      "funding": "paid",
+      "campus": "Пермь",
+      "competition": "договор",
+      "code": "07.03.03",
+      "label": "Дизайн архитектурной среды",
+      "section": "Стр. 1",
+      "ratings": [241]
+    },
+    {
+      "source": "pp26",
+      "year": 2026,
+      "stage": "зачисление 14.08.2026",
+      "funding": "paid",
+      "campus": "Пермь",
+      "competition": "договор",
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "section": "Стр. 2",
+      "ratings": [380, 369, 339]
+    },
+    {
+      "source": "b25",
+      "year": 2025,
+      "stage": "зачисление 07.08.2025",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "бюджетная группа",
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "section": "Приложение 1 · оба профиля",
+      "ratings": [438, 442, 425],
+      "profiles": {
+        "architecture": 438,
+        "restoration": 425
+      }
+    },
+    {
+      "source": "b25",
+      "year": 2025,
+      "stage": "зачисление 07.08.2025",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "бюджетная группа",
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "section": "Приложение 2",
+      "ratings": [
+        274, 273, 264, 259, 249, 246, 244, 226, 226, 226, 218, 209, 207
+      ]
+    },
+    {
+      "source": "b25",
+      "year": 2025,
+      "stage": "зачисление 07.08.2025",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "бюджетная группа",
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "section": "Приложение 3",
+      "ratings": [
+        500, 488, 482, 479, 468, 466, 465, 464, 463, 462, 458, 456, 452, 445,
+        443, 442, 431, 427, 423
+      ]
+    },
+    {
+      "source": "b25",
+      "year": 2025,
+      "stage": "зачисление 07.08.2025",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "бюджетная группа",
+      "code": "54.05.02",
+      "label": "Живопись · художник-реставратор",
+      "section": "Приложение 4 · обе специализации",
+      "ratings": [487, 471, 456, 439, 436, 435, 431, 425, 417, 468, 453, 452],
+      "profiles": {
+        "oil": 417,
+        "tempera": 452
+      }
+    },
+    {
+      "source": "b25",
+      "year": 2025,
+      "stage": "зачисление 07.08.2025",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "бюджетная группа",
+      "code": "54.05.04",
+      "label": "Скульптура",
+      "section": "Приложение 5",
+      "ratings": [471, 463, 463, 447, 442, 433, 415]
+    },
+    {
+      "source": "b25later",
+      "year": 2025,
+      "stage": "зачисление 10.08.2025",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "бюджетная группа",
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "section": "Приложение 1",
+      "ratings": [205]
+    },
+    {
+      "source": "b25later",
+      "year": 2025,
+      "stage": "зачисление 10.08.2025",
+      "funding": "budget",
+      "campus": "Москва",
+      "competition": "бюджетная группа",
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "section": "Приложение 2",
+      "ratings": [473, 464, 445, 434, 408]
+    },
+    {
+      "source": "p25",
+      "year": 2025,
+      "stage": "зачисление 15.08.2025",
+      "funding": "paid",
+      "campus": "Москва",
+      "competition": "договор",
+      "code": "07.03.01",
+      "label": "Архитектура",
+      "section": "Приложение 1 · оба профиля",
+      "ratings": [421, 336, 263, 371, 334, 240],
+      "profiles": {
+        "architecture": 263,
+        "restoration": 240
+      }
+    },
+    {
+      "source": "p25",
+      "year": 2025,
+      "stage": "зачисление 15.08.2025",
+      "funding": "paid",
+      "campus": "Москва",
+      "competition": "договор",
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "section": "Приложение 2",
+      "ratings": [167]
+    },
+    {
+      "source": "p25",
+      "year": 2025,
+      "stage": "зачисление 15.08.2025",
+      "funding": "paid",
+      "campus": "Москва",
+      "competition": "договор",
+      "code": "54.05.02",
+      "label": "Живопись · художник-живописец",
+      "section": "Приложение 3",
+      "ratings": [484, 364, 294]
+    },
+    {
+      "source": "p25",
+      "year": 2025,
+      "stage": "зачисление 15.08.2025",
+      "funding": "paid",
+      "campus": "Москва",
+      "competition": "договор",
+      "code": "54.05.02",
+      "label": "Живопись · художник-реставратор",
+      "section": "Приложение 4 · обе специализации",
+      "ratings": [394, 366, 362, 396, 386],
+      "profiles": {
+        "oil": 362,
+        "tempera": 386
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "year": 2025,
+      "code": "07.04.01",
+      "label": "Реконструкция и реставрация архитектурного наследия",
+      "budget": 1,
+      "special": null,
+      "separate": null,
+      "target": null,
+      "paid": 5,
+      "tuition": 366700
+    },
+    {
+      "year": 2023,
+      "code": "07.03.01",
+      "label": "Реконструкция и реставрация архитектурного наследия",
+      "budget": 6,
+      "target": 1,
+      "paid": 5,
+      "tuition": 290895
+    },
+    {
+      "year": 2023,
+      "code": "50.03.04",
+      "label": "Теория и история искусств",
+      "budget": 4,
+      "paid": 3,
+      "tuition": 258173
+    }
+  ],
+  "notes": [
+    "Групповые минимумы рассчитаны по столбцу «Баллы» в приказах, без идентификаторов поступающих. Шкала конкурса включает внутренние испытания, в числовых приказах максимум не указан.",
+    "Для архитектуры и реставрации живописи группа объединяет несколько профилей. Профильные минимумы в поле profiles показывают распределение по приложению и не являются отдельными конкурсными проходными.",
+    "В таблице плана x оставлен неизвестным числом. В строках магистратуры 2025 код 07.04.01 на странице бакалавриата расходится с 07.04.02 на странице магистратуры. Спорная строка 2025 и обе строки магистратуры 2023 сохранены отдельно.",
+    "В приказе 201-с нет московской группы скульптуры. Общая публикация списков с отметками зачисления не устанавливает отдельный этап. Полный комплект пермских приказов, правила и план 2027, документы СПО и докторантуры ещё не подтверждены."
+  ],
+  "reviewedAtUtc": "2026-12-07T23:36:50+00:00"
+}

@@ -154,6 +154,5 @@ describe("regional university directory", () => {
         }),
       ).toThrow();
     }
-    expect(programs).toHaveLength(305);
   });
 });

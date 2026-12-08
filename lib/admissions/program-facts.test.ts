@@ -37,12 +37,98 @@ describe("reviewed contest groups", () => {
       46,
     );
   });
+  it("links paid places and annual rates only to the reviewed academy group and form", () => {
+    const fullTime = get("academy-gps-20-05-01-full-time");
+    const partTime = get("academy-gps-20-05-01-part-time");
+    expect(fullTime.paidPlacesValue).toMatchObject({ value: 50, year: 2026 });
+    expect(fullTime.tuitionValue).toMatchObject({ value: 251173, year: 2026 });
+    expect(partTime.paidPlacesValue).toMatchObject({ value: 200, year: 2026 });
+    expect(partTime.tuitionValue).toMatchObject({ value: 114167, year: 2026 });
+    expect(fullTime.budgetPlaces).toBeNull();
+    expect(fullTime.passingHistory).toEqual([]);
+    expect(fullTime.paidPassingHistory).toEqual([]);
+  });
+  it("shows a shared academy group with separate budget and contract histories", () => {
+    const architecture = get("glazunov-architecture");
+    expect(architecture.budgetPlaces).toBe(6);
+    expect(architecture.paidPlaces).toBe(6);
+    expect(architecture.tuition).toBe(376530);
+    expect(architecture.quotas.separate.value).toBe(1);
+    expect(
+      architecture.passingHistory.map(({ year, value }) => [year, value]),
+    ).toEqual([
+      [2025, 425],
+      [2026, 375],
+    ]);
+    expect(
+      architecture.paidPassingHistory?.map(({ year, value }) => [year, value]),
+    ).toEqual([
+      [2025, 240],
+      [2026, 254],
+    ]);
+    expect(architecture.additionalExams).toHaveLength(3);
+  });
+  it("uses Andriaka's general and contract orders independently of quota results", () => {
+    const fineArts = get("andriaka-fine-arts");
+    expect(fineArts.passingHistory[0]).toMatchObject({
+      year: 2026,
+      value: 398,
+    });
+    expect(fineArts.paidPassingHistory?.[0]).toMatchObject({
+      year: 2026,
+      value: 374,
+    });
+    expect(fineArts.budgetPlaces).toBe(32);
+    expect(fineArts.paidPlaces).toBe(4);
+    expect(fineArts.tuition).toBe(471000);
+    expect(fineArts.additionalExams?.map((exam) => exam.minimum.value)).toEqual(
+      [58, 58, 58],
+    );
+  });
+  it("links the AUP contract group while keeping semester prices as published", () => {
+    const software = get("moscow-110186-09-03-02-full-time");
+    expect(software.paidPlaces).toBe(30);
+    expect(software.paidPassingHistory?.[0]).toMatchObject({
+      year: 2026,
+      value: 115,
+    });
+    expect(software.tuition).toBeNull();
+    expect(software.examRequirements[2]?.subjects).toEqual([
+      "Информатика",
+      "Физика",
+    ]);
+    expect(
+      catalog.universities.find(
+        (university) => university.slug === "moscow-110186",
+      ),
+    ).toBeDefined();
+  });
   it("preserves the main-stage order without folding in the additional stage", () => {
     const p = get("muctr-09-03-04-5");
     expect(p.passingHistory[0]).toMatchObject({ value: 237, year: 2026 });
     expect(p.passingHistory[0].note).toContain("Основной этап");
     expect(p.passingHistory[0].sourceSection).toContain("1445");
     expect(p.paidPassingHistory?.[0].note).toContain("граждане РФ");
+  });
+  it("preserves VAVT funding, quotas and annual prices without assigning an admission stage", () => {
+    const marketing = get("vavt-digital-marketing");
+    expect(marketing.passingHistory[0]).toMatchObject({
+      value: 264,
+      year: 2026,
+      note: expect.stringContaining("Этап не указан"),
+    });
+    expect(marketing.paidPassingHistory?.[0]?.value).toBe(194);
+    expect(marketing.budgetPlaces).toBe(10);
+    expect(marketing.paidPlaces).toBe(30);
+    expect(marketing.quotas.general.value).toBe(8);
+    expect(marketing.quotas.special.value).toBe(1);
+    expect(marketing.quotas.target.value).toBeNull();
+    expect(marketing.tuition).toBe(610000);
+
+    const management = get("vavt-management-it");
+    const elective = management.examRequirements[1];
+    expect(elective?.subjectMinimums?.["Иностранный язык"]?.value).toBe(55);
+    expect(elective?.subjectMinimums?.["Информатика"]?.value).toBe(50);
   });
   it("checks the funding-specific minimum and refuses an unverified historical scale", () => {
     const p = get("ranepa-digital-systems");

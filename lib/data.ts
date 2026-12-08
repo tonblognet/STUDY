@@ -2389,6 +2389,697 @@ programsBase.push(
   }),
 );
 
+const gpsPaidSource =
+  "https://academygps.ru/admission-committee/platnaya-osnova/";
+const gpsName = "Академия ГПС МЧС России";
+const gpsReview = {
+  checkedAt: "2026-12-07T23:30:25+00:00",
+  retrievedAt: "2026-12-07T23:30:25+00:00",
+  nextReviewAt: "2027-01-08",
+};
+const gpsPaidContests = [
+  ["20.05.01", "Пожарная безопасность государства", "Очная", "5 лет", 1],
+  ["20.05.01", "Пожарная безопасность государства", "Заочная", "6 лет", 2],
+  [
+    "20.03.01",
+    "Техносферная безопасность · Пожарная безопасность",
+    "Очная",
+    "4 года",
+    3,
+  ],
+  [
+    "20.03.01",
+    "Техносферная безопасность · Пожарная безопасность",
+    "Заочная",
+    "5 лет",
+    4,
+  ],
+  [
+    "40.05.03",
+    "Судебная экспертиза · Инженерно-технические экспертизы",
+    "Очная",
+    "5 лет",
+    6,
+  ],
+  ["38.03.04", "Управление пожарной безопасностью", "Очная", "4 года", 7],
+] as const;
+
+for (const [code, title, form, duration, examsRow] of gpsPaidContests) {
+  const id = `academy-gps-${code.replaceAll(".", "-")}-${form === "Очная" ? "full-time" : "part-time"}`;
+  const sourceSection = `Перечень вступительных испытаний, строка ${examsRow}, приём на платной основе`;
+  const meta = { ...gpsReview, sourceSection };
+  const unknown = sourced<number>(
+    null,
+    2026,
+    "not_published",
+    gpsPaidSource,
+    gpsName,
+    meta,
+  );
+  const outsideContest = sourced<number>(
+    null,
+    2026,
+    "not_applicable",
+    gpsPaidSource,
+    gpsName,
+    {
+      ...meta,
+      note: "Конкурс на места по договору. Условия ведомственного бюджета публикуются отдельно.",
+    },
+  );
+  const ege: [string, number][][] =
+    code === "40.05.03"
+      ? [[["История", 32]], [["Обществознание", 42]], [["Русский язык", 36]]]
+      : code === "38.03.04"
+        ? [
+            [["Обществознание", 42]],
+            [["Математика", 27]],
+            [["Русский язык", 36]],
+          ]
+        : [
+            [["Математика", 27]],
+            [
+              ["Физика", 36],
+              ["Информатика", 40],
+            ],
+            [["Русский язык", 36]],
+          ];
+  const examRequirements: ExamRequirement[] = ege.map((options, index) => ({
+    id: `ege-${index + 1}`,
+    label:
+      options.length > 1 ? "Один предмет по выбору" : "Обязательный предмет",
+    required: true,
+    subjects: options.map(([subject]) => subject),
+    minimum: outsideContest,
+    subjectMinimums: {},
+    paidSubjectMinimums: Object.fromEntries(
+      options.map(([subject, minimum]) => [
+        subject,
+        sourced(minimum, 2026, "verified", gpsPaidSource, gpsName, meta),
+      ]),
+    ),
+  }));
+  programsBase.push(
+    program({
+      id,
+      slug: id,
+      universitySlug: "academy-gps",
+      code,
+      title,
+      level: code.includes(".05.") ? "Специалитет" : "Бакалавриат",
+      form,
+      duration,
+      faculty: "Институт управления и комплексной безопасности",
+      campus: "Москва",
+      language: "Русский",
+      subjects: examRequirements.map((group) => group.subjects.join(" / ")),
+      examRequirements,
+      passingScore: null,
+      passingScoreValue: outsideContest,
+      passingHistory: [],
+      paidPassingHistory: [],
+      placesHistory: [],
+      tuitionHistory: [],
+      competitionHistory: [],
+      minScore: null,
+      budgetPlaces: null,
+      budgetPlacesValue: outsideContest,
+      paidPlaces: null,
+      paidPlacesValue: unknown,
+      tuition: null,
+      tuitionValue: unknown,
+      dvi: null,
+      dviValue: sourced<string>(
+        null,
+        2026,
+        "not_applicable",
+        gpsPaidSource,
+        gpsName,
+        meta,
+      ),
+      dviMax: outsideContest,
+      individualAchievementsMax: unknown,
+      quotas: {
+        special: outsideContest,
+        separate: outsideContest,
+        target: outsideContest,
+        general: outsideContest,
+      },
+      hostel: sourced(false, 2026, "verified", gpsPaidSource, gpsName, {
+        ...gpsReview,
+        sourceSection: "Информация о наличии общежития для платного обучения",
+      }),
+      militaryCenter: sourced<boolean>(
+        null,
+        2026,
+        "not_published",
+        gpsPaidSource,
+        gpsName,
+        meta,
+      ),
+      sourceUrl: gpsPaidSource,
+      admissionsUrl: "https://academygps.ru/admission-committee/",
+      trust: {
+        checkedAt: gpsReview.checkedAt,
+        nextReviewAt: gpsReview.nextReviewAt,
+        dataYear: 2026,
+        status: "pending_review",
+        completeness: 0,
+        checkedBy: "Редакция Поступай",
+        sourceName: gpsName,
+        sourceSection,
+        note: "Платный конкурс 2026 года. Для поступающих на базе СПО действуют отдельные профильные испытания. Правила 2027 опубликованы на сайте Академии.",
+      },
+      tags: ["Платный приём"],
+    }),
+  );
+}
+
+const glazunovSource = "https://glazunov-academy.ru/abitur/bachelor/";
+const glazunovName = "РАЖВиЗ Ильи Глазунова";
+const glazunovReview = {
+  checkedAt: "2026-12-07T23:36:50+00:00",
+  retrievedAt: "2026-12-07T23:36:50+00:00",
+  nextReviewAt: "2027-01-08",
+};
+const glazunovContests = [
+  {
+    key: "architecture",
+    code: "07.03.01",
+    title: "Архитектура",
+    duration: "5 лет",
+    faculty: "Факультет архитектуры",
+    subjects: ["Математика", "Русский язык"],
+    exams: [
+      "Живопись, рисунок: архитектор",
+      "История мировой художественной культуры",
+      "Общая профессиональная подготовка архитекторов",
+    ],
+    scope:
+      "Общий конкурс для архитектурного и реставрационного проектирования.",
+  },
+  {
+    key: "art-history",
+    code: "50.03.04",
+    title: "Теория и история искусств",
+    duration: "4 года",
+    faculty: "Факультет искусствоведения",
+    subjects: ["История", "Литература", "Русский язык"],
+    exams: [],
+    scope: "Москва, очный конкурс бакалавриата.",
+  },
+  {
+    key: "painting",
+    code: "54.05.02",
+    title: "Живопись · художник-живописец",
+    duration: "6 лет",
+    faculty: "Факультет живописи",
+    subjects: ["Литература", "Русский язык"],
+    exams: [
+      "Живопись, рисунок, композиция: художник-живописец",
+      "Коллоквиум: художник-живописец",
+      "Общая профессиональная подготовка художников-живописцев",
+    ],
+    scope: "Специализация «Станковая живопись».",
+  },
+  {
+    key: "painting-restoration",
+    code: "54.05.02",
+    title: "Живопись · художник-реставратор",
+    duration: "6 лет",
+    faculty: "Факультет реставрации живописи",
+    subjects: ["Литература", "Русский язык"],
+    exams: [
+      "Живопись, рисунок: художник-реставратор",
+      "Коллоквиум: художник-реставратор",
+      "Общая профессиональная подготовка художников-реставраторов",
+    ],
+    scope: "Общий конкурс для станковой масляной и темперной живописи.",
+  },
+  {
+    key: "sculpture",
+    code: "54.05.04",
+    title: "Скульптура",
+    duration: "6 лет",
+    faculty: "Факультет скульптуры",
+    subjects: ["Литература", "Русский язык"],
+    exams: [
+      "Скульптура, рисунок, композиция: художник-скульптор",
+      "Коллоквиум: художник-скульптор",
+      "Общая профессиональная подготовка художников-скульпторов",
+    ],
+    scope: "Москва, очный конкурс специалитета.",
+  },
+];
+
+type ReviewedContestGroup = {
+  key: string;
+  code: string;
+  title: string;
+  duration: string;
+  faculty: string | null;
+  subjects: string[];
+  egeOptions?: [string, number][][];
+  exams: string[];
+  scope: string;
+};
+
+const reviewedContestSources: {
+  universitySlug: string;
+  sourceUrl: string;
+  admissionsUrl: string;
+  sourceName: string;
+  review: { checkedAt: string; retrievedAt: string; nextReviewAt: string };
+  creativeMinimum: number | null;
+  paidOnly?: boolean;
+  commonMinimumSource?: string;
+  groups: ReviewedContestGroup[];
+}[] = [
+  {
+    universitySlug: "vavt",
+    sourceUrl:
+      "https://www.vavt.ru/condition/bakalavriat/vstupitelnye-ispytaniya/perechen-s-ukazaniem-prioritetnosti/",
+    admissionsUrl: "https://www.vavt.ru/condition/bakalavriat/",
+    sourceName: "ВАВТ",
+    review: {
+      checkedAt: "2026-12-08T00:08:00Z",
+      retrievedAt: "2026-12-08T00:08:00Z",
+      nextReviewAt: "2027-01-08",
+    },
+    creativeMinimum: null,
+    commonMinimumSource:
+      "https://www.vavt.ru/upload/iblock/048/4udubx5eirp7zjb756n5i4s1w41oqdem/PRAVILA-PRIEMA-2026_2027.pdf",
+    groups: [
+      {
+        key: "digital-marketing",
+        code: "09.03.02",
+        title:
+          "Цифровой маркетинг и аналитика международной электронной торговли",
+        duration: "Уточняется",
+        faculty: "Факультет внешнеторгового менеджмента",
+        subjects: [],
+        egeOptions: [
+          [["Математика", 50]],
+          [["Информатика", 50]],
+          [["Русский язык", 55]],
+        ],
+        exams: [],
+        scope:
+          "Очный конкурс 2026 года. Перечень ЕГЭ для поступающих на базе среднего общего образования.",
+      },
+      {
+        key: "management-it",
+        code: "38.03.02",
+        title: "Информационные технологии в управлении",
+        duration: "4 года",
+        faculty: "Факультет внешнеторгового менеджмента",
+        subjects: [],
+        egeOptions: [
+          [["Математика", 50]],
+          [
+            ["Иностранный язык", 55],
+            ["Информатика", 50],
+            ["История", 50],
+            ["Обществознание", 50],
+          ],
+          [["Русский язык", 55]],
+        ],
+        exams: [],
+        scope:
+          "Очный конкурс 2026 года. Перечень ЕГЭ для поступающих на базе среднего общего образования.",
+      },
+      {
+        key: "international-projects",
+        code: "38.03.04",
+        title: "Управление международной проектной деятельностью",
+        duration: "4 года",
+        faculty: "Факультет внешнеторгового менеджмента",
+        subjects: [],
+        egeOptions: [
+          [["Обществознание", 50]],
+          [
+            ["Иностранный язык", 55],
+            ["История", 50],
+            ["Математика", 50],
+          ],
+          [["Русский язык", 55]],
+        ],
+        exams: [],
+        scope:
+          "Очный конкурс 2026 года. Перечень ЕГЭ для поступающих на базе среднего общего образования.",
+      },
+    ],
+  },
+  {
+    universitySlug: "glazunov",
+    sourceUrl: glazunovSource,
+    admissionsUrl: glazunovSource,
+    sourceName: glazunovName,
+    review: glazunovReview,
+    creativeMinimum: 31,
+    groups: glazunovContests,
+  },
+  {
+    universitySlug: "andriaka",
+    sourceUrl:
+      "https://academy-andriaka.ru/abitur/spetsialitet/vstupitelnye-ispytaniya-dopolnitelnye-vstupitelnye-ispytaniya/",
+    admissionsUrl:
+      "https://academy-andriaka.ru/abitur/spetsialitet/obshhaya-informatsiya-dlya-abiturientov/",
+    sourceName: "Академия Сергея Андрияки",
+    review: {
+      checkedAt: "2026-12-07T23:44:17+00:00",
+      retrievedAt: "2026-12-07T23:44:17+00:00",
+      nextReviewAt: "2027-01-08",
+    },
+    creativeMinimum: 58,
+    groups: [
+      {
+        key: "fine-arts",
+        code: "54.05.05",
+        title: "Живопись и изящные искусства",
+        duration: "6 лет",
+        faculty: "Департамент высшего образования",
+        subjects: ["Литература", "Русский язык"],
+        exams: ["Рисунок", "Живопись", "Композиция на заданную тему"],
+        scope:
+          "Очный конкурс 2026 года. Для поступающих на базе профильного СПО предусмотрены внутренние испытания.",
+      },
+    ],
+  },
+  {
+    universitySlug: "moscow-110186",
+    sourceUrl: "https://www.amp1996.ru/abitur/bachelor/",
+    admissionsUrl: "https://www.amp1996.ru/abitur/bachelor/",
+    sourceName: "Академия управления и производства",
+    review: {
+      checkedAt: "2026-12-07T23:50:32+00:00",
+      retrievedAt: "2026-12-07T23:50:32+00:00",
+      nextReviewAt: "2027-01-08",
+    },
+    creativeMinimum: null,
+    paidOnly: true,
+    groups: [
+      {
+        key: "09-03-02-full-time",
+        code: "09.03.02",
+        title: "Программно-аппаратные комплексы",
+        duration: "4 года",
+        faculty: null,
+        subjects: [],
+        egeOptions: [
+          [["Русский язык", 36]],
+          [["Математика", 27]],
+          [
+            ["Информатика", 40],
+            ["Физика", 36],
+          ],
+        ],
+        exams: [],
+        scope:
+          "Очный платный конкурс 2026 года. Приказ о стоимости устанавливает цену за семестр. Для поступающих на базе СПО и ВО действуют отдельные условия.",
+      },
+      {
+        key: "13-03-02-full-time",
+        code: "13.03.02",
+        title: "Электрические станции и подстанции",
+        duration: "4 года",
+        faculty: null,
+        subjects: [],
+        egeOptions: [
+          [["Русский язык", 36]],
+          [["Физика", 36]],
+          [
+            ["Информатика", 40],
+            ["Математика", 27],
+          ],
+        ],
+        exams: [],
+        scope:
+          "Очный платный конкурс 2026 года. Приказ о стоимости устанавливает цену за семестр. Для поступающих на базе СПО и ВО действуют отдельные условия.",
+      },
+      {
+        key: "38-03-02-full-time",
+        code: "38.03.02",
+        title: "Менеджмент организации",
+        duration: "4 года",
+        faculty: null,
+        subjects: [],
+        egeOptions: [
+          [["Русский язык", 36]],
+          [["Математика", 27]],
+          [
+            ["Иностранный язык", 22],
+            ["Информатика", 40],
+            ["История", 32],
+            ["Обществознание", 42],
+          ],
+        ],
+        exams: [],
+        scope:
+          "Очный платный конкурс 2026 года. Приказ о стоимости устанавливает цену за семестр. Для поступающих на базе СПО и ВО действуют отдельные условия.",
+      },
+      {
+        key: "40-03-01-full-time",
+        code: "40.03.01",
+        title: "Гражданское право и процесс",
+        duration: "4 года",
+        faculty: null,
+        subjects: [],
+        egeOptions: [
+          [["Русский язык", 36]],
+          [["Обществознание", 42]],
+          [
+            ["Иностранный язык", 22],
+            ["Информатика", 40],
+            ["История", 32],
+            ["Математика", 27],
+          ],
+        ],
+        exams: [],
+        scope:
+          "Очный платный конкурс 2026 года. Приказ о стоимости устанавливает цену за семестр. Для поступающих на базе СПО и ВО действуют отдельные условия.",
+      },
+      {
+        key: "44-03-01-full-time",
+        code: "44.03.01",
+        title: "Начальное образование",
+        duration: "4 года",
+        faculty: null,
+        subjects: [],
+        egeOptions: [
+          [["Русский язык", 36]],
+          [["Обществознание", 42]],
+          [
+            ["Биология", 36],
+            ["География", 37],
+            ["Иностранный язык", 22],
+            ["Информатика", 40],
+            ["История", 32],
+            ["Математика", 27],
+            ["Физика", 36],
+          ],
+        ],
+        exams: [],
+        scope:
+          "Очный платный конкурс 2026 года. Приказ о стоимости устанавливает цену за семестр. Для поступающих на базе СПО и ВО действуют отдельные условия.",
+      },
+    ],
+  },
+];
+
+for (const {
+  universitySlug,
+  sourceUrl,
+  admissionsUrl,
+  sourceName,
+  review,
+  creativeMinimum,
+  paidOnly,
+  commonMinimumSource,
+  groups,
+} of reviewedContestSources) {
+  for (const group of groups) {
+    const id = `${universitySlug}-${group.key}`;
+    const sourceSection = `Перечень вступительных испытаний 2026, ${group.code} · ${group.title}`;
+    const meta = { ...review, sourceSection };
+    const unknown = sourced<number>(
+      null,
+      2026,
+      "not_published",
+      sourceUrl,
+      sourceName,
+      meta,
+    );
+    const individualAchievementsMax = sourced<number>(
+      null,
+      2026,
+      "pending_review",
+      sourceUrl,
+      sourceName,
+      meta,
+    );
+    const minimum = sourced(40, 2026, "verified", sourceUrl, sourceName, meta);
+    const additionalExams =
+      creativeMinimum === null
+        ? []
+        : group.exams.map((title, index) => ({
+            id: `academy-exam-${index + 1}`,
+            title: sourced(
+              title,
+              2026,
+              "verified",
+              sourceUrl,
+              sourceName,
+              meta,
+            ),
+            minimum: sourced(
+              creativeMinimum,
+              2026,
+              "verified",
+              sourceUrl,
+              sourceName,
+              meta,
+            ),
+            maximum: sourced(
+              100,
+              2026,
+              "verified",
+              sourceUrl,
+              sourceName,
+              meta,
+            ),
+          }));
+
+    const egeOptions =
+      group.egeOptions ??
+      group.subjects.map((subject): [string, number][] => [[subject, 40]]);
+    const examRequirements: ExamRequirement[] = egeOptions.map(
+      (options, index) => {
+        const minima = Object.fromEntries(
+          options.map(([subject, value]) => [
+            subject,
+            sourced(
+              value,
+              2026,
+              "verified",
+              commonMinimumSource ?? sourceUrl,
+              sourceName,
+              commonMinimumSource
+                ? { ...meta, sourceSection: "Правила приёма 2026/27, п. 41" }
+                : meta,
+            ),
+          ]),
+        );
+        return {
+          id: `ege-${index + 1}`,
+          label:
+            options.length > 1
+              ? "Один предмет по выбору"
+              : "Обязательный предмет",
+          required: true,
+          subjects: options.map(([subject]) => subject),
+          minimum: paidOnly
+            ? unknown
+            : commonMinimumSource
+              ? Object.values(minima).reduce((lowest, point) =>
+                  (point.value ?? Infinity) < (lowest.value ?? Infinity)
+                    ? point
+                    : lowest,
+                )
+              : minimum,
+          subjectMinimums: commonMinimumSource ? minima : undefined,
+          paidSubjectMinimums: minima,
+        };
+      },
+    );
+    programsBase.push(
+      program({
+        id,
+        slug: id,
+        universitySlug,
+        code: group.code,
+        title: group.title,
+        level: group.code.includes(".05.") ? "Специалитет" : "Бакалавриат",
+        form: "Очная",
+        duration: group.duration,
+        faculty: group.faculty,
+        campus: "Москва",
+        language: "Русский",
+        subjects: examRequirements.map((group) => group.subjects.join(" / ")),
+        examRequirements,
+        passingScore: null,
+        passingScoreValue: unknown,
+        passingHistory: [],
+        paidPassingHistory: [],
+        placesHistory: [],
+        tuitionHistory: [],
+        competitionHistory: [],
+        minScore: null,
+        budgetPlaces: null,
+        budgetPlacesValue: unknown,
+        paidPlaces: null,
+        paidPlacesValue: unknown,
+        tuition: null,
+        tuitionValue: unknown,
+        dvi: additionalExams[0]?.title.value ?? null,
+        dviValue:
+          additionalExams[0]?.title ??
+          sourced<string>(
+            null,
+            2026,
+            "not_applicable",
+            sourceUrl,
+            sourceName,
+            meta,
+          ),
+        dviMax: additionalExams[0]?.maximum ?? unknown,
+        additionalExams: additionalExams.length ? additionalExams : undefined,
+        individualAchievementsMax,
+        quotas: {
+          special: unknown,
+          separate: unknown,
+          target: unknown,
+          general: unknown,
+        },
+        hostel: sourced<boolean>(
+          null,
+          2026,
+          "not_published",
+          sourceUrl,
+          sourceName,
+          meta,
+        ),
+        militaryCenter: sourced<boolean>(
+          null,
+          2026,
+          "not_published",
+          sourceUrl,
+          sourceName,
+          meta,
+        ),
+        sourceUrl,
+        admissionsUrl,
+        trust: {
+          checkedAt: review.checkedAt,
+          nextReviewAt: review.nextReviewAt,
+          dataYear: 2026,
+          status: "pending_review",
+          completeness: 0,
+          checkedBy: "Редакция Поступай",
+          sourceName,
+          sourceSection,
+          note: group.scope,
+        },
+        tags: paidOnly
+          ? ["Платный приём"]
+          : universitySlug === "vavt"
+            ? []
+            : ["Искусство"],
+      }),
+    );
+  }
+}
+
 for (const seed of expandedPrograms) {
   const university = universities.find(
     (item) => item.slug === seed.universitySlug,

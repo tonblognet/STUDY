@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:39:57.605Z",
+  "generatedAt": "2026-12-08T00:58:39.608Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
@@ -12,10 +12,10 @@
     "universitiesWithEducationalListings": 648,
     "educationalListings": 75782,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 305,
+    "admissionPrograms": 325,
     "verifiedAdmissionPrograms": 12,
     "universitiesWithoutFaculties": 729,
-    "universitiesWithoutAdmissionPrograms": 1205
+    "universitiesWithoutAdmissionPrograms": 1200
   },
   "cities": [
     {
@@ -958,7 +958,7 @@
       "city": "Москва",
       "universities": 160,
       "universitiesWithFaculties": 91,
-      "admissionPrograms": 304
+      "admissionPrograms": 324
     },
     {
       "city": "Мурманск",
@@ -4804,15 +4804,14 @@
       "faculties": 1,
       "educationalListings": 2,
       "historicalEducationAreas": 1,
-      "admissionPrograms": 0,
+      "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
-        "overview",
-        "admissionPrograms"
+        "overview"
       ]
     },
     {
@@ -4854,10 +4853,10 @@
       "faculties": 7,
       "educationalListings": 60,
       "historicalEducationAreas": 3,
-      "admissionPrograms": 0,
+      "admissionPrograms": 3,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["admissionsEmail", "overview", "admissionPrograms"]
+      "missing": ["admissionsEmail", "overview"]
     },
     {
       "slug": "shepkin",
@@ -5132,15 +5131,14 @@
       "faculties": 5,
       "educationalListings": 15,
       "historicalEducationAreas": 3,
-      "admissionPrograms": 0,
+      "admissionPrograms": 5,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
-        "overview",
-        "admissionPrograms"
+        "overview"
       ]
     },
     {
@@ -5821,10 +5819,10 @@
       "faculties": 0,
       "educationalListings": 46,
       "historicalEducationAreas": 6,
-      "admissionPrograms": 0,
+      "admissionPrograms": 5,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "faculties", "admissionPrograms"]
+      "missing": ["hostelInfo", "overview", "faculties"]
     },
     {
       "slug": "moscow-110229",
@@ -6169,15 +6167,10 @@
       "faculties": 5,
       "educationalListings": 19,
       "historicalEducationAreas": 0,
-      "admissionPrograms": 0,
+      "admissionPrograms": 6,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": ["admissionsPhone", "admissionsEmail", "overview"]
     },
     {
       "slug": "academy-sk",

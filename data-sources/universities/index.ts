@@ -1,3 +1,7 @@
+import aup from "./moscow-110186/adapter";
+import andriaka from "./andriaka/adapter";
+import glazunov from "./glazunov/adapter";
+import academyGps from "./academy-gps/adapter";
 import hse from "./hse/adapter";
 import mai from "./mai/adapter";
 import mipt from "./mipt/adapter";
@@ -50,6 +54,10 @@ const programAdapters = [
   rsuh,
   fa,
   mospolytech,
+  academyGps,
+  glazunov,
+  andriaka,
+  aup,
 ];
 const directoryRecords = completeRussiaDirectory(
   directory.universities as University[],

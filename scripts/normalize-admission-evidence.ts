@@ -79,6 +79,300 @@ function base(
 }
 
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  vavt(pkg) {
+    return (pkg.rows as Draft[]).map((row) =>
+      base({
+        ...row,
+        year: 2026,
+        campus: row.code ? "Москва" : null,
+        period: row.kind === "tuition" ? "year" : null,
+        stage:
+          row.kind === "minimum_to_apply" ? "вступительные испытания" : null,
+      }),
+    );
+  },
+  atiso(pkg) {
+    const out: Draft[] = [];
+    for (const [subject, value] of pkg.minimums)
+      out.push(
+        base({
+          year: 2026,
+          kind: "minimum_to_apply",
+          funding: "paid",
+          competition: "договор",
+          stage: "вступительные испытания",
+          label: subject,
+          value,
+          sourceId: "rules",
+          section: "Приложение 4",
+          note: "Минимум по предмету бакалавриата и специалитета. Порядок действует в головном вузе и филиалах.",
+        }),
+      );
+    out.push(
+      base({
+        year: 2026,
+        kind: "minimum_to_apply",
+        stage: "вступительные испытания",
+        label: "Магистратура",
+        value: pkg.masterMinimum,
+        sourceId: "rules",
+        section: "П. 30",
+        note: "Минимум вступительного испытания в магистратуру по 100-балльной шкале.",
+      }),
+    );
+    return out;
+  },
+  "moscow-110186"(pkg) {
+    const scope = { campus: "Москва", year: 2026, funding: "paid" as const };
+    const out: Draft[] = [];
+    for (const row of pkg.plan)
+      out.push(
+        base({
+          ...scope,
+          kind: "places",
+          competition: "договор",
+          stage: "план приёма",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.value,
+          sourceId: row.source,
+          section: `Платные места · ${row.code} · ${row.label}`,
+        }),
+      );
+    for (const row of pkg.prices)
+      out.push(
+        base({
+          ...scope,
+          kind: "tuition",
+          competition: "договор",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.value,
+          period: "semester",
+          note: row.note ?? null,
+          sourceId: "prices",
+          section: `Приложение ${row.appendix} · стоимость за семестр`,
+        }),
+      );
+    for (const row of pkg.scores)
+      out.push(
+        base({
+          ...scope,
+          kind: "passing_score",
+          competition: "договор",
+          stage: "зачисление 25.09.2026",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.value,
+          sourceId: row.source,
+          section: `Сумма баллов · ${row.code} · ${row.label}`,
+          note: row.code.includes(".04.")
+            ? "Одно вступительное испытание плюс индивидуальные достижения."
+            : "Три вступительных испытания плюс индивидуальные достижения. Основания сдачи испытаний в приказе не разделены.",
+        }),
+      );
+    return out;
+  },
+  andriaka(pkg) {
+    const out: Draft[] = [];
+    const scope = { campus: "Москва", form: "Очная" };
+    const title = "Живопись и изящные искусства";
+    for (const row of pkg.plan)
+      for (const [field, competition] of [
+        ["budget", "контрольные цифры приёма"],
+        ["special", "особая квота"],
+        ["separate", "отдельная квота"],
+        ["target", "целевая квота"],
+        ["paid", "договор"],
+      ] as const)
+        if (row[field] !== null)
+          out.push(
+            base({
+              ...scope,
+              year: row.year,
+              kind: "places",
+              funding: field === "paid" ? "paid" : "budget",
+              competition,
+              stage: "план приёма",
+              code: row.code,
+              label: row.label,
+              value: row[field],
+              sourceId: row.source,
+            }),
+          );
+    for (const { source, ...row } of pkg.prices)
+      out.push(
+        base({
+          ...scope,
+          ...row,
+          kind: "tuition",
+          funding: "paid",
+          competition: "договор",
+          sourceId: source,
+          period: "year",
+          note: "Годовой тариф без проживания в общежитии.",
+        }),
+      );
+    for (const row of pkg.scores)
+      out.push(
+        base({
+          ...scope,
+          year: row.year,
+          kind: "passing_score",
+          funding: row.funding,
+          competition: row.competition,
+          stage: row.stage,
+          code: "54.05.05",
+          label: title,
+          value: Math.min(...row.ratings),
+          sourceId: row.source,
+          note:
+            row.year === 2026
+              ? "Сумма за пять испытаний по 100 баллов плюс индивидуальные достижения."
+              : "Сумма конкурсных баллов по указанному приказу.",
+        }),
+      );
+    for (const [competition, rows] of [
+      ["общеобразовательное испытание", pkg.exams.common],
+      ["творческое испытание", pkg.exams.creative],
+    ] as const)
+      for (const [exam, value] of rows)
+        out.push(
+          base({
+            ...scope,
+            year: pkg.exams.year,
+            code: "54.05.05",
+            label: title,
+            kind: "minimum_to_apply",
+            stage: "вступительные испытания",
+            competition,
+            value,
+            sourceId: pkg.exams.source,
+            section: exam,
+            note: "Шкала испытания до 100 баллов.",
+          }),
+        );
+    return out;
+  },
+  glazunov(pkg) {
+    const out: Draft[] = [];
+    for (const row of pkg.plan) {
+      const group = {
+        year: row.year,
+        campus: "Москва",
+        code: row.code,
+        label: row.label,
+        form: "Очная",
+        sourceId: "plan",
+        section: `План ${row.year} года · ${row.code} · ${row.label}`,
+      };
+      for (const [field, competition] of [
+        ["budget", "контрольные цифры приёма"],
+        ["special", "особая квота"],
+        ["separate", "отдельная квота"],
+        ["target", "целевая квота"],
+        ["paid", "договор"],
+      ] as const)
+        if (row[field] !== null)
+          out.push(
+            base({
+              ...group,
+              kind: "places",
+              funding: field === "paid" ? "paid" : "budget",
+              competition,
+              stage: "план приёма",
+              value: row[field],
+            }),
+          );
+      out.push(
+        base({
+          ...group,
+          kind: "tuition",
+          funding: "paid",
+          competition: "договор",
+          value: row.tuition,
+          period: "year",
+        }),
+      );
+    }
+    for (const row of pkg.scores)
+      out.push(
+        base({
+          year: row.year,
+          kind: "passing_score",
+          funding: row.funding,
+          competition: row.competition,
+          stage: row.stage,
+          campus: row.campus,
+          form: "Очная",
+          code: row.code,
+          label: row.label,
+          value: Math.min(...row.ratings),
+          sourceId: row.source,
+          section: row.section,
+          note: "Минимум баллов зачисленных по этому приказу. Максимум шкалы в приказе не указан.",
+        }),
+      );
+    return out;
+  },
+  "academy-gps"(pkg) {
+    const out: Draft[] = [];
+    const scope = { campus: "Москва", year: 2026 };
+    for (const row of pkg.paidPlan)
+      out.push(
+        base({
+          ...scope,
+          kind: "places",
+          funding: "paid",
+          stage: "план приёма",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.places,
+          sourceId: "paid",
+          section: `Количество мест, строка ${row.row}`,
+        }),
+      );
+    for (const row of pkg.pricesRows)
+      out.push(
+        base({
+          ...scope,
+          kind: "tuition",
+          funding: "paid",
+          stage: "первый курс",
+          code: row.code,
+          label: row.label,
+          form: row.form,
+          value: row.rub,
+          period: "year",
+          sourceId: "prices",
+          section: `Приложение 1, строка ${row.row}`,
+          note: "Для набора 2026 года. Возможна индексация по условиям приказа.",
+        }),
+      );
+    for (const [category, rows] of Object.entries<Array<[string, number]>>(
+      pkg.examMinimums,
+    ))
+      for (const [subject, value] of rows)
+        out.push(
+          base({
+            campus: "Москва",
+            year: 2027,
+            kind: "minimum_to_apply",
+            stage: "вступительные испытания",
+            competition: category,
+            label: subject,
+            value,
+            sourceId: "rules",
+            section: category === "ЕГЭ" ? "П. 6.21" : "П. 6.22",
+            note: "Минимум по предмету для соответствующих конкурсов бакалавриата и специалитета. Шкала 0–100.",
+          }),
+        );
+    return out;
+  },
   rea(pkg) {
     const out: Draft[] = [];
     const campus = "Москва";
@@ -1059,6 +1353,12 @@ const PACKAGES: Record<string, string> = {
   ranepa: "2026-11-23-ranepa-admissions.json",
   rudn: "2026-11-23-rudn-admissions.json",
   rea: "2026-12-08-rea-admissions.json",
+  "academy-gps": "2026-12-08-academy-gps-admissions.json",
+  glazunov: "2026-12-08-glazunov-admissions.json",
+  andriaka: "2026-12-08-andriaka-admissions.json",
+  "moscow-110186": "2026-12-08-moscow-110186-admissions.json",
+  atiso: "2026-12-08-atiso-admissions.json",
+  vavt: "2026-12-08-vavt-admissions.json",
 };
 
 async function main() {

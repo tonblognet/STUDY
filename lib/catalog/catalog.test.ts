@@ -6,7 +6,7 @@ import { catalogChecksum, catalogDiff } from "./diff";
 import { applyProgramEdit } from "./program-edit";
 import { assertCatalogEditor, stageCatalog } from "./service";
 import { mergeUniversity, parseImportEnvelope } from "@/scripts/catalog";
-import { universities } from "@/lib/data";
+import { programs, universities } from "@/lib/data";
 import type { CatalogSnapshot } from "./types";
 
 const repositoryCatalog = baselineCatalog();
@@ -209,11 +209,13 @@ describe("catalog publication boundaries", () => {
     expect(
       parseImportEnvelope({ snapshot: repositoryCatalog, baseRevisionId: null })
         .snapshot.programs,
-    ).toHaveLength(305);
+    ).toEqual(repositoryCatalog.programs);
   });
   it("accepts every existing program, source profile and separate creative campaign", () => {
     const snapshot = parseCatalog(repositoryCatalog);
-    expect(snapshot.programs).toHaveLength(305);
+    expect(snapshot.programs.map(({ id }) => id)).toEqual(
+      programs.map(({ id }) => id),
+    );
     expect(snapshot.universities).toHaveLength(universities.length);
     expect(snapshot.admissionCampaigns[0].groups).toHaveLength(5);
     expect(
