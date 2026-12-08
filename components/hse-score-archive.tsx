@@ -71,8 +71,7 @@ function FundingScore({
 }) {
   const verified = score.status === "verified" && score.value !== null;
   const raw = score.raw ?? score.rawPublishedValue?.toString();
-  // Непубликованный балл не выводится; «без числового проходного» — сведение.
-  if (!verified && score.status === "unknown" && !score.noteRu) return null;
+  // В архиве «не опубликован» — сведение об источнике этого года, а не пробел.
   return (
     <div className="stack stack--tight">
       <dt className="sr">{label}</dt>

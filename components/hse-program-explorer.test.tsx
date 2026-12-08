@@ -34,7 +34,7 @@ describe("HSE explorer filter controls", () => {
     expect(html).toContain("Условия нужно сверить");
     expect(html).toContain("Все годы, включая неуказанные");
     expect(html).toContain(">2026</option>");
-    expect(html.match(/<article /g)).toHaveLength(12);
+    expect(html.match(/class="ledger__row"/g)).toHaveLength(12);
     expect(html).toContain("Показать ещё 3");
     expect(html).not.toContain("Год набора в общем каталоге не указан");
     const faculty = props.masterTuition.find((row) => row.faculty)?.faculty;
@@ -70,10 +70,12 @@ describe("HSE explorer filter controls", () => {
     const html = renderToStaticMarkup(
       <HseProgramExplorer programs={[]} offerings={[offering]} />,
     );
-    expect(html.match(/<article /g)).toHaveLength(1);
+    expect(html.match(/class="ledger__row"/g)).toHaveLength(1);
     expect(html).toContain("Места относятся к программе в целом");
     expect(html).toContain("Платного набора в 2026 году нет");
-    expect(html).toContain("Не применяется");
+    expect(html).toContain("мест, платное: не применяется");
+    // An unpublished price is not shown as a placeholder.
+    expect(html).not.toContain("Нет данных");
     expect(html).toContain("Специальная дисциплина");
     expect(html).toContain("Предыдущее образование");
     expect(html).toContain("Специалитет или магистратура");

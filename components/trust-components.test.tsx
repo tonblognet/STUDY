@@ -1,12 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { CatalogClient } from "./catalog-client";
 import { ProgramDecisionPage } from "./program-decision-page";
-import { HomeDataOverview } from "./home-data-overview";
 import { UserStateProvider } from "./user-state-provider";
 import { AccountSavedPrograms } from "./account-saved-programs";
 import { AdditionalExamInputs } from "./additional-exam-inputs";
-import { programs, universities } from "../lib/data";
+import { HistoryChart } from "./history-chart";
+import { SourcedMetric } from "./data-status";
+import { programs } from "../lib/data";
 
 const renderWithState = (node: React.ReactNode) =>
   renderToStaticMarkup(<UserStateProvider>{node}</UserStateProvider>);
@@ -36,19 +36,6 @@ describe("ключевые интерфейсы", () => {
       expect(html).toContain(`href="/programs/${program.slug}"`);
     }
   });
-  it("каталог содержит поиск, фильтры и табличный список", () => {
-    const html = renderWithState(
-      <CatalogClient universities={universities} items={programs} />,
-    );
-    expect(html).toContain("Название программы, направление или вуз");
-    expect(html).toContain("Предметы ЕГЭ");
-    expect(html).toContain("Программа / вуз");
-    expect(html).toContain(`Найдено ${programs.length} программ`);
-    expect(html).toContain("Без ограничения балла");
-    expect(html.match(/class="program-row"/g)).toHaveLength(24);
-    expect(html).toContain("Показать ещё");
-  });
-
   it("страница программы отвечает на три вопроса и показывает источник", () => {
     const html = renderWithState(<ProgramDecisionPage program={programs[0]} />);
     expect(html).toContain("Подхожу ли я?");
@@ -75,26 +62,81 @@ describe("ключевые интерфейсы", () => {
         }}
       />,
     );
-    expect(html).toMatch(/Проходной балл на бюджет[\s\S]*?2025 · 282/);
     expect(html).toMatch(
-      /Проходной балл на платное обучение[\s\S]*?2025 · 250[\s\S]*?href="https:\/\/ba\.hse\.ru\/result2025"/,
+      /Проходной балл на бюджет[\s\S]*?>2025<[\s\S]*?>282</,
     );
+    expect(html).toMatch(
+      /Проходной балл на платное обучение[\s\S]*?>2025<[\s\S]*?>250<[\s\S]*?href="https:\/\/ba\.hse\.ru\/result2025"/,
+    );
+    // The page header repeats the latest result of each basis with its year.
+    expect(html).toMatch(/mark mark--budget">282<[\s\S]*?Проходной балл, бюджет/);
+    expect(html).toMatch(/mark mark--paid">250<[\s\S]*?Проходной балл, платное/);
     expect(html).toContain("Что сдавать?");
   });
 
-  it("интерактивные поля имеют подписи, а таблица — заголовки", () => {
-    const html = renderWithState(
-      <CatalogClient universities={universities} items={programs} />,
+  it("поля проверки баллов связаны с подписями", () => {
+    const base = programs.find((program) => program.slug === "hse-economics")!;
+    const html = renderWithState(<ProgramDecisionPage program={base} />);
+    const ids = [...html.matchAll(/<input[^>]*id="(score-[^"]+)"/g)].map(
+      (match) => match[1],
     );
-    expect(html).toMatch(/<legend>Предметы ЕГЭ<\/legend>/);
-    expect(html).toMatch(/<span class="sr-only">Поиск программ<\/span>/);
+    expect(ids.length).toBeGreaterThan(1);
+    for (const id of ids) expect(html).toContain(`for="${id}"`);
+    expect(html).toContain("Основа для проверки баллов");
   });
 
-  it("главная показывает вычисленную полноту без выдуманных показателей", () => {
-    const html = renderToStaticMarkup(<HomeDataOverview programs={programs} />);
-    expect(html).toContain("Качество текущего набора");
-    expect(html).toContain(`${programs[0].trust.completeness}%`);
-    expect(html).toContain("Неподтверждённые поля не увеличивают показатель");
+  it("неизвестное значение не выводится, а «не применяется» остаётся сведением", () => {
+    const field = programs[0].tuitionValue;
+    const unknown = renderToStaticMarkup(
+      <SourcedMetric
+        label="Стоимость года"
+        field={{ ...field, value: null, status: "not_published" }}
+      />,
+    );
+    expect(unknown).toBe("");
+    const none = renderToStaticMarkup(
+      <SourcedMetric
+        label="Платные места"
+        field={{ ...field, value: null, status: "not_applicable" }}
+      />,
+    );
+    expect(none).toContain("Не применяется");
+    expect(none).toContain("Платные места");
+    const known = renderToStaticMarkup(
+      <SourcedMetric
+        label="Стоимость года"
+        field={{ ...field, value: 480000, status: "verified", year: 2026 }}
+        format={(value) => `${value} ₽`}
+      />,
+    );
+    expect(known).toContain("480000 ₽");
+    expect(known).toContain("2026 год");
+    expect(known).toContain(`href="${field.sourceUrl}"`);
+  });
+
+  it("история показателя пропускает неопубликованные годы и не рисуется без значений", () => {
+    const point = { ...programs[0].passingScoreValue, status: "verified" as const };
+    expect(
+      renderToStaticMarkup(
+        <HistoryChart
+          title="Проходной балл"
+          points={[{ ...point, year: 2025, value: null }]}
+        />,
+      ),
+    ).toBe("");
+    const html = renderToStaticMarkup(
+      <HistoryChart
+        title="Проходной балл"
+        points={[
+          { ...point, year: 2024, value: 270 },
+          { ...point, year: 2025, value: null },
+          { ...point, year: 2026, value: 282 },
+        ]}
+      />,
+    );
+    expect(html).toContain("выросло на 12");
+    expect(html.match(/class="history__row"/g)).toHaveLength(2);
+    expect(html).not.toContain(">2025<");
   });
 
   it("личный кабинет показывает избранное и сравнение как отдельные списки", () => {

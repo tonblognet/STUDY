@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { universityViewSchema } from "./catalog/view-state";
 import {
-  filterUniversities,
+  parseUniversityQuery,
+  searchUniversities,
+  universityHref,
+  UNIVERSITY_PAGE_SIZE,
   type UniversityCatalogEntry,
 } from "./university-catalog-filters";
 
@@ -30,6 +32,7 @@ const fixture = (
   offeringCount: 0,
   facultyCount,
   campaignCount: 0,
+  factCount: 0,
   evidence: {
     fieldCount: 0,
     hasContacts: false,
@@ -37,6 +40,11 @@ const fixture = (
     licenseAsOf: null,
   },
 });
+
+const find = (
+  entries: UniversityCatalogEntry[],
+  search: Record<string, string>,
+) => searchUniversities(entries, parseUniversityQuery(search));
 
 describe("nationwide university filters", () => {
   const entries = [
@@ -46,48 +54,65 @@ describe("nationwide university filters", () => {
     fixture("d", "Орёл", "state"),
   ];
   it("combines city, ownership and faculty evidence without matching admission programs", () => {
-    const view = universityViewSchema.parse({
-      city: "Казань",
-      ownership: "private",
-      detailsFilter: "faculties",
-    });
-    expect(filterUniversities(entries, view).map((entry) => entry.id)).toEqual([
-      "b",
-    ]);
     expect(
-      filterUniversities(
-        entries,
-        universityViewSchema.parse({
-          city: "Казань",
-          ownership: "state",
-          detailsFilter: "faculties",
-        }),
-      ),
+      find(entries, {
+        city: "Казань",
+        ownership: "private",
+        has: "faculties",
+      }).rows.map((entry) => entry.id),
+    ).toEqual(["b"]);
+    expect(
+      find(entries, { city: "Казань", ownership: "state", has: "faculties" })
+        .rows,
     ).toEqual([]);
   });
   it("searches the city explicitly and normalizes ё", () => {
-    expect(
-      filterUniversities(
-        entries,
-        universityViewSchema.parse({ query: "  орел  " }),
-      ).map((entry) => entry.id),
-    ).toEqual(["d"]);
-    expect(
-      filterUniversities(
-        entries,
-        universityViewSchema.parse({ query: "КАЗАНЬ" }),
-      ),
-    ).toHaveLength(2);
+    expect(find(entries, { q: "  орел  " }).rows.map((entry) => entry.id)).toEqual([
+      "d",
+    ]);
+    expect(find(entries, { q: "КАЗАНЬ" }).matched).toBe(2);
   });
   it("keeps a missing city empty and reset restores the complete directory", () => {
+    expect(find(entries, { city: "Нет такого города" }).rows).toEqual([]);
+    const all = find(entries, { sort: "name" });
+    expect(all.rows.map((entry) => entry.id)).toEqual(["a", "b", "c", "d"]);
+    expect(all.total).toBe(entries.length);
+  });
+  it("counts each facet over the rows matching the other filters", () => {
+    const result = find(entries, { city: "Казань" });
+    expect(result.has.faculties).toBe(1);
+    expect(Object.fromEntries(result.cities)).toEqual({
+      Казань: 2,
+      Москва: 1,
+      Орёл: 1,
+    });
     expect(
-      filterUniversities(
-        entries,
-        universityViewSchema.parse({ city: "Нет такого города" }),
-      ),
-    ).toEqual([]);
-    expect(filterUniversities(entries, universityViewSchema.parse({}))).toEqual(
-      entries,
+      Object.fromEntries(find(entries, { has: "faculties" }).cities),
+    ).toEqual({ Казань: 1, Москва: 1 });
+  });
+  it("opens richer cards first and paginates on the server", () => {
+    const many = Array.from({ length: UNIVERSITY_PAGE_SIZE + 3 }, (_, index) =>
+      fixture(`u${String(index).padStart(2, "0")}`, "Тверь", "state"),
     );
+    many[10] = { ...many[10], catalogProgramCount: 5 };
+    const first = find(many, {});
+    expect(first.rows).toHaveLength(UNIVERSITY_PAGE_SIZE);
+    expect(first.rows[0].id).toBe("u10");
+    expect(first.pages).toBe(2);
+    expect(find(many, { page: "2" }).rows).toHaveLength(3);
+    expect(find(many, { page: "999" }).query.page).toBe(2);
+  });
+  it("ignores malformed filter values and writes clean links", () => {
+    const query = parseUniversityQuery({
+      ownership: "evil",
+      has: "<script>",
+      page: "-4",
+      q: ["МГУ", "второй"],
+    });
+    expect(query).toMatchObject({ ownership: "", has: "", page: 1, q: "МГУ" });
+    expect(universityHref(query)).toBe(
+      `/universities?q=${encodeURIComponent("МГУ")}`,
+    );
+    expect(universityHref(parseUniversityQuery({}))).toBe("/universities");
   });
 });

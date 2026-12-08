@@ -37,7 +37,9 @@ describe("saved programs in the account", () => {
       'aria-label="Удалить removed-comparison из сравнения"',
     );
     expect(html).not.toContain('href="/programs/removed-');
-    expect(html).toContain("<h3>Избранное</h3><b>2</b>");
+    expect(html).toContain(
+      '<h3>Избранное<span class="section__count">2</span></h3>',
+    );
     expect(html).not.toContain('disabled=""');
   });
 

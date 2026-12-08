@@ -58,6 +58,24 @@ after(() => {
   server?.kill();
 });
 
+const page = async (path) => {
+  const response = await fetch(`${base}${path}`);
+  return { response, html: (await response.text()).replaceAll("<!-- -->", "") };
+};
+/** Text of one page section by its id. */
+const section = (html, id) =>
+  html.match(
+    new RegExp(`<section[^>]*id="${id}"[^>]*>(.*?)</section>`, "s"),
+  )?.[1];
+/** The sourced «О вузе» row: its text and its source line. */
+const overviewOf = (html) =>
+  html.match(
+    /<dt[^>]*>О вузе<\/dt><dd[^>]*><span[^>]*>([^<]+)<\/span><span[^>]*>(.*?)<\/span><\/dd>/s,
+  );
+/** Placeholders the pages must not print for missing data. */
+const placeholders =
+  /Нет данных|Не указан[аоы]?\b|Требует уточнения|Условия уточняются|>—<|Программы ещё не добавлены/;
+
 test("public journeys have one main landmark and a keyboard skip link", async () => {
   for (const route of [
     "/",
@@ -70,12 +88,13 @@ test("public journeys have one main landmark and a keyboard skip link", async ()
     "/match",
     "/compare",
   ]) {
-    const response = await fetch(`${base}${route}`);
+    const { response, html } = await page(route);
     assert.equal(response.status, 200, route);
-    const html = await response.text();
     assert.equal((html.match(/<main(?:\s|>)/g) ?? []).length, 1, route);
     assert.match(html, /id="main-content"/);
     assert.match(html, /href="#main-content"/);
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `${route}: one h1`);
+    assert.match(html, /<nav[^>]*class="tabbar"/, `${route}: mobile tab bar`);
   }
 });
 
@@ -86,52 +105,149 @@ test("college search and public cards expose historical and official-site source
     city: "Москва",
     ownership: "private",
   });
-  const listing = await fetch(base + "/colleges?" + query);
-  assert.equal(listing.status, 200);
-  assert.match(await listing.text(), /href="\/colleges\/college-108819"/);
+  const listing = await page("/colleges?" + query);
+  assert.equal(listing.response.status, 200);
+  assert.match(listing.html, /href="\/colleges\/college-108819"/);
 
-  const profile = await fetch(base + "/colleges/college-109606");
-  assert.equal(profile.status, 200);
-  const html = await profile.text();
+  const { response, html } = await page("/colleges/college-109606");
+  assert.equal(response.status, 200);
   assert.match(html, /историческая справка/);
   assert.match(html, /Карточка в мониторинге СПО 2025/);
   assert.match(html, /Контакты с сайта колледжа/);
-  assert.match(html, /Форма обучения ·/);
+  assert.match(html, /Форма обучения: /);
+  assert.match(html, /Чего в карточке пока нет/);
+  assert.doesNotMatch(html, placeholders);
 
-  const parent = await fetch(base + "/colleges/college-111170");
-  assert.equal(parent.status, 200);
-  assert.match(await parent.text(), /inst\.php\?id=14014352/);
+  const parent = await page("/colleges/college-111170");
+  assert.equal(parent.response.status, 200);
+  assert.match(parent.html, /inst\.php\?id=14014352/);
   assert.equal((await fetch(base + "/colleges/unknown")).status, 404);
 });
 
-test("shared filters are applied before hydration and invalid URLs recover", async () => {
-  for (const [route, filters] of [
-    ["/programs", { query: "no-such-program-xyz" }],
-    ["/universities", { query: "no-such-university-xyz" }],
+test("filters are applied on the server from the address and invalid values recover", async () => {
+  for (const [route, text] of [
+    ["/programs?q=no-such-program-xyz", /Подходящих программ не найдено/],
+    ["/universities?q=no-such-university-xyz", /Вуз не найден/],
+    ["/colleges?q=no-such-college-xyz", /Колледжи не найдены/],
   ]) {
-    const html = await (
-      await fetch(
-        `${base}${route}?filters=${encodeURIComponent(JSON.stringify(filters))}`,
-      )
-    ).text();
-    assert.match(
-      html,
-      route === "/programs"
-        ? /Подходящих программ не найдено/
-        : /Вуз не найден/,
-    );
-    assert.match(html, /value="no-such-/);
+    const { html } = await page(route);
+    assert.match(html, text, route);
+    assert.match(html, /value="no-such-/, route);
   }
-  const invalid = await (await fetch(`${base}/programs?filters=null`)).text();
-  const { programs } = await (await fetch(`${base}/api/programs`)).json();
-  assert.ok(programs.length > 0);
-  assert.ok(invalid.includes(`Найдено <!-- -->${programs.length}<!-- -->`));
+  const total = JSON.parse(
+    readFileSync("generated/catalog/search.json", "utf8"),
+  ).rows.length;
+  // Unknown values, an old saved-filter link and a page far past the end all
+  // fall back to the full first page instead of an error.
+  for (const query of [
+    "level=evil&form=%00&funding=free&group=4x&page=-5",
+    "filters=null",
+    `filters=${encodeURIComponent(JSON.stringify({ query: "x" }))}`,
+  ]) {
+    const { response, html } = await page(`/programs?${query}`);
+    assert.equal(response.status, 200, query);
+    const found = html.match(/Найдено: ([\d\s  ]+)/)?.[1];
+    assert.equal(Number(found?.replace(/\D/g, "")), total, query);
+  }
+  const past = await page("/programs?level=master&page=999999");
+  assert.equal(past.response.status, 200);
+  assert.match(past.html, /aria-current="page"[^>]*aria-label="Страница \d+"/);
 });
 
+test("program search filters by level, form, city, direction and funding and paginates on the server", async () => {
+  const all = await page("/programs");
+  assert.ok(
+    Buffer.byteLength(all.html) < 2 * 1024 * 1024,
+    "program search exceeds SSR smoke limit",
+  );
+  assert.match(all.html, /Программы и направления/);
+  assert.match(all.html, /aria-label="Уровень образования"/);
+  assert.match(all.html, /placeholder="Название, код направления или вуз"/);
+  for (const label of [
+    "Форма обучения",
+    "Город",
+    "Направление",
+    "Есть данные о бюджете",
+    "Есть данные о платном",
+    "Только с проверенными условиями приёма",
+  ])
+    assert.ok(all.html.includes(label), label);
+  assert.equal((all.html.match(/class="ledger__row"/g) ?? []).length, 20);
+  assert.match(all.html, /rel="next"/);
+  assert.match(all.html, /href="\/programs\?page=2"/);
+
+  const second = await page("/programs?page=2");
+  assert.match(second.html, /rel="prev"/);
+  const firstTitles = all.html.match(/class="ledger__title"><a href="[^"]+"/g);
+  const secondTitles = second.html.match(
+    /class="ledger__title"><a href="[^"]+"/g,
+  );
+  assert.notDeepEqual(firstTitles, secondTitles);
+
+  const narrowed = await page(
+    "/programs?" +
+      new URLSearchParams({
+        q: "лингвистика",
+        level: "bachelor",
+        form: "full",
+        city: "Москва",
+        group: "45",
+        funding: "paid",
+      }),
+  );
+  assert.equal(narrowed.response.status, 200);
+  const rows = narrowed.html.match(/<li class="ledger__row">.*?<\/li>/gs) ?? [];
+  assert.ok(rows.length > 0, "narrowed search has results");
+  for (const row of rows) {
+    assert.match(row, /Лингвистика|лингвистик/i);
+    assert.match(row, /45\.03\.\d\d/);
+    assert.match(row, /Бакалавриат/);
+    assert.match(row, /очная/);
+    assert.match(row, /Москва/);
+    assert.match(row, /mark mark--paid|в год|мест, платное/);
+    // Every row names its source.
+    assert.match(row, /class="src">[^<]*<a href="https?:\/\//);
+  }
+  assert.match(narrowed.html, /value="Москва" selected=""/);
+  assert.match(narrowed.html, /value="45" selected=""/);
+});
+
+for (const [query, label, evidence] of [
+  ["level=master", "Магистратура", "ma.hse.ru"],
+  ["track=master", "Магистратура", "ma.hse.ru"],
+  ["level=postgraduate", "Аспирантура", "aspirantura.hse.ru"],
+  ["track=aspirantura", "Аспирантура", "aspirantura.hse.ru"],
+  [
+    "level=college&q=" + encodeURIComponent("бухгалтерский"),
+    "СПО в вузах",
+    "Экономика и бухгалтерский учет",
+  ],
+]) {
+  test(`server-renders the ${query} level with its own records`, async () => {
+    const { response, html } = await page(
+      `/programs?${query}${query.includes("hse") ? "" : ""}`,
+    );
+    assert.equal(response.status, 200);
+    assert.match(
+      html,
+      new RegExp(`aria-current="true"[^>]*>${label}<span class="chip__count">`),
+    );
+    const scoped = await page(
+      `/programs?${query}&university=hse`.replace("&q=", "&q="),
+    );
+    assert.ok(
+      query.includes("college")
+        ? html.includes(evidence)
+        : scoped.html.includes(evidence),
+      evidence,
+    );
+    assert.doesNotMatch(html, /Doctor in\/of/);
+  });
+}
+
 test("university profiles render admissions links and distinct commission contacts", async () => {
-  const response = await fetch(`${base}/universities/inpsycho`);
+  const { response, html } = await page("/universities/inpsycho");
   assert.equal(response.status, 200);
-  const html = await response.text();
   assert.match(html, /Телефон приёмной комиссии/);
   assert.match(html, /zayavka@inpsycho\.ru/);
   assert.match(html, /href="https:\/\/inpsycho\.ru\/abitur\/"/);
@@ -156,54 +272,49 @@ test("nationwide directory filters a city and keeps historical records separate 
     (row) => row.city === "Казань" && empty.has(row.slug),
   );
   assert.ok(sample, "reviewed Kazan directory entry without listings");
-  const filters = encodeURIComponent(JSON.stringify({ city: "Казань" }));
-  const html = await (
-    await fetch(`${base}/universities?filters=${filters}`)
-  ).text();
+  const { html } = await page(
+    "/universities?" +
+      new URLSearchParams({ city: "Казань", q: sample.name.slice(0, 60) }),
+  );
   assert.match(html, /Вузы России/);
   assert.match(html, /value="Казань" selected=""/);
   assert.match(html, new RegExp(`/universities/${sample.slug}`));
-  const profile = await (
-    await fetch(`${base}/universities/${sample.slug}`)
-  ).text();
-  assert.match(profile, /Период источника: <!-- -->2025/);
-  assert.match(profile, /Программы ещё не добавлены/);
-  assert.match(profile, /Нет подтверждённых данных/);
+  const profile = (await page(`/universities/${sample.slug}`)).html;
+  assert.match(profile, /Период источника: 2025/);
   assert.match(profile, /monitoring\.miccedu\.ru/);
+  // An almost empty card says once what is missing and prints no placeholders.
+  assert.match(profile, /Чего в карточке пока нет/);
+  assert.match(profile, /условия приёма по программам/);
+  assert.match(profile, /перечень направлений/);
+  assert.doesNotMatch(profile, placeholders);
+  assert.doesNotMatch(profile, /id="directions"|id="admission-results"/);
 });
 
 test("MPEI and MEPhI render source-dated overviews with separate intake evidence", async () => {
-  for (const [slug, text, url, listingYear] of [
+  for (const [slug, text, url] of [
     [
       "mpei",
       "История МЭИ начинается в 1930 году",
       "https://mpei.ru/sveden/common/Pages/default.aspx",
-      "Год набора не подтверждён.",
     ],
     [
       "mephi",
       "НИЯУ МИФИ готовит специалистов для атомной отрасли",
       "https://mephi.ru/about",
-      "Перечень за 2026 год.",
     ],
   ]) {
-    const response = await fetch(`${base}/universities/${slug}`);
+    const { response, html } = await page(`/universities/${slug}`);
     assert.equal(response.status, 200);
-    const html = await response.text();
-    const overview = html.match(
-      /<dt>О вузе<\/dt><dd>([^<]+)<\/dd><dd>(.*?)<\/dd>/s,
-    );
+    const overview = overviewOf(html);
     assert.ok(overview, `missing overview on ${slug}`);
     assert.ok(overview[1].startsWith(text));
     assert.ok(overview[2].includes(`href="${url}"`));
     assert.match(overview[2], /снимок источника,/);
     assert.match(overview[2], /проверено.*10\.11\.2026/s);
-    assert.ok(html.includes(listingYear));
     assert.match(html, /Эти записи пока не участвуют в подборе по ЕГЭ/);
+    assert.match(html, /Запись в перечне не подтверждает набор в этом году/);
     assert.match(html, /Условия зависят от программы, категории/);
-    const contacts = html.match(
-      /<article id="contacts">(.*?)<\/article>/s,
-    )?.[1];
+    const contacts = section(html, "contacts");
     assert.ok(contacts);
     const [phone, email] =
       slug === "mpei"
@@ -211,10 +322,7 @@ test("MPEI and MEPhI render source-dated overviews with separate intake evidence
         : ["+74957855525", "priem@mephi.ru"];
     assert.ok(contacts.includes(`href="tel:${phone}"`));
     assert.ok(contacts.includes(`href="mailto:${email}"`));
-    if (slug === "mephi") {
-      assert.match(html, /Не указаны в проверенной строке/);
-      assert.match(html, /Срок по источнику<\/dt><dd>Требует уточнения/);
-    }
+    assert.doesNotMatch(html, placeholders);
   }
 });
 
@@ -239,25 +347,21 @@ test("renders new HSE, MIPT and MISIS evidence with scoped directory data", asyn
       ["+74996494480"],
     ],
   ]) {
-    const response = await fetch(`${base}/universities/${slug}`);
+    const { response, html } = await page(`/universities/${slug}`);
     assert.equal(response.status, 200);
-    const html = await response.text();
-    const overview = html.match(
-      /<dt>О вузе<\/dt><dd>([^<]+)<\/dd><dd>(.*?)<\/dd>/s,
-    );
+    const overview = overviewOf(html);
     assert.ok(overview?.[1].startsWith(overviewText), slug);
     assert.ok(overview[2].includes(`href="${overviewSource}"`), slug);
-    const contacts = html.match(
-      /<article id="contacts">(.*?)<\/article>/s,
-    )?.[1];
+    const contacts = section(html, "contacts");
     for (const phone of phones)
       assert.ok(contacts?.includes(`href="tel:${phone}"`), `${slug} ${phone}`);
     if (slug === "hse") {
       assert.ok(contacts.includes('href="mailto:abitur@hse.ru"'));
-      assert.match(html, /заселении|предоставления места в общежитии/);
+      assert.match(html, /заселении|предоставления места/i);
+      assert.match(html, /Программы ВШЭ/);
+      assert.match(html, /Архив проходных баллов ВШЭ/);
     }
     if (slug === "mipt") {
-      assert.match(html, /Год набора не подтверждён\./);
       assert.match(html, /Эти записи пока не участвуют в подборе по ЕГЭ/);
       assert.ok(
         html.includes(
@@ -268,124 +372,84 @@ test("renders new HSE, MIPT and MISIS evidence with scoped directory data", asyn
   }
 });
 
+test("a direction code from the search opens the university listing already filtered", async () => {
+  const { response, html } = await page(
+    "/universities/mipt?code=03.03.01",
+  );
+  assert.equal(response.status, 200);
+  const directions = section(html, "directions");
+  assert.ok(directions, "directions section");
+  assert.match(directions, /value="03\.03\.01"/);
+  const rows = directions.match(/<li class="ledger__row">.*?<\/li>/gs) ?? [];
+  assert.ok(rows.length > 0);
+  for (const row of rows) assert.match(row, /03\.03\.01/);
+  assert.match(html, /Найдено: \d+ из \d/);
+});
+
 test("reviewed faculty names expose the exact source without claiming admission", async () => {
-  const html = await (await fetch(`${base}/universities/mgu`)).text();
+  const { html } = await page("/universities/mgu");
   assert.match(html, /id="faculties"/);
   assert.match(html, /Факультеты и институты/);
   assert.match(html, /Поиск по факультетам и институтам/);
-  assert.match(
-    html,
-    /Показать ещё(?:<!-- -->|\s)+12(?:<!-- -->|\s)+подразделений/,
-  );
+  assert.match(html, /Показать ещё\s+12\s+подразделений/);
   assert.match(html, /Механико-математический факультет/);
   assert.match(html, /наличие подразделения не подтверждает набор/);
 });
 
 test("matching renders separate eligibility, strict filters and program-specific exams", async () => {
-  const response = await fetch(`${base}/match`);
+  const { response, html } = await page("/match");
   assert.equal(response.status, 200);
-  const html = await response.text();
   assert.match(html, /Минимумы испытаний выполнены/);
   assert.match(html, /Аккредитация программы/);
   assert.match(html, /Подтверждённые платные/);
   assert.match(html, /Дополнительные испытания/);
-  assert.match(html, /aria-label="Сравнить"/);
-  const details = await (await fetch(`${base}/programs/hse-economics`)).text();
+  assert.match(html, /aria-label="Добавить в сравнение"/);
+  const details = (await page("/programs/hse-economics")).html;
   assert.match(details, /Требования нужно уточнить/);
   assert.match(details, /Сравнение недоступно/);
   assert.match(details, /шкала проходного балла/);
 });
 
-test("server-renders all five education paths and a source-backed home example", async () => {
-  const response = await fetch(base);
+test("server-renders the home search, education levels and source-backed example records", async () => {
+  const { response, html } = await page("/");
   assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  assert.match(html, /<h1\b[^>]*id="home-title"[^>]*>.*?Дальше —.*?больше\./s);
-  assert.match(html, /href="#education-levels"[^>]*>Выбрать свой путь/);
-  assert.match(html, /href="\/universities"[^>]*>Каталог вузов/);
-  assert.match(html, /официальные источники/i);
-  const rail = html.match(
-    /<nav\b[^>]*aria-label="Уровни образования на главной"[^>]*>(.*?)<\/nav>/s,
+  assert.match(html, /<h1\b[^>]*id="home-title"[^>]*>Найдите, куда поступать/);
+  assert.match(html, /<form[^>]*action="\/programs"[^>]*role="search"/);
+  assert.match(html, /У каждой цифры указаны год и источник/);
+  for (const level of [
+    "bachelor",
+    "specialist",
+    "master",
+    "postgraduate",
+    "college",
+  ])
+    assert.ok(html.includes(`href="/programs?level=${level}"`), level);
+  assert.match(html, /href="\/colleges"/);
+  assert.match(html, /href="\/match"/);
+  const example = html.match(
+    /Так выглядит запись каталога.*?<ol class="ledger">(.*?)<\/ol>/s,
   )?.[1];
-  assert.ok(rail, "homepage must expose its five real destination links");
-  for (const [label, href] of [
-    ["Колледж", "/programs?track=college"],
-    ["Бакалавриат и специалитет", "/programs"],
-    ["Магистратура", "/programs?track=master"],
-    ["Аспирантура", "/programs?track=aspirantura"],
-    ["Докторантура", "/programs?track=doctorate"],
-  ]) {
-    assert.ok(rail.includes(`href="${href}"`), label);
-    assert.ok(rail.includes(label), label);
+  assert.ok(example, "home shows real catalog records");
+  const rows = example.match(/<li class="ledger__row">.*?<\/li>/gs) ?? [];
+  assert.equal(rows.length, 3);
+  for (const row of rows) {
+    assert.match(row, /mark mark--budget/);
+    assert.match(row, /\d{4}/);
+    assert.match(row, /class="src">[^<]*<a href="https?:\/\//);
   }
-  assert.equal((rail.match(/<a\b/g) ?? []).length, 5);
-  assert.match(html, /<legend[^>]*>Выберите уровень образования<\/legend>/);
-  assert.equal((html.match(/name="home-education-level"/g) ?? []).length, 5);
-  assert.match(
-    html,
-    /<input\b(?=[^>]*name="home-education-level")(?=[^>]*value="master")(?=[^>]*checked="")[^>]*>/,
-  );
-  assert.match(html, /id="home-level-panel"[^>]*aria-live="polite"/);
-  assert.match(html, /Глубже в профессию/);
-  assert.match(html, /480\s+000/);
-  assert.match(html, /Год сведений/);
-  assert.match(html, /Статус стоимости/);
-  assert.match(
-    html,
-    /href="https:\/\/www\.hse\.ru\/pubs\/share\/direct\/1134850538\.docx"[^>]*>Открыть официальный источник/,
-  );
-  const header = html.match(/<header\b[^>]*>(.*?)<\/header>/s)?.[1];
-  assert.match(header ?? "", /href="\/programs"[^>]*>Выбрать программу/);
-  assert.match(html, /Если значение пока не подтверждено/);
+  assert.match(html, /Что уже собрано/);
+  const header = html.match(/<header\b[^>]*class="top"[^>]*>(.*?)<\/header>/s)?.[1];
+  assert.match(header ?? "", /href="\/programs"[^>]*>Программы/);
+  assert.match(header ?? "", /href="\/universities"[^>]*>Вузы/);
   assert.doesNotMatch(html, /codex-preview/);
+  assert.doesNotMatch(html, placeholders);
 });
-
-test("server-renders the filterable program catalog", async () => {
-  const response = await fetch(`${base}/programs`);
-  assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.ok(
-    Buffer.byteLength(html) < 2 * 1024 * 1024,
-    "program catalog exceeds SSR smoke limit",
-  );
-  assert.match(html, /Бакалавриат и специалитет/);
-  assert.match(html, /Уровень образования/);
-  assert.match(html, /Название программы, направление или вуз/);
-  assert.match(html, /Бюджетные места/);
-});
-
-for (const [track, title, evidence] of [
-  ["master", "Магистратура", "ma.hse.ru"],
-  ["aspirantura", "Аспирантура", "aspirantura.hse.ru"],
-  ["doctorate", "Докторантура", "Докторские диссертации"],
-  ["college", "Колледжи · СПО", "Экономика и бухгалтерский учет"],
-]) {
-  test(`server-renders the ${track} pathway and its own admission context`, async () => {
-    const response = await fetch(`${base}/programs?track=${track}`);
-    assert.equal(response.status, 200);
-    const html = await response.text();
-    assert.ok(html.includes(title));
-    assert.ok(html.includes(evidence));
-    assert.match(html, /Уровень образования/);
-    assert.match(html, /Наличие условий/);
-    assert.doesNotMatch(html, /Введите баллы ЕГЭ/);
-    if (track === "doctorate") {
-      assert.match(
-        html,
-        /Подтверждённые программы этого уровня ещё не добавлены/,
-      );
-      assert.doesNotMatch(html, /Doctor in\/of/);
-    }
-  });
-}
 
 test("MGU page exposes sourced contest groups, archive and opt-in map", async () => {
-  const response = await fetch(`${base}/universities/mgu`);
+  const { response, html } = await page("/universities/mgu");
   assert.equal(response.status, 200);
-  const html = await response.text();
   assert.match(html, /Найдите своё направление/);
-  assert.equal((html.match(/class="mgu-program"/g) ?? []).length, 12);
+  assert.equal((html.match(/class="fold mgu-program"/g) ?? []).length, 12);
   assert.match(html, /Показать ещё программы/);
   assert.match(html, /2011–2025/);
   assert.match(html, /kcp_bak.pdf/);
@@ -400,38 +464,38 @@ test("MGU page exposes sourced contest groups, archive and opt-in map", async ()
 });
 
 test("university directory exposes search, ownership and university-only profiles", async () => {
-  const catalog = await fetch(`${base}/universities`);
-  assert.equal(catalog.status, 200);
-  const html = await catalog.text();
+  const catalog = await page("/universities");
+  assert.equal(catalog.response.status, 200);
+  const html = catalog.html;
   assert.ok(
     Buffer.byteLength(html) < 2 * 1024 * 1024,
     "university directory exceeds SSR smoke limit",
   );
   assert.match(html, /Найти вуз/);
   assert.match(html, /Негосударственные/);
-  assert.match(html, /Сведения в карточке/);
-  assert.match(html, /Есть общие контакты/);
-  assert.match(html, /Текущий статус лицензии не подтверждён/);
-  assert.match(html, /Показать ещё/);
-  const profile = await fetch(`${base}/universities/rosnou`);
-  assert.equal(profile.status, 200);
-  const profileHtml = await profile.text();
+  assert.match(html, /Что есть в карточке/);
+  assert.match(html, /Есть контакты/);
+  assert.match(html, /Запись в нём не подтверждает текущую лицензию/);
+  assert.equal((html.match(/class="ledger__row ledger__row--logo"/g) ?? []).length, 24);
+  assert.match(html, /rel="next"/);
+  const profileHtml = (await page("/universities/rosnou")).html;
   assert.match(profileHtml, /Негосударственный вуз/);
-  assert.match(profileHtml, /Направления из официального перечня/);
+  assert.match(profileHtml, /Направления из официального перечня вуза/);
   assert.match(profileHtml, /Эти записи пока не участвуют в подборе по ЕГЭ/);
   assert.match(profileHtml, /monitoring\.miccedu\.ru/);
   assert.match(profileHtml, /Источник символики/);
-  assert.doesNotMatch(profileHtml, /Полностью проверено/);
-  const unknown = await (await fetch(`${base}/universities/avr`)).text();
-  assert.match(unknown, /Программы ещё не добавлены/);
+  assert.doesNotMatch(profileHtml, /полностью проверено/i);
+  const unknown = (await page("/universities/avr")).html;
+  assert.match(unknown, /Чего в карточке пока нет/);
+  assert.doesNotMatch(unknown, placeholders);
 });
 
 test("MGU program retains mixed-scale history without a misleading chart", async () => {
-  const response = await fetch(`${base}/programs/mgu-economics`);
+  const { response, html } = await page("/programs/mgu-economics");
   assert.equal(response.status, 200);
-  const html = await response.text();
   assert.match(html, /Шкалы и состав испытаний менялись/);
   assert.match(html, /mgu-point-history/);
+  assert.doesNotMatch(html, /history__fill/);
   assert.match(html, /Приёмная комиссия факультета/);
   assert.match(html, /Математика.*минимум/s);
   assert.match(html, /minimum.pdf/);
@@ -440,9 +504,8 @@ test("MGU program retains mixed-scale history without a misleading chart", async
 });
 
 test("university evidence separates license dates and education lists from admissions", async () => {
-  const response = await fetch(`${base}/universities/mgusit`);
+  const { response, html } = await page("/universities/mgusit");
   assert.equal(response.status, 200);
-  const html = await response.text();
   assert.match(html, /Л035-00115-77\/00096755/);
   assert.match(html, /02\.09\.2025/);
   assert.match(
@@ -455,22 +518,23 @@ test("university evidence separates license dates and education lists from admis
   assert.match(html, /mgusit@mossport.ru/);
   assert.match(
     html,
-    /Проверка контактов и адреса не подтверждает текущую лицензию или набор/,
+    /Проверка контактов и адреса не подтверждает текущую лицензию или\s+набор/,
   );
 });
 
-test("university listings show a dated source and keep unknown intake years explicit", async () => {
+test("university listings show a dated source and never invent an intake year", async () => {
   const [mephi, omsk] = await Promise.all([
-    fetch(`${base}/universities/mephi`),
-    fetch(`${base}/universities/russia-1638`),
+    page("/universities/mephi"),
+    page("/universities/russia-1638"),
   ]);
-  assert.equal(mephi.status, 200);
-  assert.equal(omsk.status, 200);
-  assert.match(await mephi.text(), /Перечень за 2026 год/);
-  const omskHtml = await omsk.text();
-  assert.match(omskHtml, /Год набора не подтверждён/);
-  assert.match(omskHtml, /omgau\.ru\/sveden\/education\/eduaccred/);
-  assert.match(omskHtml, /65-53-44/);
+  assert.equal(mephi.response.status, 200);
+  assert.equal(omsk.response.status, 200);
+  assert.match(section(mephi.html, "directions"), /2026 год, <a href="https?:/);
+  const listing = section(omsk.html, "directions");
+  assert.match(listing, /omgau\.ru\/sveden\/education\/eduaccred/);
+  // The source gives no year for these rows: only the address is shown.
+  assert.doesNotMatch(listing, /\d{4} год, <a href="https:\/\/omgau/);
+  assert.match(omsk.html, /65-53-44/);
 });
 
 test("auth mutations reject cross-origin requests before touching persistence", async () => {
@@ -490,9 +554,8 @@ test("auth mutations reject cross-origin requests before touching persistence", 
 });
 
 test("privacy describes guest storage, server accounts and current delivery limits", async () => {
-  const response = await fetch(`${base}/privacy`);
+  const { response, html } = await page("/privacy");
   assert.equal(response.status, 200);
-  const html = await response.text();
   assert.match(html, /Без входа избранные программы, сравнение и наборы ЕГЭ/);
   assert.match(html, /локально в браузере/);
   assert.match(html, /После входа избранное, сравнение и наборы ЕГЭ/);
@@ -512,23 +575,30 @@ test("privacy describes guest storage, server accounts and current delivery limi
 });
 
 test("creative admission campaign preserves shared places and separate exams", async () => {
-  const response = await fetch(`${base}/universities/balletacademy`);
+  const { response, html } = await page("/universities/balletacademy");
   assert.equal(response.status, 200);
-  const html = await response.text();
   assert.match(html, /Условия приёма/);
   assert.match(html, /Места общие для перечисленных профилей/);
   assert.match(html, /260\s*000/);
   assert.match(html, /4 года 9 месяцев/);
   assert.match(html, /3 года/);
-  assert.match(html, /не участвуют в автоматическом подборе по ЕГЭ/);
+  assert.match(html, /не участвуют в\s+автоматическом подборе по ЕГЭ/);
   assert.match(html, /Минимальные баллы и сроки основного приёма/);
-  assert.doesNotMatch(html, /Программы ещё не добавлены/);
+  assert.doesNotMatch(html, /условия приёма по программам/);
 });
 
 test("persistent user state requires authentication", async () => {
   const response = await fetch(`${base}/api/user-state`);
   assert.equal(response.status, 401);
   assert.deepEqual(await response.json(), { error: "authentication_required" });
+});
+
+test("account, tracker and admin pages send a guest to sign in", async () => {
+  for (const route of ["/account", "/account/billing", "/admin"]) {
+    const response = await fetch(`${base}${route}`, { redirect: "manual" });
+    assert.ok([302, 303, 307, 308].includes(response.status), route);
+    assert.match(response.headers.get("location") ?? "", /\/login/);
+  }
 });
 
 test("shows sourced alternatives and distinguishes the two Moscow contests", async () => {
@@ -539,18 +609,15 @@ test("shows sourced alternatives and distinguishes the two Moscow contests", asy
       "https://admission.rudn.ru/upload/base64_files/1fa/4bxvpcz0j1zqw392fc0ejk4ey5952iso.pdf",
     ],
   ]) {
-    const response = await fetch(`${base}/programs/${slug}`);
+    const { response, html } = await page(`/programs/${slug}`);
     assert.equal(response.status, 200, slug);
-    const html = await response.text();
-    const exams = html
-      .match(/<section [^>]*id="exams"[^>]*>(.*?)<\/section>/s)?.[1]
-      .replaceAll("<!-- -->", "");
+    const exams = section(html, "exams");
     assert.ok(exams?.includes(`href="${source}`), slug);
     assert.match(exams, /Физика: минимум 41/);
     assert.match(exams, /Информатика: минимум 46/);
     if (slug === "rudn-applied-math") {
       assert.match(html, /Прикладная математика и программирование/);
-      assert.match(html, /285\s000\s₽\/год/);
+      assert.match(html, /285\s000\s₽/);
       assert.match(html, /Источники расходятся/);
     }
   }

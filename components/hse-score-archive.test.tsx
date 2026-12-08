@@ -13,7 +13,7 @@ const archive = evidence as ArchiveData;
 describe("HSE official score archive", () => {
   it("offers all campuses and years while limiting the initial page to 12 results", () => {
     const html = renderToStaticMarkup(<HseScoreArchive data={archive} />);
-    expect(html.match(/<article /g)).toHaveLength(12);
+    expect(html.match(/class="ledger__row"/g)).toHaveLength(12);
     expect(html).toContain("Найдено конкурсов 2736 из 2736");
     expect(html).toContain("Показать ещё 12 конкурсов");
     expect(html).toContain('id="hse-score-query"');
@@ -40,14 +40,14 @@ describe("HSE official score archive", () => {
     const html = renderToStaticMarkup(
       <HseScoreArchive data={archive} rows={[shared]} />,
     );
-    expect(html.match(/<article /g)).toHaveLength(1);
+    expect(html.match(/class="ledger__row"/g)).toHaveLength(1);
     expect(html).toContain("38.03.01 / 38.03.02");
     expect(html).toContain("Результат относится к общей группе");
     expect(html).toContain(
       'href="https://perm.hse.ru/data/2026/09/28/240684403/',
     );
     expect(html).toContain("Страница 7");
-    expect(html).toContain("Не опубликован");
+    expect(html).toContain("не опубликован");
   });
 
   it("retains priority admission notes and an unresolved score scale", () => {
@@ -63,14 +63,15 @@ describe("HSE official score archive", () => {
     const html = renderToStaticMarkup(
       <HseScoreArchive data={archive} rows={[pmi, pending]} />,
     );
-    expect(html).toContain("Без числового проходного");
+    expect(html).toContain("без числового проходного");
     expect(html).toContain("были заняты поступившими в приоритетном порядке");
-    expect(html).toContain("Требует сверки");
+    expect(html).toContain("требует сверки");
     expect(html).toContain("Шкала баллов и основания приёма требуют сверки");
     expect(html).toContain(`В источнике «${pending.paid.raw}».`);
-    expect(html).not.toMatch(/<strong[^>]*>310<\/strong>/);
+    // An unresolved value is never marked as a published score.
+    expect(html).not.toMatch(/<b class="mark[^"]*">310<\/b>/);
     expect(html).not.toMatch(
-      new RegExp(`<strong[^>]*>${pending.paid.raw}<\\/strong>`),
+      new RegExp(`<b class="mark[^"]*">${pending.paid.raw}<\/b>`),
     );
   });
 

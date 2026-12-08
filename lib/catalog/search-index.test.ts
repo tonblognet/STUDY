@@ -1,0 +1,248 @@
+import { describe, expect, it } from "vitest";
+import type { AdmissionFact } from "@/lib/admissions/facts";
+import type {
+  DirectoryDetails,
+  UniversityOffering,
+} from "@/lib/directory/model";
+import { baselineCatalog } from "./baseline";
+import { directionGroupOf, directionGroups } from "./direction-groups";
+import { externalizeOfferings } from "./offering-sets";
+import { parseSearchQuery, searchHref } from "./search";
+import {
+  buildSearchRows,
+  listingFormKeys,
+  listingLevel,
+  packSearchRows,
+  unpackSearchRows,
+} from "./search-index";
+
+const offering = (
+  patch: Partial<UniversityOffering> & Pick<UniversityOffering, "id">,
+): UniversityOffering => ({
+  code: "45.03.02",
+  title: "Лингвистика",
+  profile: null,
+  level: "Бакалавриат",
+  forms: "Очная",
+  duration: "4 года",
+  admissionsStatus: "pending_review",
+  sourceUrl: "https://example.edu/sveden/education",
+  sourceYear: 2026,
+  checkedAt: "2026-11-20T10:00:00.000Z",
+  sourceSha256: "0".repeat(64),
+  ...patch,
+});
+
+const fact = (patch: Partial<AdmissionFact>): AdmissionFact => ({
+  id: Math.random().toString(16).slice(2),
+  universitySlug: "sample",
+  year: 2025,
+  kind: "passing_score",
+  funding: "budget",
+  competition: null,
+  stage: null,
+  code: "45.03.02",
+  label: "Лингвистика",
+  form: null,
+  campus: null,
+  value: 250,
+  unit: "points",
+  period: null,
+  note: null,
+  source: {
+    url: "https://example.edu/results",
+    checkedAt: "2026-11-20T10:00:00.000Z",
+    sha256: null,
+    section: null,
+  },
+  ...patch,
+});
+
+describe("listing level and forms", () => {
+  it("reads a single named level from the published label", () => {
+    expect(listingLevel("Высшее образование — бакалавриат")).toBe("bachelor");
+    expect(listingLevel("Специалитет")).toBe("specialist");
+    expect(listingLevel("высшее образование – магистратура")).toBe("master");
+    expect(listingLevel("Среднее профессиональное образование")).toBe(
+      "college",
+    );
+    expect(listingLevel("Ординатура")).toBe("residency");
+    expect(listingLevel("Повышение квалификации")).toBe("other");
+  });
+
+  it("resolves a combined statutory label by the level pair of the code", () => {
+    const combined = "Высшее образование — специалитет, магистратура";
+    expect(listingLevel(combined, "38.04.01")).toBe("master");
+    expect(listingLevel(combined, "38.05.01")).toBe("specialist");
+    expect(listingLevel(combined, "Код не указан")).toBe("other");
+    expect(
+      listingLevel(
+        "Высшее образование — подготовка кадров высшей квалификации",
+        "31.08.01",
+      ),
+    ).toBe("residency");
+    expect(listingLevel("высшее образование", "5.1.1")).toBe("postgraduate");
+  });
+
+  it("recognises every form written in one cell", () => {
+    expect(listingFormKeys("Очная")).toEqual(["full"]);
+    expect(listingFormKeys("очная, очно-заочная, заочная формы обучения")).toEqual(
+      ["full", "part", "distance"],
+    );
+    expect(listingFormKeys("Очная Заочная")).toEqual(["full", "distance"]);
+    expect(listingFormKeys("Очно-заочная")).toEqual(["part"]);
+    expect(listingFormKeys("Онлайн синхронный")).toEqual(["online"]);
+    expect(listingFormKeys(null)).toEqual([]);
+  });
+});
+
+describe("search rows", () => {
+  const catalog = baselineCatalog();
+  const university = catalog.universities.find((row) => row.directory)!;
+  const details: DirectoryDetails = {
+    ...catalog.directoryDetails.find(
+      (row) => row.universitySlug === university.slug,
+    )!,
+    universitySlug: "sample",
+    offerings: [],
+    offeringSet: undefined,
+    admissionResources: undefined,
+    admissionFacts: [
+      fact({ year: 2024, value: 240 }),
+      fact({ year: 2025, value: 250 }),
+      fact({ year: 2025, value: 271, label: "Лингвистика, второй профиль" }),
+      fact({ funding: "paid", kind: "tuition", unit: "rub", period: "year", value: 390000, year: 2026 }),
+      fact({ funding: "paid", kind: "tuition", unit: "rub", period: "semester", value: 1 }),
+    ],
+  };
+  const rows = buildSearchRows(
+    {
+      programs: [],
+      universities: [{ ...university, slug: "sample" }],
+      directoryDetails: [details],
+    },
+    [
+      {
+        universitySlug: "sample",
+        offerings: [
+          offering({ id: "a", forms: "Очная" }),
+          offering({ id: "b", forms: "Заочная", sourceYear: 2025 }),
+          offering({ id: "c", code: "09.03.01", title: "Информатика", sourceYear: null }),
+          offering({ id: "d", profile: "Перевод", forms: null }),
+        ],
+      },
+      { universitySlug: "unknown-university", offerings: [offering({ id: "x" })] },
+    ],
+  );
+
+  it("merges rows that differ only by form and keeps the newest source year", () => {
+    expect(rows).toHaveLength(3);
+    const merged = rows.find((row) => row.id === "l:sample:a")!;
+    expect(merged.forms).toEqual(["full", "distance"]);
+    expect(merged.sourceYear).toBe(2026);
+    expect(rows.find((row) => row.profile === "Перевод")?.forms).toEqual([]);
+  });
+
+  it("summarises published results of the same code without inventing values", () => {
+    const merged = rows.find((row) => row.id === "l:sample:a")!;
+    expect(merged.budget).toEqual({ score: { year: 2025, min: 250, max: 271 } });
+    // A price per semester is not an annual tuition.
+    expect(merged.paid).toEqual({
+      tuition: { year: 2026, min: 390000, max: 390000 },
+    });
+    const other = rows.find((row) => row.code === "09.03.01")!;
+    expect(other.budget).toBeNull();
+    expect(other.paid).toBeNull();
+    expect(other.sourceYear).toBeNull();
+  });
+
+  it("survives the stored form unchanged", () => {
+    expect(unpackSearchRows(packSearchRows(rows))).toEqual(rows);
+    expect(packSearchRows(rows).urls).toEqual([
+      "https://example.edu/sveden/education",
+    ]);
+  });
+
+  it("covers the whole repository catalog once, programs first by reference", () => {
+    const { snapshot, sets } = externalizeOfferings(catalog);
+    const all = buildSearchRows(snapshot, sets);
+    expect(all.filter((row) => row.kind === "program")).toHaveLength(
+      catalog.programs.length,
+    );
+    expect(new Set(all.map((row) => row.id)).size).toBe(all.length);
+    const slugs = new Set(catalog.universities.map((row) => row.slug));
+    expect(all.every((row) => slugs.has(row.universitySlug))).toBe(true);
+    // A direction with its own program page is not repeated as a bare listing.
+    const programKeys = new Set(
+      all
+        .filter((row) => row.kind === "program")
+        .map((row) => `${row.universitySlug}|${row.code}|${row.level}`),
+    );
+    expect(
+      all.some(
+        (row) =>
+          row.kind === "listing" &&
+          programKeys.has(`${row.universitySlug}|${row.code}|${row.level}`),
+      ),
+    ).toBe(false);
+  });
+});
+
+describe("search address", () => {
+  it("keeps only known filter values", () => {
+    const query = parseSearchQuery({
+      q: "  лингвистика ",
+      level: "master",
+      form: "evil",
+      funding: "budget",
+      group: "45",
+      page: "3",
+      detailed: "1",
+    });
+    expect(query).toMatchObject({
+      q: "лингвистика",
+      level: "master",
+      form: "",
+      funding: "budget",
+      group: "45",
+      page: 3,
+      detailed: true,
+    });
+    expect(parseSearchQuery({ group: "4x", page: "0" })).toMatchObject({
+      group: "",
+      page: 1,
+    });
+  });
+
+  it("opens old track links on the matching level", () => {
+    expect(parseSearchQuery({ track: "college" }).level).toBe("college");
+    expect(parseSearchQuery({ track: "aspirantura" }).level).toBe(
+      "postgraduate",
+    );
+    expect(parseSearchQuery({ track: "master", level: "bachelor" }).level).toBe(
+      "bachelor",
+    );
+  });
+
+  it("writes links without empty values and resets the page on demand", () => {
+    const query = parseSearchQuery({ q: "право", city: "Казань", page: "4" });
+    expect(searchHref(query)).toBe(
+      `/programs?q=${encodeURIComponent("право")}&city=${encodeURIComponent("Казань")}&page=4`,
+    );
+    expect(searchHref(query, { page: 1, city: "" })).toBe(
+      `/programs?q=${encodeURIComponent("право")}`,
+    );
+    expect(searchHref(parseSearchQuery({}))).toBe("/programs");
+  });
+});
+
+describe("direction groups", () => {
+  it("names a group by the first pair of a classifier code only", () => {
+    expect(directionGroupOf("09.03.01")).toBe("09");
+    expect(directionGroups["09"]).toBe("Информатика и вычислительная техника");
+    expect(directionGroupOf("5.1.1")).toBeNull();
+    expect(directionGroupOf("Код не указан")).toBeNull();
+    expect(directionGroupOf("99.03.01")).toBeNull();
+    expect(directionGroupOf(null)).toBeNull();
+  });
+});

@@ -1,8 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { baselineCatalog } from "./baseline";
 import { universityCatalogEntries } from "./university-list";
-import { universityViewSchema } from "./view-state";
-import { filterUniversities } from "../university-catalog-filters";
+import {
+  parseUniversityQuery,
+  searchUniversities,
+  type UniversityCatalogEntry,
+} from "../university-catalog-filters";
+
+/** Every match, not one page: the list itself is paginated on the server. */
+function filterUniversities(
+  entries: UniversityCatalogEntry[],
+  search: Record<string, string>,
+) {
+  const query = parseUniversityQuery(search);
+  const first = searchUniversities(entries, query);
+  return Array.from({ length: first.pages }, (_, index) =>
+    searchUniversities(entries, { ...query, page: index + 1 }).rows,
+  ).flat();
+}
 
 describe("public university list projection", () => {
   const catalog = baselineCatalog();
@@ -33,25 +48,17 @@ describe("public university list projection", () => {
       expect(
         filterUniversities(
           entries,
-          universityViewSchema.parse({
-            query: university.directory!.legalName.slice(0, 190),
-          }),
+          { q: university.directory!.legalName.slice(0, 110) },
         ).map((row) => row.slug),
       ).toContain(university.slug);
       expect(
         filterUniversities(
           entries,
-          universityViewSchema.parse({
-            query: university.directory!.region,
-            city: university.city,
-          }),
+          { q: university.directory!.region!, city: university.city },
         ).map((row) => row.slug),
       ).toContain(university.slug);
     }
-    const filtered = filterUniversities(
-      entries,
-      universityViewSchema.parse({ detailsFilter: "faculties" }),
-    );
+    const filtered = filterUniversities(entries, { has: "faculties" });
     expect(filtered.length).toBeGreaterThan(0);
     expect(filtered.every((row) => row.facultyCount > 0)).toBe(true);
   });
@@ -84,12 +91,17 @@ describe("public university list projection", () => {
     expect(compact[1]).not.toHaveProperty("directory");
     expect(compact[2].shortName).toBe("ВЭ");
     expect(compact[2].directory?.legalName).toBe("Учреждение Ёлка");
-    expect(
-      filterUniversities(
-        compact,
-        universityViewSchema.parse({ query: "елка вуз елка вуз елка казань" }),
-      ).map((row) => row.id),
-    ).toEqual([repeated.id]);
+    // Omitted names are still searched: every word of the query must match.
+    const ids = (q: string) =>
+      filterUniversities(compact, { q })
+        .map((row) => row.id)
+        .sort();
+    expect(ids("елка вуз казань")).toEqual(
+      [repeated.id, "no-directory", "distinct-names"].sort(),
+    );
+    expect(ids("вэ")).toEqual(["distinct-names"]);
+    expect(ids("учреждение елка")).toEqual(["distinct-names"]);
+    expect(ids("елка самара")).toEqual([]);
   });
 
   it("excludes full provenance and facts from browser list props while preserving server evidence", () => {
