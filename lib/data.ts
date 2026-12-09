@@ -9,6 +9,7 @@ import type {
 import { calculateCompleteness } from "@/lib/admissions/completeness";
 import mephiAdmissionEvidence from "@/data-sources/release/2026-12/evidence/2026-11-21-mephi-admissions.json";
 import { hseProgramInputs } from "@/lib/hse-admissions";
+import { packageProgramInputs } from "@/lib/admissions/package-programs";
 import {
   getMguExamRequirements,
   getMguDviMinimum,
@@ -395,6 +396,13 @@ function program(
 }
 
 for (const input of hseProgramInputs) {
+  const candidate = program(input);
+  candidate.trust.completeness = calculateCompleteness(candidate).percent;
+  programsBase.push(candidate);
+}
+
+// Cards from the common evidence packages (lib/admissions/package-programs.ts).
+for (const input of packageProgramInputs) {
   const candidate = program(input);
   candidate.trust.completeness = calculateCompleteness(candidate).percent;
   programsBase.push(candidate);

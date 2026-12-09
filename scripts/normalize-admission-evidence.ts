@@ -46,14 +46,100 @@ function sourceOf(pkg: Json, id: string, section: string | null = null) {
   const row = list.find((entry) => (entry.id ?? entry.sourceId) === id);
   if (!row)
     throw new Error(`Нет источника ${id} в пакете ${pkg.universitySlug}`);
+  // Packages of the common layout (schemaVersion 2) name these fields
+  // retrievedAt and sha256.
+  const common = pkg.schemaVersion === 2;
+  const sha256 = row.sourceSha256 ?? (common ? row.sha256 : undefined);
   return {
     url: row.sourceUrl ?? row.url,
-    checkedAt: row.checkedAt,
-    sha256: /^[a-f0-9]{64}$/.test(row.sourceSha256 ?? "")
-      ? row.sourceSha256
-      : null,
+    checkedAt: row.checkedAt ?? (common ? row.retrievedAt : undefined),
+    sha256: /^[a-f0-9]{64}$/.test(sha256 ?? "") ? sha256 : null,
     section: section ?? row.locator ?? null,
   };
+}
+
+const QUOTA_LABELS: Record<string, string> = {
+  special: "особая квота",
+  separate: "отдельная квота",
+  target: "целевая квота",
+  general: "основные места",
+};
+
+/**
+ * Reader of the common package layout (lib/admissions/package-programs.ts):
+ * published passing scores, places and prices of every competition group.
+ */
+function programsPackage(pkg: Json): Draft[] {
+  const out: Draft[] = [];
+  for (const row of pkg.programs as Json[]) {
+    const group = {
+      code: row.code,
+      label: row.title,
+      form: row.form,
+      campus: row.campus,
+    };
+    for (const point of row.passing as Json[])
+      if (point.value !== null)
+        out.push(
+          base({
+            ...group,
+            kind: "passing_score",
+            year: point.year,
+            funding: point.funding,
+            value: point.value,
+            sourceId: point.source,
+            section: point.locator,
+            note: point.note ?? null,
+          }),
+        );
+    for (const [field, funding] of [
+      ["budgetPlaces", "budget"],
+      ["paidPlaces", "paid"],
+    ] as const)
+      if (row[field].value !== null)
+        out.push(
+          base({
+            ...group,
+            kind: "places",
+            year: pkg.year,
+            funding,
+            value: row[field].value,
+            sourceId: row[field].source,
+            section: row[field].locator,
+            note: row[field].note ?? null,
+          }),
+        );
+    for (const [key, quota] of Object.entries((row.quotas ?? {}) as Json))
+      if (quota.value !== null)
+        out.push(
+          base({
+            ...group,
+            kind: "places",
+            year: pkg.year,
+            funding: "budget",
+            competition: QUOTA_LABELS[key],
+            value: quota.value,
+            sourceId: quota.source,
+            section: quota.locator,
+            note: quota.note ?? null,
+          }),
+        );
+    if (row.tuition.value !== null)
+      out.push(
+        base({
+          ...group,
+          kind: "tuition",
+          year: pkg.year,
+          funding: "paid",
+          value: row.tuition.value,
+          period: "year",
+          sourceId: row.tuition.source,
+          section: row.tuition.locator,
+          note: row.tuition.note ?? null,
+        }),
+      );
+  }
+  return out;
 }
 
 function base(
@@ -1359,6 +1445,8 @@ const PACKAGES: Record<string, string> = {
   "moscow-110186": "2026-12-08-moscow-110186-admissions.json",
   atiso: "2026-12-08-atiso-admissions.json",
   vavt: "2026-12-08-vavt-admissions.json",
+  "russia-234": "2026-12-09-itmo-admissions.json",
+  "russia-1771": "2026-12-09-spbu-admissions.json",
 };
 
 async function main() {
@@ -1377,7 +1465,8 @@ async function main() {
     pkg.universitySlug = slug;
     const seen = new Set<string>();
     let count = 0;
-    for (const draft of readers[slug](pkg)) {
+    const read = pkg.schemaVersion === 2 ? programsPackage : readers[slug];
+    for (const draft of read(pkg)) {
       const { sourceId, section, ...rest } = draft;
       const fact = {
         ...rest,

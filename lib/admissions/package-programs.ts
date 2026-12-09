@@ -1,0 +1,343 @@
+import type { Program } from "@/lib/data";
+import type {
+  DataStatus,
+  ExamRequirement,
+  HistoricalPoint,
+  SourceKind,
+  SourcedValue,
+} from "@/lib/admissions/types";
+import itmo from "@/data-sources/release/2026-12/evidence/2026-12-09-itmo-admissions.json";
+import spbu from "@/data-sources/release/2026-12/evidence/2026-12-09-spbu-admissions.json";
+
+/**
+ * Program cards built from admissions evidence packages of one common layout
+ * (schemaVersion 2). A package lists the official sources with their hashes
+ * and, for every competition group, the published values with the source and
+ * the place in it. The loader copies values only: a number the university has
+ * not published stays null with the note from the package.
+ */
+export type PackageSource = {
+  url: string;
+  kind: string;
+  title: string;
+  retrievedAt: string;
+  sha256: string;
+};
+
+export type PackageValue<T> = {
+  value: T | null;
+  source: string;
+  locator: string;
+  note?: string;
+};
+
+export type PackageExam = {
+  subjects: string[];
+  /** One minimum per subject, in the same order; null when not published. */
+  minima: (number | null)[];
+  /** Minimums for paid places, when the university sets them separately. */
+  paidMinima?: (number | null)[];
+  source: string;
+  locator: string;
+  /** The source of the minimums when it differs from the list of exams. */
+  minimaSource?: string;
+  minimaLocator?: string;
+  note?: string;
+};
+
+export type PackagePassing = {
+  year: number;
+  /** "budget" or "paid". */
+  funding: string;
+  value: number | null;
+  source: string;
+  locator: string;
+  /** Sum of the maximum exam scores the published number is measured on. */
+  examScale?: number;
+  /** Set when official sources disagree; the value is then not shown as reviewed. */
+  status?: string;
+  note?: string;
+};
+
+export type PackageProgram = {
+  slug: string;
+  code: string;
+  title: string;
+  level: string;
+  form: string;
+  campus: string;
+  duration: string | null;
+  faculty: string | null;
+  language: string;
+  programUrl?: string | null;
+  exams: PackageExam[];
+  additionalExams?: {
+    title: string;
+    minimum: number | null;
+    maximum: number | null;
+    source: string;
+    locator: string;
+  }[];
+  budgetPlaces: PackageValue<number>;
+  paidPlaces: PackageValue<number>;
+  quotas?: Partial<
+    Record<"special" | "separate" | "target" | "general", PackageValue<number>>
+  >;
+  tuition: PackageValue<number>;
+  achievementsMax?: PackageValue<number>;
+  passing: PackagePassing[];
+  review: { status: string; note: string };
+  tags: string[];
+};
+
+export type ProgramsPackage = {
+  schemaVersion: number;
+  universitySlug: string;
+  year: number;
+  checkedAt: string;
+  sourceName: string;
+  admissionsUrl: string;
+  documentTitle: string;
+  scope: string;
+  sources: Record<string, PackageSource>;
+  programs: PackageProgram[];
+  issues: string[];
+};
+
+type ProgramInput = Omit<
+  Program,
+  "university" | "universityShort" | "previousScores" | "verified" | "updatedAt"
+>;
+
+export const programPackages: ProgramsPackage[] = [itmo, spbu];
+
+function nextMonth(checkedAt: string): string {
+  const date = new Date(checkedAt);
+  date.setUTCMonth(date.getUTCMonth() + 1);
+  return date.toISOString();
+}
+
+export function packagePrograms(pkg: ProgramsPackage): ProgramInput[] {
+  if (pkg.schemaVersion !== 2)
+    throw new Error(`Неизвестная версия пакета: ${pkg.universitySlug}`);
+  const fact = <T>(
+    value: T | null,
+    sourceId: string,
+    section: string,
+    options: { year?: number; status?: DataStatus; note?: string } = {},
+  ): SourcedValue<T> => {
+    const source = pkg.sources[sourceId];
+    if (!source)
+      throw new Error(`Нет источника ${sourceId}: ${pkg.universitySlug}`);
+    return {
+      value,
+      year: options.year ?? pkg.year,
+      status: options.status ?? (value === null ? "not_published" : "verified"),
+      sourceKind: source.kind as SourceKind,
+      sourceUrl: source.url,
+      sourceName: pkg.sourceName,
+      sourceDocumentTitle: source.title,
+      sourceSection: section,
+      retrievedAt: source.retrievedAt,
+      checkedAt: pkg.checkedAt,
+      checkedBy: "Редакция Поступай",
+      note: options.note,
+    };
+  };
+  const published = <T>(
+    field: PackageValue<T>,
+    options: { status?: DataStatus } = {},
+  ) =>
+    fact(field.value, field.source, field.locator, {
+      ...options,
+      note: field.note,
+    });
+
+  return pkg.programs.map((row) => {
+    const passing = (funding: "budget" | "paid"): HistoricalPoint[] =>
+      row.passing
+        .filter((point) => point.funding === funding)
+        .sort((a, b) => a.year - b.year)
+        .map((point) => ({
+          ...fact(point.value, point.source, point.locator, {
+            year: point.year,
+            status: point.status as DataStatus | undefined,
+            note: point.note,
+          }),
+          ...(point.examScale ? { examScale: point.examScale } : {}),
+        }));
+    const passingHistory = passing("budget");
+    const paidPassingHistory = passing("paid");
+    const reference = row.passing.find(
+      (point) =>
+        point.funding === "budget" &&
+        point.year === pkg.year - 1 &&
+        point.value !== null,
+    );
+    const first = row.exams[0];
+    const passingScoreValue = reference
+      ? passingHistory.find((point) => point.year === reference.year)!
+      : fact<number>(
+          null,
+          first?.source ?? row.tuition.source,
+          `${row.code} ${row.title}`,
+          {
+            year: pkg.year - 1,
+            note: `Проходной балл на бюджет за ${pkg.year - 1} год по этой конкурсной группе вуз не опубликовал.`,
+          },
+        );
+    const examRequirements: ExamRequirement[] = row.exams.map((exam, index) => {
+      const minimum = (value: number | null) =>
+        fact(
+          value,
+          exam.minimaSource ?? exam.source,
+          exam.minimaLocator ?? exam.locator,
+          { note: exam.note },
+        );
+      const known = exam.minima.filter(
+        (value): value is number => value !== null,
+      );
+      return {
+        id: `${row.slug}-exam-${index + 1}`,
+        label:
+          exam.subjects.length > 1
+            ? "Один предмет по выбору"
+            : "Обязательный предмет",
+        subjects: exam.subjects,
+        minimum: minimum(
+          known.length === exam.minima.length ? Math.min(...known) : null,
+        ),
+        ...(new Set(exam.minima).size > 1
+          ? {
+              subjectMinimums: Object.fromEntries(
+                exam.subjects.map((subject, subjectIndex) => [
+                  subject,
+                  minimum(exam.minima[subjectIndex]),
+                ]),
+              ),
+            }
+          : {}),
+        ...(exam.paidMinima
+          ? {
+              paidSubjectMinimums: Object.fromEntries(
+                exam.subjects.map((subject, subjectIndex) => [
+                  subject,
+                  minimum(exam.paidMinima![subjectIndex]),
+                ]),
+              ),
+            }
+          : {}),
+        required: true,
+      };
+    });
+    const additionalExams = (row.additionalExams ?? []).map((exam, index) => ({
+      id: `${row.slug}-additional-${index + 1}`,
+      title: fact(exam.title, exam.source, exam.locator),
+      minimum: fact(exam.minimum, exam.source, exam.locator),
+      maximum: fact(exam.maximum, exam.source, exam.locator),
+    }));
+    const hasAdditional = additionalExams.length > 0;
+    const examsSource = first?.source ?? row.tuition.source;
+    const examsLocator = first?.locator ?? `${row.code} ${row.title}`;
+    const dviTitle = hasAdditional
+      ? additionalExams.map((exam) => exam.title.value).join(", ")
+      : null;
+    const notApplicable = hasAdditional
+      ? {}
+      : { status: "not_applicable" as const };
+    const budget = published(row.budgetPlaces);
+    const paid = published(row.paidPlaces);
+    const tuition = published(row.tuition);
+    const quota = (key: "special" | "separate" | "target" | "general") =>
+      row.quotas?.[key]
+        ? published(row.quotas[key])
+        : fact<number>(
+            null,
+            row.budgetPlaces.source,
+            row.budgetPlaces.locator,
+            {
+              note: row.budgetPlaces.note,
+            },
+          );
+    const unknownFlag = (note: string) =>
+      fact<boolean>(null, examsSource, examsLocator, { note });
+    const scale = reference?.examScale ?? null;
+    return {
+      id: row.slug,
+      slug: row.slug,
+      universitySlug: pkg.universitySlug,
+      code: row.code,
+      title: row.title,
+      level: row.level as Program["level"],
+      form: row.form as Program["form"],
+      duration: row.duration ?? "Срок уточняется",
+      faculty: row.faculty,
+      campus: row.campus,
+      language: row.language,
+      subjects: row.exams.map((exam) => exam.subjects.join(" / ")),
+      examRequirements,
+      passingScore:
+        passingScoreValue.status === "verified"
+          ? passingScoreValue.value
+          : null,
+      passingScoreValue,
+      passingScoreExamScale: passingScoreValue.value === null ? null : scale,
+      passingHistory,
+      paidPassingHistory,
+      placesHistory: budget.value === null ? [] : [budget],
+      tuitionHistory: tuition.value === null ? [] : [tuition],
+      competitionHistory: [],
+      minScore: null,
+      budgetPlaces: budget.value,
+      budgetPlacesValue: budget,
+      paidPlaces: paid.value,
+      paidPlacesValue: paid,
+      tuition: tuition.value,
+      tuitionValue: tuition,
+      dvi: dviTitle,
+      dviValue: fact(dviTitle, examsSource, examsLocator, notApplicable),
+      dviMax: fact<number>(
+        additionalExams.length === 1 ? additionalExams[0].maximum.value : null,
+        examsSource,
+        examsLocator,
+        notApplicable,
+      ),
+      additionalExams: hasAdditional ? additionalExams : undefined,
+      individualAchievementsMax: row.achievementsMax
+        ? published(row.achievementsMax)
+        : fact<number>(null, examsSource, examsLocator, {
+            note: "Предел баллов за индивидуальные достижения по правилам приёма не сверялся.",
+          }),
+      quotas: {
+        special: quota("special"),
+        separate: quota("separate"),
+        target: quota("target"),
+        general: quota("general"),
+      },
+      hostel: unknownFlag(
+        "Право заселения и наличие мест зависят от категории поступающего.",
+      ),
+      militaryCenter: unknownFlag(
+        "Доступность военного учебного центра для программы не сверялась.",
+      ),
+      sourceUrl: pkg.sources[examsSource].url,
+      admissionsUrl: row.programUrl ?? pkg.admissionsUrl,
+      trust: {
+        dataYear: pkg.year,
+        status: row.review.status as DataStatus,
+        completeness: 0,
+        checkedAt: pkg.checkedAt,
+        checkedBy: "Редакция Поступай",
+        nextReviewAt: nextMonth(pkg.checkedAt),
+        sourceName: pkg.sourceName,
+        sourceDocumentTitle: pkg.documentTitle,
+        sourceSection: `${row.campus}, ${row.code}, ${row.title}`,
+        note: row.review.note,
+      },
+      tags: row.tags,
+    };
+  });
+}
+
+export const packageProgramInputs: ProgramInput[] =
+  programPackages.flatMap(packagePrograms);

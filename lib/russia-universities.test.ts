@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import moscow from "@/data-sources/moscow/universities.json";
 import { getUniversityAdapter } from "@/data-sources/universities";
 import { assertOfficialSource } from "@/data-sources/core/adapter";
+import { programPackages } from "./admissions/package-programs";
 import { programs, universities, type University } from "./data";
 import { universityFactProfiles } from "./university-facts";
 import {
@@ -121,9 +122,16 @@ describe("regional university directory", () => {
   });
 
   it("registers regional institutions without inventing matcher programs", () => {
+    // A regional university gets program cards only from an evidence package.
+    const packaged = new Set(
+      programPackages.flatMap((pkg) => pkg.programs.map((row) => row.slug)),
+    );
     for (const university of russiaUniversities) {
       expect(
-        programs.filter((row) => row.universitySlug === university.slug),
+        programs.filter(
+          (row) =>
+            row.universitySlug === university.slug && !packaged.has(row.slug),
+        ),
       ).toEqual([]);
       const profile = universityFactProfiles.find(
         (row) => row.universitySlug === university.slug,

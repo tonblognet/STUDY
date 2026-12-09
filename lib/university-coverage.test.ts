@@ -46,7 +46,7 @@ describe("university coverage gaps", () => {
         (getDirectoryDetails(university.slug)?.offerings.length ?? 0) > 0,
     );
     expect(entries.map((university) => university.slug)).toEqual(
-      expect.arrayContaining(["sfi", "russia-1771"]),
+      expect.arrayContaining(["sfi", "russia-213"]),
     );
     for (const university of entries) {
       const gaps = universityCoverageGaps(
