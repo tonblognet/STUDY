@@ -30,7 +30,7 @@
 | Записи поиска (строки, склеенные по формам)   | 58 660  | `pnpm catalog:generate`, поле `searchRows`        |
 | Программы с условиями приёма                  | 560     | `pnpm data:coverage`                              |
 | Из них прошли редакторскую проверку           | 362     | там же, поле `verifiedAdmissionPrograms`          |
-| Результаты приёма (баллы, места, цены)        | 7 668   | `data-sources/admissions/facts.json`, 25 вузов    |
+| Результаты приёма (баллы, места, цены)        | 7 628   | `data-sources/admissions/facts.json`, 25 вузов    |
 | Привязки результатов к программам             | 55      | `data-sources/admissions/program-fact-links.json` |
 | Колледжи и филиалы                            | 4 155   | `data-sources/colleges/directory-2025.json`       |
 | Колледжи с профилем (контакты, специальности) | 26      | `moscow-profiles.json`, `region-profiles.json`    |

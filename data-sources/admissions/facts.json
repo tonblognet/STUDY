@@ -100,8 +100,8 @@
     {
       "universitySlug": "rea",
       "file": "2026-12-08-rea-admissions.json",
-      "sha256": "d32158c99e22124ead58c3eb05852d6081ccb263d782646865a645cf52531ff6",
-      "facts": 204
+      "sha256": "1a2abe22666bbb8b0a99ca45b1b6d73f0057495ad9666a2b85241f67cdebab1e",
+      "facts": 164
     },
     {
       "universitySlug": "academy-gps",
@@ -109491,52 +109491,6 @@
       }
     },
     {
-      "id": "d471ca15b6493233",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Статистика · Высшая школа кибертехнологии, математики и статистики",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 278,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа кибертехнологии, математики и статистики. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа кибертехнологии, математики и статистики, Статистика"
-      }
-    },
-    {
-      "id": "da967dd96605abee",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Статистика · Высшая школа кибертехнологии, математики и статистики",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 183,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа кибертехнологии, математики и статистики. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа кибертехнологии, математики и статистики, Статистика"
-      }
-    },
-    {
       "id": "2d34eb3877542017",
       "universitySlug": "rea",
       "year": 2025,
@@ -109580,52 +109534,6 @@
         "checkedAt": "2026-12-07T21:49:11Z",
         "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
         "section": "Стр. 1, Высшая школа кибертехнологии, математики и статистики, Математическое обеспечение и администрирование информационных систем"
-      }
-    },
-    {
-      "id": "e9d4862a8c3520e2",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Информатика и вычислительная техника · Высшая школа кибертехнологии, математики и статистики",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 255,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа кибертехнологии, математики и статистики. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа кибертехнологии, математики и статистики, Информатика и вычислительная техника"
-      }
-    },
-    {
-      "id": "8a156330170aa279",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Информатика и вычислительная техника · Высшая школа кибертехнологии, математики и статистики",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 186,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа кибертехнологии, математики и статистики. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа кибертехнологии, математики и статистики, Информатика и вычислительная техника"
       }
     },
     {
@@ -109767,144 +109675,6 @@
       }
     },
     {
-      "id": "5ebeff4fd1826e5a",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Экономика · Высшая школа кибертехнологии, математики и статистики",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 282,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа кибертехнологии, математики и статистики. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа кибертехнологии, математики и статистики, Экономика"
-      }
-    },
-    {
-      "id": "9e8ebd0001132b44",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Экономика · Высшая школа кибертехнологии, математики и статистики",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 206,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа кибертехнологии, математики и статистики. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа кибертехнологии, математики и статистики, Экономика"
-      }
-    },
-    {
-      "id": "b1eab39b9f82deb3",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Бизнес-информатика · Высшая школа кибертехнологии, математики и статистики",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 200,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа кибертехнологии, математики и статистики. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа кибертехнологии, математики и статистики, Бизнес-информатика"
-      }
-    },
-    {
-      "id": "02edd9a10fbbe753",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Экология и природопользование · Высшая инженерная школа «Новые материалы и технологии»",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 205,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая инженерная школа «Новые материалы и технологии». Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая инженерная школа «Новые материалы и технологии», Экология и природопользование"
-      }
-    },
-    {
-      "id": "5ab980f9599bd897",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Экология и природопользование · Высшая инженерная школа «Новые материалы и технологии»",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 164,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая инженерная школа «Новые материалы и технологии». Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая инженерная школа «Новые материалы и технологии», Экология и природопользование"
-      }
-    },
-    {
-      "id": "595cb4aa82b7259e",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Технологические машины и оборудование · Высшая инженерная школа «Новые материалы и технологии»",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 172,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая инженерная школа «Новые материалы и технологии». Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая инженерная школа «Новые материалы и технологии», Технологические машины и оборудование"
-      }
-    },
-    {
       "id": "c0ae330f3a35817c",
       "universitySlug": "rea",
       "year": 2025,
@@ -109997,7 +109767,7 @@
       }
     },
     {
-      "id": "44f35811226041be",
+      "id": "60817a3d9b9bca5b",
       "universitySlug": "rea",
       "year": 2025,
       "kind": "passing_score",
@@ -110005,68 +109775,22 @@
       "competition": null,
       "stage": null,
       "code": null,
-      "label": "Менеджмент · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 258,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Менеджмент"
-      }
-    },
-    {
-      "id": "b3b655dcbe454ee0",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Менеджмент · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 178,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Менеджмент"
-      }
-    },
-    {
-      "id": "f6dee5cfb94e9f8c",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Товароведение · Высшая школа экономики и бизнеса",
+      "label": "Товароведение · Высшая инженерная школа «Новые материалы и технологии»",
       "form": "очная",
       "campus": "Москва",
       "value": 248,
       "unit": "points",
       "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
+      "note": "Итог направления, Высшая инженерная школа «Новые материалы и технологии». Этап и шкала не указаны.",
       "source": {
         "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
         "checkedAt": "2026-12-07T21:49:11Z",
         "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Товароведение"
+        "section": "Стр. 1, Высшая инженерная школа «Новые материалы и технологии», Товароведение"
       }
     },
     {
-      "id": "007c75fcd20d026f",
+      "id": "5ad880a643f657c5",
       "universitySlug": "rea",
       "year": 2025,
       "kind": "passing_score",
@@ -110074,22 +109798,22 @@
       "competition": null,
       "stage": null,
       "code": null,
-      "label": "Товароведение · Высшая школа экономики и бизнеса",
+      "label": "Товароведение · Высшая инженерная школа «Новые материалы и технологии»",
       "form": "очная",
       "campus": "Москва",
       "value": 173,
       "unit": "points",
       "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
+      "note": "Итог направления, Высшая инженерная школа «Новые материалы и технологии». Этап и шкала не указаны.",
       "source": {
         "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
         "checkedAt": "2026-12-07T21:49:11Z",
         "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Товароведение"
+        "section": "Стр. 1, Высшая инженерная школа «Новые материалы и технологии», Товароведение"
       }
     },
     {
-      "id": "b82f1ebb157dcf9c",
+      "id": "ad2c6067025a4017",
       "universitySlug": "rea",
       "year": 2025,
       "kind": "passing_score",
@@ -110097,68 +109821,22 @@
       "competition": null,
       "stage": null,
       "code": null,
-      "label": "Сервис · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 229,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Сервис"
-      }
-    },
-    {
-      "id": "fde44320a53bb7f6",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Сервис · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 171,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Сервис"
-      }
-    },
-    {
-      "id": "64e3845114ab4aa9",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Таможенное дело · Высшая школа экономики и бизнеса",
+      "label": "Таможенное дело · Высшая инженерная школа «Новые материалы и технологии»",
       "form": "очная",
       "campus": "Москва",
       "value": 256,
       "unit": "points",
       "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
+      "note": "Итог направления, Высшая инженерная школа «Новые материалы и технологии». Этап и шкала не указаны.",
       "source": {
         "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
         "checkedAt": "2026-12-07T21:49:11Z",
         "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Таможенное дело"
+        "section": "Стр. 1, Высшая инженерная школа «Новые материалы и технологии», Таможенное дело"
       }
     },
     {
-      "id": "1200437eae289309",
+      "id": "d1e63e9217004b3a",
       "universitySlug": "rea",
       "year": 2025,
       "kind": "passing_score",
@@ -110166,18 +109844,18 @@
       "competition": null,
       "stage": null,
       "code": null,
-      "label": "Таможенное дело · Высшая школа экономики и бизнеса",
+      "label": "Таможенное дело · Высшая инженерная школа «Новые материалы и технологии»",
       "form": "очная",
       "campus": "Москва",
       "value": 171,
       "unit": "points",
       "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
+      "note": "Итог направления, Высшая инженерная школа «Новые материалы и технологии». Этап и шкала не указаны.",
       "source": {
         "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
         "checkedAt": "2026-12-07T21:49:11Z",
         "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Таможенное дело"
+        "section": "Стр. 1, Высшая инженерная школа «Новые материалы и технологии», Таможенное дело"
       }
     },
     {
@@ -110227,121 +109905,6 @@
       }
     },
     {
-      "id": "39d324fb08587a2f",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Менеджмент · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 279,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Менеджмент"
-      }
-    },
-    {
-      "id": "2adc705976db574b",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Управление персонала · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 269,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Управление персонала"
-      }
-    },
-    {
-      "id": "e8ba518ea48a320b",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Управление персонала · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 175,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Управление персонала"
-      }
-    },
-    {
-      "id": "31b66c1950afe561",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Торговое дело · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 259,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Торговое дело"
-      }
-    },
-    {
-      "id": "bd74c5beadef9fc0",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Торговое дело · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 190,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Торговое дело"
-      }
-    },
-    {
       "id": "943a6e9c4c63d5c3",
       "universitySlug": "rea",
       "year": 2025,
@@ -110362,52 +109925,6 @@
         "checkedAt": "2026-12-07T21:49:11Z",
         "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
         "section": "Стр. 1, Высшая школа экономики и бизнеса, Международные отношения"
-      }
-    },
-    {
-      "id": "7225b16c28f98c46",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Экономическая безопасность · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 263,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Экономическая безопасность"
-      }
-    },
-    {
-      "id": "6f67425fab81eaae",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Экономическая безопасность · Высшая школа экономики и бизнеса",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 178,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа экономики и бизнеса. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 1, Высшая школа экономики и бизнеса, Экономическая безопасность"
       }
     },
     {
@@ -110457,167 +109974,6 @@
       }
     },
     {
-      "id": "f1f4d0bfca658ccc",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Экономика · Высшая школа финансов",
-      "form": "очно-заочная",
-      "campus": "Москва",
-      "value": 146,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа финансов. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа финансов, Экономика"
-      }
-    },
-    {
-      "id": "a57470606de606ab",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Менеджмент · Высшая школа менеджмента",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 277,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа менеджмента. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа менеджмента, Менеджмент"
-      }
-    },
-    {
-      "id": "957102f8ef0e5489",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Менеджмент · Высшая школа менеджмента",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 176,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа менеджмента. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа менеджмента, Менеджмент"
-      }
-    },
-    {
-      "id": "2f2c6c9ee7187b71",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Инноватика · Высшая школа менеджмента",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 164,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа менеджмента. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа менеджмента, Инноватика"
-      }
-    },
-    {
-      "id": "ee21eeebb09adf19",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Менеджмент · Высшая школа менеджмента",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 278,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа менеджмента. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа менеджмента, Менеджмент"
-      }
-    },
-    {
-      "id": "b89b6245999d2591",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Туризм · Высшая школа менеджмента",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 222,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа менеджмента. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа менеджмента, Туризм"
-      }
-    },
-    {
-      "id": "3d7fc2784e075b7a",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Туризм · Высшая школа менеджмента",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 176,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа менеджмента. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа менеджмента, Туризм"
-      }
-    },
-    {
       "id": "09783e6049f3bfa3",
       "universitySlug": "rea",
       "year": 2025,
@@ -110664,75 +110020,6 @@
       }
     },
     {
-      "id": "69575751a7ff5ef4",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Экономика · Высшая школа права",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 173,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа права. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа права, Экономика"
-      }
-    },
-    {
-      "id": "2a052e03158f1c35",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Государственное и муниципальное управление · Высшая школа права",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 255,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа права. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа права, Государственное и муниципальное управление"
-      }
-    },
-    {
-      "id": "ead6764f7829b9c2",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Государственное и муниципальное управление · Высшая школа права",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 176,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа права. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа права, Государственное и муниципальное управление"
-      }
-    },
-    {
       "id": "ac71f06ee60812d7",
       "universitySlug": "rea",
       "year": 2025,
@@ -110753,29 +110040,6 @@
         "checkedAt": "2026-12-07T21:49:11Z",
         "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
         "section": "Стр. 2, Высшая школа права, Юриспруденция"
-      }
-    },
-    {
-      "id": "7abb4def713edf8e",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Правовое обеспечение национальной безопасности · Высшая школа креативных индустрий",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 175,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа креативных индустрий. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа креативных индустрий, Правовое обеспечение национальной безопасности"
       }
     },
     {
@@ -110963,52 +110227,6 @@
       }
     },
     {
-      "id": "23a43561bfdeeb8a",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Прикладная математика и информатика · Специальный факультет талантливой молодежи «Форсайт»",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 291,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Специальный факультет талантливой молодежи «Форсайт». Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Специальный факультет талантливой молодежи «Форсайт», Прикладная математика и информатика"
-      }
-    },
-    {
-      "id": "f2dca93b9a9cb07b",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Прикладная математика и информатика · Специальный факультет талантливой молодежи «Форсайт»",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 234,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Специальный факультет талантливой молодежи «Форсайт». Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Специальный факультет талантливой молодежи «Форсайт», Прикладная математика и информатика"
-      }
-    },
-    {
       "id": "bb82bf601335c655",
       "universitySlug": "rea",
       "year": 2025,
@@ -111055,121 +110273,6 @@
       }
     },
     {
-      "id": "12f3ee7828138b3b",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Менеджмент · Факультет «КАПИТАНЫ»",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 278,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Факультет «КАПИТАНЫ». Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Факультет «КАПИТАНЫ», Менеджмент"
-      }
-    },
-    {
-      "id": "058d7409b2ecd99d",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Менеджмент · Факультет «КАПИТАНЫ»",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 177,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Факультет «КАПИТАНЫ». Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Факультет «КАПИТАНЫ», Менеджмент"
-      }
-    },
-    {
-      "id": "bf074dade1d83076",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "budget",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Государственное и муниципальное управление · Факультет «КАПИТАНЫ»",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 273,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Факультет «КАПИТАНЫ». Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Факультет «КАПИТАНЫ», Государственное и муниципальное управление"
-      }
-    },
-    {
-      "id": "e351b9c5f862231b",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Государственное и муниципальное управление · Факультет «КАПИТАНЫ»",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 176,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Факультет «КАПИТАНЫ». Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Факультет «КАПИТАНЫ», Государственное и муниципальное управление"
-      }
-    },
-    {
-      "id": "98c8373c36fd6c96",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Психология · Высшая школа социально-гуманитарных наук",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 176,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа социально-гуманитарных наук. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа социально-гуманитарных наук, Психология"
-      }
-    },
-    {
       "id": "08ece1340a25b783",
       "universitySlug": "rea",
       "year": 2025,
@@ -111193,7 +110296,7 @@
       }
     },
     {
-      "id": "dd2d81837f3106d6",
+      "id": "7e7c8fbb59b1f8c8",
       "universitySlug": "rea",
       "year": 2025,
       "kind": "passing_score",
@@ -111201,64 +110304,41 @@
       "competition": null,
       "stage": null,
       "code": null,
-      "label": "Политология · Высшая школа социально-гуманитарных наук",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 175,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа социально-гуманитарных наук. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа социально-гуманитарных наук, Политология"
-      }
-    },
-    {
-      "id": "207f779c12e79b6a",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Перевод и переводоведение · Высшая школа социально-гуманитарных наук",
-      "form": "очная",
-      "campus": "Москва",
-      "value": 175,
-      "unit": "points",
-      "period": null,
-      "note": "Итог направления, Высшая школа социально-гуманитарных наук. Этап и шкала не указаны.",
-      "source": {
-        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
-        "checkedAt": "2026-12-07T21:49:11Z",
-        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа социально-гуманитарных наук, Перевод и переводоведение"
-      }
-    },
-    {
-      "id": "91d154582783e407",
-      "universitySlug": "rea",
-      "year": 2025,
-      "kind": "passing_score",
-      "funding": "paid",
-      "competition": null,
-      "stage": null,
-      "code": null,
-      "label": "Экономика · Высшая школа социально-гуманитарных наук",
+      "label": "Экономика · Факультет «Плехановская школа бизнеса «Интеграл»",
       "form": "очная",
       "campus": "Москва",
       "value": 178,
       "unit": "points",
       "period": null,
-      "note": "Итог направления, Высшая школа социально-гуманитарных наук. Этап и шкала не указаны.",
+      "note": "Итог направления, Факультет «Плехановская школа бизнеса «Интеграл». Этап и шкала не указаны.",
       "source": {
         "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
         "checkedAt": "2026-12-07T21:49:11Z",
         "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
-        "section": "Стр. 2, Высшая школа социально-гуманитарных наук, Экономика"
+        "section": "Стр. 2, Факультет «Плехановская школа бизнеса «Интеграл», Экономика"
+      }
+    },
+    {
+      "id": "f1f4d0bfca658ccc",
+      "universitySlug": "rea",
+      "year": 2025,
+      "kind": "passing_score",
+      "funding": "paid",
+      "competition": null,
+      "stage": null,
+      "code": null,
+      "label": "Экономика · Высшая школа финансов",
+      "form": "очно-заочная",
+      "campus": "Москва",
+      "value": 146,
+      "unit": "points",
+      "period": null,
+      "note": "Итог направления, Высшая школа финансов. Этап и шкала не указаны.",
+      "source": {
+        "url": "https://www.rea.ru/~file/208299/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%2B%D0%B1%D0%B0%D0%BA%2B2025.pdf",
+        "checkedAt": "2026-12-07T21:49:11Z",
+        "sha256": "6621dcb13a83707935b97d3fe403841d0162f560021e025a0c07967e087a3e92",
+        "section": "Стр. 2, Высшая школа финансов, Экономика"
       }
     },
     {
