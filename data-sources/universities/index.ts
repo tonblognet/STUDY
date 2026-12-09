@@ -28,9 +28,17 @@ import { createUniversityAdapter } from "../core/adapter";
 import type { University } from "../../lib/data";
 import { reviewedFieldDomains } from "../../lib/catalog/directory-sources";
 import { getAdmissionCampaign } from "../../lib/university-admission-campaigns";
+import { withdrawnWebsite } from "../../lib/website-health";
 
 function reviewedProfileDomains(slug: string): string[] {
   return reviewedFieldDomains(slug);
+}
+
+// A withdrawn address replaced by a confirmed one: the current site and the
+// official page that names it are sources of the record.
+function confirmedWebsiteUrls(slug: string): string[] {
+  const confirmed = withdrawnWebsite(slug)?.replacement;
+  return confirmed ? [confirmed.website, confirmed.sourceUrl] : [];
 }
 
 const programAdapters = [
@@ -106,6 +114,7 @@ export const universityAdapters = [
               ...(entry.militaryCenterSourceUrl
                 ? [entry.militaryCenterSourceUrl]
                 : []),
+              ...confirmedWebsiteUrls(entry.slug),
             ]
               .map((url) => new URL(url).hostname)
               .concat(reviewedProfileDomains(entry.slug)),
@@ -140,7 +149,9 @@ export const universityAdapters = [
           },
           {
             category: "facts",
-            url: entry.website,
+            url:
+              withdrawnWebsite(entry.slug)?.replacement?.website ??
+              entry.website,
             title: "Официальный сайт",
             year: 2026,
             format: "html",

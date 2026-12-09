@@ -204,9 +204,7 @@ export default async function CollegePage({ params }: Props) {
                 <dt className="spec__key">Сайт</dt>
                 <dd className="spec__val">
                   <a href={website} target="_blank" rel="noreferrer">
-                    {college.website
-                      ?.replace(/^https?:\/\//i, "")
-                      .replace(/\/$/, "")}
+                    {website.replace(/^https?:\/\//i, "").replace(/\/$/, "")}
                   </a>
                 </dd>
               </div>

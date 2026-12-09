@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { collegeDirectoryEntries } from "./colleges/directory";
 import { universities } from "./data";
+import { validateUniversityFactProfile } from "@/data-sources/core/university-fact-validation";
 import { universityFactProfiles } from "./university-facts";
 import { officialWebsite, withdrawnWebsites } from "./website-health";
 
@@ -24,8 +25,11 @@ describe("withdrawn organisation websites", () => {
   });
 
   it("drops only the withdrawn link and keeps every other website", () => {
-    for (const [slug, entry] of entries)
-      expect(officialWebsite({ slug, website: entry.website })).toBeNull();
+    for (const [slug, entry] of entries) {
+      const shown = officialWebsite({ slug, website: entry.website });
+      expect(shown, slug).not.toBe(entry.website);
+      expect(shown, slug).toBe(entry.replacement?.website ?? null);
+    }
     for (const organisation of organisations.filter(
       (row) => !withdrawnWebsites[row.slug],
     ))
@@ -47,9 +51,53 @@ describe("withdrawn organisation websites", () => {
       );
       // Colleges have no fact profile: their link is simply withdrawn.
       if (!profile) continue;
-      expect(profile.facts.website.value, slug).toBeNull();
-      expect(profile.facts.website.status, slug).toBe("pending_review");
-      expect(profile.facts.website.note, slug).toContain(entry.website);
+      const website = profile.facts.website;
+      expect(website.value, slug).not.toBe(entry.website);
+      expect(website.note, slug).toContain(entry.website);
+      if (entry.replacement) {
+        expect(website.value, slug).toBe(entry.replacement.website);
+        expect(website.status, slug).toBe("verified");
+        expect(website.sourceUrl, slug).toBe(entry.replacement.sourceUrl);
+        expect(website.checkedAt, slug).toBe(entry.replacement.checkedAt);
+      } else {
+        expect(website.value, slug).toBeNull();
+        expect(website.status, slug).toBe("pending_review");
+      }
+    }
+  });
+
+  it("replaces a withdrawn address only with one confirmed by an official page", () => {
+    const replaced = entries.filter(([, entry]) => entry.replacement);
+    expect(replaced.map(([slug]) => slug).sort()).toEqual([
+      "college-10006805",
+      "russia-10006805",
+    ]);
+    for (const [slug, entry] of replaced) {
+      const replacement = entry.replacement!;
+      expect(replacement.website, slug).toMatch(/^https:\/\//);
+      expect(replacement.website, slug).not.toBe(entry.website);
+      expect(new URL(replacement.sourceUrl).protocol, slug).toBe("https:");
+      // The confirming page is on another site than the withdrawn address.
+      expect(new URL(replacement.sourceUrl).hostname, slug).not.toBe(
+        new URL(entry.website).hostname,
+      );
+      expect(replacement.sourceSection.trim().length, slug).toBeGreaterThan(10);
+      expect(replacement.sourceSha256Prefix, slug).toMatch(/^[a-f0-9]{16}$/);
+      expect(Number.isNaN(Date.parse(replacement.checkedAt)), slug).toBe(false);
+      expect(officialWebsite({ slug, website: entry.website }), slug).toBe(
+        replacement.website,
+      );
+      // The confirming page and the current site pass the official-source check.
+      const profile = universityFactProfiles.find(
+        (row) => row.universitySlug === slug,
+      );
+      if (profile)
+        expect(validateUniversityFactProfile(profile).errors, slug).toEqual([]);
+      // A record corrected in the catalog itself still wins.
+      expect(
+        officialWebsite({ slug, website: "https://new-official.example.ru" }),
+        slug,
+      ).toBe("https://new-official.example.ru");
     }
   });
 });

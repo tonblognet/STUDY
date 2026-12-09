@@ -61,6 +61,12 @@ const verifiedLogoSources: Partial<Record<string, string>> = {
   sechenov: "https://www.sechenov.ru/pressroom/brend/ofitsialnyy-logotip/",
 };
 
+function nextMonth(checkedAt: string): string {
+  const date = new Date(checkedAt);
+  date.setUTCMonth(date.getUTCMonth() + 1);
+  return date.toISOString();
+}
+
 function sourceKind(url: string): SourceKind {
   return new URL(url).pathname.toLowerCase().endsWith(".pdf") ? "pdf" : "html";
 }
@@ -91,6 +97,7 @@ function buildProfile(university: University): UniversityFactProfile {
   const name = university.shortName;
   const factsSourceUrl = university.factsSourceUrl ?? university.website;
   const directory = university.directory;
+  const withdrawn = withdrawnWebsite(university.slug);
   const currentAddress = getDirectoryDetails(university.slug)?.fields.address;
   const directoryReview = directory
     ? { checkedAt: directory.checkedAt, retrievedAt: directory.checkedAt }
@@ -189,36 +196,50 @@ function buildProfile(university: University): UniversityFactProfile {
   return {
     universitySlug: university.slug,
     facts: {
-      website: withdrawnWebsite(university.slug)
-        ? fact<string>(
-            null,
-            "pending_review",
-            directory?.websiteSourceUrl ?? factsSourceUrl,
+      website: withdrawn?.replacement
+        ? fact(
+            withdrawn.replacement.website,
+            "verified",
+            withdrawn.replacement.sourceUrl,
             name,
             {
-              sourceSection: "Официальный сайт университета",
-              ...directoryReview,
-              note: `Адрес ${university.website} из мониторинга больше не принадлежит организации: ${withdrawnWebsite(university.slug)!.observed}. Официальный сайт ожидает проверки.`,
+              sourceSection: withdrawn.replacement.sourceSection,
+              checkedAt: withdrawn.replacement.checkedAt,
+              retrievedAt: withdrawn.replacement.checkedAt,
+              nextReviewAt: nextMonth(withdrawn.replacement.checkedAt),
+              note: `Адрес ${university.website} из мониторинга больше не принадлежит организации: ${withdrawn.observed}. Действующий адрес подтверждён официальной страницей.`,
             },
           )
-        : fact(
-            university.website,
-            "verified",
-            directory?.websiteSourceUrl ?? university.website,
-            name,
-            {
-              sourceSection: "Официальный сайт университета",
-              ...(directory
-                ? {
-                    year: directory.websiteSourceYear ?? directory.sourceYear,
-                    checkedAt:
-                      directory.websiteCheckedAt ?? directory.checkedAt,
-                    retrievedAt:
-                      directory.websiteCheckedAt ?? directory.checkedAt,
-                  }
-                : {}),
-            },
-          ),
+        : withdrawn
+          ? fact<string>(
+              null,
+              "pending_review",
+              directory?.websiteSourceUrl ?? factsSourceUrl,
+              name,
+              {
+                sourceSection: "Официальный сайт университета",
+                ...directoryReview,
+                note: `Адрес ${university.website} из мониторинга больше не принадлежит организации: ${withdrawn.observed}. Официальный сайт ожидает проверки.`,
+              },
+            )
+          : fact(
+              university.website,
+              "verified",
+              directory?.websiteSourceUrl ?? university.website,
+              name,
+              {
+                sourceSection: "Официальный сайт университета",
+                ...(directory
+                  ? {
+                      year: directory.websiteSourceYear ?? directory.sourceYear,
+                      checkedAt:
+                        directory.websiteCheckedAt ?? directory.checkedAt,
+                      retrievedAt:
+                        directory.websiteCheckedAt ?? directory.checkedAt,
+                    }
+                  : {}),
+              },
+            ),
       logoUrl: fact(
         university.logoUrl ?? null,
         university.logoUrl ? "verified" : "pending_review",

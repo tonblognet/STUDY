@@ -6,8 +6,21 @@
  * «Официальный сайт». Each entry records what the address showed when checked.
  *
  * An entry withdraws only the link. The monitoring record itself stays as
- * evidence; the official site is to be found and reviewed separately.
+ * evidence; the official site is to be found and reviewed separately. Once an
+ * official page names the current address, it is recorded as `replacement`
+ * and shown instead of the withdrawn one.
  */
+export type ConfirmedWebsite = {
+  website: string;
+  /** Official page that names this address as the organisation's site. */
+  sourceUrl: string;
+  /** Where on that page the address is given. */
+  sourceSection: string;
+  /** SHA-256 of that page's body, first 16 hex characters. */
+  sourceSha256Prefix: string;
+  checkedAt: string;
+};
+
 export type WithdrawnWebsite = {
   website: string;
   reason: "hijacked_domain" | "unrelated_content" | "parked_domain";
@@ -16,6 +29,19 @@ export type WithdrawnWebsite = {
   /** SHA-256 of the response body, first 16 hex characters. */
   bodySha256Prefix: string;
   checkedAt: string;
+  /** The current official address, confirmed by an official page. */
+  replacement?: ConfirmedWebsite;
+};
+
+// Страница структуры ВГУЮ называет сайтом Дальневосточного института (филиала)
+// https://khv.rpa-mu.ru; сам сайт открывается и подписан названием института.
+const vguyuFarEastWebsite: ConfirmedWebsite = {
+  website: "https://khv.rpa-mu.ru",
+  sourceUrl: "https://rpa-mu.ru/sveden/struct",
+  sourceSection:
+    "Филиалы — Дальневосточный институт (филиал), адрес официального сайта",
+  sourceSha256Prefix: "334a6407cde5f73d",
+  checkedAt: "2026-12-09T16:53:05Z",
 };
 
 export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
@@ -41,6 +67,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
       "Обзорная статья «Вузы Хабаровского края: обзор и традиции», не сайт организации",
     bodySha256Prefix: "e2baa2e5dbf9f194",
     checkedAt: "2026-12-08T00:00:00Z",
+    replacement: vguyuFarEastWebsite,
   },
   "college-10006805": {
     website: "http://dfrpa-mu.ru",
@@ -49,6 +76,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
       "Обзорная статья «Вузы Хабаровского края: обзор и традиции», не сайт организации",
     bodySha256Prefix: "e2baa2e5dbf9f194",
     checkedAt: "2026-12-09T15:15:15Z",
+    replacement: vguyuFarEastWebsite,
   },
   // Найдены проверкой scripts/check_site_health.py 9 декабря 2026 и просмотрены
   // вручную по заголовкам страниц: вузы, колледжи и филиалы колледжей.
@@ -775,8 +803,10 @@ export function withdrawnWebsite(slug: string): WithdrawnWebsite | undefined {
 
 /**
  * The organisation's website, or null when none is listed or the listed
- * address no longer belongs to it. Used for universities and colleges alike.
- * Candidates are found by scripts/check_site_health.py and reviewed by hand.
+ * address no longer belongs to it and no current one is confirmed. A withdrawn
+ * address is replaced by the confirmed one when there is one. Used for
+ * universities and colleges alike. Candidates are found by
+ * scripts/check_site_health.py and reviewed by hand.
  */
 export function officialWebsite(organisation: {
   slug: string;
@@ -784,6 +814,6 @@ export function officialWebsite(organisation: {
 }): string | null {
   const withdrawn = withdrawnWebsites[organisation.slug];
   return withdrawn && withdrawn.website === organisation.website
-    ? null
+    ? (withdrawn.replacement?.website ?? null)
     : organisation.website;
 }
