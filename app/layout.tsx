@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Golos_Text,
-  Sofia_Sans_Condensed,
-  Sofia_Sans_Extra_Condensed,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { themeScript } from "@/components/theme-toggle";
@@ -16,23 +12,12 @@ import "./styles/layout.css";
 import "./styles/components.css";
 import "./styles/pages.css";
 
-const golos = Golos_Text({
-  variable: "--font-golos",
-  subsets: ["cyrillic", "latin"],
-  display: "swap",
-});
-
-const displayFace = Sofia_Sans_Extra_Condensed({
-  variable: "--font-display-face",
-  subsets: ["cyrillic", "latin"],
-  weight: ["700", "800", "900"],
-  display: "swap",
-});
-
-const dataFace = Sofia_Sans_Condensed({
-  variable: "--font-data-face",
-  subsets: ["cyrillic", "latin"],
-  weight: ["500", "600", "700", "800"],
+// Medeo Sans (SIL OFL 1.1, app/fonts/medeo/OFL.txt): один вариативный файл на
+// весь сайт. Оси: толщина 100–900 и оптический размер 14–32.
+const medeo = localFont({
+  src: "./fonts/medeo/MedeoSansVariable.woff2",
+  variable: "--font-medeo",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -78,7 +63,7 @@ export default async function RootLayout({
     <html
       lang="ru"
       data-scroll-behavior="smooth"
-      className={`${golos.variable} ${displayFace.variable} ${dataFace.variable}`}
+      className={medeo.variable}
       suppressHydrationWarning
     >
       <head>

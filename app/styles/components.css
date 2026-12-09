@@ -416,7 +416,8 @@
   .fact__value {
     order: 1;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     font-size: var(--numeral);
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -549,8 +550,9 @@
   }
   .ledger__num b {
     font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 800;
+    font-size: 1.3125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1;
     color: var(--text);
     font-variant-numeric: tabular-nums;
@@ -633,7 +635,7 @@
     white-space: nowrap;
   }
   .tbl strong {
-    font-weight: 800;
+    font-weight: 700;
     font-size: 1.1em;
   }
   .tbl small {
@@ -701,8 +703,8 @@
     border: 1px solid var(--line);
     overflow: hidden;
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.25rem;
+    font-weight: 700;
+    font-size: 1rem;
     line-height: 1;
     color: #0a0a0b;
     text-align: center;
@@ -717,7 +719,7 @@
     width: 4.5rem;
     height: 4.5rem;
     border-radius: 16px;
-    font-size: 1.5rem;
+    font-size: 1.1875rem;
   }
   .logo--sm {
     width: 2.25rem;
@@ -1055,8 +1057,8 @@
   .steps > li::before {
     content: counter(step);
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 2rem;
+    font-weight: 700;
+    font-size: 1.5rem;
     line-height: 1;
   }
   .plain-list {
@@ -1252,8 +1254,9 @@
   .history__value {
     grid-area: value;
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.25rem;
     line-height: 1;
     font-variant-numeric: tabular-nums;
     text-align: right;
@@ -1290,9 +1293,6 @@
   }
   .chip--check:has(:focus-visible) {
     box-shadow: var(--focus);
-  }
-  .score-grid--rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
