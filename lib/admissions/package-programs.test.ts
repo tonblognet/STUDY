@@ -214,7 +214,7 @@ describe("program cards from common evidence packages", () => {
       2024, 2025,
     ]);
     expect(card.paidPassingHistory?.map((point) => point.value)).toEqual([180]);
-    expect(card.examRequirements[1].label).toBe("Один предмет по выбору");
+    expect(card.examRequirements[1].label).toBe("Испытание 2");
     expect(card.examRequirements[1].minimum.value).toBe(55);
     expect(
       card.examRequirements[1].subjectMinimums?.["Информатика"].value,

@@ -216,10 +216,8 @@ export function packagePrograms(pkg: ProgramsPackage): ProgramInput[] {
       );
       return {
         id: `${row.slug}-exam-${index + 1}`,
-        label:
-          exam.subjects.length > 1
-            ? "Один предмет по выбору"
-            : "Обязательный предмет",
+        // The page adds «один предмет по выбору» to a group of several subjects.
+        label: `Испытание ${index + 1}`,
         subjects: exam.subjects,
         minimum: minimum(
           known.length === exam.minima.length ? Math.min(...known) : null,
