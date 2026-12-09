@@ -12,10 +12,14 @@ import {
   readPublishedCatalog,
 } from "../lib/catalog/service";
 import { catalogChecksum } from "../lib/catalog/diff";
-import { offeringSetDigest } from "../lib/catalog/offering-sets";
-import { educationPathwayRows, offeringTrack } from "../lib/education-pathways";
+import {
+  externalizeOfferings,
+  offeringSetDigest,
+} from "../lib/catalog/offering-sets";
+import { buildSearchRows } from "../lib/catalog/search-index";
+import { offeringTrack } from "../lib/education-pathways";
 import type { UniversityOffering } from "../lib/directory/model";
-import { formatPrice } from "../lib/catalog/format";
+import { formatRoubles } from "../lib/ui/format";
 import { requiredMigration } from "../lib/operations/readiness";
 
 const testUrl = process.env.TEST_DATABASE_URL;
@@ -219,13 +223,28 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
       /immutable/,
     );
     if (process.env.CATALOG_HTTP_TESTS === "true") {
-      const card = await (await fetch(`${base}/universities/rudn`)).text();
-      // The listing block counts every row read from the set in PostgreSQL.
-      assert.match(
-        card,
-        new RegExp(
-          `Найдено направлений и профилей: (?:<!-- -->)?\\d+(?:<!-- -->)? из (?:<!-- -->)?${expected.length}(?!\\d)`,
+      // The server search index is built from the sets stored in PostgreSQL:
+      // it must give the same rows as the index built from the repository.
+      const reference = buildSearchRows(
+        current.snapshot,
+        externalizeOfferings(initial).sets,
+      );
+      const digits = (text: string | undefined) =>
+        Number((text ?? "").replace(/\D/g, ""));
+      const expectedRudn = reference.filter(
+        (row) => row.universitySlug === "rudn",
+      ).length;
+      const card = (
+        await (await fetch(`${base}/universities/rudn`)).text()
+      ).replaceAll("<!-- -->", "");
+      assert.equal(
+        digits(
+          card.match(
+            /id="directions-heading">[^<]*<span class="section__count">([^<]+)</,
+          )?.[1],
         ),
+        expectedRudn,
+        "RUDN page counts every record read from PostgreSQL",
       );
       // A university whose master's listings live in an external set.
       const external = new Set(
@@ -233,19 +252,24 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
           .filter((row) => row.offeringSet)
           .map((row) => row.universitySlug),
       );
-      const master = educationPathwayRows(initial, "master").filter((row) =>
-        external.has(row.universitySlug),
+      const master = reference.filter(
+        (row) => row.level === "master" && external.has(row.universitySlug),
       );
       assert.ok(master.length > 0);
       const slug = master[0].universitySlug;
       const listed = master.filter((row) => row.universitySlug === slug).length;
-      const track = await (
-        await fetch(`${base}/programs?track=master&university=${slug}`)
-      ).text();
-      assert.match(
-        track,
-        new RegExp(`Найдено записей: (?:<!-- -->)?${listed}(?:<!-- -->)? из`),
-      );
+      for (const query of ["level=master", "track=master"]) {
+        const page = (
+          await (
+            await fetch(`${base}/programs?${query}&university=${slug}`)
+          ).text()
+        ).replaceAll("<!-- -->", "");
+        assert.equal(
+          digits(page.match(/Найдено: ([\d\s  ]+)/)?.[1]),
+          listed,
+          `${query}: master's records of one university`,
+        );
+      }
     }
   });
   it("publishes a source-only change and rejects a competing stale draft", async () => {
@@ -509,10 +533,8 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
       assert.equal(submitted.status, 202, await submitted.clone().text());
       const draft = (await submitted.json()).revision;
       const filters = new URLSearchParams({
-        filters: JSON.stringify({
-          query: program.title,
-          university: program.universitySlug,
-        }),
+        q: program.title,
+        university: program.universitySlug,
       });
       const listUrl = `${base}/programs?${filters}`;
       assert.doesNotMatch(
@@ -521,7 +543,7 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
       );
       const beforePublish = await fetch(listUrl);
       assert.equal(beforePublish.status, 200);
-      assert.ok(!(await beforePublish.text()).includes(formatPrice(tuition)));
+      assert.ok(!(await beforePublish.text()).includes(formatRoubles(tuition)));
       const approved = await fetch(`${base}/api/admin/catalog/${draft.id}`, {
         method: "POST",
         headers,
@@ -549,7 +571,7 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
       assert.equal(list.status, 200);
       const listHtml = await list.text();
       assert.ok(
-        listHtml.includes(formatPrice(tuition)),
+        listHtml.includes(formatRoubles(tuition)),
         "/programs must display the published price",
       );
       assert.ok(

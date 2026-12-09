@@ -15,6 +15,7 @@ import { ResultRow } from "@/components/result-row";
 import { UniversityAdmissionCampaign } from "@/components/university-admission-campaign";
 import { UniversityAdmissionFacts } from "@/components/university-admission-facts";
 import { UniversityFaculties } from "@/components/university-faculties";
+import { UniversityLevelConditions } from "@/components/university-level-conditions";
 import { UniversityLogo } from "@/components/university-logo";
 import {
   missingDirectoryFields,
@@ -167,6 +168,7 @@ export default async function UniversityPage({
     related.length > 0 && (isMgu || hseResources)
       ? ["#programs", "Программы"]
       : null,
+    hseResources?.pathways?.length ? ["#levels", "Условия по уровням"] : null,
     campaign ? ["#campaign", `Приём ${campaign.year}`] : null,
     facts.length > 0 ? ["#admission-results", "Баллы и цены"] : null,
     hasDirections ? ["#directions", "Направления"] : null,
@@ -376,6 +378,10 @@ export default async function UniversityPage({
           <HseProgramExplorer
             {...hseExplorerData(related, offerings, hseResources.masterTuition)}
           />
+        )}
+
+        {hseResources?.pathways && (
+          <UniversityLevelConditions pathways={hseResources.pathways} />
         )}
 
         {campaign && <UniversityAdmissionCampaign campaign={campaign} />}

@@ -66,12 +66,13 @@ describe("ключевые интерфейсы", () => {
     expect(html).toMatch(
       /Проходной балл на платное обучение[\s\S]*?>2025<[\s\S]*?>250<[\s\S]*?href="https:\/\/ba\.hse\.ru\/result2025"/,
     );
-    // The page header repeats the latest result of each basis with its year.
+    // The page header repeats the latest result of each basis with its year;
+    // the label precedes its value in the markup.
     expect(html).toMatch(
-      /mark mark--budget">282<[\s\S]*?Проходной балл, бюджет/,
+      /Проходной балл, бюджет<\/dt>[\s\S]{0,120}?mark mark--budget">282</,
     );
     expect(html).toMatch(
-      /mark mark--paid">250<[\s\S]*?Проходной балл, платное/,
+      /Проходной балл, платное<\/dt>[\s\S]{0,120}?mark mark--paid">250</,
     );
     expect(html).toContain("Что сдавать?");
   });

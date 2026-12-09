@@ -359,6 +359,14 @@ test("renders new HSE, MIPT and MISIS evidence with scoped directory data", asyn
       assert.ok(contacts.includes('href="mailto:abitur@hse.ru"'));
       assert.match(html, /заселении|предоставления места/i);
       assert.match(html, /Программы ВШЭ/);
+      // General rules of each level with their own official sources.
+      const levels = section(html, "levels");
+      assert.ok(levels, "level conditions");
+      assert.match(levels, /Магистратура/);
+      assert.match(levels, /ma\.hse\.ru/);
+      assert.match(levels, /aspirantura\.hse\.ru/);
+      assert.match(levels, /Докторские диссертации|Докторантура/);
+      assert.match(levels, /проверено \d\d\.\d\d\.\d{4}/);
       assert.match(html, /Архив проходных баллов ВШЭ/);
     }
     if (slug === "mipt") {
