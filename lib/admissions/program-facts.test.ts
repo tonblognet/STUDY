@@ -24,8 +24,8 @@ describe("reviewed contest groups", () => {
     });
     expect(publishing.tuitionValue.value).toBe(415000);
     expect(publishing.quotas.target.value).toBe(0);
-    expect(get("mipt-applied-math").tuitionValue.value).toBe(1014000);
-    expect(get("mipt-applied-math").paidPassingHistory ?? []).toEqual([]);
+    // The MIPT card now comes from the 2026 evidence package.
+    expect(get("mipt-01-03-02-fpmi").tuitionValue.value).toBe(1014000);
   });
   it("keeps the joint REA law plan and archive on the university page", () => {
     const law = get("rea-international-law");

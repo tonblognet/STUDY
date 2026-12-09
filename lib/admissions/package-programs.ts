@@ -7,6 +7,7 @@ import type {
   SourcedValue,
 } from "@/lib/admissions/types";
 import itmo from "@/data-sources/release/2026-12/evidence/2026-12-09-itmo-admissions.json";
+import mipt from "@/data-sources/release/2026-12/evidence/2026-12-09-mipt-admissions.json";
 import spbu from "@/data-sources/release/2026-12/evidence/2026-12-09-spbu-admissions.json";
 
 /**
@@ -88,6 +89,8 @@ export type PackageProgram = {
   passing: PackagePassing[];
   review: { status: string; note: string };
   tags: string[];
+  /** Slugs of earlier, less complete cards of the same competition group. */
+  replaces?: string[];
 };
 
 export type ProgramsPackage = {
@@ -109,7 +112,14 @@ type ProgramInput = Omit<
   "university" | "universityShort" | "previousScores" | "verified" | "updatedAt"
 >;
 
-export const programPackages: ProgramsPackage[] = [itmo, spbu];
+export const programPackages: ProgramsPackage[] = [itmo, spbu, mipt];
+
+/** Earlier cards that a package card replaces; they are not published. */
+export const supersededProgramSlugs: ReadonlySet<string> = new Set(
+  programPackages.flatMap((pkg) =>
+    pkg.programs.flatMap((row) => row.replaces ?? []),
+  ),
+);
 
 function nextMonth(checkedAt: string): string {
   const date = new Date(checkedAt);

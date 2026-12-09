@@ -53,12 +53,25 @@ describe("детерминированный подбор", () => {
   });
 
   it("не даёт уверенную категорию без проходного балла", () => {
-    const mipt = programs.find(
-      (program) => program.slug === "mipt-applied-math",
-    )!;
+    const withoutScore = {
+      ...hse,
+      passingScore: null,
+      passingScoreValue: {
+        ...hse.passingScoreValue,
+        value: null,
+        status: "not_published" as const,
+      },
+    };
     const result = matchProgram(
-      mipt,
-      profile({ Математика: 100, "Русский язык": 100, Информатика: 100 }),
+      withoutScore,
+      profile({
+        Математика: 100,
+        "Русский язык": 100,
+        Обществознание: 100,
+        "Иностранный язык": 100,
+        Информатика: 100,
+        История: 100,
+      }),
     );
     expect(result.category).toBe("insufficient");
     expect(result.missing.join(" ")).toContain("проходной балл");
@@ -191,13 +204,8 @@ describe("очные конкурсы МЭИ и РУДН 2026", () => {
     expect(program.tuitionValue.value).toBe(285_000);
   });
 
-  it("оставляет пять неполных конкурсов в редакционной очереди", () => {
-    for (const id of [
-      ...ids,
-      "mipt-ami",
-      "rea-international-law",
-      "mephi-nuclear",
-    ]) {
+  it("оставляет неполные конкурсы в редакционной очереди", () => {
+    for (const id of [...ids, "rea-international-law", "mephi-nuclear"]) {
       const program = programs.find((item) => item.id === id)!;
       expect(program.trust.status).toBe("pending_review");
       expect(program.verified).toBe(false);

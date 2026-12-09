@@ -1445,9 +1445,15 @@ const PACKAGES: Record<string, string> = {
   "moscow-110186": "2026-12-08-moscow-110186-admissions.json",
   atiso: "2026-12-08-atiso-admissions.json",
   vavt: "2026-12-08-vavt-admissions.json",
-  "russia-234": "2026-12-09-itmo-admissions.json",
-  "russia-1771": "2026-12-09-spbu-admissions.json",
 };
+
+// Packages of the common layout; a university may also keep an earlier
+// package above, so these are listed separately.
+const COMMON_PACKAGES: [string, string][] = [
+  ["russia-234", "2026-12-09-itmo-admissions.json"],
+  ["russia-1771", "2026-12-09-spbu-admissions.json"],
+  ["mipt", "2026-12-09-mipt-admissions.json"],
+];
 
 async function main() {
   const facts: AdmissionFact[] = [];
@@ -1457,7 +1463,10 @@ async function main() {
     sha256: string;
     facts: number;
   }> = [];
-  for (const [slug, file] of Object.entries(PACKAGES)) {
+  for (const [slug, file] of [
+    ...Object.entries(PACKAGES),
+    ...COMMON_PACKAGES,
+  ]) {
     const raw = await readFile(path.join(EVIDENCE, file), "utf8");
     const pkg = JSON.parse(raw) as Json;
     if (pkg.universitySlug && pkg.universitySlug !== slug)

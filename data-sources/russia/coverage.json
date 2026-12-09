@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T17:47:59.742Z",
+  "generatedAt": "2026-12-09T18:23:04.611Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
@@ -12,8 +12,8 @@
     "universitiesWithEducationalListings": 648,
     "educationalListings": 75782,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 452,
-    "verifiedAdmissionPrograms": 137,
+    "admissionPrograms": 469,
+    "verifiedAdmissionPrograms": 155,
     "universitiesWithoutFaculties": 729,
     "universitiesWithoutAdmissionPrograms": 1198
   },
@@ -478,7 +478,7 @@
       "city": "Долгопрудный",
       "universities": 1,
       "universitiesWithFaculties": 1,
-      "admissionPrograms": 1
+      "admissionPrograms": 18
     },
     {
       "city": "Домодедово",
@@ -2585,8 +2585,8 @@
       "faculties": 8,
       "educationalListings": 209,
       "historicalEducationAreas": 14,
-      "admissionPrograms": 1,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 18,
+      "verifiedAdmissionPrograms": 18,
       "currentLicenseStatus": "not_checked",
       "missing": []
     },

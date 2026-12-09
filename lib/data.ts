@@ -9,7 +9,10 @@ import type {
 import { calculateCompleteness } from "@/lib/admissions/completeness";
 import mephiAdmissionEvidence from "@/data-sources/release/2026-12/evidence/2026-11-21-mephi-admissions.json";
 import { hseProgramInputs } from "@/lib/hse-admissions";
-import { packageProgramInputs } from "@/lib/admissions/package-programs";
+import {
+  packageProgramInputs,
+  supersededProgramSlugs,
+} from "@/lib/admissions/package-programs";
 import {
   getMguExamRequirements,
   getMguDviMinimum,
@@ -3224,23 +3227,26 @@ const militaryCenterSources: Partial<Record<string, string>> = {
   mephi: mephiMilitarySource,
 };
 
-export const programs = programsBase.map((item) => {
-  const sourceUrl = militaryCenterSources[item.universitySlug];
-  if (!sourceUrl || item.militaryCenter.value === true) return item;
-  return {
-    ...item,
-    militaryCenter: sourced(
-      true,
-      2026,
-      "verified",
-      sourceUrl,
-      `Военный учебный центр ${item.universityShort}`,
-      {
-        note: "Наличие ВУЦ подтверждено официальной страницей; доступ зависит от формы обучения и конкурсного отбора.",
-      },
-    ),
-  };
-});
+// A card replaced by a fuller package card of the same group is not published.
+export const programs = programsBase
+  .filter((item) => !supersededProgramSlugs.has(item.slug))
+  .map((item) => {
+    const sourceUrl = militaryCenterSources[item.universitySlug];
+    if (!sourceUrl || item.militaryCenter.value === true) return item;
+    return {
+      ...item,
+      militaryCenter: sourced(
+        true,
+        2026,
+        "verified",
+        sourceUrl,
+        `Военный учебный центр ${item.universityShort}`,
+        {
+          note: "Наличие ВУЦ подтверждено официальной страницей; доступ зависит от формы обучения и конкурсного отбора.",
+        },
+      ),
+    };
+  });
 
 export const formatPrice = (value: number | null) =>
   value === null
