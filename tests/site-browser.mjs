@@ -99,6 +99,8 @@ export default async function checkSite(page, fixture) {
     await flow("search-filters", async () => {
       await open("/programs");
       const rows = tab.locator("ol.ledger > li");
+      // The list can arrive after the page shell: wait for the last row.
+      await rows.nth(19).waitFor();
       confirm((await rows.count()) === 20, "first page has 20 rows");
       const search = tab.getByRole("searchbox", {
         name: "Название программы, код направления или вуз",

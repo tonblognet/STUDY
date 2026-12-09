@@ -199,12 +199,16 @@ export function SupportInbox({
   return (
     <div className="shell page">
       {showCreate && (
-        <section aria-labelledby="support-create-heading">
+        <section className="stack" aria-labelledby="support-create-heading">
           <h2 id="support-create-heading">Создать обращение</h2>
           <SupportTicketForm onCreated={created} />
         </section>
       )}
-      <section id="history" aria-labelledby="support-history-heading">
+      <section
+        id="history"
+        className="stack"
+        aria-labelledby="support-history-heading"
+      >
         <h2 id="support-history-heading">
           {staff ? "Очередь обращений" : "История обращений"}
         </h2>
