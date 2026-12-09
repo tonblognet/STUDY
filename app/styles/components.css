@@ -1405,3 +1405,18 @@
     padding-block: var(--s2);
   }
 }
+
+@layer components {
+  /* Ссылки, стоящие отдельной строкой, — не меньше 24 px по высоте */
+  .columns-list > li > a,
+  .columns-list > li > strong,
+  .plain-list > li > a,
+  .foot__list a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+  .columns-list .src a {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+}

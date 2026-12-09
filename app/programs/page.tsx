@@ -13,15 +13,13 @@ import {
 } from "@/lib/catalog/search";
 import { listingForms } from "@/lib/catalog/search-index";
 import { getCatalog } from "@/lib/catalog/server";
-import { counted, formatNumber } from "@/lib/ui/format";
+import { countedPrograms, formatNumber } from "@/lib/ui/format";
 
 export const metadata: Metadata = {
   title: "Программы и направления",
   description:
     "Поиск по программам вузов и колледжей России: уровень, форма обучения, город, направление, бюджет или платное. Проходные баллы, места и цены с годом и источником.",
 };
-
-const programForms = ["программа", "программы", "программ"] as const;
 
 export default async function ProgramsPage({
   searchParams,
@@ -56,8 +54,8 @@ export default async function ProgramsPage({
       <header className="page-head">
         <h1>Программы и направления</h1>
         <p className="page-head__lead">
-          {counted(result.total, programForms)} и направлений вузов и колледжей.
-          Баллы, места и цены показаны там, где вуз их опубликовал.
+          {countedPrograms(result.total)} вузов и колледжей. Баллы, места и цены
+          показаны там, где вуз их опубликовал.
         </p>
       </header>
 

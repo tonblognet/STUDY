@@ -129,7 +129,10 @@ export function ResultRow({
           {row.kind === "program" && (
             <span className="tag tag--main">условия приёма проверены</span>
           )}
-          {row.kind === "listing" && hasNumbers && (
+          {row.kind === "listing" && hasNumbers && row.section && (
+            <span className="tag tag--main">условия из документов вуза</span>
+          )}
+          {row.kind === "listing" && hasNumbers && !row.section && (
             <span className="tag">результаты по коду направления</span>
           )}
           {host && (

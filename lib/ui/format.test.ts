@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { counted, formatDate, formatRange, plural, sourceHost } from "./format";
+import {
+  counted,
+  countedPrograms,
+  formatDate,
+  formatRange,
+  plural,
+  sourceHost,
+} from "./format";
 
 describe("interface formatting", () => {
   it("chooses Russian plural forms", () => {
@@ -20,6 +27,12 @@ describe("interface formatting", () => {
     expect(counted(4155, ["колледж", "колледжа", "колледжей"])).toMatch(
       /^4\s155 колледжей$/,
     );
+  });
+
+  it("agrees both nouns of the programs counter with the number", () => {
+    expect(countedPrograms(59034)).toMatch(/программы и направления$/);
+    expect(countedPrograms(59197)).toMatch(/программ и направлений$/);
+    expect(countedPrograms(1)).toMatch(/^1 программа и направление$/);
   });
 
   it("prints a single value instead of an equal range", () => {

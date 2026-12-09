@@ -28,6 +28,11 @@ export function plural(
   return forms[2];
 }
 
+/** «59 034 программы и направления», «5 программ и направлений». */
+export function countedPrograms(count: number): string {
+  return `${formatNumber(count)} ${plural(count, ["программа", "программы", "программ"])} и ${plural(count, ["направление", "направления", "направлений"])}`;
+}
+
 export function counted(
   count: number,
   forms: readonly [one: string, few: string, many: string],

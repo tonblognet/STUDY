@@ -114,7 +114,7 @@ export default async function checkSite(page, fixture) {
         .click();
       await tab.waitForURL(/level=bachelor/);
       if (width < 1024) {
-        const toggle = tab.getByRole("button", { name: /^Фильтры/ });
+        const toggle = tab.locator('button[aria-controls="catalog-filters"]');
         confirm(
           (await toggle.getAttribute("aria-expanded")) === "false",
           "filters start closed on a phone",

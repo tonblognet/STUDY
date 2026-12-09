@@ -75,7 +75,7 @@ export default async function checkAccessibility(page, config) {
             .waitFor({ state: "visible" });
         } else if (item.state === "filters-open") {
           phase = "filters_panel";
-          opener = tab.getByRole("button", { name: /^Фильтры/ });
+          opener = tab.locator('button[aria-controls="catalog-filters"]');
           panel = tab.locator("#catalog-filters");
           confirm((await opener.getAttribute("aria-expanded")) === "false");
           confirm(await panel.isHidden());

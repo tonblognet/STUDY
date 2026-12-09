@@ -149,8 +149,18 @@ export default async function UniversityPage({
     !hasHostel ? "сведения об общежитии" : null,
     !hasMilitary ? "сведения о военном учебном центре" : null,
   ].filter((item): item is string => Boolean(item));
+  // What the card already shows from another source is not listed as missing.
+  const shownElsewhere = new Set([
+    "о вузе",
+    "официальное сокращение",
+    "раздел для поступающих",
+    ...(address?.value ? ["адрес организации"] : []),
+    ...(university.directory?.legalName ? ["юридическое наименование"] : []),
+    ...(admissionsPhone ? ["телефон приёмной комиссии"] : []),
+    ...(admissionsEmail ? ["электронная почта приёмной комиссии"] : []),
+  ]);
   const missingFields = missingDirectoryFields(details).filter(
-    (label) => label !== "о вузе" && label !== "официальное сокращение",
+    (label) => !shownElsewhere.has(label),
   );
 
   const nav = [

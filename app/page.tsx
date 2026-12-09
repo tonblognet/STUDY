@@ -12,7 +12,7 @@ import type { ListingLevel } from "@/lib/catalog/search-index";
 import { getCatalog } from "@/lib/catalog/server";
 import { collegeDirectoryEntries } from "@/lib/colleges/directory";
 import { collegeProfiles } from "@/lib/colleges/profiles";
-import { counted, formatNumber } from "@/lib/ui/format";
+import { counted, countedPrograms, formatNumber } from "@/lib/ui/format";
 
 export const metadata: Metadata = {
   title: { absolute: "Поступай — вузы, колледжи и программы России" },
@@ -65,8 +65,8 @@ export default async function HomePage() {
           <p className="hero__lead">
             {counted(catalog.universities.length, ["вуз", "вуза", "вузов"])} и
             филиалов, {counted(colleges, ["колледж", "колледжа", "колледжей"])},{" "}
-            {counted(totals.total, ["программа", "программы", "программ"])} и
-            направлений. У каждой цифры указаны год и источник.
+            {countedPrograms(totals.total)}. У каждой цифры указаны год и
+            источник.
           </p>
           <form
             className="search search--hero hero__search"
@@ -205,7 +205,7 @@ export default async function HomePage() {
             <dt className="fact__label">вузов с перечнем направлений</dt>
             <dd className="fact__value">{formatNumber(withListings)}</dd>
             <dd className="fact__note">
-              всего {formatNumber(totals.total)} программ и направлений
+              всего {countedPrograms(totals.total)}
             </dd>
           </div>
           <div className="fact">
