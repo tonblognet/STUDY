@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:55:39.475Z",
+  "generatedAt": "2026-12-09T20:18:05.173Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
@@ -12,8 +12,8 @@
     "universitiesWithEducationalListings": 648,
     "educationalListings": 75782,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 535,
-    "verifiedAdmissionPrograms": 337,
+    "admissionPrograms": 560,
+    "verifiedAdmissionPrograms": 362,
     "universitiesWithoutFaculties": 729,
     "universitiesWithoutAdmissionPrograms": 1198
   },
@@ -958,7 +958,7 @@
       "city": "Москва",
       "universities": 160,
       "universitiesWithFaculties": 91,
-      "admissionPrograms": 390
+      "admissionPrograms": 415
     },
     {
       "city": "Мурманск",
@@ -2721,8 +2721,8 @@
       "faculties": 15,
       "educationalListings": 277,
       "historicalEducationAreas": 17,
-      "admissionPrograms": 1,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 26,
+      "verifiedAdmissionPrograms": 25,
       "currentLicenseStatus": "not_checked",
       "missing": [
         "admissionsEmail",

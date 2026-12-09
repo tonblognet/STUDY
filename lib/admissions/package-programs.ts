@@ -9,6 +9,7 @@ import type {
 import itmo from "@/data-sources/release/2026-12/evidence/2026-12-09-itmo-admissions.json";
 import mipt from "@/data-sources/release/2026-12/evidence/2026-12-09-mipt-admissions.json";
 import ranepa from "@/data-sources/release/2026-12/evidence/2026-12-09-ranepa-admissions.json";
+import rea from "@/data-sources/release/2026-12/evidence/2026-12-09-rea-admissions.json";
 import spbu from "@/data-sources/release/2026-12/evidence/2026-12-09-spbu-admissions.json";
 
 /**
@@ -113,7 +114,13 @@ type ProgramInput = Omit<
   "university" | "universityShort" | "previousScores" | "verified" | "updatedAt"
 >;
 
-export const programPackages: ProgramsPackage[] = [itmo, spbu, mipt, ranepa];
+export const programPackages: ProgramsPackage[] = [
+  itmo,
+  spbu,
+  mipt,
+  ranepa,
+  rea,
+];
 
 /** Earlier cards that a package card replaces; they are not published. */
 export const supersededProgramSlugs: ReadonlySet<string> = new Set(
