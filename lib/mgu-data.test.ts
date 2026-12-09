@@ -43,7 +43,11 @@ describe("МГУ: идентичность конкурсных групп и а
     expect(getMguProgramTitle(seed.description)).toBe(
       "Теоретическая и математическая физика",
     );
-    expect(getMguProgramPassingHistory(seed)).toEqual([]);
+    // The profile has its own row since 2026; earlier general physics
+    // scores are not carried over.
+    expect(
+      getMguProgramPassingHistory(seed).map((p) => [p.year, p.score]),
+    ).toEqual([[2026, 389]]);
   });
   it("не переносит математику на фундаментальную математику до появления профиля", () => {
     const seed = mguCatalogPrograms[2];
@@ -79,7 +83,7 @@ describe("МГУ: идентичность конкурсных групп и а
     )!;
     expect(row.firstWaveScore).toBe(346);
     expect(row.secondWaveScore).toBe(328);
-    expect(new Set(mguPassingScoreRecords.map((p) => p.year)).size).toBe(15);
+    expect(new Set(mguPassingScoreRecords.map((p) => p.year)).size).toBe(16);
     expect(
       mguPassingScoreRecords.every((p) =>
         new URL(p.sourceUrl).hostname.endsWith("msu.ru"),
@@ -90,5 +94,40 @@ describe("МГУ: идентичность конкурсных групп и а
         p.faculty.toLowerCase().includes("филиал"),
       ),
     ).toBe(false);
+  });
+  it("marks as reviewed only the cards re-checked against the MSU documents", async () => {
+    const { programs } = await import("./data");
+    const { isReviewed } = await import("./admissions/completeness");
+    const review = (
+      await import("@/data-sources/universities/msu/review-2026-12-09.json")
+    ).default;
+    const verified = new Set(review.verified);
+    const mgu = programs.filter((row) => row.universitySlug === "mgu");
+    expect(mgu).toHaveLength(85);
+    expect(verified.size + Object.keys(review.pending).length).toBe(85);
+    for (const row of mgu) {
+      expect(isReviewed(row), row.slug).toBe(verified.has(row.slug));
+      if (verified.has(row.slug))
+        expect(row.passingScoreValue.status, row.slug).not.toBe(
+          "conflicting_sources",
+        );
+      else expect(review.pending, row.slug).toHaveProperty(row.slug);
+    }
+    for (const source of review.sources) {
+      expect(new URL(source.url).hostname).toMatch(/(^|\.)msu\.ru$/);
+      expect(source.sha256).toMatch(/^[a-f0-9]{64}$/);
+    }
+    // The 2026 results come from the MSU page and reach the cards.
+    const scores2026 = mguPassingScoreRecords.filter((p) => p.year === 2026);
+    expect(scores2026).toHaveLength(70);
+    expect(
+      scores2026.every(
+        (p) => p.sourceUrl === "https://msu.ru/entrance/pr-b-2026.php",
+      ),
+    ).toBe(true);
+    expect(
+      mgu.filter((row) => row.passingHistory.some((p) => p.year === 2026))
+        .length,
+    ).toBe(60);
   });
 });

@@ -8,6 +8,7 @@ import type {
 } from "@/lib/admissions/types";
 import { calculateCompleteness } from "@/lib/admissions/completeness";
 import mephiAdmissionEvidence from "@/data-sources/release/2026-12/evidence/2026-11-21-mephi-admissions.json";
+import mguReview from "@/data-sources/universities/msu/review-2026-12-09.json";
 import { hseProgramInputs } from "@/lib/hse-admissions";
 import {
   packageProgramInputs,
@@ -1941,6 +1942,9 @@ programsBase.push(
   }),
 );
 
+// Cards re-checked against the MSU documents and pages on the review date
+// (data-sources/universities/msu/review-2026-12-09.json).
+const mguReviewed: ReadonlySet<string> = new Set(mguReview.verified);
 const MGU_CHECKED = "2026-08-27T12:00:00.000Z";
 const MGU_NEXT = "2026-09-27T12:00:00.000Z";
 const mguMeta = {
@@ -2023,16 +2027,17 @@ mguCatalogPrograms.forEach((seed, index) => {
           catalogMeta,
         );
 
+  const mguSlug =
+    seed.faculty === "Экономический факультет" && title === "Экономика"
+      ? "mgu-economics"
+      : `mgu-${seed.code.replaceAll(".", "-")}-${index + 1}`;
   programsBase.push(
     program({
       id:
         seed.faculty === "Экономический факультет" && title === "Экономика"
           ? "msu-economics"
           : `msu-${seed.code.replaceAll(".", "-")}-${index + 1}`,
-      slug:
-        seed.faculty === "Экономический факультет" && title === "Экономика"
-          ? "mgu-economics"
-          : `mgu-${seed.code.replaceAll(".", "-")}-${index + 1}`,
+      slug: mguSlug,
       universitySlug: "mgu",
       code: seed.code,
       title,
@@ -2198,17 +2203,23 @@ mguCatalogPrograms.forEach((seed, index) => {
       admissionsUrl: "https://cpk.msu.ru/",
       trust: {
         dataYear: 2026,
-        status: "pending_review",
+        status: mguReviewed.has(mguSlug) ? "verified" : "pending_review",
         completeness: 0, // Calculated by program() from sourced fields.
-        checkedAt: MGU_REVIEW_DATE,
+        checkedAt: mguReviewed.has(mguSlug)
+          ? mguReview.checkedAt
+          : MGU_REVIEW_DATE,
         checkedBy: "Редакция Поступай",
-        nextReviewAt: MGU_NEXT,
+        nextReviewAt: mguReviewed.has(mguSlug)
+          ? "2027-01-09T19:15:00Z"
+          : MGU_NEXT,
         sourceName: "Центральная приёмная комиссия МГУ",
         sourceDocumentTitle:
           "Перечень направлений подготовки и контрольные цифры приёма МГУ в 2026 году",
         sourcePage: seed.page,
         sourceSection: `${seed.faculty} — ${seed.code}`,
-        note: "План и минимумы кампании 2026 проверены. Стоимость, срок обучения и история подтверждаются отдельными источниками в каждой карточке; неизвестные значения остаются открытыми.",
+        note: mguReviewed.has(mguSlug)
+          ? "Места, квоты, испытания, стоимость и архив проходных баллов сверены с документами ЦПК и страницами МГУ 9 декабря 2026 года; неизвестные значения остаются открытыми."
+          : "План и минимумы кампании 2026 проверены. Стоимость, срок обучения и история подтверждаются отдельными источниками в каждой карточке; неизвестные значения остаются открытыми.",
       },
       tags: getMguProgramTags(seed),
     }),
