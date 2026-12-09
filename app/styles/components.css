@@ -1420,3 +1420,15 @@
     padding-block: 0.3rem;
   }
 }
+
+@layer components {
+  /* Маркированные списки: сброс для списков с классом убирает маркеры */
+  .bullets,
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol,
+  ol.bullets {
+    list-style: decimal;
+  }
+}
