@@ -27,7 +27,7 @@
 | Вузы со сведениями и контактами               | 868     | там же                                            |
 | Вузы с перечнем направлений                   | 648     | там же                                            |
 | Строки перечней направлений                   | 75 782  | там же                                            |
-| Записи поиска (строки, склеенные по формам)   | 59 197  | `pnpm catalog:generate`, поле `searchRows`        |
+| Записи поиска (строки, склеенные по формам)   | 59 034  | `pnpm catalog:generate`, поле `searchRows`        |
 | Программы с проверенными условиями приёма     | 325     | `pnpm data:coverage`                              |
 | Результаты приёма (баллы, места, цены)        | 5 357   | `data-sources/admissions/facts.json`, 23 вуза     |
 | Привязки результатов к программам             | 56      | `data-sources/admissions/program-fact-links.json` |
@@ -98,16 +98,29 @@ pwsh -File tmp/gates.ps1 lint test  # только названные
 
 - Останавливайте dev-сервер на время проверок: `vitest` при работающем
   сервере падает по таймауту, а `next build` и `next dev` делят папку `.next`.
-- Для правок интерфейса дополнительно: `node scripts/check-ui-classes.mjs`.
+- Для правок интерфейса дополнительно: `node scripts/check-ui-classes.mjs` и
+  браузерные сценарии. Они требуют собранного сайта на `127.0.0.1:3100` в
+  режиме snapshot и установленного вне репозитория `@playwright/cli` (на этом
+  компьютере — `tmp/catalog-browser-cli`):
+
+  ```powershell
+  $env:BROWSER_CLI = 'D:/STUDY/tmp/catalog-browser-cli/node_modules/@playwright/cli/playwright-cli.js'
+  $env:AXE_CORE_PATH = 'D:/STUDY/tmp/catalog-browser-cli/node_modules/axe-core/axe.min.js'
+  $env:CATALOG_STORAGE = 'snapshot'
+  node scripts/test-catalog-browser.mjs
+  node scripts/test-public-accessibility.mjs
+  ```
+
 - После правок данных: `pnpm catalog:generate`, `pnpm data:coverage`,
   `pnpm data:validate`.
 
 ## Что не работает и не проверено
 
-- Браузерные сценарии в `tests/*-browser.mjs` и `tests/public-accessibility.mjs`
-  написаны под прежний интерфейс. Шаг CI «Check catalog, SSR smoke and public
-  accessibility» с ними не пройдёт, пока сценарии не переписаны под новую
-  разметку.
+- Браузерные сценарии CI (`scripts/test-catalog-browser.mjs`,
+  `scripts/test-public-accessibility.mjs`) переписаны под новый интерфейс и
+  9 декабря 2026 прошли локально: 44 проверки маршрутов и сценариев на 1440 и
+  390 px, аудит axe по 58 случаям без нарушений. В самом GitHub Actions после
+  объединения они ещё не запускались.
 - Поиск в режиме `database` собирает индекс одним запросом ко всем перечням
   при первом обращении после публикации. На реальном объёме это не замерялось.
 - Оплата выключена до банковской приёмки
@@ -119,7 +132,7 @@ pwsh -File tmp/gates.ps1 lint test  # только названные
 
 ## Что дальше
 
-1. Переписать браузерные сценарии CI под новый интерфейс.
+1. Посмотреть первый прогон CI на `main` после объединения.
 2. Наполнение: проход Б по очереди `docs/catalog-fill/QUEUE.md` (баллы, места и
    цены из документов вузов); 126 вузов, чьи сайты не открылись, —
    `docs/catalog-fill/UNCOLLECTED-2026-12-08.md`.
