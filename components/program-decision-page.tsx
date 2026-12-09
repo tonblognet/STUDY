@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { calculateCompleteness } from "@/lib/admissions/completeness";
+import {
+  calculateCompleteness,
+  isReviewed,
+} from "@/lib/admissions/completeness";
 import { ELIGIBILITY_LABELS, MATCH_LABELS } from "@/lib/admissions/constants";
 import { matchProgram } from "@/lib/admissions/matching";
 import { scoreHistory } from "@/lib/admissions/score-history";
@@ -194,11 +197,18 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
             />
           </dl>
           <p className="with-hint passport__trust" role="status">
-            {program.trust.status === "verified" && !trustGaps.length ? (
-              <span className="tag tag--ok">
-                <Icon name="verified" />
-                Проверено
-              </span>
+            {isReviewed(program) ? (
+              <>
+                <span className="tag tag--ok">
+                  <Icon name="verified" />
+                  Проверено
+                </span>
+                {trustGaps.length > 0 && (
+                  <Hint label="Чего пока нет">
+                    В карточке пока нет: {trustGaps.join(", ")}.
+                  </Hint>
+                )}
+              </>
             ) : (
               <>
                 <span className="tag tag--wait">Неполные данные</span>
@@ -206,9 +216,7 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
                   {trustGaps.length > 0
                     ? `Не хватает: ${trustGaps.join(", ")}. `
                     : ""}
-                  {program.trust.status !== "verified"
-                    ? program.trust.note
-                    : ""}
+                  {program.trust.note}
                 </Hint>
               </>
             )}

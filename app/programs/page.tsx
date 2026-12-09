@@ -312,7 +312,7 @@ export default async function ProgramsPage({
             defaultChecked={q.detailed}
             key={`detailed:${q.detailed}`}
           />
-          Только проверенные
+          С условиями приёма
           <span className="check__count">{formatNumber(result.detailed)}</span>
         </label>
       </FilterForm>

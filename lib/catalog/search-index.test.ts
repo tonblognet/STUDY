@@ -189,6 +189,19 @@ describe("search rows", () => {
   it("covers the whole repository catalog once, programs first by reference", () => {
     const { snapshot, sets } = externalizeOfferings(catalog);
     const all = buildSearchRows(snapshot, sets);
+    // «Проверено» follows the editors' review of the card, nothing else.
+    const reviewed = catalog.programs.filter(
+      (program) => program.trust.status === "verified",
+    );
+    expect(
+      all
+        .filter((row) => row.verified)
+        .map((row) => row.id)
+        .sort(),
+    ).toEqual(reviewed.map((program) => `p:${program.slug}`).sort());
+    expect(all.some((row) => row.verified && row.kind !== "program")).toBe(
+      false,
+    );
     expect(all.filter((row) => row.kind === "program")).toHaveLength(
       catalog.programs.length,
     );

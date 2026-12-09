@@ -1,3 +1,4 @@
+import { isReviewed } from "@/lib/admissions/completeness";
 import type { AdmissionFact } from "@/lib/admissions/facts";
 import { scoreHistory } from "@/lib/admissions/score-history";
 import type { UniversityOffering } from "@/lib/directory/model";
@@ -57,6 +58,11 @@ export type SearchRow = {
   checkedAt: string;
   /** Section of the university page that shows the record, when not the listing. */
   section?: "programs";
+  /**
+   * The editors have reviewed the program card: the same rule as the
+   * «Проверено» mark on the program page. Absent on every other row.
+   */
+  verified?: true;
 };
 
 /** Stored form: source addresses repeat on every row of a university. */
@@ -261,6 +267,7 @@ export function buildSearchRows(
       sourceUrl: program.sourceUrl,
       sourceYear: program.trust.dataYear,
       checkedAt: program.trust.checkedAt.slice(0, 10),
+      ...(isReviewed(program) ? { verified: true as const } : {}),
     });
   }
 

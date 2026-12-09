@@ -128,7 +128,7 @@ export function ResultRow({
           </p>
         )}
         <p className="ledger__side">
-          {(row.kind === "program" || (hasNumbers && row.section)) && (
+          {row.verified && (
             <span className="tag tag--ok">
               <Icon name="verified" />
               Проверено

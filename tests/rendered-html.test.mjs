@@ -169,7 +169,7 @@ test("program search filters by level, form, city, direction and funding and pag
     "Город",
     "Направление",
     "Бюджет или платное",
-    "Только проверенные",
+    "С условиями приёма",
   ])
     assert.ok(all.html.includes(label), label);
   assert.equal((all.html.match(/class="ledger__row"/g) ?? []).length, 20);

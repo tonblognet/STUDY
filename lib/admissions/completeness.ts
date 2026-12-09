@@ -88,3 +88,12 @@ export function statusSeverity(status: DataStatus): number {
     conflicting_sources: 4,
   }[status];
 }
+
+/**
+ * The editors have reviewed the card. The program page and the search results
+ * use this one rule for the «Проверено» mark. A reviewed card can still lack
+ * values the university has not published: those are listed separately.
+ */
+export function isReviewed(program: Program): boolean {
+  return program.trust.status === "verified";
+}
