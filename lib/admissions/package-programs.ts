@@ -8,6 +8,7 @@ import type {
 } from "@/lib/admissions/types";
 import itmo from "@/data-sources/release/2026-12/evidence/2026-12-09-itmo-admissions.json";
 import mipt from "@/data-sources/release/2026-12/evidence/2026-12-09-mipt-admissions.json";
+import ranepa from "@/data-sources/release/2026-12/evidence/2026-12-09-ranepa-admissions.json";
 import spbu from "@/data-sources/release/2026-12/evidence/2026-12-09-spbu-admissions.json";
 
 /**
@@ -112,7 +113,7 @@ type ProgramInput = Omit<
   "university" | "universityShort" | "previousScores" | "verified" | "updatedAt"
 >;
 
-export const programPackages: ProgramsPackage[] = [itmo, spbu, mipt];
+export const programPackages: ProgramsPackage[] = [itmo, spbu, mipt, ranepa];
 
 /** Earlier cards that a package card replaces; they are not published. */
 export const supersededProgramSlugs: ReadonlySet<string> = new Set(
@@ -178,11 +179,10 @@ export function packagePrograms(pkg: ProgramsPackage): ProgramInput[] {
         }));
     const passingHistory = passing("budget");
     const paidPassingHistory = passing("paid");
+    // The reference year may carry a published note instead of a number
+    // (for example, all places taken without exams): it is kept as is.
     const reference = row.passing.find(
-      (point) =>
-        point.funding === "budget" &&
-        point.year === pkg.year - 1 &&
-        point.value !== null,
+      (point) => point.funding === "budget" && point.year === pkg.year - 1,
     );
     const first = row.exams[0];
     const passingScoreValue = reference
