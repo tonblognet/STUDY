@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FilterForm } from "@/components/filter-form";
+import { Hint } from "@/components/hint";
 import { Icon } from "@/components/icon";
+import { EmptyState } from "@/components/page-state";
 import { Pagination } from "@/components/pagination";
 import { ResultRow } from "@/components/result-row";
 import { SavedProgramActions } from "@/components/saved-program-actions";
@@ -13,10 +15,10 @@ import {
 } from "@/lib/catalog/search";
 import { listingForms } from "@/lib/catalog/search-index";
 import { getCatalog } from "@/lib/catalog/server";
-import { countedPrograms, formatNumber } from "@/lib/ui/format";
+import { formatNumber } from "@/lib/ui/format";
 
 export const metadata: Metadata = {
-  title: "Программы и направления",
+  title: "Программы",
   description:
     "Поиск по программам вузов и колледжей России: уровень, форма обучения, город, направление, бюджет или платное. Проходные баллы, места и цены с годом и источником.",
 };
@@ -52,11 +54,7 @@ export default async function ProgramsPage({
   return (
     <div className="shell">
       <header className="page-head">
-        <h1>Программы и направления</h1>
-        <p className="page-head__lead">
-          {countedPrograms(result.total)} вузов и колледжей. Баллы, места и цены
-          показаны там, где вуз их опубликовал.
-        </p>
+        <h1>Программы</h1>
       </header>
 
       <FilterForm
@@ -140,13 +138,6 @@ export default async function ProgramsPage({
                   ? `Найдено: ${formatNumber(result.matched)}`
                   : "Ничего не найдено"}
               </p>
-              {result.matched > 0 && (
-                <p className="src">
-                  <span className="mark mark--budget">Зелёным</span> отмечен
-                  бюджет, <span className="mark mark--paid">сиреневым</span> —
-                  платное
-                </p>
-              )}
             </div>
             {result.university && (
               <p className="cluster">
@@ -178,27 +169,24 @@ export default async function ProgramsPage({
                 ))}
               </ol>
             ) : (
-              <div className="state">
-                <h2 className="state__title">Подходящих программ не найдено</h2>
-                <p className="state__text">
-                  Проверьте написание или уберите часть фильтров. Данные о
-                  бюджете и платном есть не у всех программ: без этого фильтра
-                  результатов больше.
-                </p>
-                <div className="cluster">
-                  <Link className="btn btn--small" href="/programs">
-                    Сбросить поиск
-                  </Link>
-                  {q.q && (
-                    <Link
-                      className="btn btn--quiet btn--small"
-                      href={`/universities?q=${encodeURIComponent(q.q)}`}
-                    >
-                      Искать среди вузов
+              <EmptyState
+                title="Подходящих программ не найдено"
+                actions={
+                  <>
+                    <Link className="btn btn--small" href="/programs">
+                      Сбросить
                     </Link>
-                  )}
-                </div>
-              </div>
+                    {q.q && (
+                      <Link
+                        className="btn btn--quiet btn--small"
+                        href={`/universities?q=${encodeURIComponent(q.q)}`}
+                      >
+                        Искать среди вузов
+                      </Link>
+                    )}
+                  </>
+                }
+              />
             )}
             <Pagination
               page={q.page}
@@ -247,9 +235,15 @@ export default async function ProgramsPage({
           </select>
         </div>
         <div className="field">
-          <label className="field__label" htmlFor="filter-group">
-            Направление
-          </label>
+          <span className="with-hint">
+            <label className="field__label" htmlFor="filter-group">
+              Направление
+            </label>
+            <Hint label="Что такое направление">
+              Группа по первым двум цифрам кода. Точное название ищите строкой
+              поиска.
+            </Hint>
+          </span>
           <select
             className="select"
             id="filter-group"
@@ -264,13 +258,15 @@ export default async function ProgramsPage({
               </option>
             ))}
           </select>
-          <p className="field__hint">
-            Группа по первым двум цифрам кода. Точное название ищите строкой
-            поиска.
-          </p>
         </div>
         <fieldset className="filters__group">
-          <legend className="filters__legend">Бюджет или платное</legend>
+          <legend className="filters__legend with-hint">
+            Бюджет или платное
+            <Hint label="Как работает фильтр">
+              Останутся программы, у которых вуз опубликовал места, баллы или
+              цену. У остальных эти сведения неизвестны.
+            </Hint>
+          </legend>
           <label className="check">
             <input
               type="radio"
@@ -289,7 +285,7 @@ export default async function ProgramsPage({
               defaultChecked={q.funding === "budget"}
               key={`funding-budget:${q.funding}`}
             />
-            Есть данные о бюджете
+            Бюджет
             <span className="check__count">
               {formatNumber(result.funding.budget)}
             </span>
@@ -302,7 +298,7 @@ export default async function ProgramsPage({
               defaultChecked={q.funding === "paid"}
               key={`funding-paid:${q.funding}`}
             />
-            Есть данные о платном
+            Платное
             <span className="check__count">
               {formatNumber(result.funding.paid)}
             </span>
@@ -316,7 +312,7 @@ export default async function ProgramsPage({
             defaultChecked={q.detailed}
             key={`detailed:${q.detailed}`}
           />
-          Только с проверенными условиями приёма
+          Только проверенные
           <span className="check__count">{formatNumber(result.detailed)}</span>
         </label>
       </FilterForm>

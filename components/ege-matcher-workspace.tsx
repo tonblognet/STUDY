@@ -1,5 +1,6 @@
 "use client";
 import { FundingSelect } from "./funding-select";
+import { Hint } from "@/components/hint";
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -31,9 +32,9 @@ import type { Program, University } from "@/lib/data";
 
 const categories: Array<{ id: MatchCategory | "all"; label: string }> = [
   { id: "all", label: "Все" },
-  { id: "high", label: "Выше ориентира" },
+  { id: "high", label: "Выше проходного" },
   { id: "competitive", label: "На уровне" },
-  { id: "ambitious", label: "Ниже ориентира" },
+  { id: "ambitious", label: "Ниже проходного" },
   { id: "insufficient", label: "Без сравнения" },
 ];
 
@@ -166,12 +167,15 @@ export function EgeMatcherWorkspace({
   return (
     <div className="shell">
       <header className="page-head">
-        <h1>Куда я могу поступить?</h1>
-        <p className="page-head__lead">
-          Введите баллы ЕГЭ — покажем запас или нехватку относительно проходного
-          прошлых лет и то, каких данных не хватает для честной оценки.
-          Поступления расчёт не обещает.
-        </p>
+        <div className="with-hint">
+          <h1>Шансы по ЕГЭ</h1>
+          <Hint label="Как считается">
+            Сумма ваших баллов сравнивается с проходным прошлых лет: виден запас
+            или нехватка. Программы без проверенных экзаменов и проходного
+            остаются в группе «Без сравнения».{" "}
+            <Link href="/methodology">Методика</Link>
+          </Hint>
+        </div>
       </header>
 
       <div className="split split--filters">
@@ -264,9 +268,8 @@ export function EgeMatcherWorkspace({
               onChange={setProfile}
             />
             {profile.dviScore !== undefined && (
-              <p className="note note--caution">
-                Старый общий балл ДВИ не переносится между программами. Укажите
-                результаты отдельных испытаний.
+              <p className="note">
+                Балл ДВИ укажите отдельно для каждой программы.
               </p>
             )}
             <div className="field">
@@ -335,7 +338,7 @@ export function EgeMatcherWorkspace({
                     setSelected(Object.keys(draft.scores));
                   }}
                 >
-                  Удалить сохранённый набор
+                  Удалить набор
                 </button>
               )}
             </div>
@@ -521,10 +524,7 @@ export function EgeMatcherWorkspace({
                   Подтверждён военный учебный центр
                 </label>
               </div>
-              <p className="field__hint">
-                Строгие фильтры исключают неизвестные значения. Наличие
-                общежития не гарантирует заселение.
-              </p>
+
               <p>
                 <button
                   type="button"
@@ -540,12 +540,6 @@ export function EgeMatcherWorkspace({
               </p>
             </div>
           </details>
-          <p className="note">
-            <strong>Прозрачный расчёт.</strong> Программы без проверенных
-            экзаменов и проходного балла не получают искусственный прогноз и
-            остаются в группе «Без сравнения».{" "}
-            <Link href="/methodology">Методика расчёта</Link>
-          </p>
         </aside>
 
         <section className="stack" aria-label="Результаты подбора">
@@ -553,12 +547,8 @@ export function EgeMatcherWorkspace({
             <h2 className="result-bar__count" role="status">
               {visible.length} программ
             </h2>
-            <Link href="/programs">Все программы и направления</Link>
+            <Link href="/programs">Все программы</Link>
           </div>
-          <p className="ledger__note">
-            Минимумы испытаний и сравнение с прошлым годом проверяются отдельно.
-            Право подачи документов уточняйте в приёмной комиссии.
-          </p>
           <div
             className="chips chips--scroll"
             role="group"
@@ -582,9 +572,6 @@ export function EgeMatcherWorkspace({
           {visible.length === 0 && (
             <div className="state" role="status">
               <h3 className="state__title">Нет программ по этим условиям</h3>
-              <p className="state__text">
-                Сбросьте фильтры или измените баллы.
-              </p>
             </div>
           )}
           {visible.length > 0 && (
@@ -635,7 +622,7 @@ export function EgeMatcherWorkspace({
                               target="_blank"
                               rel="noreferrer"
                             >
-                              Официальные условия приёма
+                              Условия приёма у вуза
                             </a>
                           </p>
                         </div>
@@ -680,9 +667,7 @@ export function EgeMatcherWorkspace({
                           aria-expanded={open}
                           onClick={() => setExpanded(open ? null : program.id)}
                         >
-                          {open
-                            ? "Скрыть объяснение"
-                            : "Почему такой результат"}
+                          {open ? "Скрыть" : "Почему так"}
                         </button>
                         <SavedProgramActions id={program.id} compact />
                       </div>

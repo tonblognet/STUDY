@@ -12,11 +12,11 @@ describe("official faculty directory", () => {
     }));
     const html = renderToStaticMarkup(<UniversityFaculties rows={rows} />);
     expect(html).toContain("Поиск по факультетам и институтам");
-    expect(html).toContain("Найдено подразделений: 18 из 18");
+    expect(html).toContain("Найдено: 18");
     expect(html).toContain("Факультет 12</strong>");
     expect(html).not.toContain("Факультет 13");
     expect(html).toContain("Показать ещё 6 подразделений");
     expect(html).toContain('href="https://university.example/structure"');
-    expect(html).toContain("наличие подразделения не подтверждает набор");
+    expect(html).toContain("Список может быть неполным");
   });
 });

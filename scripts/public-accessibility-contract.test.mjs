@@ -18,8 +18,8 @@ const complete = () =>
 test("audit covers public pages and opened panels at both viewport widths", () => {
   const reports = complete();
   // 27 routes at two widths, the opened HSE campus at both and the filter
-  // panel of two catalogs on a phone.
-  assert.equal(reports.length, 27 * 2 + 2 + 2);
+  // panel of two catalogs on a phone; all of it in the light and dark themes.
+  assert.equal(reports.length, (27 * 2 + 2 + 2) * 2);
   validateAccessibilityReports(reports);
   reports[0].incomplete.push({ id: "manual-review-required" });
   validateAccessibilityReports(reports);
@@ -27,7 +27,7 @@ test("audit covers public pages and opened panels at both viewport widths", () =
 test("the filter panel is audited open on a phone only", () => {
   for (const width of [1440, 390]) {
     const states = accessibilityCases(width)
-      .filter((item) => item.route === "/programs")
+      .filter((item) => item.route === "/programs" && item.theme === "dark")
       .map((item) => item.state);
     assert.deepEqual(
       states,
@@ -36,8 +36,8 @@ test("the filter panel is audited open on a phone only", () => {
     assert.deepEqual(
       accessibilityCases(width)
         .filter((item) => item.route === "/")
-        .map((item) => item.state),
-      ["page"],
+        .map((item) => `${item.theme}:${item.state}`),
+      ["light:page", "dark:page"],
     );
   }
 });

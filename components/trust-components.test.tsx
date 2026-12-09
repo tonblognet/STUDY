@@ -36,13 +36,14 @@ describe("ключевые интерфейсы", () => {
       expect(html).toContain(`href="/programs/${program.slug}"`);
     }
   });
-  it("страница программы отвечает на три вопроса и показывает источник", () => {
+  it("страница программы показывает шансы, экзамены и источник", () => {
     const html = renderWithState(<ProgramDecisionPage program={programs[0]} />);
-    expect(html).toContain("Подхожу ли я?");
-    expect(html).toContain("Что сдавать?");
-    expect(html).toContain("Сколько стоит?");
-    expect(html).toContain("Откуда взяты данные");
+    expect(html).toContain(">Шансы</h2>");
+    expect(html).toContain(">Экзамены</h2>");
+    expect(html).toContain(">Источник</h2>");
     expect(html).toContain("Сообщить об ошибке");
+    // Вердикт появляется только после ввода баллов.
+    expect(html).not.toContain("fit__verdict");
   });
 
   it("показывает бюджет и платное зачисление отдельно с годом и источником", () => {
@@ -57,16 +58,18 @@ describe("ключевые интерфейсы", () => {
       <ProgramDecisionPage
         program={{
           ...base,
-          passingHistory: [budget],
-          paidPassingHistory: [paid],
+          passingHistory: [budget, { ...budget, year: 2024, value: 280 }],
+          paidPassingHistory: [paid, { ...paid, year: 2024, value: 248 }],
         }}
       />,
     );
-    expect(html).toMatch(/Проходной балл на бюджет[\s\S]*?>2025<[\s\S]*?>282</);
     expect(html).toMatch(
-      /Проходной балл на платное обучение[\s\S]*?>2025<[\s\S]*?>250<[\s\S]*?href="https:\/\/ba\.hse\.ru\/result2025"/,
+      /<h3>Проходной балл, бюджет<\/h3>[\s\S]*?>2025<[\s\S]*?>282</,
     );
-    // The page header repeats the latest result of each basis with its year;
+    expect(html).toMatch(
+      /<h3>Проходной балл, платное<\/h3>[\s\S]*?>2025<[\s\S]*?>250<[\s\S]*?href="https:\/\/ba\.hse\.ru\/result2025"/,
+    );
+    // The page header shows the latest result of each basis with its year;
     // the label precedes its value in the markup.
     expect(html).toMatch(
       /Проходной балл, бюджет<\/dt>[\s\S]{0,120}?mark mark--budget">282</,
@@ -74,7 +77,22 @@ describe("ключевые интерфейсы", () => {
     expect(html).toMatch(
       /Проходной балл, платное<\/dt>[\s\S]{0,120}?mark mark--paid">250</,
     );
-    expect(html).toContain("Что сдавать?");
+    expect(html).toContain(">Экзамены</h2>");
+
+    // One published year is already in the header: no chart repeats it.
+    const single = renderWithState(
+      <ProgramDecisionPage
+        program={{
+          ...base,
+          passingHistory: [budget],
+          paidPassingHistory: [paid],
+        }}
+      />,
+    );
+    expect(single).not.toContain("<h3>Проходной балл, бюджет</h3>");
+    expect(single).toMatch(
+      /Проходной балл, бюджет<\/dt>[\s\S]{0,120}?mark mark--budget">282</,
+    );
   });
 
   it("поля проверки баллов связаны с подписями", () => {
@@ -103,18 +121,27 @@ describe("ключевые интерфейсы", () => {
         field={{ ...field, value: null, status: "not_applicable" }}
       />,
     );
-    expect(none).toContain("Не применяется");
+    expect(none.match(/Не применяется/g)).toHaveLength(1);
     expect(none).toContain("Платные места");
     const known = renderToStaticMarkup(
       <SourcedMetric
         label="Стоимость года"
-        field={{ ...field, value: 480000, status: "verified", year: 2026 }}
+        field={{
+          ...field,
+          value: 480000,
+          status: "verified",
+          year: 2026,
+          note: "Приказ № 1",
+        }}
         format={(value) => `${value} ₽`}
       />,
     );
     expect(known).toContain("480000 ₽");
-    expect(known).toContain("2026 год");
+    expect(known).toMatch(/2026,/);
     expect(known).toContain(`href="${field.sourceUrl}"`);
+    // The note is a hint beside the label, not a paragraph under the value.
+    expect(known).toMatch(/role="tooltip"[^>]*>Приказ № 1/);
+    expect(known).not.toContain("fact__note");
   });
 
   it("история показателя пропускает неопубликованные годы и не рисуется без значений", () => {
@@ -140,7 +167,16 @@ describe("ключевые интерфейсы", () => {
         ]}
       />,
     );
-    expect(html).toContain("выросло на 12");
+    expect(html.match(/class="history__fill"/g)).toHaveLength(2);
+    expect(
+      renderToStaticMarkup(
+        <HistoryChart
+          title="Проходной балл"
+          min={2}
+          points={[{ ...point, year: 2026, value: 282 }]}
+        />,
+      ),
+    ).toBe("");
     expect(html.match(/class="history__row"/g)).toHaveLength(2);
     expect(html).not.toContain(">2025<");
   });

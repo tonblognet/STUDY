@@ -17,10 +17,7 @@ import { UniversityAdmissionFacts } from "@/components/university-admission-fact
 import { UniversityFaculties } from "@/components/university-faculties";
 import { UniversityLevelConditions } from "@/components/university-level-conditions";
 import { UniversityLogo } from "@/components/university-logo";
-import {
-  missingDirectoryFields,
-  UniversityVerifiedDetails,
-} from "@/components/university-verified-details";
+import { UniversityVerifiedDetails } from "@/components/university-verified-details";
 import { directoryOfferings } from "@/lib/catalog/offerings";
 import {
   parseSearchQuery,
@@ -38,6 +35,8 @@ import { mguDormitoryConditions } from "@/lib/mgu-details";
 import { universityTypeLabel } from "@/lib/moscow-universities";
 import { formatDate, formatNumber, sourceHost } from "@/lib/ui/format";
 import { officialWebsite } from "@/lib/website-health";
+import { Hint } from "@/components/hint";
+import { Icon } from "@/components/icon";
 
 type Search = Record<string, string | string[] | undefined>;
 
@@ -140,30 +139,6 @@ export default async function UniversityPage({
       website,
   );
 
-  const missing = [
-    !related.length && !campaign ? "условия приёма по программам" : null,
-    !facts.length && !isMgu && !hseResources
-      ? "проходные баллы и цены прошлых лет"
-      : null,
-    !allDirections.matched ? "перечень направлений" : null,
-    !faculties.length ? "факультеты" : null,
-    !hasHostel ? "сведения об общежитии" : null,
-    !hasMilitary ? "сведения о военном учебном центре" : null,
-  ].filter((item): item is string => Boolean(item));
-  // What the card already shows from another source is not listed as missing.
-  const shownElsewhere = new Set([
-    "о вузе",
-    "официальное сокращение",
-    "раздел для поступающих",
-    ...(address?.value ? ["адрес организации"] : []),
-    ...(university.directory?.legalName ? ["юридическое наименование"] : []),
-    ...(admissionsPhone ? ["телефон приёмной комиссии"] : []),
-    ...(admissionsEmail ? ["электронная почта приёмной комиссии"] : []),
-  ]);
-  const missingFields = missingDirectoryFields(details).filter(
-    (label) => !shownElsewhere.has(label),
-  );
-
   const nav = [
     related.length > 0 && (isMgu || hseResources)
       ? ["#programs", "Программы"]
@@ -210,9 +185,6 @@ export default async function UniversityPage({
               </h1>
             </div>
           </div>
-          {university.description && (
-            <p className="passport__lead">{university.description}</p>
-          )}
           <div className="passport__actions">
             {admissionsUrl && (
               <a
@@ -231,12 +203,12 @@ export default async function UniversityPage({
                 target="_blank"
                 rel="noreferrer"
               >
-                Официальный сайт
+                Сайт вуза
               </a>
             )}
             {related.length > 0 && (
               <Link className="btn btn--quiet" href="/match">
-                Проверить свои баллы
+                Шансы по ЕГЭ
               </Link>
             )}
           </div>
@@ -247,22 +219,15 @@ export default async function UniversityPage({
             <dl className="facts passport__facts">
               {related.length > 0 && (
                 <div className="fact">
-                  <dt className="fact__label">программ с условиями приёма</dt>
+                  <dt className="fact__label">программ с условиями</dt>
                   <dd className="fact__value">
-                    <span className="mark">{formatNumber(related.length)}</span>
-                  </dd>
-                  <dd className="fact__note">
-                    из них полностью проверено{" "}
-                    {
-                      related.filter((row) => row.trust.status === "verified")
-                        .length
-                    }
+                    {formatNumber(related.length)}
                   </dd>
                 </div>
               )}
               {allDirections.matched > 0 && (
                 <div className="fact">
-                  <dt className="fact__label">программ и направлений всего</dt>
+                  <dt className="fact__label">программ и направлений</dt>
                   <dd className="fact__value">
                     {formatNumber(allDirections.matched)}
                   </dd>
@@ -272,12 +237,11 @@ export default async function UniversityPage({
                 <div className="fact">
                   <dt className="fact__label">результатов приёма</dt>
                   <dd className="fact__value">{formatNumber(facts.length)}</dd>
-                  <dd className="fact__note">баллы, места и цены по годам</dd>
                 </div>
               )}
               {faculties.length > 0 && (
                 <div className="fact">
-                  <dt className="fact__label">факультетов и институтов</dt>
+                  <dt className="fact__label">факультетов</dt>
                   <dd className="fact__value">
                     {formatNumber(faculties.length)}
                   </dd>
@@ -286,31 +250,34 @@ export default async function UniversityPage({
             </dl>
           )}
           {university.directory && (
-            <p className="src passport__source">
-              {university.directory.legalName}. {university.directory.note}{" "}
-              <a
-                href={university.directory.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Источник сведений об организации:{" "}
-                {sourceHost(university.directory.sourceUrl)}
-              </a>
-              . Период источника: {university.directory.sourceYear}, проверено{" "}
-              {formatDate(university.directory.checkedAt)}.
-              {university.logoUrl && (
-                <>
-                  {" "}
-                  <a
-                    href={university.logoSourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Источник символики
-                  </a>
-                  .
-                </>
-              )}
+            <p className="src iconed passport__source">
+              <Icon name="source" />
+              <span>
+                <a
+                  href={university.directory.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {sourceHost(university.directory.sourceUrl)}
+                </a>
+                , {university.directory.sourceYear}
+              </span>
+              <Hint label="Источник сведений об организации">
+                {university.directory.legalName}. {university.directory.note}{" "}
+                Проверено {formatDate(university.directory.checkedAt)}.
+                {university.logoUrl && (
+                  <>
+                    {" "}
+                    <a
+                      href={university.logoSourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Источник символики
+                    </a>
+                  </>
+                )}
+              </Hint>
             </p>
           )}
         </div>
@@ -398,20 +365,18 @@ export default async function UniversityPage({
           >
             <div className="section__head">
               <div>
-                <h2 id="directions-heading">
-                  {isMgu ? "Все направления" : "Программы и направления"}
-                  <span className="section__count">
-                    {formatNumber(allDirections.matched)}
-                  </span>
-                </h2>
-                <p className="section__lead">
-                  {related.length > 0
-                    ? "Сначала программы с проверенными условиями приёма, затем направления из официального перечня вуза."
-                    : "Направления из официального перечня вуза."}{" "}
-                  Запись в перечне не подтверждает набор в этом году: условия
-                  сверяйте по источнику. Эти записи пока не участвуют в подборе
-                  по ЕГЭ.
-                </p>
+                <div className="with-hint">
+                  <h2 id="directions-heading">
+                    {isMgu ? "Все направления" : "Программы и направления"}
+                    <span className="section__count">
+                      {formatNumber(allDirections.matched)}
+                    </span>
+                  </h2>
+                  <Hint label="Что это за список">
+                    Направления из официального перечня вуза. В подборе по ЕГЭ
+                    не участвуют.
+                  </Hint>
+                </div>
               </div>
             </div>
             <form
@@ -511,10 +476,9 @@ export default async function UniversityPage({
                 <h3 className="state__title">
                   Такого направления в перечне нет
                 </h3>
-                <p className="state__text">
-                  Проверьте код или название.{" "}
+                <p>
                   <Link href={`/universities/${slug}#directions`}>
-                    Показать весь перечень
+                    Показать все
                   </Link>
                 </p>
               </div>
@@ -560,7 +524,7 @@ export default async function UniversityPage({
             aria-labelledby="campus-heading"
           >
             <div className="section__head">
-              <h2 id="campus-heading">Общежитие и военный учебный центр</h2>
+              <h2 id="campus-heading">Общежитие и ВУЦ</h2>
             </div>
             <div className="cols">
               {hasHostel && (
@@ -574,11 +538,11 @@ export default async function UniversityPage({
                           `Корпусов: ${university.dormitoriesCount}`)}
                     </strong>
                   </p>
-                  <p className="ledger__note">
-                    {isMgu
-                      ? mguDormitoryConditions.value
-                      : "Наличие общежития у вуза не означает автоматического предоставления места. Условия зависят от программы, категории и конкурса."}
-                  </p>
+                  {isMgu && (
+                    <p className="ledger__note">
+                      {mguDormitoryConditions.value}
+                    </p>
+                  )}
                   {isMgu ? (
                     <p>
                       <DataSourceLink field={mguDormitoryConditions} />
@@ -614,14 +578,8 @@ export default async function UniversityPage({
                   <h3 className="panel__title">Военный учебный центр</h3>
                   <p>
                     <strong>
-                      {university.militaryCenter
-                        ? "Наличие подтверждено"
-                        : "Военного учебного центра нет"}
+                      {university.militaryCenter ? "Есть" : "Нет"}
                     </strong>
-                  </p>
-                  <p className="ledger__note">
-                    Приём в ВУЦ проходит отдельно и зависит от формы обучения,
-                    здоровья и конкурсного отбора.
                   </p>
                   {university.militaryCenterSourceUrl && (
                     <p className="src">
@@ -668,10 +626,6 @@ export default async function UniversityPage({
                   <dd className="spec__val stack stack--tight">
                     <address>{address.value}</address>
                     <DataSourceLink field={address} />
-                    <span className="ledger__note">
-                      Перед поездкой уточните корпус и место приёма на сайте
-                      вуза.
-                    </span>
                   </dd>
                 </div>
               )}
@@ -716,8 +670,8 @@ export default async function UniversityPage({
                       rel="noreferrer"
                     >
                       {admissionsUrl || isMgu
-                        ? "Официальный раздел поступления"
-                        : "Официальный сайт"}
+                        ? "Раздел поступления"
+                        : "Сайт вуза"}
                     </a>
                   </dd>
                 </div>
@@ -729,7 +683,7 @@ export default async function UniversityPage({
         {isMgu && (
           <section className="section" aria-labelledby="mgu-resources-heading">
             <div className="section__head">
-              <h2 id="mgu-resources-heading">Подготовиться к поступлению</h2>
+              <h2 id="mgu-resources-heading">Документы МГУ</h2>
             </div>
             <ul className="columns-list">
               <li>
@@ -741,9 +695,6 @@ export default async function UniversityPage({
                 >
                   Кампания 2026
                 </a>
-                <p className="ledger__note">
-                  Сроки, способы подачи документов и текущие объявления ЦПК
-                </p>
               </li>
               <li>
                 <a
@@ -754,9 +705,6 @@ export default async function UniversityPage({
                 >
                   Минимальные баллы
                 </a>
-                <p className="ledger__note">
-                  Порог участия в конкурсе, особые требования факультетов и ДВИ
-                </p>
               </li>
               <li>
                 <a
@@ -767,9 +715,6 @@ export default async function UniversityPage({
                 >
                   Официальные документы
                 </a>
-                <p className="ledger__note">
-                  Правила приёма, документы об образовании, архивы и стоимость
-                </p>
               </li>
               <li>
                 <a
@@ -780,46 +725,8 @@ export default async function UniversityPage({
                 >
                   Задания ДВИ
                 </a>
-                <p className="ledger__note">
-                  Официальные варианты испытаний 2025 года для подготовки
-                </p>
               </li>
             </ul>
-            <p className="ledger__note more">
-              План приёма и архив получены 27 августа 2026 года. Даты повторной
-              проверки минимумов, стоимости, сроков обучения и контактов указаны
-              у каждого значения вместе с источником. Данные до 2011 года в этот
-              архив не внесены.
-            </p>
-          </section>
-        )}
-
-        {(missing.length > 0 || missingFields.length > 0) && (
-          <section className="section" aria-labelledby="missing-heading">
-            <div className="note">
-              <h2 id="missing-heading" className="note__title">
-                Чего в карточке пока нет
-              </h2>
-              <p>
-                {[...missing, ...missingFields].join(", ")}. Мы добавляем
-                сведения только из документов вуза и не заполняем пробелы
-                догадками.
-                {(admissionsUrl ?? website) && (
-                  <>
-                    {" "}
-                    Актуальное смотрите{" "}
-                    <a
-                      href={admissionsUrl ?? website ?? undefined}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      на сайте вуза
-                    </a>
-                    .
-                  </>
-                )}
-              </p>
-            </div>
           </section>
         )}
       </div>

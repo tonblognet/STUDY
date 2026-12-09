@@ -199,22 +199,15 @@ export function PricingClient({
             onClick={newAttempt}
             disabled={loading !== null}
           >
-            Начать новую попытку оплаты
+            Новая попытка
           </button>
         </p>
       )}
-      <p className="note">
-        <strong>Доступ появится после подтверждения оплаты банком.</strong>{" "}
-        Автопродление выключено. Новый срок можно оплатить после окончания
-        действующего доступа.
-      </p>
       {environment === "sandbox" && (
-        <p className="note note--caution">
-          Тестовый режим: платный доступ не активируется.
-        </p>
+        <p className="note note--caution">Тестовый режим</p>
       )}
       <p className="cluster">
-        <Link href="/account/billing">История платежей и доступ</Link>
+        <Link href="/account/billing">История платежей</Link>
         <Link href="/support#history">Поддержка</Link>
       </p>
     </div>

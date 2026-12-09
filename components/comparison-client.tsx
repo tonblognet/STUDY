@@ -228,12 +228,7 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
             </Link>
           </>
         }
-      >
-        <p>
-          Нажмите «Сравнить» в результатах поиска или на странице программы.
-          Здесь появится таблица условий с источниками.
-        </p>
-      </EmptyState>
+      />
     );
 
   const shown = rows
@@ -307,10 +302,6 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
           </tbody>
         </table>
       </div>
-      <p className="ledger__note more">
-        Перед подачей документов сверьте условия на странице программы и на
-        официальном сайте вуза. «Не опубликовано» не означает, что мест нет.
-      </p>
     </>
   );
 }

@@ -15,18 +15,15 @@ import type {
 import type { Program } from "@/lib/data";
 import { formatDate, formatNumber, formatRoubles } from "@/lib/ui/format";
 import { AdditionalExamInputs } from "./additional-exam-inputs";
-import {
-  CompletenessBadge,
-  DataSourceLink,
-  hasSourcedValue,
-  SourcedMetric,
-} from "./data-status";
+import { DataSourceLink, hasSourcedValue, SourcedMetric } from "./data-status";
 import { FundingSelect } from "./funding-select";
 import { HistoryChart } from "./history-chart";
 import { MatchExplanation } from "./match-explanation";
 import { ProgramContacts } from "./program-contacts";
 import { ProgramRequirement } from "./program-requirement";
 import { SavedProgramActions } from "./saved-program-actions";
+import { Hint } from "@/components/hint";
+import { Icon } from "@/components/icon";
 
 const fitTone = {
   high: "panel fit fit--high",
@@ -83,10 +80,12 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
     updatedAt: new Date().toISOString(),
   };
   const match = matchProgram(program, profile, funding);
-  const completeness = calculateCompleteness(program);
+  const trustGaps = calculateCompleteness(program).missing;
+  const touched =
+    Object.keys(scores).length > 0 ||
+    Object.keys(additionalExamScores).length > 0;
   const budgetHistory = scoreHistory(program, "budget");
   const paidHistory = scoreHistory(program, "paid");
-  const archiveDescription = "Итоги зачисления прошлых кампаний.";
   const distinctSubjects = [
     ...new Set(
       program.examRequirements.flatMap((requirement) => requirement.subjects),
@@ -102,12 +101,11 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
     quotaFields.some(([, field]) => hasSourcedValue(field)) ||
     hasSourcedValue(program.hostel) ||
     hasSourcedValue(program.militaryCenter);
+  const known = (points: HistoricalPoint[]) =>
+    points.filter((point) => point.value !== null).length;
+  const hasScoreHistory = known(budgetHistory) > 1 || known(paidHistory) > 1;
   const hasCost =
-    hasSourcedValue(program.tuitionValue) ||
-    hasSourcedValue(program.budgetPlacesValue) ||
-    hasSourcedValue(program.paidPlacesValue) ||
-    program.tuitionHistory.some((point) => point.value !== null) ||
-    program.placesHistory.some((point) => point.value !== null);
+    known(program.tuitionHistory) > 1 || known(program.placesHistory) > 1;
   const hasExams =
     program.examRequirements.length > 0 ||
     Boolean(program.additionalExams?.length) ||
@@ -116,9 +114,9 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
   const nav = [
     ["#fit", "Шансы"],
     hasExams ? ["#exams", "Экзамены"] : null,
-    hasCost ? ["#cost", "Стоимость и места"] : null,
-    hasQuotas ? ["#quotas", "Квоты и условия"] : null,
-    ["#sources", "Источники"],
+    hasCost ? ["#cost", "По годам"] : null,
+    hasQuotas ? ["#quotas", "Квоты"] : null,
+    ["#sources", "Источник"],
   ].filter((item): item is [string, string] => Boolean(item));
 
   return (
@@ -195,18 +193,26 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
               format={formatRoubles}
             />
           </dl>
-          <div className="passport__trust">
-            <CompletenessBadge
-              percent={completeness.percent}
-              missing={completeness.missing}
-            />
-          </div>
-          {program.trust.status !== "verified" && (
-            <p className="note note--caution passport__warning" role="status">
-              <strong>Карточка неполная.</strong> {program.trust.note}{" "}
-              Непроверенные поля не используются в оценке.
-            </p>
-          )}
+          <p className="with-hint passport__trust" role="status">
+            {program.trust.status === "verified" && !trustGaps.length ? (
+              <span className="tag tag--ok">
+                <Icon name="verified" />
+                Проверено
+              </span>
+            ) : (
+              <>
+                <span className="tag tag--wait">Неполные данные</span>
+                <Hint label="Чего не хватает">
+                  {trustGaps.length > 0
+                    ? `Не хватает: ${trustGaps.join(", ")}. `
+                    : ""}
+                  {program.trust.status !== "verified"
+                    ? program.trust.note
+                    : ""}
+                </Hint>
+              </>
+            )}
+          </p>
         </div>
       </header>
 
@@ -228,14 +234,15 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
         <section id="fit" className="section" aria-labelledby="fit-heading">
           <div className="section__head">
             <div>
-              <h2 id="fit-heading">Подхожу ли я?</h2>
-              <p className="section__lead">
-                Сравнение с реальным итогом прошлой кампании — без обещания
-                поступления.
-              </p>
+              <div className="with-hint">
+                <h2 id="fit-heading">Шансы</h2>
+                <Hint label="Как считается">
+                  Сумма ваших баллов сравнивается с проходным прошлой кампании.
+                </Hint>
+              </div>
             </div>
           </div>
-          <div className="split split--even">
+          <div className={hasScoreHistory ? "split split--even" : "stack"}>
             <div className="stack">
               {distinctSubjects.length ? (
                 <>
@@ -297,56 +304,60 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
                 </>
               ) : (
                 <p className="note">
-                  <strong>Оценка пока недоступна.</strong> Официальный набор
-                  испытаний ещё не сопоставлен с программой.
+                  Испытания ещё не сопоставлены с программой.
                 </p>
               )}
-              <div className={fitTone[match.category]} aria-live="polite">
-                <p className="fit__verdict">{MATCH_LABELS[match.category]}</p>
-                <p className="fit__status">
-                  {ELIGIBILITY_LABELS[match.eligibility]}
-                </p>
-                {(match.consideredScore !== null || match.margin !== null) && (
-                  <p className="ledger__nums">
-                    {match.consideredScore !== null && (
-                      <span className="ledger__num">
-                        <b>{match.consideredScore}</b> учитываемая сумма
-                      </span>
+              <div aria-live="polite">
+                {touched && (
+                  <div className={fitTone[match.category]}>
+                    <p className="fit__verdict">
+                      {MATCH_LABELS[match.category]}
+                    </p>
+                    <p className="fit__status">
+                      {ELIGIBILITY_LABELS[match.eligibility]}
+                    </p>
+                    {(match.consideredScore !== null ||
+                      match.margin !== null) && (
+                      <p className="ledger__nums">
+                        {match.consideredScore !== null && (
+                          <span className="ledger__num">
+                            <b>{match.consideredScore}</b> сумма
+                          </span>
+                        )}
+                        {match.margin !== null && (
+                          <span className="ledger__num">
+                            <b>
+                              {match.margin > 0 ? "+" : ""}
+                              {match.margin}
+                            </b>
+                            {match.margin >= 0 ? "запас" : "нехватка"}
+                          </span>
+                        )}
+                      </p>
                     )}
-                    {match.margin !== null && (
-                      <span className="ledger__num">
-                        <b>
-                          {match.margin > 0 ? "+" : ""}
-                          {match.margin}
-                        </b>
-                        {match.margin >= 0 ? "запас" : "нехватка"}
-                      </span>
-                    )}
-                  </p>
+                    <MatchExplanation match={match} />
+                  </div>
                 )}
-                <MatchExplanation match={match} />
               </div>
             </div>
-            <div className="stack stack--loose">
-              <HistoryChart
-                title="Проходной балл на бюджет"
-                points={budgetHistory}
-                comparable={false}
-                tone="budget"
-                archiveDescription={
-                  program.universitySlug === "mgu"
-                    ? undefined
-                    : archiveDescription
-                }
-              />
-              <HistoryChart
-                title="Проходной балл на платное обучение"
-                points={paidHistory}
-                comparable={false}
-                tone="paid"
-                archiveDescription={archiveDescription}
-              />
-            </div>
+            {hasScoreHistory && (
+              <div className="stack stack--loose">
+                <HistoryChart
+                  title="Проходной балл, бюджет"
+                  points={budgetHistory}
+                  comparable={false}
+                  tone="budget"
+                  min={2}
+                />
+                <HistoryChart
+                  title="Проходной балл, платное"
+                  points={paidHistory}
+                  comparable={false}
+                  tone="paid"
+                  min={2}
+                />
+              </div>
+            )}
           </div>
         </section>
 
@@ -358,11 +369,13 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
           >
             <div className="section__head">
               <div>
-                <h2 id="exams-heading">Что сдавать?</h2>
-                <p className="section__lead">
-                  Альтернативы объединены в один выбор; минимумы относятся к
-                  кампании, указанной рядом.
-                </p>
+                <div className="with-hint">
+                  <h2 id="exams-heading">Экзамены</h2>
+                  <Hint label="Об испытаниях">
+                    Альтернативные предметы объединены в один выбор. Минимумы
+                    относятся к указанной кампании.
+                  </Hint>
+                </div>
               </div>
             </div>
             <div className="stack stack--loose">
@@ -395,10 +408,12 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
                 {!program.additionalExams?.length && (
                   <>
                     <SourcedMetric label="ДВИ" field={program.dviValue} />
-                    <SourcedMetric
-                      label="Максимум ДВИ"
-                      field={program.dviMax}
-                    />
+                    {program.dviMax.value !== null && (
+                      <SourcedMetric
+                        label="Максимум ДВИ"
+                        field={program.dviMax}
+                      />
+                    )}
                     {program.dviMinimum && (
                       <SourcedMetric
                         label="Минимум ДВИ"
@@ -440,51 +455,23 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
           <section id="cost" className="section" aria-labelledby="cost-heading">
             <div className="section__head">
               <div>
-                <h2 id="cost-heading">Сколько стоит?</h2>
-                <p className="section__lead">
-                  Цена и места показаны только для того года, формы и программы,
-                  которые удалось сопоставить.
-                </p>
+                <h2 id="cost-heading">По годам</h2>
               </div>
             </div>
-            <div className="stack stack--loose">
-              <dl className="facts">
-                <SourcedMetric
-                  label="Стоимость года"
-                  field={program.tuitionValue}
-                  format={formatRoubles}
-                  tone="paid"
-                />
-                {program.durationValue && (
-                  <SourcedMetric
-                    label="Срок обучения"
-                    field={program.durationValue}
-                  />
-                )}
-                <SourcedMetric
-                  label="Бюджетные места"
-                  field={program.budgetPlacesValue}
-                  tone="budget"
-                />
-                <SourcedMetric
-                  label="Платные места"
-                  field={program.paidPlacesValue}
-                  tone="paid"
-                />
-              </dl>
-              <div className="split split--even">
-                <HistoryChart
-                  title="Стоимость обучения"
-                  points={program.tuitionHistory}
-                  unit=" ₽"
-                  tone="paid"
-                />
-                <HistoryChart
-                  title="Бюджетные места"
-                  points={program.placesHistory}
-                  tone="budget"
-                />
-              </div>
+            <div className="split split--even">
+              <HistoryChart
+                title="Стоимость года"
+                points={program.tuitionHistory}
+                unit=" ₽"
+                tone="paid"
+                min={2}
+              />
+              <HistoryChart
+                title="Бюджетные места"
+                points={program.placesHistory}
+                tone="budget"
+                min={2}
+              />
             </div>
           </section>
         )}
@@ -497,10 +484,12 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
           >
             <div className="section__head">
               <div>
-                <h2 id="quotas-heading">Конкурсные группы и условия</h2>
-                <p className="section__lead">
-                  Квоты не складываются автоматически с платными местами.
-                </p>
+                <div className="with-hint">
+                  <h2 id="quotas-heading">Квоты</h2>
+                  <Hint label="О квотах">
+                    Квоты входят в бюджетные места и не складываются с платными.
+                  </Hint>
+                </div>
               </div>
             </div>
             <dl className="facts">
@@ -528,16 +517,12 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
         >
           <div className="section__head">
             <div>
-              <h2 id="sources-heading">Откуда взяты данные</h2>
-              <p className="section__lead">
-                Источник привязан к каждому значению. Ниже — основной документ
-                карточки.
-              </p>
+              <h2 id="sources-heading">Источник</h2>
             </div>
           </div>
           <dl className="spec">
             <div className="spec__row">
-              <dt className="spec__key">Официальный источник</dt>
+              <dt className="spec__key">Документ</dt>
               <dd className="spec__val">
                 <a
                   className="out"
@@ -563,30 +548,22 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
               </div>
             )}
             <div className="spec__row">
-              <dt className="spec__key">Год данных</dt>
+              <dt className="spec__key">Год</dt>
               <dd className="spec__val">{program.trust.dataYear}</dd>
             </div>
             <div className="spec__row">
-              <dt className="spec__key">Получено и проверено</dt>
+              <dt className="spec__key">Проверено</dt>
               <dd className="spec__val">
                 {formatDate(program.trust.checkedAt)}, {program.trust.checkedBy}
               </dd>
             </div>
-            {program.trust.nextReviewAt && (
-              <div className="spec__row">
-                <dt className="spec__key">Следующая проверка</dt>
-                <dd className="spec__val">
-                  {formatDate(program.trust.nextReviewAt)}
-                </dd>
-              </div>
-            )}
           </dl>
           <p className="more">
             <a
               className="btn btn--quiet btn--small"
               href={`/support?program=${encodeURIComponent(program.slug)}`}
             >
-              Сообщить об ошибке в данных
+              Сообщить об ошибке
             </a>
           </p>
         </section>

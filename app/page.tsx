@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon } from "@/components/icon";
+import { Hint } from "@/components/hint";
+import { Icon, type IconName } from "@/components/icon";
+import { HeroArt } from "@/components/illustrations";
 import { ResultRow } from "@/components/result-row";
 import { offeringCount } from "@/lib/catalog/offering-sets";
 import {
@@ -12,7 +14,7 @@ import type { ListingLevel } from "@/lib/catalog/search-index";
 import { getCatalog } from "@/lib/catalog/server";
 import { collegeDirectoryEntries } from "@/lib/colleges/directory";
 import { collegeProfiles } from "@/lib/colleges/profiles";
-import { counted, countedPrograms, formatNumber } from "@/lib/ui/format";
+import { formatNumber } from "@/lib/ui/format";
 
 export const metadata: Metadata = {
   title: { absolute: "Поступай — вузы, колледжи и программы России" },
@@ -20,14 +22,14 @@ export const metadata: Metadata = {
     "Найдите программу, вуз или колледж. Проходные баллы, места и цены с годом и ссылкой на источник.",
 };
 
-const levelNotes: Record<ListingLevel, string> = {
-  bachelor: "Первое высшее после школы или колледжа, обычно 4 года.",
-  specialist: "Первое высшее с квалификацией специалиста, 5–6 лет.",
-  master: "Следующая ступень после бакалавриата или специалитета.",
-  postgraduate: "Научные специальности и подготовка диссертации.",
-  residency: "Подготовка врачей после медицинского вуза.",
-  college: "Программы СПО в вузах после 9 или 11 класса.",
-  other: "Дополнительные и прочие программы из перечней вузов.",
+const levelIcons: Record<ListingLevel, IconName> = {
+  bachelor: "bachelor",
+  specialist: "specialist",
+  master: "master",
+  postgraduate: "postgraduate",
+  residency: "residency",
+  college: "vocational",
+  other: "other",
 };
 
 export default async function HomePage() {
@@ -39,10 +41,6 @@ export default async function HomePage() {
   const colleges = collegeDirectoryEntries.filter(
     (entry) => entry.kind === "college",
   ).length;
-  const collegeBranches = collegeDirectoryEntries.length - colleges;
-  const withFields = catalog.directoryDetails.filter(
-    (details) => Object.keys(details.fields).length > 0,
-  ).length;
   const withListings = catalog.directoryDetails.filter(
     (details) => offeringCount(details) > 0,
   ).length;
@@ -53,7 +51,6 @@ export default async function HomePage() {
     (sum, details) => sum + details.admissionFacts!.length,
     0,
   );
-  const cities = new Set(catalog.universities.map((row) => row.city)).size;
 
   return (
     <>
@@ -62,12 +59,6 @@ export default async function HomePage() {
           <h1 id="home-title" className="hero__title">
             Найдите, куда поступать
           </h1>
-          <p className="hero__lead">
-            {counted(catalog.universities.length, ["вуз", "вуза", "вузов"])} и
-            филиалов, {counted(colleges, ["колледж", "колледжа", "колледжей"])},{" "}
-            {countedPrograms(totals.total)}. У каждой цифры указаны год и
-            источник.
-          </p>
           <form
             className="search search--hero hero__search"
             action="/programs"
@@ -78,7 +69,7 @@ export default async function HomePage() {
               type="search"
               name="q"
               maxLength={120}
-              placeholder="Программа, код направления или вуз"
+              placeholder="Программа, код или вуз"
               aria-label="Программа, код направления или вуз"
               autoComplete="off"
               enterKeyHint="search"
@@ -88,81 +79,80 @@ export default async function HomePage() {
               Найти
             </button>
           </form>
-          <ul className="chips hero__chips" aria-label="Быстрый выбор">
+          <ul className="stats hero__stats">
             <li>
-              <Link className="chip" href="/universities">
-                Все вузы
+              <Link className="stat" href="/universities">
+                <Icon name="university" />
+                <b>{formatNumber(catalog.universities.length)}</b> вузов
               </Link>
             </li>
             <li>
-              <Link className="chip" href="/colleges">
-                Колледжи
+              <Link className="stat" href="/colleges">
+                <Icon name="college" />
+                <b>{formatNumber(colleges)}</b> колледжей
               </Link>
             </li>
             <li>
-              <Link className="chip" href="/match">
-                Шансы по ЕГЭ
-              </Link>
-            </li>
-            <li>
-              <Link className="chip" href="/programs?funding=budget">
-                С данными о бюджете
+              <Link className="stat" href="/programs">
+                <Icon name="bachelor" />
+                <b>{formatNumber(totals.total)}</b> программ
               </Link>
             </li>
           </ul>
         </div>
-        <nav className="hero__levels" aria-labelledby="home-levels-title">
-          <h2 id="home-levels-title" className="hero__levels-title">
-            Или выберите уровень
-          </h2>
-          <ul className="levels">
-            {totals.levels
-              .filter((level) => level.count > 0 && level.key !== "other")
-              .map((level) => (
-                <li key={level.key}>
-                  <Link
-                    className="levels__row"
-                    href={`/programs?level=${level.key}`}
-                  >
-                    <span className="levels__name">{level.label}</span>
-                    <span className="levels__count">
-                      {formatNumber(level.count)}
-                    </span>
-                    <span className="levels__note">
-                      {levelNotes[level.key]}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            <li>
-              <Link className="levels__row" href="/colleges">
-                <span className="levels__name">Колледжи</span>
-                <span className="levels__count">{formatNumber(colleges)}</span>
-                <span className="levels__note">
-                  Справочник колледжей России и {formatNumber(collegeBranches)}{" "}
-                  филиалов по мониторингу СПО.
-                </span>
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <div className="hero__art">
+          <HeroArt />
+        </div>
+      </section>
+
+      <section className="shell section" aria-labelledby="home-levels-title">
+        <div className="section__head">
+          <h2 id="home-levels-title">Уровни</h2>
+        </div>
+        <ul className="tiles">
+          {totals.levels
+            .filter((level) => level.count > 0 && level.key !== "other")
+            .map((level) => (
+              <li key={level.key}>
+                <Link className="tile" href={`/programs?level=${level.key}`}>
+                  <span className="tile-icon">
+                    <Icon name={levelIcons[level.key]} />
+                  </span>
+                  <span className="tile__name">{level.label}</span>
+                  <span className="tile__count">
+                    {formatNumber(level.count)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          <li>
+            <Link className="tile" href="/colleges">
+              <span className="tile-icon">
+                <Icon name="college" />
+              </span>
+              <span className="tile__name">Колледжи</span>
+              <span className="tile__count">{formatNumber(colleges)}</span>
+            </Link>
+          </li>
+        </ul>
       </section>
 
       {examples.rows.length > 0 && (
         <section className="band" aria-labelledby="home-example-title">
           <div className="shell section">
             <div className="section__head">
-              <div>
-                <h2 id="home-example-title">Так выглядит запись каталога</h2>
-                <p className="section__lead">
-                  Число, что оно значит, год и ссылка на документ вуза.{" "}
-                  <span className="mark mark--budget">Зелёным</span> отмечен
-                  бюджет, <span className="mark mark--paid">сиреневым</span> —
-                  платное. Если вуз значение не опубликовал, строки с ним нет.
-                </p>
+              <div className="with-hint">
+                <h2 id="home-example-title">С проходными баллами</h2>
+                <Hint label="Как читать запись">
+                  Акцентным цветом выделен бюджет, платное — обычным. У числа
+                  указан год, рядом — ссылка на документ вуза.
+                </Hint>
               </div>
-              <Link className="btn btn--quiet btn--small" href="/methodology">
-                Как устроены данные
+              <Link
+                className="btn btn--quiet btn--small"
+                href="/programs?level=bachelor&funding=budget"
+              >
+                Все {formatNumber(examples.matched)}
               </Link>
             </div>
             <ol className="ledger">
@@ -170,117 +160,80 @@ export default async function HomePage() {
                 <ResultRow key={row.id} row={row} />
               ))}
             </ol>
-            <p className="hero__more">
-              <Link href="/programs?level=bachelor&funding=budget">
-                Все программы бакалавриата с данными о бюджете:{" "}
-                {formatNumber(examples.matched)}
-              </Link>
-            </p>
           </div>
         </section>
       )}
 
+      <section className="shell section" aria-labelledby="home-tools-title">
+        <div className="section__head">
+          <h2 id="home-tools-title">Инструменты</h2>
+        </div>
+        <ul className="tiles tiles--wide">
+          <li>
+            <Link className="tile tile--tool" href="/match">
+              <span className="tile-icon">
+                <Icon name="chances" />
+              </span>
+              <span className="tile__name">Шансы по ЕГЭ</span>
+              <span className="tile__note">Баллы против проходных</span>
+            </Link>
+          </li>
+          <li>
+            <Link className="tile tile--tool" href="/compare">
+              <span className="tile-icon">
+                <Icon name="compare" />
+              </span>
+              <span className="tile__name">Сравнение</span>
+              <span className="tile__note">До 20 программ рядом</span>
+            </Link>
+          </li>
+          <li>
+            <Link className="tile tile--tool" href="/account">
+              <span className="tile-icon">
+                <Icon name="tracker" />
+              </span>
+              <span className="tile__name">Трекер</span>
+              <span className="tile__note">Сроки и документы</span>
+            </Link>
+          </li>
+        </ul>
+      </section>
+
       <section className="shell section" aria-labelledby="home-coverage-title">
         <div className="section__head">
-          <div>
-            <h2 id="home-coverage-title">Что уже собрано</h2>
-            <p className="section__lead">
-              Каталог наполняется по документам вузов. Карточки заполнены
-              неравномерно, поэтому показываем это прямо.
-            </p>
+          <div className="with-hint">
+            <h2 id="home-coverage-title">В каталоге</h2>
+            <Hint label="Откуда данные">
+              Данные собираются из документов вузов. Карточки заполнены
+              неравномерно: чего вуз не опубликовал, того в карточке нет.{" "}
+              <Link href="/methodology">Как устроены данные</Link>
+            </Hint>
           </div>
         </div>
         <dl className="facts">
           <div className="fact">
-            <dt className="fact__label">вузов и филиалов</dt>
-            <dd className="fact__value">
-              {formatNumber(catalog.universities.length)}
-            </dd>
-            <dd className="fact__note">
-              в {counted(cities, ["городе", "городах", "городах"])}; сведения и
-              контакты есть у {formatNumber(withFields)}
-            </dd>
-          </div>
-          <div className="fact">
-            <dt className="fact__label">вузов с перечнем направлений</dt>
+            <dt className="fact__label">вузов с направлениями</dt>
             <dd className="fact__value">{formatNumber(withListings)}</dd>
-            <dd className="fact__note">
-              всего {countedPrograms(totals.total)}
-            </dd>
           </div>
           <div className="fact">
-            <dt className="fact__label">программ с проверенными условиями</dt>
+            <dt className="fact__label">программ с условиями приёма</dt>
             <dd className="fact__value">
-              <span className="mark">
-                {formatNumber(catalog.programs.length)}
-              </span>
-            </dd>
-            <dd className="fact__note">
-              экзамены, места, стоимость и проходные баллы по годам
+              {formatNumber(catalog.programs.length)}
             </dd>
           </div>
           <div className="fact">
-            <dt className="fact__label">результатов приёма</dt>
+            <dt className="fact__label">
+              результатов приёма в {withResults.length} вузах
+            </dt>
             <dd className="fact__value">{formatNumber(facts)}</dd>
-            <dd className="fact__note">
-              баллы, места и цены из документов{" "}
-              {counted(withResults.length, ["вуза", "вузов", "вузов"])}
-            </dd>
           </div>
           <div className="fact">
-            <dt className="fact__label">колледжей и филиалов</dt>
+            <dt className="fact__label">профилей колледжей</dt>
             <dd className="fact__value">
-              {formatNumber(collegeDirectoryEntries.length)}
-            </dd>
-            <dd className="fact__note">
-              подробные профили пока у {formatNumber(collegeProfiles.length)}
+              {formatNumber(collegeProfiles.length)}
             </dd>
           </div>
         </dl>
-      </section>
-
-      <section className="shell section" aria-labelledby="home-tools-title">
-        <div className="section__head">
-          <h2 id="home-tools-title">Когда выбор сузился</h2>
-        </div>
-        <div className="cols cols--3">
-          <article className="panel">
-            <h3 className="panel__title">Оцените шансы по ЕГЭ</h3>
-            <p>
-              Введите баллы и сравните их с проходными прошлых лет. Расчёт
-              показывает запас или нехватку и не обещает поступления.
-            </p>
-            <p className="panel__action">
-              <Link className="btn btn--small" href="/match">
-                Ввести баллы
-              </Link>
-            </p>
-          </article>
-          <article className="panel">
-            <h3 className="panel__title">Сравните программы</h3>
-            <p>
-              До 20 программ рядом: экзамены, места, стоимость и баллы. Добавить
-              программу можно из поиска или с её страницы.
-            </p>
-            <p className="panel__action">
-              <Link className="btn btn--quiet btn--small" href="/compare">
-                Открыть сравнение
-              </Link>
-            </p>
-          </article>
-          <article className="panel">
-            <h3 className="panel__title">Ведите список подачи</h3>
-            <p>
-              В кабинете хранятся избранные программы, сроки и документы.
-              Напоминания о дедлайнах приходят на почту.
-            </p>
-            <p className="panel__action">
-              <Link className="btn btn--quiet btn--small" href="/account">
-                Открыть кабинет
-              </Link>
-            </p>
-          </article>
-        </div>
       </section>
     </>
   );

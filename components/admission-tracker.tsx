@@ -63,10 +63,6 @@ export function AdmissionTracker({ programs }: { programs: Program[] }) {
   return (
     <div className="stack">
       <LegacyTrackerImport onImported={load} />
-      <p className="note">
-        Этапы, заметки и личные сроки хранятся в аккаунте. Отметки не отправляют
-        документы в вуз. Официальные конкурсные позиции не подключены.
-      </p>
       <form className="form" onSubmit={add}>
         <label>
           Программа
@@ -123,10 +119,7 @@ export function AdmissionTracker({ programs }: { programs: Program[] }) {
         <p>Список трекера не загружен. Повторите загрузку выше.</p>
       ) : !items.length ? (
         <div className="state">
-          <strong>Маршрут ещё не собран</strong>
-          <p>
-            Выберите программу и год выше. Избранные программы отмечены звездой.
-          </p>
+          <strong>Трекер пуст</strong>
         </div>
       ) : (
         <div className="stack">
@@ -225,7 +218,6 @@ function TrackerRow({
             min="2026-01-01"
             max="2100-12-31"
           />
-          <small>Задан вами, не официальный дедлайн</small>
         </label>
         <label className="check">
           <input

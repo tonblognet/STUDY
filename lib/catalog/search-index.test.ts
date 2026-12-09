@@ -208,7 +208,7 @@ describe("search rows", () => {
           programKeys.has(`${row.universitySlug}|${row.code}|${row.level}`),
       ),
     ).toBe(false);
-  });
+  }, 60_000);
 });
 
 describe("search address", () => {

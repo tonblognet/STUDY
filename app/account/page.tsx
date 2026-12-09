@@ -11,6 +11,7 @@ import { LogoutButton } from "@/components/logout-button";
 import { UserStateStatus } from "@/components/user-state-provider";
 import { getSessionUser } from "@/lib/auth/session";
 import { getCatalog } from "@/lib/catalog/server";
+import { Hint } from "@/components/hint";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -36,10 +37,10 @@ export default async function AccountPage() {
       <nav className="linkbar" aria-label="Разделы кабинета">
         <a href="#saved">Сохранённое</a>
         <a href="#tracker">Трекер</a>
-        <a href="#profile">Баллы ЕГЭ</a>
+        <a href="#profile">Баллы</a>
         <a href="#notifications">Уведомления</a>
         <a href="#security">Безопасность</a>
-        <Link href="/account/billing">Оплаты и доступ</Link>
+        <Link href="/account/billing">Оплаты</Link>
         <Link href="/support#history">Поддержка</Link>
       </nav>
       <UserStateStatus />
@@ -49,11 +50,13 @@ export default async function AccountPage() {
       <section id="tracker" className="section" aria-labelledby="tracker-title">
         <div className="section__head">
           <div>
-            <h2 id="tracker-title">Трекер поступления</h2>
-            <p className="section__lead">
-              Программы, в которые вы подаёте документы: приоритет, этап, личный
-              срок и история изменений.
-            </p>
+            <div className="with-hint">
+              <h2 id="tracker-title">Трекер</h2>
+              <Hint label="О трекере">
+                Приоритет, этап, личный срок и история изменений. Отметки не
+                отправляют документы в вуз.
+              </Hint>
+            </div>
           </div>
           <Link href="/programs" className="btn btn--quiet btn--small">
             Найти программу
@@ -64,11 +67,12 @@ export default async function AccountPage() {
       <section id="profile" className="section" aria-labelledby="profile-title">
         <div className="section__head">
           <div>
-            <h2 id="profile-title">Баллы ЕГЭ</h2>
-            <p className="section__lead">
-              Баллы используются только для подбора. Они не отправляются вузам и
-              AI без отдельного разрешения.
-            </p>
+            <div className="with-hint">
+              <h2 id="profile-title">Баллы ЕГЭ</h2>
+              <Hint label="О баллах">
+                Баллы используются только для подбора и никуда не отправляются.
+              </Hint>
+            </div>
           </div>
         </div>
         <ExamMatcher programs={programs} compact />

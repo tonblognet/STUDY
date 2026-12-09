@@ -3,6 +3,7 @@ import type {
   CampaignFact,
 } from "@/lib/university-admission-campaigns";
 import { formatDate, formatNumber } from "@/lib/ui/format";
+import { Hint } from "@/components/hint";
 
 function Fact({
   label,
@@ -58,15 +59,15 @@ export function UniversityAdmissionCampaign({
     >
       <div className="section__head">
         <div>
-          <h2 id="admission-campaign-heading">
-            Условия приёма {campaign.year}
-          </h2>
-          <p className="section__lead">
-            {campaign.campus}, бакалавриат: {campaign.groups.length} конкурсных
-            групп с подтверждёнными сведениями. Здесь два отдельных творческих и
-            профессиональных испытания, поэтому группы не участвуют в
-            автоматическом подборе по ЕГЭ.
-          </p>
+          <div className="with-hint">
+            <h2 id="admission-campaign-heading">
+              Условия приёма {campaign.year}
+            </h2>
+            <Hint label="Об условиях приёма">
+              Здесь отдельные творческие и профессиональные испытания, поэтому
+              группы не участвуют в автоматическом подборе по ЕГЭ.
+            </Hint>
+          </div>
         </div>
         <a
           className="out"
@@ -74,7 +75,7 @@ export function UniversityAdmissionCampaign({
           target="_blank"
           rel="noreferrer"
         >
-          Приёмная кампания на сайте вуза
+          На сайте вуза
         </a>
       </div>
       <details className="fold">
@@ -108,9 +109,6 @@ export function UniversityAdmissionCampaign({
             </a>
             , {period.section}
           </p>
-          <p className="ledger__note">
-            Минимальные баллы означают допуск к конкурсу, а не проходной балл.
-          </p>
         </div>
       </details>
       <div className="stack stack--loose campaign">
@@ -126,10 +124,7 @@ export function UniversityAdmissionCampaign({
                 {group.profiles.map((profile) => profile.title).join("; ")}
               </p>
               {group.sharedPlaces && (
-                <p className="note">
-                  Места общие для перечисленных профилей. Указанное количество
-                  учитывается один раз.
-                </p>
+                <p className="note">Места общие для перечисленных профилей.</p>
               )}
             </div>
             <dl className="facts">

@@ -9,6 +9,7 @@ import { formatRoubles } from "@/lib/ui/format";
 import { SourcedMetric } from "./data-status";
 import { ProgramRequirement } from "./program-requirement";
 import { ProgramContacts } from "./program-contacts";
+import { Hint } from "@/components/hint";
 
 export type MguProgramRow = {
   slug: string;
@@ -66,16 +67,17 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
     >
       <div className="section__head">
         <div>
-          <h2 id="mgu-programs-heading">
-            Найдите своё направление
-            <span className="section__count">{rows.length}</span>
-          </h2>
-          <p className="section__lead">
-            Приём 2026 года, бакалавриат и специалитет: {rows.length} конкурсных
-            групп, включая объединённые конкурсы. Число мест относится ко всей
-            указанной группе. Магистратура, второе высшее и филиалы сюда не
-            входят.
-          </p>
+          <div className="with-hint">
+            <h2 id="mgu-programs-heading">
+              Найдите своё направление
+              <span className="section__count">{rows.length}</span>
+            </h2>
+            <Hint label="О конкурсных группах">
+              Приём 2026 года, бакалавриат и специалитет. Число мест относится
+              ко всей конкурсной группе. Магистратура, второе высшее и филиалы
+              сюда не входят.
+            </Hint>
+          </div>
         </div>
         <a
           className="out"
@@ -127,7 +129,7 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
       </div>
       <div className="result-bar">
         <p className="result-bar__count" role="status">
-          Найдено групп: {visible.length} из {rows.length}
+          Найдено: {visible.length}
         </p>
         {(query || faculty) && (
           <button
@@ -178,29 +180,27 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
               <p>{row.description}</p>
               <div className="cols">
                 <div className="stack stack--tight">
-                  <h4>Вступительные испытания</h4>
+                  <div className="with-hint">
+                    <h4>Вступительные испытания</h4>
+                    <Hint label="Об испытаниях">
+                      Числа в скобках — приоритеты испытаний. Минимальные баллы
+                      установлены отдельным документом МГУ.
+                    </Hint>
+                  </div>
                   <ol className="bullets">
                     {row.exams.map((exam, index) => (
                       <li key={index}>{exam}</li>
                     ))}
                   </ol>
-                  <p className="ledger__note">
-                    Числа в скобках — приоритеты испытаний. Минимальные баллы
-                    установлены{" "}
-                    <a
-                      className="out"
-                      href="https://cpk.msu.ru/files/2026/minimum.pdf"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      отдельным документом МГУ
-                    </a>
-                    .
-                  </p>
                 </div>
                 {quotas.length > 0 && (
                   <div className="stack stack--tight">
-                    <h4>Квоты внутри бюджета</h4>
+                    <div className="with-hint">
+                      <h4>Квоты внутри бюджета</h4>
+                      <Hint label="О квотах">
+                        Квоты входят в бюджетные места.
+                      </Hint>
+                    </div>
                     <dl className="spec">
                       {quotas.map(([label, value]) => (
                         <div className="spec__row" key={label}>
@@ -209,10 +209,6 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
                         </div>
                       ))}
                     </dl>
-                    <p className="ledger__note">
-                      Квоты входят в бюджетные места. Итоговое число мест общего
-                      конкурса требует отдельной сверки.
-                    </p>
                   </div>
                 )}
               </div>
@@ -262,7 +258,7 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
                   href={`/programs/${row.slug}`}
                   className="btn btn--small"
                 >
-                  Открыть страницу программы
+                  Страница программы
                 </Link>
                 <a
                   className="out"
@@ -291,9 +287,6 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
       {!visible.length && (
         <div className="state">
           <h3 className="state__title">По этому запросу программ нет</h3>
-          <p className="state__text">
-            Попробуйте другой факультет или более короткое название.
-          </p>
         </div>
       )}
     </section>
@@ -324,14 +317,14 @@ export function MguScoreArchive({
     >
       <div className="section__head">
         <div>
-          <h2 id="mgu-archive-heading">Как менялись проходные баллы</h2>
-          <p className="section__lead">
-            Официальный архив 2011–2025. Это результаты прошлых кампаний на
-            бюджет, а не гарантия поступления. Названия, состав испытаний и
-            шкалы менялись. Сохраняем названия соответствующего года;
-            сопоставлять разные шкалы напрямую нельзя. Итоги 2026 года пока не
-            внесены.
-          </p>
+          <div className="with-hint">
+            <h2 id="mgu-archive-heading">Как менялись проходные баллы</h2>
+            <Hint label="Об архиве">
+              Официальный архив 2011–2025, бюджет. Названия, состав испытаний и
+              шкалы менялись: годы напрямую не сравниваются. В 2015–2016 годах
+              ориентир — вторая волна, а без неё — первая.
+            </Hint>
+          </div>
         </div>
         <a
           className="out"
@@ -454,7 +447,6 @@ export function MguScoreArchive({
       {!found.length && (
         <div className="state">
           <h3 className="state__title">В выбранном году такой записи нет</h3>
-          <p className="state__text">Измените запрос или год.</p>
         </div>
       )}
       {found.length > limit && (
@@ -468,12 +460,6 @@ export function MguScoreArchive({
           </button>
         </p>
       )}
-      <p className="ledger__note more">
-        В 2015–2016 годах итоговый ориентир — вторая волна, а при отсутствии её
-        значения — первая. В ряде старых строк объединены несколько направлений;
-        исходная запись сохранена. В шкале источника балл может превышать число
-        баллов за испытания из-за индивидуальных достижений.
-      </p>
     </section>
   );
 }
@@ -488,13 +474,8 @@ export function MguMap() {
     <section id="map" className="section" aria-labelledby="mgu-map-heading">
       <div className="split split--even">
         <div className="stack">
-          <h2 id="mgu-map-heading">Кампус на карте</h2>
+          <h2 id="mgu-map-heading">На карте</h2>
           <address>119991, Москва, Ленинские горы, д. 1</address>
-          <p>
-            На карте показано Главное здание. Факультеты и приёмные комиссии
-            располагаются в разных корпусах — перед поездкой уточните нужный
-            адрес.
-          </p>
           <ul className="plain-list">
             <li>
               <a
@@ -551,10 +532,7 @@ export function MguMap() {
           ) : (
             <div className="panel stack">
               <h3 className="panel__title">Главное здание МГУ</h3>
-              <p>
-                Интерактивная карта от Яндекса. Загружается только по нажатию:
-                до этого Яндекс не получает сведений о посещении.
-              </p>
+
               <p>
                 <button
                   type="button"

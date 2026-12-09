@@ -113,9 +113,10 @@ test("college search and public cards expose historical and official-site source
   assert.equal(response.status, 200);
   assert.match(html, /историческая справка/);
   assert.match(html, /Карточка в мониторинге СПО 2025/);
-  assert.match(html, /Контакты с сайта колледжа/);
+  assert.match(html, /Сайт колледжа/);
+  assert.match(html, /проверено (?:<!-- -->)?\d\d\.\d\d\.\d{4}/);
   assert.match(html, /Форма обучения: /);
-  assert.match(html, /Чего в карточке пока нет/);
+  assert.doesNotMatch(html, /Чего в карточке пока нет/);
   assert.doesNotMatch(html, placeholders);
 
   const parent = await page("/colleges/college-111170");
@@ -160,16 +161,15 @@ test("program search filters by level, form, city, direction and funding and pag
     Buffer.byteLength(all.html) < 2 * 1024 * 1024,
     "program search exceeds SSR smoke limit",
   );
-  assert.match(all.html, /Программы и направления/);
+  assert.match(all.html, /<h1[^>]*>Программы<\/h1>/);
   assert.match(all.html, /aria-label="Уровень образования"/);
   assert.match(all.html, /placeholder="Название, код направления или вуз"/);
   for (const label of [
     "Форма обучения",
     "Город",
     "Направление",
-    "Есть данные о бюджете",
-    "Есть данные о платном",
-    "Только с проверенными условиями приёма",
+    "Бюджет или платное",
+    "Только проверенные",
   ])
     assert.ok(all.html.includes(label), label);
   assert.equal((all.html.match(/class="ledger__row"/g) ?? []).length, 20);
@@ -206,7 +206,7 @@ test("program search filters by level, form, city, direction and funding and pag
     assert.match(row, /Москва/);
     assert.match(row, /mark mark--paid|в год|мест, платное/);
     // Every row names its source.
-    assert.match(row, /class="src">[^<]*<a href="https?:\/\//);
+    assert.match(row, /class="src iconed">.*?<a href="https?:\/\//s);
   }
   assert.match(narrowed.html, /value="Москва" selected=""/);
   assert.match(narrowed.html, /value="45" selected=""/);
@@ -251,7 +251,7 @@ test("university profiles render admissions links and distinct commission contac
   assert.match(html, /Телефон приёмной комиссии/);
   assert.match(html, /zayavka@inpsycho\.ru/);
   assert.match(html, /href="https:\/\/inpsycho\.ru\/abitur\/"/);
-  assert.match(html, /Открыть раздел для поступающих/);
+  assert.match(html, /Раздел для поступающих/);
   assert.match(html, /STEM|Московский институт психоанализа/);
 });
 
@@ -276,16 +276,17 @@ test("nationwide directory filters a city and keeps historical records separate 
     "/universities?" +
       new URLSearchParams({ city: "Казань", q: sample.name.slice(0, 60) }),
   );
-  assert.match(html, /Вузы России/);
+  assert.match(html, /<h1[^>]*>Вузы<\/h1>/);
   assert.match(html, /value="Казань" selected=""/);
   assert.match(html, new RegExp(`/universities/${sample.slug}`));
   const profile = (await page(`/universities/${sample.slug}`)).html;
-  assert.match(profile, /Период источника: 2025/);
-  assert.match(profile, /monitoring\.miccedu\.ru/);
-  // An almost empty card says once what is missing and prints no placeholders.
-  assert.match(profile, /Чего в карточке пока нет/);
-  assert.match(profile, /условия приёма по программам/);
-  assert.match(profile, /перечень направлений/);
+  // The source of the record and its year stand in the header.
+  assert.match(
+    profile,
+    /monitoring\.miccedu\.ru<\/a>(?:<!-- -->)?, (?:<!-- -->)?2025/,
+  );
+  // An almost empty card prints neither placeholders nor a list of gaps.
+  assert.doesNotMatch(profile, /Чего в карточке пока нет/);
   assert.doesNotMatch(profile, placeholders);
   assert.doesNotMatch(profile, /id="directions"|id="admission-results"/);
 });
@@ -311,9 +312,7 @@ test("MPEI and MEPhI render source-dated overviews with separate intake evidence
     assert.ok(overview[2].includes(`href="${url}"`));
     assert.match(overview[2], /снимок источника,/);
     assert.match(overview[2], /проверено.*10\.11\.2026/s);
-    assert.match(html, /Эти записи пока не участвуют в подборе по ЕГЭ/);
-    assert.match(html, /Запись в перечне не подтверждает набор в этом году/);
-    assert.match(html, /Условия зависят от программы, категории/);
+    assert.match(html, /В подборе по ЕГЭ не\s+участвуют/);
     const contacts = section(html, "contacts");
     assert.ok(contacts);
     const [phone, email] =
@@ -367,10 +366,10 @@ test("renders new HSE, MIPT and MISIS evidence with scoped directory data", asyn
       assert.match(levels, /aspirantura\.hse\.ru/);
       assert.match(levels, /Докторские диссертации|Докторантура/);
       assert.match(levels, /проверено \d\d\.\d\d\.\d{4}/);
-      assert.match(html, /Архив проходных баллов ВШЭ/);
+      assert.match(html, /Архив баллов ВШЭ/);
     }
     if (slug === "mipt") {
-      assert.match(html, /Эти записи пока не участвуют в подборе по ЕГЭ/);
+      assert.match(html, /В подборе по ЕГЭ не\s+участвуют/);
       assert.ok(
         html.includes(
           'href="https://mipt.ru/vikon/sveden/education/eduaccred/"',
@@ -399,21 +398,21 @@ test("reviewed faculty names expose the exact source without claiming admission"
   assert.match(html, /Поиск по факультетам и институтам/);
   assert.match(html, /Показать ещё\s+12\s+подразделений/);
   assert.match(html, /Механико-математический факультет/);
-  assert.match(html, /наличие подразделения не подтверждает набор/);
+  assert.match(html, /Список может быть неполным/);
 });
 
 test("matching renders separate eligibility, strict filters and program-specific exams", async () => {
   const { response, html } = await page("/match");
   assert.equal(response.status, 200);
-  assert.match(html, /Минимумы испытаний выполнены/);
+  assert.match(html, /Минимумы выполнены/);
   assert.match(html, /Аккредитация программы/);
   assert.match(html, /Подтверждённые платные/);
   assert.match(html, /Дополнительные испытания/);
   assert.match(html, /aria-label="Добавить в сравнение"/);
   const details = (await page("/programs/hse-economics")).html;
-  assert.match(details, /Требования нужно уточнить/);
-  assert.match(details, /Сравнение недоступно/);
-  assert.match(details, /шкала проходного балла/);
+  // The verdict appears only after the visitor enters scores.
+  assert.doesNotMatch(details, /fit__verdict/);
+  assert.match(details, /<h3>Проходной балл, бюджет<\/h3>/);
 });
 
 test("server-renders the home search, education levels and source-backed example records", async () => {
@@ -424,7 +423,8 @@ test("server-renders the home search, education levels and source-backed example
     html,
     /<form(?=[^>]*action="\/programs")(?=[^>]*role="search")[^>]*>/,
   );
-  assert.match(html, /У каждой цифры указаны год и источник/);
+  // No slogan or lead paragraph under the title.
+  assert.doesNotMatch(html, /page-head__lead|section__lead/);
   for (const level of [
     "bachelor",
     "specialist",
@@ -436,7 +436,7 @@ test("server-renders the home search, education levels and source-backed example
   assert.match(html, /href="\/colleges"/);
   assert.match(html, /href="\/match"/);
   const example = html.match(
-    /Так выглядит запись каталога.*?<ol class="ledger">(.*?)<\/ol>/s,
+    /С проходными баллами.*?<ol class="ledger">(.*?)<\/ol>/s,
   )?.[1];
   assert.ok(example, "home shows real catalog records");
   const rows = example.match(/<li class="ledger__row">.*?<\/li>/gs) ?? [];
@@ -444,9 +444,12 @@ test("server-renders the home search, education levels and source-backed example
   for (const row of rows) {
     assert.match(row, /mark mark--budget/);
     assert.match(row, /\d{4}/);
-    assert.match(row, /class="src">[^<]*<a href="https?:\/\//);
+    assert.match(row, /class="src iconed">.*?<a href="https?:\/\//s);
   }
-  assert.match(html, /Что уже собрано/);
+  assert.match(html, /В каталоге/);
+  // Both themes are decided before the first paint.
+  assert.match(html, /postupai:theme/);
+  assert.match(html, /class="[^"]*theme-toggle/);
   const header = html.match(
     /<header\b[^>]*class="top"[^>]*>(.*?)<\/header>/s,
   )?.[1];
@@ -484,9 +487,9 @@ test("university directory exposes search, ownership and university-only profile
   );
   assert.match(html, /Найти вуз/);
   assert.match(html, /Негосударственные/);
-  assert.match(html, /Что есть в карточке/);
-  assert.match(html, /Есть контакты/);
-  assert.match(html, /Запись в нём не подтверждает текущую лицензию/);
+  assert.match(html, /В карточке есть/);
+  assert.match(html, /Контакты/);
+  assert.match(html, /Первыми идут вузы, о которых известно больше/);
   assert.equal(
     (html.match(/class="ledger__row ledger__row--logo"/g) ?? []).length,
     24,
@@ -495,12 +498,13 @@ test("university directory exposes search, ownership and university-only profile
   const profileHtml = (await page("/universities/rosnou")).html;
   assert.match(profileHtml, /Негосударственный вуз/);
   assert.match(profileHtml, /Направления из официального перечня вуза/);
-  assert.match(profileHtml, /Эти записи пока не участвуют в подборе по ЕГЭ/);
+  assert.match(profileHtml, /В подборе по ЕГЭ не\s+участвуют/);
   assert.match(profileHtml, /monitoring\.miccedu\.ru/);
   assert.match(profileHtml, /Источник символики/);
   assert.doesNotMatch(profileHtml, /полностью проверено/i);
   const unknown = (await page("/universities/avr")).html;
-  assert.match(unknown, /Чего в карточке пока нет/);
+  assert.match(unknown, /<h1\b/);
+  assert.doesNotMatch(unknown, /Чего в карточке пока нет/);
   assert.doesNotMatch(unknown, placeholders);
 });
 
@@ -533,12 +537,9 @@ test("university evidence separates license dates and education lists from admis
   );
   assert.match(html, /Направления из официального перечня/);
   assert.match(html, /Поиск по направлениям/);
-  assert.match(html, /пока не участвуют в подборе по ЕГЭ/);
+  assert.match(html, /В подборе по ЕГЭ не\s+участвуют/);
   assert.match(html, /mgusit@mossport.ru/);
-  assert.match(
-    html,
-    /Проверка контактов и адреса не подтверждает текущую лицензию или\s+набор/,
-  );
+  assert.match(html, /Сведения с сайта вуза и из реестров/);
 });
 
 test("university listings show a dated source and never invent an intake year", async () => {
@@ -548,11 +549,11 @@ test("university listings show a dated source and never invent an intake year", 
   ]);
   assert.equal(mephi.response.status, 200);
   assert.equal(omsk.response.status, 200);
-  assert.match(section(mephi.html, "directions"), /2026 год, <a href="https?:/);
+  assert.match(section(mephi.html, "directions"), /2026, <a href="https?:/);
   const listing = section(omsk.html, "directions");
   assert.match(listing, /omgau\.ru\/sveden\/education\/eduaccred/);
   // The source gives no year for these rows: only the address is shown.
-  assert.doesNotMatch(listing, /\d{4} год, <a href="https:\/\/omgau/);
+  assert.doesNotMatch(listing, /\d{4}, <a href="https:\/\/omgau/);
   assert.match(omsk.html, /65-53-44/);
 });
 

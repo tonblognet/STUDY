@@ -13,7 +13,7 @@ export default async function VerifyEmailPage({
   return (
     <div className="shell--form page">
       <section className="stack">
-        <h1>Подтверждение email</h1>
+        <h1>Подтверждение почты</h1>
         {token && (
           <p>
             Введите пароль аккаунта. Если вы его не знаете, сначала{" "}
@@ -24,16 +24,12 @@ export default async function VerifyEmailPage({
           </p>
         )}
         <VerifyEmailAction token={token} />
-        <h2>Нужна новая ссылка?</h2>
+        <h2>Новая ссылка</h2>
         <ResendVerificationForm />
         <div className="cluster auth__links">
           <Link href="/login">Перейти ко входу</Link>
         </div>
       </section>
-      <p className="note">
-        Подтверждённый адрес нужен для восстановления доступа и уведомлений о
-        безопасности. Ссылка из письма одноразовая.
-      </p>
     </div>
   );
 }

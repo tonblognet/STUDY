@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ComparisonClient } from "@/components/comparison-client";
+import { Hint } from "@/components/hint";
 import { getCatalog } from "@/lib/catalog/server";
 
 export const metadata: Metadata = {
@@ -13,11 +14,13 @@ export default async function ComparePage() {
   return (
     <div className="shell">
       <header className="page-head">
-        <h1>Сравнение программ</h1>
-        <p className="page-head__lead">
-          Условия рядом, у каждого значения — год и источник. Строки, где
-          программы различаются, отмечены жёлтой полосой слева.
-        </p>
+        <div className="with-hint">
+          <h1>Сравнение</h1>
+          <Hint label="Как читать таблицу">
+            Строки, где программы различаются, отмечены полосой слева. У каждого
+            значения — год и источник.
+          </Hint>
+        </div>
       </header>
       <ComparisonClient programs={programs} />
     </div>

@@ -208,10 +208,6 @@ export function SupportInbox({
         <h2 id="support-history-heading">
           {staff ? "Очередь обращений" : "История обращений"}
         </h2>
-        <p className="field__hint">
-          Ответы сохраняются здесь. Срок ответа — операционная цель;
-          окончательные часы работы поддержки будут опубликованы перед запуском.
-        </p>
         <div className="split split--even">
           <div className="stack" aria-busy={listBusy}>
             <div className="form">
@@ -429,9 +425,7 @@ export function SupportInbox({
                     {busy ? "Сохраняем…" : "Отправить сообщение"}
                   </button>
                   <p className="field__hint">
-                    Не отправляйте пароль, одноразовые коды или полные реквизиты
-                    карты. Новое сообщение по решённому обращению откроет его
-                    снова.
+                    Пароль, коды и реквизиты карты не нужны.
                   </p>
                 </form>
                 {staff ? (

@@ -20,10 +20,6 @@ export function UniversityLevelConditions({
       <div className="section__head">
         <div>
           <h2 id="level-conditions-heading">Условия поступления по уровням</h2>
-          <p className="section__lead">
-            Общие правила вуза для каждого уровня. Состав испытаний и сроки
-            конкретной программы сверяйте на её странице у вуза.
-          </p>
         </div>
       </div>
       {pathways.map((pathway) => (

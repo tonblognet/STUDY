@@ -127,7 +127,7 @@ export default async function checkSite(page, fixture) {
       }
       await tab.getByLabel("Город").selectOption("Москва");
       await tab.waitForURL(/city=/);
-      await tab.getByLabel("Есть данные о платном").check();
+      await tab.getByRole("radio", { name: /^Платное/ }).check();
       await tab.waitForURL(/funding=paid/);
       const first = rows.first();
       await first.waitFor();
@@ -185,17 +185,16 @@ export default async function checkSite(page, fixture) {
       });
       await explorer.fill("экономика");
       await tab
-        .getByText(/Найдено программ и направлений \d+ из \d+/)
+        .getByText(/^Найдено: \d/)
+        .first()
         .waitFor();
       await tab.getByRole("link", { name: "Архив баллов" }).click();
-      await tab
-        .getByRole("heading", { name: /Архив проходных баллов ВШЭ/ })
-        .waitFor();
+      await tab.getByRole("heading", { name: /Архив баллов ВШЭ/ }).waitFor();
     });
 
     await flow("sparse-university", async () => {
       await open(`/universities/${fixture.sparseUniversity}`);
-      await tab.getByText("Чего в карточке пока нет").waitFor();
+      await tab.getByRole("heading", { level: 1 }).waitFor();
       confirm(
         (await tab.locator("#directions, #admission-results").count()) === 0,
         "empty sections are not rendered",
@@ -204,7 +203,7 @@ export default async function checkSite(page, fixture) {
 
     await flow("program-compare", async () => {
       await open("/programs/hse-math");
-      await tab.getByRole("heading", { name: "Подхожу ли я?" }).waitFor();
+      await tab.getByRole("heading", { name: "Шансы", exact: true }).waitFor();
       for (const history of [
         fixture.mathHistory.budget,
         fixture.mathHistory.paid,
@@ -222,9 +221,7 @@ export default async function checkSite(page, fixture) {
       if ((await compare.getAttribute("aria-pressed")) !== "true")
         await compare.click();
       await open("/compare");
-      await tab
-        .getByRole("heading", { level: 1, name: "Сравнение программ" })
-        .waitFor();
+      await tab.getByRole("heading", { level: 1, name: "Сравнение" }).waitFor();
       await tab.getByRole("table").waitFor();
       await tab
         .getByRole("button", { name: /^Удалить .* из сравнения$/ })
@@ -233,6 +230,36 @@ export default async function checkSite(page, fixture) {
       await tab
         .getByRole("heading", { name: "Добавьте программы для сравнения" })
         .waitFor();
+    });
+
+    await flow("theme-hint", async () => {
+      await open("/universities");
+      const root = tab.locator("html");
+      const toggle = tab.locator("button.theme-toggle").first();
+      const before = await root.getAttribute("data-theme");
+      await toggle.click();
+      const after = await root.getAttribute("data-theme");
+      confirm(
+        before !== after && ["light", "dark"].includes(after),
+        "the theme switches",
+      );
+      await tab.reload();
+      await tab.getByRole("main").waitFor({ state: "visible" });
+      confirm(
+        (await root.getAttribute("data-theme")) === after,
+        "the theme survives a reload",
+      );
+      // A hint opens on focus and stays inside the window.
+      await tab.getByRole("button", { name: "Откуда список" }).focus();
+      const tip = tab.getByRole("tooltip").first();
+      await tip.waitFor({ state: "visible" });
+      const box = await tip.boundingBox();
+      confirm(
+        box && box.x >= 0 && box.x + box.width <= width + 1,
+        "the hint fits the window",
+      );
+      await tab.keyboard.press("Escape");
+      await tab.locator("button.theme-toggle").first().click();
     });
 
     await context.close();

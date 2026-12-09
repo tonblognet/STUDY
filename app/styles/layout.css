@@ -5,8 +5,8 @@
     top: -5rem;
     z-index: 60;
     padding: var(--s3) var(--s4);
-    background: var(--marker);
-    color: var(--ink);
+    background: var(--accent);
+    color: var(--on-accent);
     font-weight: 700;
     border-radius: var(--r-control);
     text-decoration: none;
@@ -48,8 +48,8 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
   }
   .top__in {
     display: flex;
@@ -59,20 +59,18 @@
   }
   .brand {
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.1em;
+    align-items: center;
+    gap: 0.35em;
     font-family: var(--font-display);
     font-weight: 900;
     font-size: 1.9rem;
     line-height: 1;
     text-decoration: none;
+    color: var(--text);
     padding-block: var(--s1);
   }
   .brand__word {
-    background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 78% /
-      100% 38%;
-    padding-inline: 0.08em;
-    margin-inline: -0.08em;
+    padding-top: 0.06em;
   }
   .top__nav {
     display: none;
@@ -88,11 +86,13 @@
     white-space: nowrap;
   }
   .top__link:hover {
-    background: var(--mist);
+    background: var(--surface);
   }
   .top__link[aria-current="page"] {
-    background: var(--marker);
+    color: var(--accent);
     font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--accent);
+    border-radius: 0;
   }
   .top__tools {
     display: flex;
@@ -121,8 +121,8 @@
     z-index: 40;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    background: var(--paper);
-    border-top: 1px solid var(--rule);
+    background: var(--bg);
+    border-top: 1px solid var(--line);
     padding-bottom: env(safe-area-inset-bottom);
   }
   .tabbar__item {
@@ -136,7 +136,7 @@
     font-weight: 600;
     line-height: 1.1;
     text-decoration: none;
-    color: var(--graphite);
+    color: var(--muted);
   }
   .tabbar__item svg {
     width: 1.5rem;
@@ -150,10 +150,11 @@
     border-radius: 999px;
   }
   .tabbar__item[aria-current="page"] {
-    color: var(--ink);
+    color: var(--text);
   }
   .tabbar__item[aria-current="page"] .tabbar__icon {
-    background: var(--marker);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   @media (min-width: 64rem) {
     .tabbar {
@@ -163,52 +164,37 @@
 
   /* Подвал */
   .foot {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--surface);
+    color: var(--text);
     padding-block: var(--s7)
       calc(var(--tabbar) + var(--s6) + env(safe-area-inset-bottom));
-  }
-  .foot a {
-    text-decoration-color: color-mix(in srgb, var(--paper) 40%, transparent);
-  }
-  .foot :focus-visible {
-    box-shadow:
-      0 0 0 3px var(--ink),
-      0 0 0 6px var(--marker);
   }
   .foot__grid {
     display: grid;
     gap: var(--s6);
   }
-  .foot__brand {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 2.6rem;
-    line-height: 1;
-  }
   .foot__lead {
     max-width: 34ch;
     margin-top: var(--s3);
-    color: color-mix(in srgb, var(--paper) 78%, var(--ink));
+    color: var(--muted);
   }
   .foot__title {
     font-family: var(--font-text);
     font-size: var(--text-sm);
     font-weight: 700;
     margin-bottom: var(--s3);
-    color: color-mix(in srgb, var(--paper) 70%, var(--ink));
+    color: var(--muted);
   }
   .foot__list {
     display: grid;
-    gap: var(--s2);
+    gap: var(--s1);
   }
   .foot__note {
     margin-top: var(--s6);
     padding-top: var(--s4);
-    border-top: 1px solid color-mix(in srgb, var(--paper) 22%, var(--ink));
+    border-top: 1px solid var(--line);
     font-size: var(--text-sm);
-    color: color-mix(in srgb, var(--paper) 70%, var(--ink));
-    max-width: var(--measure);
+    color: var(--muted);
   }
   @media (min-width: 48rem) {
     .foot__grid {
@@ -229,11 +215,11 @@
     max-width: var(--measure);
     margin-top: var(--s3);
     font-size: var(--text-lg);
-    color: var(--ink-soft);
+    color: var(--text-soft);
   }
   .page-head__meta {
     margin-top: var(--s3);
-    color: var(--graphite);
+    color: var(--muted);
     font-size: var(--text-sm);
   }
   .crumbs {
@@ -242,19 +228,19 @@
     gap: var(--s1) var(--s2);
     margin-bottom: var(--s3);
     font-size: var(--text-sm);
-    color: var(--graphite);
+    color: var(--muted);
   }
   .crumbs li + li::before {
     content: "/";
     margin-right: var(--s2);
-    color: var(--rule);
+    color: var(--line);
   }
 
   .section {
     padding-block: var(--s6);
   }
   .section + .section {
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--line);
   }
   .section__head {
     display: flex;
@@ -267,19 +253,19 @@
   .section__lead {
     max-width: var(--measure);
     margin-top: var(--s2);
-    color: var(--ink-soft);
+    color: var(--text-soft);
   }
   .section__count {
     font-family: var(--font-data);
     font-weight: 600;
-    color: var(--graphite);
+    color: var(--muted);
     font-size: 0.6em;
     margin-left: 0.3em;
     white-space: nowrap;
   }
 
   .band {
-    background: var(--mist);
+    background: var(--surface);
   }
 
   .stack {
@@ -360,8 +346,8 @@
     margin-left: 0.35em;
     padding-inline: 0.3em;
     border-radius: 999px;
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--text);
+    color: var(--bg);
     font-family: var(--font-data);
     font-size: 0.8125rem;
     font-weight: 700;
@@ -415,9 +401,32 @@
     padding-block: var(--s5) 0;
   }
   .page > .section + .section {
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--line);
   }
   .auth__links {
     font-size: var(--text-sm);
+  }
+}
+
+@layer layout {
+  .brand__mark {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .top__link {
+    color: var(--text);
+  }
+  .tabbar__item[aria-current="page"] {
+    color: var(--text);
+  }
+  .foot__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2.2rem;
+    line-height: 1;
   }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FilterForm } from "@/components/filter-form";
+import { Hint } from "@/components/hint";
 import { Icon } from "@/components/icon";
 import { EmptyState } from "@/components/page-state";
 import { Pagination } from "@/components/pagination";
@@ -12,10 +13,10 @@ import {
   searchColleges,
 } from "@/lib/colleges/directory";
 import { getCollegeProfile } from "@/lib/colleges/profiles";
-import { counted, formatNumber } from "@/lib/ui/format";
+import { formatNumber } from "@/lib/ui/format";
 
 export const metadata: Metadata = {
-  title: "Колледжи России",
+  title: "Колледжи",
   description:
     "Найдите колледж или техникум по названию, региону, городу и форме собственности.",
 };
@@ -47,12 +48,10 @@ export default async function CollegesPage({
   return (
     <div className="shell">
       <header className="page-head">
-        <h1>Колледжи России</h1>
-        <p className="page-head__lead">
-          {counted(collegeEntries.length, ["колледж", "колледжа", "колледжей"])}
-          , техникумов и училищ. Ищите по названию, региону и городу.
-        </p>
-        <p className="page-head__meta">{historicalNotice}</p>
+        <div className="with-hint">
+          <h1>Колледжи</h1>
+          <Hint label="Откуда список">{historicalNotice}</Hint>
+        </div>
       </header>
 
       <FilterForm
@@ -83,7 +82,7 @@ export default async function CollegesPage({
             <div className="result-bar">
               <p className="result-bar__count" role="status">
                 {result.total > 0
-                  ? `Найдено ${formatNumber(result.total)} из ${formatNumber(collegeEntries.length)}`
+                  ? `Найдено: ${formatNumber(result.total)}`
                   : "Ничего не найдено"}
               </p>
             </div>
@@ -121,8 +120,7 @@ export default async function CollegesPage({
                         )}
                         {entry.studentsAsPublished !== null && (
                           <span className="src">
-                            студентов в 2025 году:{" "}
-                            {formatNumber(entry.studentsAsPublished)}
+                            студентов: {formatNumber(entry.studentsAsPublished)}
                           </span>
                         )}
                       </p>
@@ -135,15 +133,10 @@ export default async function CollegesPage({
                 title="Колледжи не найдены"
                 actions={
                   <Link className="btn btn--small" href="/colleges">
-                    Сбросить поиск
+                    Сбросить
                   </Link>
                 }
-              >
-                <p>
-                  Попробуйте часть названия без слова «колледж» или уберите
-                  фильтр по городу.
-                </p>
-              </EmptyState>
+              />
             )}
             <Pagination
               page={result.page}

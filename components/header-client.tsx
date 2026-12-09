@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Brand } from "@/components/brand";
 import { Icon, type IconName } from "@/components/icon";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useUserState } from "@/components/user-state-provider";
 
 const sections: Array<{
@@ -94,6 +95,7 @@ export function HeaderClient({
                 </span>
               )}
             </Link>
+            <ThemeToggle />
             <Link
               href={accountHref}
               className="btn btn--quiet btn--small only-wide"

@@ -10,6 +10,7 @@ import {
 } from "@/lib/colleges/directory";
 import { getCollegeProfile } from "@/lib/colleges/profiles";
 import { formatDate, formatNumber, sourceHost } from "@/lib/ui/format";
+import { Hint } from "@/components/hint";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,12 +31,6 @@ export default async function CollegePage({ params }: Props) {
     { label: "Электронная почта", fact: profile?.contacts.email },
   ].filter((item) => item.fact);
   const programs = profile?.programs ?? [];
-  const missing = [
-    !programs.length ? "перечень специальностей с сайта колледжа" : null,
-    !contacts.length ? "телефон и почта приёмной комиссии" : null,
-    "условия приёма, места и стоимость",
-  ].filter((item): item is string => Boolean(item));
-
   return (
     <>
       <header className="passport">
@@ -73,7 +68,7 @@ export default async function CollegePage({ params }: Props) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Сайт по данным мониторинга
+                Сайт колледжа
               </a>
             </div>
           )}
@@ -83,13 +78,10 @@ export default async function CollegePage({ params }: Props) {
             <dl className="facts passport__facts">
               {programs.length > 0 && (
                 <div className="fact">
-                  <dt className="fact__label">специальностей и профессий</dt>
+                  <dt className="fact__label">специальностей</dt>
                   <dd className="fact__value">
-                    <span className="mark">
-                      {formatNumber(programs.length)}
-                    </span>
+                    {formatNumber(programs.length)}
                   </dd>
-                  <dd className="fact__note">по сайту колледжа</dd>
                 </div>
               )}
               {college.studentsAsPublished !== null && (
@@ -126,14 +118,15 @@ export default async function CollegePage({ params }: Props) {
           >
             <div className="section__head">
               <div>
-                <h2 id="college-programs">
-                  Профессии и специальности СПО
-                  <span className="section__count">{programs.length}</span>
-                </h2>
-                <p className="section__lead">
-                  Перечень образовательных программ с сайта колледжа. Условия и
-                  наличие текущего приёма уточняйте в приёмной комиссии.
-                </p>
+                <div className="with-hint">
+                  <h2 id="college-programs">
+                    Специальности
+                    <span className="section__count">{programs.length}</span>
+                  </h2>
+                  <Hint label="О перечне">
+                    Перечень программ с сайта колледжа.
+                  </Hint>
+                </div>
               </div>
             </div>
             <ul className="ledger">
@@ -181,8 +174,10 @@ export default async function CollegePage({ params }: Props) {
         <section className="section" aria-labelledby="directory-title">
           <div className="section__head">
             <div>
-              <h2 id="directory-title">Сведения о колледже</h2>
-              <p className="section__lead">{historicalNotice}</p>
+              <div className="with-hint">
+                <h2 id="directory-title">Сведения о колледже</h2>
+                <Hint label="О сведениях">{historicalNotice}</Hint>
+              </div>
             </div>
             <a
               className="out"
@@ -204,7 +199,7 @@ export default async function CollegePage({ params }: Props) {
             )}
             {website && (
               <div className="spec__row">
-                <dt className="spec__key">Сайт по данным мониторинга</dt>
+                <dt className="spec__key">Сайт</dt>
                 <dd className="spec__val">
                   <a href={website} target="_blank" rel="noreferrer">
                     {college.website
@@ -232,7 +227,6 @@ export default async function CollegePage({ params }: Props) {
                 <dd className="spec__val stack stack--tight">
                   <span>{fact!.value}</span>
                   <span className="src">
-                    Контакты с сайта колледжа:{" "}
                     <a href={fact!.sourceUrl} target="_blank" rel="noreferrer">
                       {sourceHost(fact!.sourceUrl) ?? "источник"}
                     </a>
@@ -248,7 +242,7 @@ export default async function CollegePage({ params }: Props) {
           <section className="section" aria-labelledby="branches-title">
             <div className="section__head">
               <h2 id="branches-title">
-                Филиалы по данным мониторинга 2025
+                Филиалы
                 <span className="section__count">{branches.length}</span>
               </h2>
             </div>
@@ -265,7 +259,7 @@ export default async function CollegePage({ params }: Props) {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Источник сведений о филиале
+                      Источник
                     </a>
                   </p>
                 </li>
@@ -273,18 +267,6 @@ export default async function CollegePage({ params }: Props) {
             </ul>
           </section>
         )}
-
-        <section className="section" aria-labelledby="college-missing">
-          <div className="note">
-            <h2 id="college-missing" className="note__title">
-              Чего в карточке пока нет
-            </h2>
-            <p>
-              {missing.join(", ")}. Мы добавляем сведения только с официального
-              сайта колледжа и не заполняем пробелы догадками.
-            </p>
-          </div>
-        </section>
       </div>
     </>
   );

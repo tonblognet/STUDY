@@ -6,7 +6,7 @@ import { BillingHistory } from "@/components/billing-history";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Оплаты и доступ",
+  title: "Оплаты",
   robots: { index: false, follow: false },
 };
 export default async function AccountBillingPage() {
@@ -16,10 +16,7 @@ export default async function AccountBillingPage() {
   return (
     <div className="shell page">
       <header className="page-head">
-        <h1>Оплаты и доступ</h1>
-        <p className="page-head__lead">
-          История попыток оплаты и подтверждений банка.
-        </p>
+        <h1>Оплаты</h1>
       </header>
       <nav className="linkbar" aria-label="Разделы кабинета">
         <Link href="/account">Личный кабинет</Link>

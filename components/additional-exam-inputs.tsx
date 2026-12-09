@@ -32,10 +32,6 @@ export function AdditionalExamInputs({
         Дополнительные испытания ({exams.length})
       </summary>
       <div className="fold__body stack">
-        <p className="ledger__note">
-          Укажите результат для конкретной программы. Общий балл ДВИ из старого
-          набора нужно ввести заново.
-        </p>
         {exams.map(({ program, exam }) => {
           const key = additionalExamKey(program, exam);
           return (

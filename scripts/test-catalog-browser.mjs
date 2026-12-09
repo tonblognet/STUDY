@@ -78,6 +78,7 @@ const flows = [
   "university",
   "sparse-university",
   "program-compare",
+  "theme-hint",
 ];
 writeFileSync(
   codeFile,

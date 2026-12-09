@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FilterForm } from "@/components/filter-form";
+import { Hint } from "@/components/hint";
 import { Icon } from "@/components/icon";
 import { EmptyState } from "@/components/page-state";
 import { Pagination } from "@/components/pagination";
 import { UniversityLogo } from "@/components/university-logo";
 import { getCatalog } from "@/lib/catalog/server";
 import { universityCatalogEntries } from "@/lib/catalog/university-list";
-import { counted, formatNumber } from "@/lib/ui/format";
+import { formatNumber } from "@/lib/ui/format";
 import {
   parseUniversityQuery,
   searchUniversities,
@@ -16,17 +17,17 @@ import {
 } from "@/lib/university-catalog-filters";
 
 export const metadata: Metadata = {
-  title: "Вузы России",
+  title: "Вузы",
   description:
     "Вузы и филиалы России по городам: программы, результаты приёма, направления, контакты. У каждого сведения указан источник.",
 };
 
 const contentLabels: Array<[UniversityContent, string]> = [
-  ["programs", "Есть условия приёма"],
-  ["results", "Есть баллы и цены прошлых лет"],
-  ["listings", "Есть перечень направлений"],
-  ["faculties", "Есть факультеты"],
-  ["contacts", "Есть контакты"],
+  ["programs", "Условия приёма"],
+  ["results", "Баллы и цены"],
+  ["listings", "Направления"],
+  ["faculties", "Факультеты"],
+  ["contacts", "Контакты"],
 ];
 
 export default async function UniversitiesPage({
@@ -49,12 +50,13 @@ export default async function UniversitiesPage({
   return (
     <div className="shell">
       <header className="page-head">
-        <h1>Вузы России</h1>
-        <p className="page-head__lead">
-          {counted(result.total, ["вуз", "вуза", "вузов"])} и филиалов. Первыми
-          идут те, о которых известно больше: условия приёма, баллы прошлых лет,
-          направления.
-        </p>
+        <div className="with-hint">
+          <h1>Вузы</h1>
+          <Hint label="Откуда список">
+            Список составлен по мониторингу Минобрнауки 2025 года и сайтам
+            вузов. Первыми идут вузы, о которых известно больше.
+          </Hint>
+        </div>
       </header>
 
       <FilterForm
@@ -112,7 +114,10 @@ export default async function UniversitiesPage({
                       </h2>
                       <p className="ledger__meta">
                         {u.shortName && <b>{u.shortName}</b>}
-                        <span>{u.city}</span>
+                        <span className="iconed">
+                          <Icon name="pin" />
+                          {u.city}
+                        </span>
                         {u.directory?.kind === "branch" && <span>филиал</span>}
                         {u.directory?.ownership === "private" && (
                           <span>негосударственный</span>
@@ -129,42 +134,27 @@ export default async function UniversitiesPage({
                             <b className="mark">
                               {formatNumber(u.catalogProgramCount)}
                             </b>
-                            с условиями приёма
+                            программ
                           </span>
                         )}
                         {u.offeringCount > 0 && (
                           <span className="ledger__num">
-                            <b>{formatNumber(u.offeringCount)}</b>в перечне
-                            направлений
+                            <b>{formatNumber(u.offeringCount)}</b>направлений
                           </span>
                         )}
                       </p>
                       <p className="ledger__side">
                         {u.factCount > 0 && (
-                          <span className="tag tag--main">
-                            баллы и цены прошлых лет
-                          </span>
+                          <span className="tag tag--budget">баллы и цены</span>
                         )}
                         {u.campaignCount > 0 && u.catalogProgramCount === 0 && (
-                          <span className="tag tag--main">
-                            условия приёма 2026
-                          </span>
+                          <span className="tag tag--budget">приём 2026</span>
                         )}
                         {u.facultyCount > 0 && (
                           <span className="tag">
                             факультетов: {formatNumber(u.facultyCount)}
                           </span>
                         )}
-                        {u.catalogProgramCount === 0 &&
-                          u.offeringCount === 0 &&
-                          u.factCount === 0 &&
-                          u.campaignCount === 0 && (
-                            <span className="src">
-                              {u.evidence.fieldCount > 0
-                                ? "Пока только сведения и контакты"
-                                : "Пока только запись в реестре"}
-                            </span>
-                          )}
                       </p>
                     </div>
                   </li>
@@ -176,7 +166,7 @@ export default async function UniversitiesPage({
                 actions={
                   <>
                     <Link className="btn btn--small" href="/universities">
-                      Сбросить поиск
+                      Сбросить
                     </Link>
                     {q.q && (
                       <Link
@@ -188,31 +178,13 @@ export default async function UniversitiesPage({
                     )}
                   </>
                 }
-              >
-                <p>
-                  Попробуйте часть названия или сокращение, например «МГТУ» или
-                  «педагогический». Колледжи ищутся в отдельном справочнике.
-                </p>
-              </EmptyState>
+              />
             )}
             <Pagination
               page={q.page}
               pages={result.pages}
               href={(page) => universityHref(q, { page })}
             />
-            <details className="fold sources-fold">
-              <summary className="fold__head">
-                Откуда список и чего в нём нет
-              </summary>
-              <div className="fold__body prose">
-                <p>
-                  Список составлен по мониторингу Минобрнауки 2025 года и сайтам
-                  вузов. Запись в нём не подтверждает текущую лицензию или
-                  набор: условия приёма проверяются отдельно и показаны только
-                  там, где найден документ вуза.
-                </p>
-              </div>
-            </details>
           </section>
         }
       >
@@ -252,7 +224,7 @@ export default async function UniversitiesPage({
           </select>
         </div>
         <fieldset className="filters__group">
-          <legend className="filters__legend">Что есть в карточке</legend>
+          <legend className="filters__legend">В карточке есть</legend>
           <label className="check">
             <input
               type="radio"

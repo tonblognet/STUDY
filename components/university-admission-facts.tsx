@@ -7,6 +7,7 @@ import {
   type AdmissionFactGroup,
 } from "@/lib/admissions/facts";
 import { formatNumber, sourceHost } from "@/lib/ui/format";
+import { Hint } from "@/components/hint";
 
 const PAGE_SIZE = 12;
 
@@ -62,7 +63,7 @@ function Headline({ group }: { group: AdmissionFactGroup }) {
 
 export function UniversityAdmissionFacts({
   facts,
-  title = "Результаты приёма, места и стоимость",
+  title = "Баллы, места и цены",
   intro,
   initialQuery = "",
 }: {
@@ -96,14 +97,16 @@ export function UniversityAdmissionFacts({
     >
       <div className="section__head">
         <div>
-          <h2 id="admission-results-heading">
-            {title}
-            <span className="section__count">{groups.length}</span>
-          </h2>
-          <p className="section__lead">
-            {intro ??
-              "Числа, опубликованные вузом: проходные баллы, места и цены. Бюджет и договор показаны раздельно, у каждого значения — год, этап и источник, если вуз их указал. Проходной балл прошлых лет — это исторический результат, а не гарантия поступления; группы с одним кодом не объединяются."}
-          </p>
+          <div className="with-hint">
+            <h2 id="admission-results-heading">
+              {title}
+              <span className="section__count">{groups.length}</span>
+            </h2>
+            <Hint label="Что это за числа">
+              {intro ??
+                "Числа, опубликованные вузом. Бюджет и договор показаны раздельно; группы с одним кодом не объединяются."}
+            </Hint>
+          </div>
         </div>
       </div>
       {groups.length > 6 && (
@@ -126,7 +129,7 @@ export function UniversityAdmissionFacts({
             />
           </div>
           <p role="status" className="result-bar__count">
-            Найдено групп: {filtered.length} из {groups.length}
+            Найдено: {filtered.length}
           </p>
         </div>
       )}
@@ -203,9 +206,6 @@ export function UniversityAdmissionFacts({
       {filtered.length === 0 && (
         <div className="state">
           <h3 className="state__title">Такой группы нет</h3>
-          <p className="state__text">
-            Попробуйте код направления или часть названия.
-          </p>
         </div>
       )}
       {filtered.length > limit && (

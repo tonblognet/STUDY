@@ -6,6 +6,7 @@ import {
   type FacultyListItem,
 } from "@/lib/university-faculties";
 import { formatDate } from "@/lib/ui/format";
+import { Hint } from "@/components/hint";
 
 const PAGE_SIZE = 12;
 
@@ -27,15 +28,15 @@ export function UniversityFaculties({
     >
       <div className="section__head">
         <div>
-          <h2 id="faculties-heading">
-            {title}
-            <span className="section__count">{rows.length}</span>
-          </h2>
-          <p className="section__lead">
-            Учебные подразделения по официальной структуре вуза: факультеты,
-            институты, школы и кафедры. Список может быть неполным; наличие
-            подразделения не подтверждает набор на конкретную программу.
-          </p>
+          <div className="with-hint">
+            <h2 id="faculties-heading">
+              {title}
+              <span className="section__count">{rows.length}</span>
+            </h2>
+            <Hint label="О списке подразделений">
+              По официальной структуре вуза. Список может быть неполным.
+            </Hint>
+          </div>
         </div>
       </div>
       {rows.length > PAGE_SIZE && (
@@ -58,7 +59,7 @@ export function UniversityFaculties({
             />
           </div>
           <p className="result-bar__count" role="status">
-            Найдено подразделений: {filtered.length} из {rows.length}
+            Найдено: {filtered.length}
           </p>
         </div>
       )}
@@ -89,7 +90,7 @@ export function UniversityFaculties({
       {filtered.length === 0 && (
         <div className="state">
           <h3 className="state__title">Подразделение не найдено</h3>
-          <p className="state__text">Попробуйте другое название.</p>
+
           <button
             type="button"
             className="btn btn--quiet btn--small"
@@ -98,7 +99,7 @@ export function UniversityFaculties({
               setLimit(PAGE_SIZE);
             }}
           >
-            Сбросить поиск подразделений
+            Сбросить
           </button>
         </div>
       )}

@@ -90,10 +90,6 @@ export default function FaqPage() {
     <div className="shell page">
       <header className="page-head">
         <h1>Вопросы и ответы</h1>
-        <p className="page-head__lead">
-          Как читать данные, пользоваться подбором и не принять прошлогодний
-          проходной балл за обещание поступления.
-        </p>
       </header>
 
       <nav className="linkbar" aria-label="Разделы страницы">
@@ -127,9 +123,10 @@ export default function FaqPage() {
             </div>
           </section>
         ))}
-        <p className="note">
-          Не нашли ответ? <Link href="/support">Напишите в поддержку</Link>:
-          укажите вуз, программу и ссылку на документ.
+        <p>
+          <Link className="btn btn--quiet btn--small" href="/support">
+            Написать в поддержку
+          </Link>
         </p>
       </div>
     </div>

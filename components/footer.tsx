@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/brand";
 
 export function Footer() {
   return (
@@ -6,17 +7,17 @@ export function Footer() {
       <div className="shell">
         <div className="foot__grid">
           <div>
-            <p className="foot__brand">Поступай</p>
-            <p className="foot__lead">
-              Вузы, колледжи и программы России. У каждой цифры указаны год и
-              источник.
+            <p className="foot__brand">
+              <BrandMark />
+              Поступай
             </p>
+            <p className="foot__lead">Вузы, колледжи и программы России</p>
           </div>
           <nav aria-label="Каталог">
             <h2 className="foot__title">Каталог</h2>
             <ul className="foot__list">
               <li>
-                <Link href="/programs">Программы и направления</Link>
+                <Link href="/programs">Программы</Link>
               </li>
               <li>
                 <Link href="/universities">Вузы</Link>
@@ -28,7 +29,7 @@ export function Footer() {
                 <Link href="/match">Шансы по ЕГЭ</Link>
               </li>
               <li>
-                <Link href="/compare">Сравнение программ</Link>
+                <Link href="/compare">Сравнение</Link>
               </li>
             </ul>
           </nav>
@@ -56,11 +57,7 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <p className="foot__note">
-          Сведения справочные. Перед подачей документов сверяйте условия на
-          сайте учебного заведения: ссылка на источник стоит рядом с каждым
-          значением. © 2026 Поступай
-        </p>
+        <p className="foot__note">© 2026 Поступай</p>
       </div>
     </footer>
   );

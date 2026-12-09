@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ClosedDoorArt, EmptyArt } from "@/components/illustrations";
 
 /** Страница-сообщение: не найдено, ошибка, нет доступа. */
 export function PageState({
@@ -8,21 +9,22 @@ export function PageState({
   children,
 }: {
   title: string;
-  description: string;
+  description?: string;
   children?: ReactNode;
 }) {
   return (
     <section className="shell page-head" aria-labelledby="page-state-title">
       <div className="stack">
+        <ClosedDoorArt />
         <h1 id="page-state-title">{title}</h1>
-        <p className="page-head__lead">{description}</p>
+        {description && <p className="page-head__lead">{description}</p>}
         <div className="cluster">
           {children}
           <Link href="/programs" className="btn btn--quiet">
-            Найти программу
+            Программы
           </Link>
           <Link href="/universities" className="btn btn--quiet">
-            Открыть список вузов
+            Вузы
           </Link>
         </div>
       </div>
@@ -42,6 +44,7 @@ export function EmptyState({
 }) {
   return (
     <div className="state">
+      <EmptyArt />
       <h2 className="state__title">{title}</h2>
       {children && <div className="state__text">{children}</div>}
       {actions && <div className="cluster">{actions}</div>}

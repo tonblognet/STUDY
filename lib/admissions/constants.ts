@@ -17,16 +17,16 @@ export const MATCH_RULES = {
 } as const;
 
 export const MATCH_LABELS: Record<MatchCategory, string> = {
-  high: "Выше исторического ориентира",
-  competitive: "На уровне исторического ориентира",
-  ambitious: "Ниже исторического ориентира",
-  insufficient: "Сравнение недоступно",
+  high: "Выше проходного",
+  competitive: "На уровне проходного",
+  ambitious: "Ниже проходного",
+  insufficient: "Без сравнения",
 };
 
 export const ELIGIBILITY_LABELS = {
-  eligible: "Минимумы испытаний выполнены",
-  ineligible: "Требования испытаний не выполнены",
-  unknown: "Требования нужно уточнить",
+  eligible: "Минимумы выполнены",
+  ineligible: "Минимумы не выполнены",
+  unknown: "Нужно уточнить",
 } as const;
 
 export const EXAM_SUBJECTS = [

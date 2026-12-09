@@ -20,6 +20,7 @@ import {
 } from "@/lib/hse-explorer-data";
 import { scoreHistory } from "@/lib/admissions/score-history";
 import { formatNumber, formatRoubles } from "@/lib/ui/format";
+import { Icon } from "@/components/icon";
 
 const PAGE = 12;
 
@@ -140,10 +141,6 @@ export function HseProgramExplorer({
             Программы ВШЭ
             <span className="section__count">{formatNumber(rows.length)}</span>
           </h2>
-          <p className="section__lead">
-            Программы и направления всех кампусов с официальными источниками.
-            Число ведёт на документ, рядом указан год.
-          </p>
         </div>
         <a
           className="out"
@@ -156,7 +153,7 @@ export function HseProgramExplorer({
       </div>
       <div className="tools">
         <div className="field">
-          <label className="field__label" htmlFor="hse-query">
+          <label className="sr" htmlFor="hse-query">
             Найти программу ВШЭ
           </label>
           <input
@@ -328,7 +325,7 @@ export function HseProgramExplorer({
       </div>
       <div className="result-bar">
         <p className="result-bar__count" role="status">
-          Найдено программ и направлений {filtered.length} из {rows.length}
+          Найдено: {formatNumber(filtered.length)}
         </p>
         {(query || activeCount > 0) && (
           <button
@@ -436,12 +433,6 @@ export function HseProgramExplorer({
                   {row.admission?.note && (
                     <p className="ledger__note">{row.admission.note}</p>
                   )}
-                  {row.masterTuition && (
-                    <p className="ledger__note">
-                      Перечень стоимости для поступающих в{" "}
-                      {row.masterTuition.tuition.year} году.
-                    </p>
-                  )}
                   {!row.program &&
                     !row.masterTuition &&
                     row.offering?.publishedPrice && (
@@ -485,13 +476,14 @@ export function HseProgramExplorer({
                   </p>
                   <p className="ledger__side">
                     {hseHasKnownConditions(row) && (
-                      <span className="tag tag--main">
-                        Есть подтверждённые условия
+                      <span className="tag tag--ok">
+                        <Icon name="verified" />
+                        Проверено
                       </span>
                     )}
                     {row.program ? (
                       <Link href={`/programs/${row.program.slug}`}>
-                        Условия и проверка баллов
+                        Подробнее
                       </Link>
                     ) : (
                       <>
@@ -525,7 +517,6 @@ export function HseProgramExplorer({
       {filtered.length === 0 && (
         <div className="state">
           <h3 className="state__title">Программы не найдены</h3>
-          <p className="state__text">Измените запрос или фильтры.</p>
         </div>
       )}
       {filtered.length > limit && (

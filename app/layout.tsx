@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { themeScript } from "@/components/theme-toggle";
 import { UserStateProvider } from "@/components/user-state-provider";
 import { getSessionUser } from "@/lib/auth/session";
 import { getSiteBaseUrl } from "@/lib/site-url";
@@ -53,8 +54,8 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: image,
-          width: 1733,
-          height: 909,
+          width: 1200,
+          height: 630,
           alt: "Поступай — вузы, колледжи и программы России",
         },
       ],
@@ -80,6 +81,9 @@ export default async function RootLayout({
       className={`${golos.variable} ${displayFace.variable} ${dataFace.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <UserStateProvider
           key={user?.id ?? "guest"}

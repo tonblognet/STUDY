@@ -31,23 +31,29 @@ export const publicRoutes = [
   "/reset-password",
 ];
 
+export const themes = ["light", "dark"];
+
+/** Every route in both colour themes: contrast is a property of the theme. */
 export function accessibilityCases(width) {
   assert.ok([1440, 390].includes(width), "Unsupported audit viewport");
-  return publicRoutes.flatMap((route) => {
-    const states = ["page"];
-    if (route === "/universities/hse") states.push("hse-campus-open");
-    // On a phone the filters are a panel that opens from a button.
-    if (width === 390 && ["/programs", "/universities"].includes(route))
-      states.push("filters-open");
-    return states.map((state) => ({ route, state, width }));
-  });
+  return themes.flatMap((theme) =>
+    publicRoutes.flatMap((route) => {
+      const states = ["page"];
+      if (route === "/universities/hse") states.push("hse-campus-open");
+      // On a phone the filters are a panel that opens from a button.
+      if (width === 390 && ["/programs", "/universities"].includes(route))
+        states.push("filters-open");
+      return states.map((state) => ({ route, state, width, theme }));
+    }),
+  );
 }
 
 export function validateAccessibilityReports(reports) {
   assert.ok(Array.isArray(reports), "Audit must return an array");
   const expected = [1440, 390].flatMap(accessibilityCases);
   assert.equal(reports.length, expected.length, "Incomplete audit matrix");
-  const key = ({ route, state, width }) => `${width}:${route}:${state}`;
+  const key = ({ route, state, width, theme }) =>
+    `${width}:${theme}:${route}:${state}`;
   const seen = new Set();
   for (const report of reports) {
     const identity = key(report);

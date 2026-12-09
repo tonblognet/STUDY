@@ -103,11 +103,7 @@ export function ExamMatcher({
   return (
     <div className="stack" aria-labelledby="matcher-title">
       <div className="stack stack--tight">
-        <h3 id="matcher-title">Введите свои предметы и баллы</h3>
-        <p className="ledger__note">
-          Алгоритм проверяет минимумы, альтернативные предметы, ДВИ и сравнивает
-          сумму только с опубликованным итоговым баллом.
-        </p>
+        <h3 id="matcher-title">Предметы и баллы</h3>
       </div>
       {saved.length > 0 && (
         <div className="tools tools--inline">
@@ -249,7 +245,7 @@ export function ExamMatcher({
             className="btn"
             onClick={() => setShowResults(true)}
           >
-            Показать подходящие программы
+            Показать программы
           </button>
           <button
             type="button"
@@ -264,11 +260,7 @@ export function ExamMatcher({
       {showResults && (
         <div className="stack" aria-live="polite">
           <div className="stack stack--tight">
-            <h3>Результат проверки</h3>
-            <p className="ledger__note">
-              Категория — это прозрачное сравнение с прошлым проходным баллом, а
-              не прогноз зачисления.
-            </p>
+            <h3>Результат</h3>
           </div>
           <ol className="ledger">
             {visibleResults.map(({ program, match }) => (
@@ -336,7 +328,7 @@ export function ExamMatcher({
           {compact && (
             <p>
               <Link className="btn btn--quiet btn--small" href="/match">
-                Открыть полный подбор
+                Все результаты
               </Link>
             </p>
           )}

@@ -1,5 +1,7 @@
 import { DATA_STATUS_LABELS } from "@/lib/admissions/constants";
 import type { DataStatus, SourcedValue } from "@/lib/admissions/types";
+import { Hint } from "@/components/hint";
+import { Icon } from "@/components/icon";
 import { formatDate } from "@/lib/ui/format";
 
 const statusTone: Record<DataStatus, string> = {
@@ -14,33 +16,38 @@ const statusTone: Record<DataStatus, string> = {
 export function DataStatusBadge({ status }: { status: DataStatus }) {
   return (
     <span className={`${statusTone[status]} data-status-${status}`}>
+      {status === "verified" && <Icon name="verified" />}
       {DATA_STATUS_LABELS[status]}
     </span>
   );
 }
 
-/** Год, документ и дата проверки одного значения. */
+/** Год и документ одного значения. Дата проверки — во всплывающей строке. */
 export function DataSourceLink<T>({
   field,
   compact = false,
+  hideStatus = false,
 }: {
   field: SourcedValue<T>;
   compact?: boolean;
+  hideStatus?: boolean;
 }) {
   const checked = formatDate(field.checkedAt);
   return (
     <span className="src">
-      {field.year} год,{" "}
+      {field.year},{" "}
       <a
         href={field.sourceUrl}
         target="_blank"
         rel="noreferrer"
         aria-label={`Открыть официальный источник: ${field.sourceName}`}
+        title={checked ? `Проверено ${checked}` : undefined}
       >
         {compact ? "источник" : field.sourceName}
-      </a>
-      {!compact && checked ? `, проверено ${checked}` : null}{" "}
-      {field.status !== "verified" && <DataStatusBadge status={field.status} />}
+      </a>{" "}
+      {!hideStatus && field.status !== "verified" && (
+        <DataStatusBadge status={field.status} />
+      )}
     </span>
   );
 }
@@ -86,9 +93,18 @@ export function SourcedMetric<T>({
       : field.status === "conflicting_sources"
         ? "Источники расходятся"
         : "Не применяется";
+  const checked = formatDate(field.checkedAt);
   return (
     <div className={`fact sourced-metric-${field.status}`}>
-      <dt className="fact__label">{label}</dt>
+      <dt className="fact__label">
+        {label}
+        {field.note && (
+          <Hint label={`${label}: примечание`}>
+            {field.note}
+            {checked ? ` Проверено ${checked}.` : ""}
+          </Hint>
+        )}
+      </dt>
       <dd
         className={
           text.length > 12 ? "fact__value fact__value--text" : "fact__value"
@@ -97,9 +113,8 @@ export function SourcedMetric<T>({
         <span className={mark}>{text}</span>
       </dd>
       <dd>
-        <DataSourceLink field={field} />
+        <DataSourceLink field={field} hideStatus={field.value === null} />
       </dd>
-      {field.note && <dd className="fact__note">{field.note}</dd>}
     </div>
   );
 }

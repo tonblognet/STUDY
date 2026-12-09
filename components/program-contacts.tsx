@@ -30,9 +30,6 @@ export function ProgramContacts({
       <p>
         <DataSourceLink field={contact.address} />
       </p>
-      <p className="ledger__note">
-        Это адрес комиссии; место проведения занятий уточните у факультета.
-      </p>
     </div>
   );
 }

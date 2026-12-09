@@ -5,6 +5,7 @@ import { requireRole } from "@/lib/auth/session";
 import { getCatalog, catalogStorage } from "@/lib/catalog/server";
 import { prisma } from "@/db";
 import { AdminNavigation } from "@/components/admin-navigation";
+import { Hint } from "@/components/hint";
 
 export const metadata = { title: "Администрирование" };
 export const dynamic = "force-dynamic";
@@ -131,12 +132,12 @@ export default async function AdminPage({
       <section id="content" className="section" aria-labelledby="queue-title">
         <div className="section__head">
           <div>
-            <h2 id="queue-title">Очередь проверки</h2>
-            <p className="section__lead">
-              Сначала идут записи с самой низкой полнотой. Публикация названия
-              не превращает неизвестные места, экзамены или стоимость в
-              проверенные значения.
-            </p>
+            <div className="with-hint">
+              <h2 id="queue-title">Очередь проверки</h2>
+              <Hint label="Порядок очереди">
+                Сначала идут записи с самой низкой полнотой.
+              </Hint>
+            </div>
           </div>
         </div>
         <form className="tools tools--inline" action="/admin" role="search">
@@ -209,11 +210,6 @@ export default async function AdminPage({
       </section>
       <section id="imports" className="section">
         <h2>Импорты и качество</h2>
-        <p className="section__lead">
-          В публикацию попадают только изменения, прошедшие проверку и
-          редакторское подтверждение. Публикация выполняется атомарно;
-          устаревшие черновики требуют повторного импорта.
-        </p>
         <p className="more">
           <Link href="/admin/catalog" className="btn btn--quiet btn--small">
             Импорты и публикации

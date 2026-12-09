@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Hint } from "@/components/hint";
+import { Icon } from "@/components/icon";
 import {
   listingForms,
   listingLevels,
@@ -36,7 +38,7 @@ function Funding({
           <b className={tone}>
             {formatRange(summary.score.min, summary.score.max)}
           </b>
-          проходной, {name}, {summary.score.year}
+          {name}, {summary.score.year}
         </span>
       )}
       {summary.places && (
@@ -126,21 +128,27 @@ export function ResultRow({
           </p>
         )}
         <p className="ledger__side">
-          {row.kind === "program" && (
-            <span className="tag tag--main">условия приёма проверены</span>
-          )}
-          {row.kind === "listing" && hasNumbers && row.section && (
-            <span className="tag tag--main">условия из документов вуза</span>
+          {(row.kind === "program" || (hasNumbers && row.section)) && (
+            <span className="tag tag--ok">
+              <Icon name="verified" />
+              Проверено
+            </span>
           )}
           {row.kind === "listing" && hasNumbers && !row.section && (
-            <span className="tag">результаты по коду направления</span>
+            <Hint label="Откуда числа" align="end">
+              Баллы и цены опубликованы вузом по коду направления: группа в
+              документе вуза может быть шире одной программы.
+            </Hint>
           )}
           {host && (
-            <span className="src">
-              {row.sourceYear ? `${row.sourceYear} год, ` : ""}
-              <a href={row.sourceUrl} target="_blank" rel="noreferrer">
-                {host}
-              </a>
+            <span className="src iconed">
+              <Icon name="source" />
+              <span>
+                {row.sourceYear ? `${row.sourceYear}, ` : ""}
+                <a href={row.sourceUrl} target="_blank" rel="noreferrer">
+                  {host}
+                </a>
+              </span>
             </span>
           )}
         </p>

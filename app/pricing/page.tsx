@@ -3,6 +3,7 @@ import { PricingClient, type PublicProduct } from "@/components/pricing-client";
 import { DEFAULT_PRODUCTS } from "@/lib/payments/plans";
 import { getSessionUser } from "@/lib/auth/session";
 import { getCheckoutSettings } from "@/lib/payments/config";
+import { Hint } from "@/components/hint";
 
 export const metadata = { title: "Тарифы" };
 export const dynamic = "force-dynamic";
@@ -54,11 +55,14 @@ export default async function PricingPage() {
   return (
     <div className="shell page">
       <header className="page-head">
-        <h1>Тарифы</h1>
-        <p className="page-head__lead">
-          Выберите срок доступа. Оплата проходит на защищённой странице банка,
-          автопродления нет. Каталог, поиск и расчёт шансов бесплатны.
-        </p>
+        <div className="with-hint">
+          <h1>Тарифы</h1>
+          <Hint label="Как проходит оплата">
+            Оплата проходит на странице банка. Доступ открывается после
+            подтверждения оплаты, автопродления нет. Каталог, поиск и расчёт
+            шансов бесплатны.
+          </Hint>
+        </div>
       </header>
       <PricingClient
         accountId={user?.id ?? null}

@@ -3,29 +3,40 @@
 /*
  * Дизайн-система «Поступай». Токены.
  *
- * Идея: конкурсный список, размеченный маркером. Бумага, чернила и три
- * маркера, у каждого своё значение: жёлтый — главное и выбранное,
- * зелёный — бюджет, сиреневый — платное. Маркер не украшает, а сообщает.
+ * Правило 60/30/10: 60 % — база (фон), 30 % — нейтральный серый
+ * (поверхности, линии, вторичный текст), 10 % — акцент.
+ *
+ *   светлая тема: белый, серый, синий акцент, чёрный текст
+ *   тёмная тема:  чёрный, серый, кислотно-оранжевый акцент, белый текст
+ *
+ * Акцент — только для главного действия, выбранного состояния и ключевого
+ * числа. Других цветов нет; красный появляется лишь в сообщении об ошибке.
  */
 @layer tokens {
   :root {
-    /* Цвет */
-    --paper: #ffffff;
-    --mist: #f1f3f7;
-    --mist-deep: #e4e8f0;
-    --ink: #0f1b3d;
-    --ink-soft: #2b3760;
-    --graphite: #56607a;
-    --rule: #d4d9e4;
-    --marker: #ffe94d;
-    --marker-budget: #a8efc1;
-    --marker-paid: #d3ccff;
-    --budget-ink: #0a5c33;
-    --paid-ink: #3d2ea3;
-    --alert: #b3261e;
-    --alert-wash: #fdeceb;
-    --caution-ink: #6f4500;
-    --caution-wash: #fff3cf;
+    color-scheme: light;
+
+    /* 60 — база */
+    --bg: #ffffff;
+    /* 30 — нейтральный */
+    --surface: #f1f2f4;
+    --surface-2: #e3e5e9;
+    --line: #d2d5db;
+    --muted: #5c616b;
+    /* текст */
+    --text: #0a0a0b;
+    --text-soft: #2e3138;
+    /* 10 — акцент */
+    --accent: #0b5cff;
+    --accent-strong: #0047d6;
+    --on-accent: #ffffff;
+    --accent-wash: #e7efff;
+    /* ошибка */
+    --danger: #c5221f;
+    --danger-wash: #fdecea;
+
+    --logo-tile: #ffffff;
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230a0a0b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
     /* Шрифты: текст — Golos Text, заголовки и крупные числа — узкий
        Sofia Sans Extra Condensed, таблицы и коды — Sofia Sans Condensed.
@@ -61,10 +72,9 @@
     --s8: 4rem;
     --s9: 6rem;
 
-    /* Скругления по роли: поле и кнопка, панель, мазок маркера */
+    /* Скругления по роли: поле и кнопка, панель */
     --r-control: 10px;
     --r-panel: 18px;
-    --r-mark: 3px;
 
     /* Сетка страницы */
     --page: 73.75rem;
@@ -73,8 +83,29 @@
     --topbar: 3.5rem;
     --tabbar: 3.75rem;
 
-    --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink);
+    --focus: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent);
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #000000;
+    --surface: #151617;
+    --surface-2: #232527;
+    --line: #34373b;
+    --muted: #a3a7ae;
+    --text: #ffffff;
+    --text-soft: #dcdee2;
+    --accent: #ff5a00;
+    --accent-strong: #ff7a1f;
+    --on-accent: #000000;
+    --accent-wash: #2b1404;
+    --danger: #ff6b61;
+    --danger-wash: #2a0f0d;
+
+    --logo-tile: #ffffff;
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   @media (min-width: 40rem) {

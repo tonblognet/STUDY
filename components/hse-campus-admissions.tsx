@@ -1,4 +1,5 @@
 import type evidenceType from "@/data-sources/release/2026-12/evidence/2026-11-16-hse-campus-services.json";
+import { Hint } from "@/components/hint";
 
 const labels: Record<string, string> = {
   applications_open: "Начало приёма документов",
@@ -35,11 +36,13 @@ export function HseCampusAdmissions({
     >
       <div className="section__head">
         <div>
-          <h2 id="hse-campus-heading">Сроки и условия в кампусах</h2>
-          <p className="section__lead">
-            Даты относятся к бакалавриату и специалитету 2026 года. Контакты
-            общежитий и военной подготовки проверены 16 ноября 2026 года.
-          </p>
+          <div className="with-hint">
+            <h2 id="hse-campus-heading">Кампусы</h2>
+            <Hint label="О сроках">
+              Даты относятся к бакалавриату и специалитету 2026 года. Контакты
+              проверены 16 ноября 2026 года.
+            </Hint>
+          </div>
         </div>
       </div>
       {evidence.campusAdmissionDeadlines.map((campus) => {
@@ -117,10 +120,6 @@ export function HseCampusAdmissions({
                       Порядок предоставления места
                     </a>
                   </p>
-                  <p className="ledger__note">
-                    Заселение зависит от категории студента и правил кампуса.
-                    Тарифы и наличие мест проверяются по году поступления.
-                  </p>
                 </article>
                 <article className="panel stack stack--tight">
                   <h3 className="panel__title">Военная подготовка</h3>
@@ -153,10 +152,6 @@ export function HseCampusAdmissions({
                       </a>
                     </p>
                   )}
-                  <p className="ledger__note">
-                    Доступность подготовки зависит от программы, здоровья и
-                    отдельного отбора. Год набора указан на странице ВУЦ.
-                  </p>
                 </article>
               </div>
             </div>

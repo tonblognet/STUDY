@@ -36,11 +36,16 @@ export default async function checkAccessibility(page, config) {
       errors.length = 0;
       let phase = "navigation";
       try {
+        // No saved choice in a fresh context: the theme follows the system.
+        await tab.emulateMedia({ colorScheme: item.theme });
         const response = await tab.goto(`${origin}${item.route}`, {
           waitUntil: "domcontentloaded",
         });
         confirm(response?.status() === 200);
         await tab.getByRole("main").waitFor({ state: "visible" });
+        confirm(
+          (await tab.locator("html").getAttribute("data-theme")) === item.theme,
+        );
         await tab
           .getByRole("heading", { level: 1 })
           .first()
@@ -146,7 +151,7 @@ export default async function checkAccessibility(page, config) {
               .scrollIntoViewIfNeeded();
           if (item.route !== "/")
             await tab.screenshot({
-              path: `output/playwright/accessibility-${item.route === "/match" ? "match" : `filters${item.route.replaceAll("/", "-")}`}-${item.width}.png`,
+              path: `output/playwright/accessibility-${item.route === "/match" ? "match" : `filters${item.route.replaceAll("/", "-")}`}-${item.width}-${item.theme}.png`,
             });
         }
         if (opener) {

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatNumber } from "@/lib/ui/format";
+import { Hint } from "@/components/hint";
 
 type ArchiveStatus =
   | "verified"
@@ -143,15 +144,18 @@ export function HseScoreArchive({
     >
       <div className="section__head">
         <div>
-          <h2 id="hse-score-heading">
-            Архив проходных баллов ВШЭ
-            <span className="section__count">{formatNumber(rows.length)}</span>
-          </h2>
-          <p className="section__lead">
-            Доступные официальные итоги приёма по годам. Выберите кампус и год,
-            чтобы увидеть бюджетный и платный результаты с областью конкурса.
-            Шкала баллов сохранена по источнику каждого года.
-          </p>
+          <div className="with-hint">
+            <h2 id="hse-score-heading">
+              Архив баллов ВШЭ
+              <span className="section__count">
+                {formatNumber(rows.length)}
+              </span>
+            </h2>
+            <Hint label="Об архиве">
+              Официальные итоги приёма по годам. Шкала баллов сохранена по
+              источнику каждого года.
+            </Hint>
+          </div>
         </div>
       </div>
       <div className="tools">
@@ -240,7 +244,7 @@ export function HseScoreArchive({
         </div>
       </div>
       <p className="result-bar__count" role="status" aria-live="polite">
-        Найдено конкурсов {filtered.length} из {rows.length}
+        Найдено: {filtered.length}
       </p>
       {filtered.length > 0 && (
         <ol className="ledger">
@@ -340,7 +344,6 @@ export function HseScoreArchive({
       {filtered.length === 0 && (
         <div className="state">
           <h3 className="state__title">Программы не найдены</h3>
-          <p className="state__text">Измените название, код, кампус или год.</p>
         </div>
       )}
       {filtered.length > limit && (

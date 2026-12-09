@@ -1,13 +1,15 @@
 import type { MatchResult } from "@/lib/admissions/types";
-import { ELIGIBILITY_LABELS, MATCH_LABELS } from "@/lib/admissions/constants";
 
+/** Причины результата: чего не хватает и что учтено. Вердикт выводит родитель. */
 export function MatchExplanation({ match }: { match: MatchResult }) {
-  const gaps = [...match.blockers, ...match.requirementsMissing];
+  const gaps = [
+    ...match.blockers,
+    ...match.requirementsMissing,
+    ...match.comparisonMissing,
+  ];
+  if (!gaps.length && !match.reasons.length) return null;
   return (
     <div className="stack stack--tight">
-      <p>
-        <strong>{ELIGIBILITY_LABELS[match.eligibility]}</strong>
-      </p>
       {gaps.length > 0 && (
         <ul className="bullets">
           {gaps.map((reason) => (
@@ -20,16 +22,6 @@ export function MatchExplanation({ match }: { match: MatchResult }) {
           {reason}
         </p>
       ))}
-      <p>
-        <strong>{MATCH_LABELS[match.category]}</strong>
-      </p>
-      {match.comparisonMissing.length > 0 && (
-        <ul className="bullets">
-          {match.comparisonMissing.map((reason) => (
-            <li key={reason}>{reason}</li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }

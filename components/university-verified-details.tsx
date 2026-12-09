@@ -3,6 +3,7 @@ import {
   type DirectoryDetails,
 } from "@/lib/directory/model";
 import { formatDate, sourceHost } from "@/lib/ui/format";
+import { Hint } from "@/components/hint";
 
 const labels = {
   overview: "О вузе",
@@ -16,13 +17,6 @@ const labels = {
   admissionsPhone: "Телефон приёмной комиссии",
   admissionsEmail: "Электронная почта приёмной комиссии",
 } as const;
-
-/** Названия сведений, которых в карточке пока нет. */
-export function missingDirectoryFields(details?: DirectoryDetails): string[] {
-  return Object.entries(labels)
-    .filter(([key]) => !details?.fields[key as keyof typeof labels])
-    .map(([, label]) => label.toLocaleLowerCase("ru"));
-}
 
 /** Сведения с сайта вуза и реестров: значение, источник и дата проверки. */
 export function UniversityVerifiedDetails({
@@ -46,14 +40,12 @@ export function UniversityVerifiedDetails({
     <section id="about" className="section" aria-labelledby="about-heading">
       <div className="section__head">
         <div>
-          <h2 id="about-heading">Сведения и документы вуза</h2>
-          <p className="section__lead">
-            {evidence.checkedAt
-              ? `Последняя проверка основных сведений: ${formatDate(evidence.checkedAt)}. `
-              : ""}
-            Проверка контактов и адреса не подтверждает текущую лицензию или
-            набор.
-          </p>
+          <div className="with-hint">
+            <h2 id="about-heading">Сведения</h2>
+            <Hint label="О сведениях">
+              Сведения с сайта вуза и из реестров.
+            </Hint>
+          </div>
         </div>
       </div>
       {fields.length > 0 && (
@@ -72,7 +64,7 @@ export function UniversityVerifiedDetails({
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Открыть раздел для поступающих
+                      Раздел для поступающих
                     </a>
                   ) : (
                     <span
@@ -151,10 +143,6 @@ export function UniversityVerifiedDetails({
             <span className="fold__aside">{details.educationAreas.length}</span>
           </summary>
           <div className="fold__body stack stack--tight">
-            <p className="ledger__note">
-              Укрупнённые группы из отчёта Минобрнауки. Они описывают профиль
-              вуза в период мониторинга и не подтверждают текущий набор.
-            </p>
             <ul className="bullets">
               {details.educationAreas.map((area) => (
                 <li key={area.code}>
