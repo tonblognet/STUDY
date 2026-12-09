@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">Поступай: значок приложения, светлая тема</title>
+  <rect width="256" height="256" rx="58" fill="#0b5cff" />
+  <g transform="translate(128 128) scale(.8) translate(-128 -130)" fill="#ffffff">
+    <path d="M213.5 100H222.5V168H213.5ZM209 164H227L232 208H204Z" />
+    <path d="M128 52L236 100L128 148L20 100ZM66 138L128 166L190 138V178C190 206 66 206 66 178Z" />
+  </g>
+</svg>

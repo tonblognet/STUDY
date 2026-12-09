@@ -1,24 +1,26 @@
 import Link from "next/link";
 
-/** Знак: буква «П» как дверной проём на плашке акцентного цвета. */
+/**
+ * Знак: шапочка магистра. Доска и тулья — цветом текста, кисточка — акцентом,
+ * поэтому знак сам перекрашивается в светлой и тёмной теме.
+ */
 export function BrandMark() {
   return (
     <svg
       className="brand__mark"
-      viewBox="0 0 28 28"
-      width="28"
-      height="28"
+      viewBox="20 52 216 156"
+      width="36"
+      height="26"
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="28" height="28" rx="8" fill="var(--accent)" />
       <path
-        d="M8.5 20.5V8.5h11v12"
-        fill="none"
-        stroke="var(--on-accent)"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        fill="var(--accent)"
+        d="M213.5 100H222.5V168H213.5ZM209 164H227L232 208H204Z"
+      />
+      <path
+        fill="currentColor"
+        d="M128 52L236 100L128 148L20 100ZM66 138L128 166L190 138V178C190 206 66 206 66 178Z"
       />
     </svg>
   );

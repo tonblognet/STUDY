@@ -19,21 +19,16 @@ export function HeroArt() {
       role="img"
       aria-label="Строки списка поступающих ступенями ведут к открытой двери"
     >
-      <path
-        d="M52 78 108 52l56 26-56 26-56-26Z"
-        fill="none"
-        stroke="var(--text)"
-        strokeWidth="5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M76 92v26c9 9 20 13 32 13s23-4 32-13V92M164 78v34"
-        fill="none"
-        stroke="var(--text)"
-        strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <g transform="translate(39 18) scale(0.54)">
+        <path
+          fill="var(--accent)"
+          d="M213.5 100H222.5V168H213.5ZM209 164H227L232 208H204Z"
+        />
+        <path
+          fill="var(--text)"
+          d="M128 52L236 100L128 148L20 100ZM66 138L128 166L190 138V178C190 206 66 206 66 178Z"
+        />
+      </g>
       <rect
         x="384"
         y="68"

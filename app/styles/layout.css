@@ -411,8 +411,8 @@
 @layer layout {
   .brand__mark {
     flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: auto;
+    height: 0.82em;
   }
   .top__link {
     color: var(--text);
