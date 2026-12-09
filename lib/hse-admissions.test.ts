@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { programs } from "@/lib/data";
 import { hseMasterTuition } from "./hse-admissions";
 import { matchProgram } from "./admissions/matching";
+import { isReviewed } from "./admissions/completeness";
+import review from "@/data-sources/universities/hse/review-2026-12-09.json";
 
 const hse = programs.filter((row) => row.universitySlug === "hse");
 
@@ -109,5 +111,27 @@ describe("HSE published 2026 admission groups", () => {
         "https://www.hse.ru/ma/insport/admission/",
       );
     }
+  });
+  it("marks as reviewed only the Moscow cards re-checked against the official pages", () => {
+    const verified = new Set(review.verified);
+    expect(verified.size).toBe(42);
+    expect(Object.keys(review.pending)).toHaveLength(31);
+    for (const source of review.sources) {
+      expect(new URL(source.url).hostname).toMatch(/(^|\.)hse\.ru$/);
+      expect(source.sha256).toMatch(/^[a-f0-9]{64}$/);
+    }
+    for (const row of hse) {
+      expect(isReviewed(row), row.slug).toBe(verified.has(row.slug));
+      if (!verified.has(row.slug)) continue;
+      expect(row.campus, row.slug).toBe("Москва");
+      expect(row.trust.checkedAt, row.slug).toBe(review.checkedAt);
+      expect(review.pending, row.slug).not.toHaveProperty(row.slug);
+    }
+    // Every reviewed or pending slug is a real Moscow card.
+    for (const slug of [...verified, ...Object.keys(review.pending)])
+      expect(
+        hse.some((row) => row.slug === slug && row.campus === "Москва"),
+        slug,
+      ).toBe(true);
   });
 });

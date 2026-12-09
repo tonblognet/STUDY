@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:40:18.404Z",
+  "generatedAt": "2026-12-09T18:46:12.531Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
@@ -13,7 +13,7 @@
     "educationalListings": 75782,
     "historicalEducationAreas": 8757,
     "admissionPrograms": 535,
-    "verifiedAdmissionPrograms": 222,
+    "verifiedAdmissionPrograms": 264,
     "universitiesWithoutFaculties": 729,
     "universitiesWithoutAdmissionPrograms": 1198
   },
@@ -2546,7 +2546,7 @@
       "educationalListings": 1490,
       "historicalEducationAreas": 26,
       "admissionPrograms": 121,
-      "verifiedAdmissionPrograms": 0,
+      "verifiedAdmissionPrograms": 42,
       "currentLicenseStatus": "not_checked",
       "missing": []
     },

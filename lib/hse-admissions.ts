@@ -1,4 +1,5 @@
 import snapshot from "@/data-sources/release/2026-12/evidence/2026-11-16-hse-full-admissions.json";
+import review from "@/data-sources/universities/hse/review-2026-12-09.json";
 import type { Program } from "@/lib/data";
 import type {
   DataStatus,
@@ -14,6 +15,10 @@ type Source = {
   sha256: string;
 };
 const sources: Record<string, Source> = snapshot.sources;
+
+// Cards whose every compared value matched the official pages again on the
+// review date (data-sources/universities/hse/review-2026-12-09.json).
+const reviewed: ReadonlySet<string> = new Set(review.verified);
 
 function fact<T>(
   value: T | null,
@@ -194,14 +199,16 @@ export const hseProgramInputs: ProgramInput[] = snapshot.programs.map((row) => {
     admissionsUrl: row.programUrl ?? sources[row.examsSource].url,
     trust: {
       dataYear: snapshot.year,
-      status: "pending_review",
+      status: reviewed.has(row.slug) ? "verified" : "pending_review",
       completeness: 0,
-      checkedAt: snapshot.checkedAt,
+      checkedAt: reviewed.has(row.slug) ? review.checkedAt : snapshot.checkedAt,
       checkedBy: "Редакция Поступай",
       sourceName: "НИУ ВШЭ",
       sourceDocumentTitle: "План мест и вступительные испытания 2026",
       sourceSection: `${row.campusName}, ${row.codes.join(" / ")}, ${row.title}`,
-      note: "Данные приёма сверены по отдельным источникам. Общий конкурс, условия заселения и доступность ВУЦ требуют проверки.",
+      note: reviewed.has(row.slug)
+        ? "Места, квоты, испытания, минимальные баллы, стоимость и проходные баллы сверены с сайтом приёмной комиссии 9 декабря 2026 года. Число мест общего конкурса, условия заселения и доступность ВУЦ вуз отдельно не указывает."
+        : "Данные приёма сверены по отдельным источникам. Общий конкурс, условия заселения и доступность ВУЦ требуют проверки.",
     },
     tags: [row.campusName, ...(row.online ? ["Онлайн"] : [])],
   };
