@@ -24,6 +24,19 @@
 | `russia-10001212`, филиал УдГУ в Можге | udgum.ru             | онлайн-казино «Bounty Casino» (20.11.2026; 08.12 не ответил)      |
 | `russia-10006805`                      | dfrpa-mu.ru          | статья «Вузы Хабаровского края», не сайт организации (08.12.2026) |
 
+Проверка 9 декабря 2026:
+
+- `russia-10001212`: на странице структуры УдГУ (udsu.ru/sveden/struct) названы
+  филиалы в Воткинске и Нижней Туре, филиала в Можге там нет. Похоже, филиал
+  закрыт; его сайта не найдено, ссылка остаётся скрытой.
+- `russia-10006805` (он же `college-10006805`): на странице структуры ВГУЮ
+  (rpa-mu.ru/sveden/struct) сайтом Дальневосточного института назван
+  https://khv.rpa-mu.ru. В каталог адрес ещё не внесён: в записи мониторинга
+  стоит прежний dfrpa-mu.ru, где теперь посторонняя статья, поэтому ссылка
+  скрыта. Внести при наполнении.
+- `russia-2094`: в поиске находятся только сторонние справочники, официального
+  сайта не найдено.
+
 Нужно: найти действующий официальный сайт каждого вуза (по реестру лицензий
 или сайту головного вуза), записать его с источником, убрать запись из
 `lib/website-health.ts`.
@@ -39,3 +52,42 @@
 
 Разбор антибот-страниц, переездов и чужих доменов сделан по сохранённым
 страницам обходов, без новых запросов к сайтам.
+
+## Сайты, отключённые хостингом (9 декабря 2026)
+
+Адрес отвечает заглушкой хостинга: тариф не оплачен, сайт заблокирован или
+временно недоступен. Адрес может по-прежнему принадлежать организации,
+поэтому ссылки в каталоге оставлены. При наполнении проверить заново и найти
+действующий сайт.
+
+| Запись              | Адрес                        | Что открывается                                      |
+| ------------------- | ---------------------------- | ---------------------------------------------------- |
+| `college-101311`    | https://kbapk.do.am          | Tariff Expired                                       |
+| `college-101429`    | http://vorkutamedu.ucoz.ru   | Tariff Expired                                       |
+| `college-101539`    | http://texnikumzp.ucoz.ru    | Tariff Expired                                       |
+| `college-102302`    | http://rubmedkol.ru          | Сайт заблокирован хостинг-провайдером                |
+| `college-102815`    | https://pl43vl.ucoz.ru       | Tariff Expired                                       |
+| `college-104186`    | https://kpt-kamchatka.ru     | Account disabled by server administrator             |
+| `college-104282`    | http://pemstprk.ru           | Ресурс заблокирован - Resource is blocked            |
+| `college-105157`    | http://skfkis.ucoz.ru        | Tariff Expired                                       |
+| `college-106317`    | https://ryazokk.edusite.ru   | Сайт заблокирован                                    |
+| `college-107435`    | http://btts.3dn.ru           | Tariff Expired                                       |
+| `college-110565`    | http://rgtc.ru               | Сайт временно недоступен                             |
+| `college-110742`    | http://sakha-ballet.ru       | Запрошенный сайт отсутствует на нашем хостинге       |
+| `college-110762`    | http://berpl42.edusite.ru    | Сайт заблокирован                                    |
+| `college-111154`    | https://bpgt-edu.ucoz.ru     | Tariff Expired                                       |
+| `college-111271`    | http://birskpl31.ucoz.ru     | Tariff Expired                                       |
+| `college-111598`    | http://www.pl17yar.ru        | Доменное имя временно заблокировано.                 |
+| `college-111721`    | http://psk24-artem.ucoz.net  | Tariff Expired                                       |
+| `college-112146`    | http://lmt.my1.ru            | Tariff Expired                                       |
+| `college-112331`    | http://smollpo.edu22.info    | Хостинг сайтов в домене edu22.info — сайт недоступен |
+| `college-112486`    | https://proflic.ru           | Сайт заблокирован или еще не активировался           |
+| `college-112683`    | http://nporopl92.ru          | Доменное имя временно заблокировано.                 |
+| `college-112776`    | http://www.lstt.edusite.ru   | Сайт заблокирован                                    |
+| `college-12013077`  | http://mgei.ucoz.ru          | Tariff Expired                                       |
+| `college-14014079`  | http://kpu21.ucoz.ru         | Tariff Expired                                       |
+| `college-14014743`  | http://pu35dobrinka.narod.ru | Tariff Expired                                       |
+| `college-5613`      | https://sevask.edusev.ru     | Сайта с указанным доменом не существует              |
+| `college-666666692` | http://yat.ucoz.net          | Tariff Expired                                       |
+| `college-666669067` | http://kud.prof95.ru         | Сайт заблокирован                                    |
+| `russia-12013077`   | http://mgei.ucoz.ru          | Tariff Expired                                       |

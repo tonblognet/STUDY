@@ -9,6 +9,7 @@ import {
   safeWebsite,
 } from "@/lib/colleges/directory";
 import { getCollegeProfile } from "@/lib/colleges/profiles";
+import { officialWebsite } from "@/lib/website-health";
 import { formatDate, formatNumber, sourceHost } from "@/lib/ui/format";
 import { Hint } from "@/components/hint";
 
@@ -23,7 +24,8 @@ export default async function CollegePage({ params }: Props) {
   const college = getCollege((await params).slug);
   if (!college) notFound();
 
-  const website = safeWebsite(college.website);
+  // A re-registered domain is never shown as the college site.
+  const website = safeWebsite(officialWebsite(college));
   const branches = branchesByHead.get(college.slug) ?? [];
   const profile = getCollegeProfile(college.slug);
   const contacts = [
