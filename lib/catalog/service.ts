@@ -27,16 +27,23 @@ async function assertProgramIdentities(
   const incoming = JSON.stringify(
     snapshot.programs.map(({ id, slug }) => ({ id, slug })),
   );
+  // Published identities are read once. A per-candidate subquery re-expanded
+  // every published payload for each program, and the publication stopped
+  // fitting into the transaction timeout as the catalog grew.
   const conflicts = await tx.$queryRaw<Array<{ slug: string }>>`
+    WITH previous AS MATERIALIZED (
+      SELECT DISTINCT program->>'id' AS id, program->>'slug' AS slug
+      FROM "CatalogRevision" revision
+      CROSS JOIN LATERAL jsonb_array_elements(revision.payload->'programs') program
+      WHERE revision.status = 'PUBLISHED'
+    )
     SELECT candidate.slug
     FROM jsonb_to_recordset(${incoming}::jsonb) AS candidate(id text, slug text)
     WHERE EXISTS (
       SELECT 1
-      FROM "CatalogRevision" revision
-      CROSS JOIN LATERAL jsonb_array_elements(revision.payload->'programs') previous
-      WHERE revision.status = 'PUBLISHED'
-        AND ((previous->>'id' = candidate.id AND previous->>'slug' <> candidate.slug)
-          OR (previous->>'slug' = candidate.slug AND previous->>'id' <> candidate.id))
+      FROM previous
+      WHERE (previous.id = candidate.id AND previous.slug <> candidate.slug)
+        OR (previous.slug = candidate.slug AND previous.id <> candidate.id)
     )
     LIMIT 1
   `;
