@@ -38,6 +38,26 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("uses the Moscow admissions office and the published postgraduate specialties of the Humanities Institute", () => {
+    const school = getDirectoryDetails("moscow-110188")!;
+    expect(school.fields.admissionsEmail).toMatchObject({
+      value: "abitur@huminst.ru",
+      sourceYear: 2026,
+    });
+    expect(school.fields.email?.value).toBe("rektorat@huminst.ru");
+    const specialties = school.offerings?.filter(
+      (row) => row.level === "Аспирантура",
+    );
+    expect(specialties?.map((row) => row.code).sort()).toEqual([
+      "5.1.2",
+      "5.1.3",
+      "5.2.1",
+      "5.2.3",
+      "5.2.4",
+      "5.2.6",
+    ]);
+  });
+
   it("keeps GITIS commission contacts for 2027 separate from 2026 creative exams", () => {
     const school = getDirectoryDetails("gitis")!;
     expect(school.fields.admissionsEmail).toMatchObject({
@@ -1048,7 +1068,13 @@ describe("official university profile evidence", () => {
   });
 
   it("dates a newly verified website separately from the monitoring record", () => {
-    for (const slug of ["mti", "guppros", "sportedu", "moscow-2003"]) {
+    for (const slug of [
+      "mti",
+      "guppros",
+      "sportedu",
+      "moscow-2003",
+      "moscow-110188",
+    ]) {
       const university = universities.find((row) => row.slug === slug)!;
       const website = universityFactProfiles.find(
         (row) => row.universitySlug === slug,

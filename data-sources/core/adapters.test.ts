@@ -4,6 +4,24 @@ import { universityAdapters } from "../universities";
 import { programs, universities } from "../../lib/data";
 
 describe("адаптеры официальных источников", () => {
+  it("принимает только проверенные файлы Гуманитарного института на общем хостинге", () => {
+    const adapter = universityAdapters.find(
+      (row) => row.slug === "moscow-110188",
+    )!;
+    const url = "https://yadi.sk/i/s715BhI97XUjDw";
+    const source = { ...adapter.sources[0], url };
+    expect(() => assertOfficialSource(adapter, source)).not.toThrow();
+    expect(() =>
+      assertOfficialSource(adapter, { ...source, url: url + "other" }),
+    ).toThrow();
+    expect(() =>
+      assertOfficialSource(
+        universityAdapters.find((row) => row.slug === "gitis")!,
+        source,
+      ),
+    ).toThrow();
+  });
+
   it("покрывает отдельной конфигурацией каждый вуз публичного каталога", () => {
     expect(universityAdapters).toHaveLength(universities.length);
     expect(

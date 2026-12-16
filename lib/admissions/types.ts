@@ -6,7 +6,15 @@ export type DataStatus =
   | "conflicting_sources"
   | "not_applicable";
 
-export type SourceKind = "html" | "pdf" | "xlsx" | "csv" | "docx";
+export const SOURCE_KINDS = [
+  "html",
+  "pdf",
+  "xlsx",
+  "csv",
+  "docx",
+  "doc",
+] as const;
+export type SourceKind = (typeof SOURCE_KINDS)[number];
 
 export type SourcedValue<T> = {
   value: T | null;

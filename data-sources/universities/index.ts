@@ -28,6 +28,7 @@ import { createUniversityAdapter } from "../core/adapter";
 import type { University } from "../../lib/data";
 import { reviewedFieldDomains } from "../../lib/catalog/directory-sources";
 import { getAdmissionCampaign } from "../../lib/university-admission-campaigns";
+import humanities from "../release/2026-12/evidence/2026-12-16-moscow-110188-admissions.json";
 import { withdrawnWebsite } from "../../lib/website-health";
 
 function reviewedProfileDomains(slug: string): string[] {
@@ -99,6 +100,17 @@ export const universityAdapters = [
         slug: entry.slug,
         name: entry.shortName,
         markers: [entry.shortName, entry.name],
+        // The admissions office links to a shared drive. Trust only the
+        // reviewed documents, never the hosting service or its other users.
+        reviewedDocumentUrls:
+          entry.slug === humanities.universitySlug
+            ? [
+                humanities.sources.rules.url,
+                humanities.sources.exams.url,
+                humanities.sources.limits.url,
+                humanities.sources.duration.url,
+              ]
+            : undefined,
         officialDomains: [
           ...new Set(
             [

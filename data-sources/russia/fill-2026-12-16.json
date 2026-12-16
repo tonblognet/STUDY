@@ -954,6 +954,368 @@
       },
       "faculties": [],
       "offerings": []
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "fields": {
+        "fullName": {
+          "value": "Автономная некоммерческая организация высшего образования «Гуманитарный институт» (г. Москва)",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/main-details",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:29.834000Z",
+          "sourceSha256": "018dbb0321ebaf0073c3559ee5196e16e42f1257f123bac285922b9d8f7e78d1"
+        },
+        "shortName": {
+          "value": "АНО ВО \"Гуманитарный институт\" (г. Москва)",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/main-details",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:29.834000Z",
+          "sourceSha256": "018dbb0321ebaf0073c3559ee5196e16e42f1257f123bac285922b9d8f7e78d1"
+        },
+        "regDate": {
+          "value": "28.09.1995",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/main-details",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:29.834000Z",
+          "sourceSha256": "018dbb0321ebaf0073c3559ee5196e16e42f1257f123bac285922b9d8f7e78d1"
+        },
+        "address": {
+          "value": "129626, г. Москва, вн.тер.г. Муниципальный Округ Алексеевский, ул 1-я Мытищинская, д. 23, к. 1",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/main-details",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:29.834000Z",
+          "sourceSha256": "018dbb0321ebaf0073c3559ee5196e16e42f1257f123bac285922b9d8f7e78d1"
+        },
+        "telephone": {
+          "value": "8(495)682-21-73, 8(967)106-13-16",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/main-details",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:29.834000Z",
+          "sourceSha256": "018dbb0321ebaf0073c3559ee5196e16e42f1257f123bac285922b9d8f7e78d1"
+        },
+        "email": {
+          "value": "rektorat@huminst.ru",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/main-details",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:29.834000Z",
+          "sourceSha256": "018dbb0321ebaf0073c3559ee5196e16e42f1257f123bac285922b9d8f7e78d1"
+        },
+        "hostelInfo": {
+          "value": "В образовательной организации отсутствуют общежития и интернаты",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/scholarship",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:31.233000Z",
+          "sourceSha256": "5e7c6f67ef37664413022d20876e19e8c38ae55c66a2680fb2440166b631cc21"
+        },
+        "admissionsPhone": {
+          "value": "+7-936-218-81-19",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:30.007000Z",
+          "sourceSha256": "bf648816a28787d0647ea140b848993cb8b7913e42d459db97a2e9bced4cec30"
+        },
+        "admissionsUrl": {
+          "value": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:30.007000Z",
+          "sourceSha256": "bf648816a28787d0647ea140b848993cb8b7913e42d459db97a2e9bced4cec30"
+        },
+        "overview": {
+          "value": "Гуманитарный институт в Москве готовит бакалавров, специалистов и аспирантов. Среди направлений подготовки — психология, лингвистика, экономика, менеджмент и юриспруденция.",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/about-us",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:31.198000Z",
+          "sourceSha256": "607410983772f2d2524e0492fa9c805600cecbc10929fe62c30aacc6a0734cc1"
+        },
+        "admissionsEmail": {
+          "value": "abitur@huminst.ru",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/structure",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:31.071000Z",
+          "sourceSha256": "7d48e8225d9370b2bddcb027c19622773e9c99bf32122e623d45782f3b870303"
+        }
+      },
+      "faculties": [
+        {
+          "name": "Юридический факультет",
+          "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceSection": "Абитуриентам. Факультеты, центры образования",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:30.007000Z",
+          "sourceSha256": "bf648816a28787d0647ea140b848993cb8b7913e42d459db97a2e9bced4cec30"
+        },
+        {
+          "name": "Экономический факультет",
+          "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceSection": "Абитуриентам. Факультеты, центры образования",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:30.007000Z",
+          "sourceSha256": "bf648816a28787d0647ea140b848993cb8b7913e42d459db97a2e9bced4cec30"
+        },
+        {
+          "name": "Центр психологического образования",
+          "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceSection": "Абитуриентам. Факультеты, центры образования",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:30.007000Z",
+          "sourceSha256": "bf648816a28787d0647ea140b848993cb8b7913e42d459db97a2e9bced4cec30"
+        },
+        {
+          "name": "Центр лингвистического образования",
+          "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceSection": "Абитуриентам. Факультеты, центры образования",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:26:30.007000Z",
+          "sourceSha256": "bf648816a28787d0647ea140b848993cb8b7913e42d459db97a2e9bced4cec30"
+        }
+      ],
+      "offerings": [
+        {
+          "code": "09.03.03",
+          "title": "Прикладная информатика",
+          "profile": null,
+          "level": "высшее образование - бакалавриат",
+          "forms": "очная, заочная",
+          "duration": "4 года (очная форма обучения), 5 лет (заочная форма обучения)",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 09.03.03",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-16a0e64c55a4afaa"
+        },
+        {
+          "code": "37.03.01",
+          "title": "Психология",
+          "profile": null,
+          "level": "высшее образование - бакалавриат",
+          "forms": "очная,очно-заочная",
+          "duration": "4 года (очная форма обучения), 5 лет (очно-заочная форма обучения)",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 37.03.01",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-c8f6b0f686cffd23"
+        },
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": null,
+          "level": "высшее образование - бакалавриат",
+          "forms": "очная,очно-заочная, заочная",
+          "duration": "4 года (очная форма обучения), 5 лет (очно-заочная форма обучения), 3 года (заочная форма обучения, на базе ВО)",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 38.03.01",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-ecf718742e846aea"
+        },
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": null,
+          "level": "высшее образование - бакалавриат",
+          "forms": "очная, очно-заочная, заочная",
+          "duration": "4 года (очная форма обучения), 5 лет (очно-заочная форма обучения), 3 года (заочная форма обучения, на базе ВО)",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 38.03.02",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-cedf3e55eb701d6d"
+        },
+        {
+          "code": "40.03.01",
+          "title": "Юриспруденция",
+          "profile": "гражданско-правовая",
+          "level": "высшее образование - бакалавриат",
+          "forms": "очная, очно-заочная, заочная",
+          "duration": "4 года (очная форма обучения), 5 лет (очно-заочная форма обучения), 3 года (заочная форма обучения, на базе ВО)",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 40.03.01",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-16ccd8baf830603e"
+        },
+        {
+          "code": "40.03.01",
+          "title": "Юриспруденция",
+          "profile": "Уголовно-правовая",
+          "level": "высшее образование - бакалавриат",
+          "forms": "очная, очно-заочная, заочная",
+          "duration": "4 года (очная форма обучения), 5 лет (очно-заочная форма обучения), 3 года (заочная форма обучения, на базе ВО)",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 40.03.01",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-2615be7d233ddb25"
+        },
+        {
+          "code": "45.03.02",
+          "title": "Лингвистика",
+          "profile": null,
+          "level": "высшее образование - бакалавриат",
+          "forms": "очная, очно-заочная",
+          "duration": "4 года (очная форма обучения), 5 лет (очно-заочная форма обучения)",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 45.03.02",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-b8e12fa205c72ccb"
+        },
+        {
+          "code": "38.05.01",
+          "title": "Экономическая безопасность",
+          "profile": null,
+          "level": "высшее образование - специалитет",
+          "forms": "очная, заочная",
+          "duration": "5 лет (очная форма обучения), 6 лет (заочная форма обучения)",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 38.05.01",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-3cc9dc4b478270d7"
+        },
+        {
+          "code": "45.05.01",
+          "title": "Перевод и переводоведение",
+          "profile": null,
+          "level": "высшее образование - специалитет",
+          "forms": "очная",
+          "duration": "5 лет (очная форма обучения)",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 45.05.01",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-325f5eabf0acf0d0"
+        },
+        {
+          "code": "40.06.01",
+          "title": "Юриспруденция",
+          "profile": null,
+          "level": "высшее образование - подготовка кадров высшей квалификации",
+          "forms": "очная",
+          "duration": "3 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Образование. Информация по образовательным программам головного института в Москве, строка 40.06.01",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:26:30.184000Z",
+          "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a",
+          "id": "moscow-110188-official-3ec468b6ea05d16d"
+        },
+        {
+          "code": "5.2.1",
+          "title": "Экономическая теория",
+          "profile": null,
+          "level": "Аспирантура",
+          "forms": "Очная",
+          "duration": "3 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Аспирантура. Экономика, ФГТ. Научная специальность 5.2.1",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/economics-postgrad",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:27:39.253000Z",
+          "sourceSha256": "6a0f2f36dd7879105c900e5eca69d2b273a2451d8c7a313fbc631c6080ed369f",
+          "id": "moscow-110188-official-968f08bc69e3e34b"
+        },
+        {
+          "code": "5.2.3",
+          "title": "Региональная и отраслевая экономика",
+          "profile": null,
+          "level": "Аспирантура",
+          "forms": "Очная",
+          "duration": "3 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Аспирантура. Экономика, ФГТ. Научная специальность 5.2.3",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/economics-postgrad",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:27:39.253000Z",
+          "sourceSha256": "6a0f2f36dd7879105c900e5eca69d2b273a2451d8c7a313fbc631c6080ed369f",
+          "id": "moscow-110188-official-26abaada3f3a1094"
+        },
+        {
+          "code": "5.2.4",
+          "title": "Финансы",
+          "profile": null,
+          "level": "Аспирантура",
+          "forms": "Очная",
+          "duration": "3 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Аспирантура. Экономика, ФГТ. Научная специальность 5.2.4",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/economics-postgrad",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:27:39.253000Z",
+          "sourceSha256": "6a0f2f36dd7879105c900e5eca69d2b273a2451d8c7a313fbc631c6080ed369f",
+          "id": "moscow-110188-official-17d7f7d3d83b1db7"
+        },
+        {
+          "code": "5.2.6",
+          "title": "Менеджмент",
+          "profile": null,
+          "level": "Аспирантура",
+          "forms": "Очная",
+          "duration": "3 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Аспирантура. Экономика, ФГТ. Научная специальность 5.2.6",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/economics-postgrad",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:27:39.253000Z",
+          "sourceSha256": "6a0f2f36dd7879105c900e5eca69d2b273a2451d8c7a313fbc631c6080ed369f",
+          "id": "moscow-110188-official-9c106d9c10c0f6e1"
+        },
+        {
+          "code": "5.1.2",
+          "title": "Публично-правовые (государственно-правовые) науки",
+          "profile": null,
+          "level": "Аспирантура",
+          "forms": "Очная",
+          "duration": "3 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Аспирантура. Юриспруденция, ФГТ. Научная специальность 5.1.2",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/jurisprudence-postgrad",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:34:34.867000Z",
+          "sourceSha256": "7177a446aba25a9b3fe8baad004695181100dbb95ea2243a7926a0df3ed13a5d",
+          "id": "moscow-110188-official-6415a7fc7fbca9df"
+        },
+        {
+          "code": "5.1.3",
+          "title": "Частно-правовые (цивилистические) науки",
+          "profile": null,
+          "level": "Аспирантура",
+          "forms": "Очная",
+          "duration": "3 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Аспирантура. Юриспруденция, ФГТ. Научная специальность 5.1.3",
+          "sourceUrl": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/jurisprudence-postgrad",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:34:34.867000Z",
+          "sourceSha256": "7177a446aba25a9b3fe8baad004695181100dbb95ea2243a7926a0df3ed13a5d",
+          "id": "moscow-110188-official-49f9d39fbf96396c"
+        }
+      ]
     }
   ],
   "sources": [
@@ -1126,6 +1488,96 @@
       "sourceSha256Basis": "response-bytes",
       "bytes": 138500,
       "sourceSha256": "019d635983b245e961925f956c58731bc33a237d7ae2a360ca4f5ce069cf858c"
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "id": "moscow-110188:main",
+      "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/main-details",
+      "checkedAt": "2026-12-16T01:26:29.834000Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 354834,
+      "sourceSha256": "018dbb0321ebaf0073c3559ee5196e16e42f1257f123bac285922b9d8f7e78d1"
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "id": "moscow-110188:struct",
+      "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/structure",
+      "checkedAt": "2026-12-16T01:26:31.071000Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 285640,
+      "sourceSha256": "7d48e8225d9370b2bddcb027c19622773e9c99bf32122e623d45782f3b870303"
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "id": "moscow-110188:grant",
+      "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/scholarship",
+      "checkedAt": "2026-12-16T01:26:31.233000Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 273063,
+      "sourceSha256": "5e7c6f67ef37664413022d20876e19e8c38ae55c66a2680fb2440166b631cc21"
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "id": "moscow-110188:app",
+      "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/applicants",
+      "checkedAt": "2026-12-16T01:26:30.007000Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 329962,
+      "sourceSha256": "bf648816a28787d0647ea140b848993cb8b7913e42d459db97a2e9bced4cec30"
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "id": "moscow-110188:about",
+      "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/about-us",
+      "checkedAt": "2026-12-16T01:26:31.198000Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 326029,
+      "sourceSha256": "607410983772f2d2524e0492fa9c805600cecbc10929fe62c30aacc6a0734cc1"
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "id": "moscow-110188:edu",
+      "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/education",
+      "checkedAt": "2026-12-16T01:26:30.184000Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 409194,
+      "sourceSha256": "cad3b05c37ea07c72cc90f643fce33eaf84401229291c61273d14bf066935e8a"
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "id": "moscow-110188:econ",
+      "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/economics-postgrad",
+      "checkedAt": "2026-12-16T01:27:39.253000Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 233297,
+      "sourceSha256": "6a0f2f36dd7879105c900e5eca69d2b273a2451d8c7a313fbc631c6080ed369f"
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "id": "moscow-110188:paid",
+      "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/paid-educational-services",
+      "checkedAt": "2026-12-16T01:27:57.294000Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 267135,
+      "sourceSha256": "6ebca0f4b693e465b10b63b080fe8c796a5cad27d3da07b74c68c360b1b674fc"
+    },
+    {
+      "universitySlug": "moscow-110188",
+      "id": "moscow-110188:lawgrad",
+      "url": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/jurisprudence-postgrad",
+      "checkedAt": "2026-12-16T01:34:34.867000Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 233382,
+      "sourceSha256": "7177a446aba25a9b3fe8baad004695181100dbb95ea2243a7926a0df3ed13a5d"
     }
   ],
   "issues": [
@@ -1175,14 +1627,25 @@
       "kind": "campaign_scope",
       "note": "Даты на странице комиссии относятся к набору 2027 года. Факультетские телефоны и почта отделены от общих контактов.",
       "universitySlug": "gitis"
+    },
+    {
+      "kind": "official_domain",
+      "note": "Раздел «Структура» прямо указывает оба официальных домена www.huminst.ru и гуманитарный-институт.рф. У первого адреса не прошла проверка сертификата. Документы и контакты собраны со второго домена.",
+      "universitySlug": "moscow-110188"
+    },
+    {
+      "kind": "admissions",
+      "note": "Перечень программ не подтверждает приём на конкретный год. Код 40.06.01 приведён по таблице в разделе «Образование», а шесть научных специальностей по ФГТ — по страницам аспирантуры. Общий код 38.06.01 из меню отдельно не дублировался.",
+      "universitySlug": "moscow-110188"
     }
   ],
   "scopes": {
     "vgik": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор.",
     "raikin": "ВШСИ. Сведения о факультетах и общежитиях, контакты комиссии 2026 года, перечень образовательных программ по формам обучения. Указание программы в перечне не подтверждает набор.",
     "moscow-2003": "ВШУ (ЦКО), Москва. Контакты, учебный корпус, кафедры, формы обучения и сведения об общежитиях. Условия приёма за 2026 год хранятся отдельно.",
-    "gitis": "ГИТИС, Москва. История по официальным сведениям вуза и общие контакты приёмной комиссии бакалавриата и специалитета. Порядок приёма 2027 года не распространяется на 2026 год."
+    "gitis": "ГИТИС, Москва. История по официальным сведениям вуза и общие контакты приёмной комиссии бакалавриата и специалитета. Порядок приёма 2027 года не распространяется на 2026 год.",
+    "moscow-110188": "Гуманитарный институт (г. Москва). Раздел сведений об образовательной организации и страница приёмной комиссии, проверка 16.12.2026. Справочные поля без даты на страницах сведений отнесены к году проверки. Два факультета и два центра приведены по странице приёма за 2026 год. Перечень программ головного института и научные специальности аспирантуры по экономике и юриспруденции приведены без года набора."
   },
-  "scope": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор. | ВШСИ. Сведения о факультетах и общежитиях, контакты комиссии 2026 года, перечень образовательных программ по формам обучения. Указание программы в перечне не подтверждает набор. | ВШУ (ЦКО), Москва. Контакты, учебный корпус, кафедры, формы обучения и сведения об общежитиях. Условия приёма за 2026 год хранятся отдельно. | ГИТИС, Москва. История по официальным сведениям вуза и общие контакты приёмной комиссии бакалавриата и специалитета. Порядок приёма 2027 года не распространяется на 2026 год.",
-  "checkedAt": "2026-12-16T01:08:33.915410Z"
+  "scope": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор. | ВШСИ. Сведения о факультетах и общежитиях, контакты комиссии 2026 года, перечень образовательных программ по формам обучения. Указание программы в перечне не подтверждает набор. | ВШУ (ЦКО), Москва. Контакты, учебный корпус, кафедры, формы обучения и сведения об общежитиях. Условия приёма за 2026 год хранятся отдельно. | ГИТИС, Москва. История по официальным сведениям вуза и общие контакты приёмной комиссии бакалавриата и специалитета. Порядок приёма 2027 года не распространяется на 2026 год. | Гуманитарный институт (г. Москва). Раздел сведений об образовательной организации и страница приёмной комиссии, проверка 16.12.2026. Справочные поля без даты на страницах сведений отнесены к году проверки. Два факультета и два центра приведены по странице приёма за 2026 год. Перечень программ головного института и научные специальности аспирантуры по экономике и юриспруденции приведены без года набора.",
+  "checkedAt": "2026-12-16T01:34:34.867000Z"
 }

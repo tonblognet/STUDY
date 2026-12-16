@@ -7,6 +7,7 @@ import type { CatalogSnapshot } from "./types";
 import { CatalogError } from "./types";
 import { isReviewedDirectoryUrl } from "./directory-sources";
 import { admissionFactSchema } from "@/lib/admissions/facts-schema";
+import { SOURCE_KINDS } from "@/lib/admissions/types";
 import { createHseAdmissionResourcesSchema } from "./hse-admission-resources-schema";
 
 const text = z.string().min(1);
@@ -31,7 +32,7 @@ const status = z.enum([
   "conflicting_sources",
   "not_applicable",
 ]);
-const sourceKind = z.enum(["html", "pdf", "xlsx", "csv", "docx"]);
+const sourceKind = z.enum(SOURCE_KINDS);
 export const sourcedSchema = <T extends z.ZodType>(value: T) =>
   z
     .object({

@@ -53,6 +53,7 @@ const sourceTypes: Record<SourceKind, string> = {
   xlsx: "XLSX",
   csv: "CSV",
   docx: "MANUAL",
+  doc: "MANUAL",
 };
 
 export function matchesPersistedUniversityFact(

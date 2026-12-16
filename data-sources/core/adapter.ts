@@ -1,3 +1,5 @@
+import type { SourceKind } from "../../lib/admissions/types";
+
 export type SourceCategory =
   | "programs"
   | "rules"
@@ -14,7 +16,7 @@ export type OfficialSource = {
   url: string;
   title: string;
   year: number;
-  format: "html" | "pdf" | "xlsx" | "csv" | "docx";
+  format: SourceKind;
   locator?: string;
 };
 
@@ -22,6 +24,8 @@ export type UniversityAdapter = {
   slug: string;
   name: string;
   officialDomains: string[];
+  /** Individual reviewed files hosted outside the university's own domains. */
+  reviewedDocumentUrls?: readonly string[];
   sources: OfficialSource[];
   parse: (
     content: string,
@@ -62,6 +66,7 @@ export function assertOfficialSource(
   source: OfficialSource,
 ) {
   const hostname = new URL(source.url).hostname.toLowerCase();
+  if (adapter.reviewedDocumentUrls?.includes(source.url)) return;
   if (
     !adapter.officialDomains.some(
       (domain) => hostname === domain || hostname.endsWith(`.${domain}`),

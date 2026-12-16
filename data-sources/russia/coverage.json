@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-16T01:33:13.308Z",
+  "generatedAt": "2026-12-16T01:42:49.811Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
-    "universitiesWithFields": 868,
-    "sourcedFields": 5480,
-    "universitiesWithFaculties": 498,
-    "faculties": 3538,
-    "universitiesWithEducationalListings": 650,
-    "educationalListings": 75830,
+    "universitiesWithFields": 869,
+    "sourcedFields": 5491,
+    "universitiesWithFaculties": 499,
+    "faculties": 3542,
+    "universitiesWithEducationalListings": 651,
+    "educationalListings": 75846,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 631,
-    "verifiedAdmissionPrograms": 425,
-    "universitiesWithoutFaculties": 727,
-    "universitiesWithoutAdmissionPrograms": 1194
+    "admissionPrograms": 646,
+    "verifiedAdmissionPrograms": 434,
+    "universitiesWithoutFaculties": 726,
+    "universitiesWithoutAdmissionPrograms": 1193
   },
   "cities": [
     {
@@ -957,8 +957,8 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 93,
-      "admissionPrograms": 486
+      "universitiesWithFaculties": 94,
+      "admissionPrograms": 501
     },
     {
       "city": "Мурманск",
@@ -1941,28 +1941,6 @@
   ],
   "nextExistingBatch": [
     {
-      "slug": "moscow-110188",
-      "name": "Гуманитарный институт\" (г. Москва)",
-      "city": "Москва",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "https://www.huminst.ru"
-    },
-    {
       "slug": "imeii",
       "name": "Институт менеджмента, экономики и инноваций",
       "city": "Москва",
@@ -2521,6 +2499,20 @@
         "admissionPrograms"
       ],
       "officialWebsite": "http://mdab.ru/"
+    },
+    {
+      "slug": "moscow-1860",
+      "name": "Институт непрерывного образования",
+      "city": "Москва",
+      "missing": [
+        "admissionsPhone",
+        "admissionsEmail",
+        "hostelInfo",
+        "overview",
+        "faculties",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "http://www.icone.ru"
     }
   ],
   "universities": [
@@ -2997,37 +2989,22 @@
     },
     {
       "slug": "moscow-110188",
-      "name": "Гуманитарный институт\" (г. Москва)",
+      "name": "Гуманитарный институт (г. Москва)",
       "city": "Москва",
       "region": null,
       "scope": "existing",
       "organizationSourceYear": 2025,
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=110188",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
-      "officialWebsite": "https://www.huminst.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
-      "educationalListings": 0,
+      "officialWebsite": "https://xn----7sbak0acafxlcd8athibacq3n.xn--p1ai/",
+      "sourcedFields": 11,
+      "faculties": 4,
+      "educationalListings": 16,
       "historicalEducationAreas": 5,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 15,
+      "verifiedAdmissionPrograms": 9,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "bnd",

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Program } from "@/lib/data";
+import { SOURCE_KINDS } from "@/lib/admissions/types";
 import type {
   DataStatus,
   HistoricalPoint,
@@ -215,7 +216,7 @@ export function CatalogProgramEditor({
           setFact({ ...fact, sourceKind: event.target.value as SourceKind })
         }
       >
-        {["html", "pdf", "xlsx", "csv", "docx"].map((kind) => (
+        {SOURCE_KINDS.map((kind) => (
           <option key={kind}>{kind}</option>
         ))}
       </select>
