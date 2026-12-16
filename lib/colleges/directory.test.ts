@@ -77,6 +77,25 @@ describe("college directory", () => {
 });
 
 describe("college profiles from official sites", () => {
+  it("preserves separate study forms and distinguishes an undated program list", () => {
+    const medical = getCollegeProfile("college-103410")!;
+    const medicine = medical.programs.filter(({ code }) => code === "31.02.01");
+    expect(medicine.map(({ forms }) => forms).sort()).toEqual(
+      ["очная", "очно-заочная"].sort(),
+    );
+    for (const program of medicine) {
+      expect(program).toMatchObject({
+        title: "Лечебное дело",
+        sourceYear: 2026,
+        sourceUrl: "https://vbmk33.ru/index/obrazovanie/0-85",
+      });
+    }
+    const agricultural = getCollegeProfile("college-103109")!;
+    expect(agricultural.programs).toContainEqual(
+      expect.objectContaining({ code: "36.02.01", sourceYear: null }),
+    );
+  });
+
   const hostOf = (url: string) =>
     new URL(url).hostname.replace(/^www\./, "").toLowerCase();
 

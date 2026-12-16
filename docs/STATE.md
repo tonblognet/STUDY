@@ -33,7 +33,7 @@
 | Результаты приёма (баллы, места, цены)        | 8 229   | `data-sources/admissions/facts.json`, 29 вузов    |
 | Привязки результатов к программам             | 55      | `data-sources/admissions/program-fact-links.json` |
 | Колледжи и филиалы                            | 4 155   | `data-sources/colleges/directory-2025.json`       |
-| Колледжи с профилем (контакты, специальности) | 26      | `moscow-profiles.json`, `region-profiles.json`    |
+| Колледжи с профилем (контакты, специальности) | 115     | `moscow-profiles.json`, `region-profiles.json`    |
 
 Карточки заполнены неравномерно: условия приёма с проверкой есть у СПбГУ
 (106 программ), МГУ (73 из 85), РАНХиГС (67), ВШЭ (42 из 121), РЭУ (25),
