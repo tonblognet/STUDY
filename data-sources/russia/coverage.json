@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-09T21:04:22.868Z",
+  "generatedAt": "2026-12-16T01:15:26.660Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
     "universitiesWithFields": 868,
-    "sourcedFields": 5463,
+    "sourcedFields": 5465,
     "universitiesWithFaculties": 496,
-    "faculties": 3529,
+    "faculties": 3531,
     "universitiesWithEducationalListings": 648,
-    "educationalListings": 75782,
+    "educationalListings": 75793,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 560,
-    "verifiedAdmissionPrograms": 362,
+    "admissionPrograms": 583,
+    "verifiedAdmissionPrograms": 385,
     "universitiesWithoutFaculties": 729,
-    "universitiesWithoutAdmissionPrograms": 1198
+    "universitiesWithoutAdmissionPrograms": 1197
   },
   "cities": [
     {
@@ -958,7 +958,7 @@
       "city": "Москва",
       "universities": 160,
       "universitiesWithFaculties": 91,
-      "admissionPrograms": 415
+      "admissionPrograms": 438
     },
     {
       "city": "Мурманск",
@@ -5335,14 +5335,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1723",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "http://www.vgik.info",
-      "sourcedFields": 9,
-      "faculties": 7,
-      "educationalListings": 19,
+      "sourcedFields": 11,
+      "faculties": 9,
+      "educationalListings": 30,
       "historicalEducationAreas": 3,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 23,
+      "verifiedAdmissionPrograms": 23,
       "currentLicenseStatus": "not_checked",
-      "missing": ["hostelInfo", "overview", "admissionPrograms"]
+      "missing": []
     },
     {
       "slug": "rpa",

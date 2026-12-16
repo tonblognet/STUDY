@@ -1,0 +1,272 @@
+{
+  "sourceYear": null,
+  "profiles": [
+    {
+      "universitySlug": "vgik",
+      "fields": {
+        "overview": {
+          "value": "ВГИК открылся в Москве в 1919 году как Государственная школа кинематографии. В 1930 году школа получила статус института кинематографии.",
+          "sourceUrl": "https://vgik.info/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:18.242930Z",
+          "sourceSha256": "927a848fa56ed7ae1032d746c43cf444ebb4ec9d831eb06faacea0097780e1a7"
+        },
+        "hostelInfo": {
+          "value": "для заселения вновь поступивших обучающихся в 2026/27 учебном году выделено 120 койко-мест (30 блоков).",
+          "sourceUrl": "https://vgik.info/abiturient/higher/abiturientam.php",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:56.267340Z",
+          "sourceSha256": "e6f4f986f87c72f5fa811eccde1f40e1ae91a4c783b60dd7a62c417b5fa9e2b9"
+        }
+      },
+      "faculties": [
+        {
+          "name": "Институт анимации и цифровых технологий",
+          "url": null,
+          "sourceSection": "Структура и органы управления образовательной организацией",
+          "sourceUrl": "https://vgik.info/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:19.423927Z",
+          "sourceSha256": "9e256df1653054955544c62adb0083bc02387bc6c0a5b56b9e489a6d24a8354c"
+        },
+        {
+          "name": "Факультет виртуальной реальности и искусственного интеллекта",
+          "url": null,
+          "sourceSection": "Структура и органы управления образовательной организацией",
+          "sourceUrl": "https://vgik.info/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:19.423927Z",
+          "sourceSha256": "9e256df1653054955544c62adb0083bc02387bc6c0a5b56b9e489a6d24a8354c"
+        }
+      ],
+      "offerings": [
+        {
+          "code": "52.04.02",
+          "title": "Драматургия",
+          "profile": "Сценарное мастерство",
+          "level": "высшее образование - магистратура",
+          "forms": "очная",
+          "duration": "2 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-972ab382b872694b"
+        },
+        {
+          "code": "52.09.07",
+          "title": "Драматургия",
+          "profile": null,
+          "level": "высшее образование ассистентура - стажировка",
+          "forms": "очная",
+          "duration": "2 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-923baf69f004dd9d"
+        },
+        {
+          "code": "55.09.01",
+          "title": "Режиссура аудиовизуальных искусств (по видам)",
+          "profile": "Режиссура мультимедиа / Режиссура ТВ программ",
+          "level": "высшее образование ассистентура - стажировка",
+          "forms": "очная",
+          "duration": "2 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-e25909df228c718e"
+        },
+        {
+          "code": "50.06.01",
+          "title": "Искусствоведение",
+          "profile": "17.00.03 Кино-, теле- и другие экранные искусства",
+          "level": "высшее образование – подготовка кадров высшей квалификации (аспирантура)",
+          "forms": "очная",
+          "duration": "3 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-565fea696c17e64f"
+        },
+        {
+          "code": "50.06.01",
+          "title": "Искусствоведение",
+          "profile": "17.00.03 Кино-, теле- и другие экранные искусства",
+          "level": "высшее образование – подготовка кадров высшей квалификации",
+          "forms": "заочная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-5fced64345215c07"
+        },
+        {
+          "code": "5.10.3",
+          "title": "Виды искусства (Кино-, теле- и другие экранные искусства)",
+          "profile": null,
+          "level": "высшее образование – подготовка кадров высшей квалификации (аспирантура)",
+          "forms": "очная",
+          "duration": "3 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-12d4171a51ff8af7"
+        },
+        {
+          "code": "09.02.05",
+          "title": "Прикладная информатика (по отраслям)",
+          "profile": null,
+          "level": "среднее профессиональное образование",
+          "forms": "очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-dc4ac6a54f30cf4d"
+        },
+        {
+          "code": "54.02.08",
+          "title": "Техника и искусство фотографии",
+          "profile": null,
+          "level": "среднее профессиональное образование",
+          "forms": "очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-33770c356b913046"
+        },
+        {
+          "code": "55.02.01",
+          "title": "Театральная и аудиовизуальная техника (по видам)",
+          "profile": "Киновидеотехника / Техника и технологии аудиовизуальных программ",
+          "level": "среднее профессиональное образование",
+          "forms": "очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-737182558557c11d"
+        },
+        {
+          "code": "54.02.05",
+          "title": "Живопись (по видам)",
+          "profile": "Станковая живопись",
+          "level": "среднее профессиональное образование",
+          "forms": "очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-420f8b4a8f244150"
+        },
+        {
+          "code": "55.02.02",
+          "title": "Анимация и анимационное кино (по видам)",
+          "profile": null,
+          "level": "среднее профессиональное образование",
+          "forms": "очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Сведения об образовательной организации — Образование",
+          "sourceUrl": "https://vgik.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:21.110324Z",
+          "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d",
+          "id": "vgik-official-c83b415369e9c7db"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "universitySlug": "vgik",
+      "id": "vgik:common-927a848f",
+      "url": "https://vgik.info/sveden/common/",
+      "checkedAt": "2026-12-16T01:06:18.242930Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 54122,
+      "sourceSha256": "927a848fa56ed7ae1032d746c43cf444ebb4ec9d831eb06faacea0097780e1a7"
+    },
+    {
+      "universitySlug": "vgik",
+      "id": "vgik:struct-9e256df1",
+      "url": "https://vgik.info/sveden/struct/",
+      "checkedAt": "2026-12-16T01:06:19.423927Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 100958,
+      "sourceSha256": "9e256df1653054955544c62adb0083bc02387bc6c0a5b56b9e489a6d24a8354c"
+    },
+    {
+      "universitySlug": "vgik",
+      "id": "vgik:education-2f428baf",
+      "url": "https://vgik.info/sveden/education/",
+      "checkedAt": "2026-12-16T01:06:21.110324Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 377004,
+      "sourceSha256": "2f428bafd8dc5f788fb38f2b3926755ec5374d910b405d7678777974e891dc0d"
+    },
+    {
+      "universitySlug": "vgik",
+      "id": "vgik:vgikpr",
+      "url": "https://vgik.info/abiturient/higher/abiturientam.php",
+      "checkedAt": "2026-12-16T01:06:56.267340Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 177029,
+      "sourceSha256": "e6f4f986f87c72f5fa811eccde1f40e1ae91a4c783b60dd7a62c417b5fa9e2b9"
+    }
+  ],
+  "issues": [
+    {
+      "kind": "offering_level_typo",
+      "code": "55.02.03",
+      "note": "В таблице образовательных программ ВГИКа уровень указан как «реднее профессиональное образование». Строку «Кино- и телепроизводство» оставили до отдельной сверки.",
+      "sourceUrl": "https://vgik.info/sveden/education/",
+      "universitySlug": "vgik"
+    },
+    {
+      "kind": "offerings_already_in_catalog",
+      "note": "Оставлены новые сочетания кода и формы. Повторы из учебных планов и сводные строки с несколькими формами исключены. По СПО 55.02.02 выбрано полное название «Анимация и анимационное кино (по видам)».",
+      "universitySlug": "vgik"
+    }
+  ],
+  "scopes": {
+    "vgik": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор."
+  },
+  "scope": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор.",
+  "checkedAt": "2026-12-16T01:06:56.267340Z"
+}

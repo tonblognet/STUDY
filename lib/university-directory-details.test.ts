@@ -38,6 +38,29 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("keeps the VGIK housing allocation separate from its published programs", () => {
+    const vgik = getDirectoryDetails("vgik")!;
+    expect(vgik.fields.hostelInfo).toMatchObject({
+      sourceYear: 2026,
+      sourceUrl: "https://vgik.info/abiturient/higher/abiturientam.php",
+      value: expect.stringContaining("120 койко-мест"),
+    });
+    expect(vgik.faculties?.map((unit) => unit.name)).toContain(
+      "Институт анимации и цифровых технологий",
+    );
+    expect(vgik.offerings).toContainEqual(
+      expect.objectContaining({
+        code: "52.04.02",
+        profile: "Сценарное мастерство",
+        forms: "очная",
+        admissionsStatus: "pending_review",
+      }),
+    );
+    expect(
+      programs.filter((program) => program.universitySlug === "vgik"),
+    ).toHaveLength(23);
+  });
+
   it("fills the Moscow HSE card with sourced facts scoped to their published purpose", () => {
     const profile = getDirectoryDetails("hse")!;
     expect(profile.fields).toMatchObject(

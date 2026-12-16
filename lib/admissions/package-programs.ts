@@ -11,6 +11,7 @@ import mipt from "@/data-sources/release/2026-12/evidence/2026-12-09-mipt-admiss
 import ranepa from "@/data-sources/release/2026-12/evidence/2026-12-09-ranepa-admissions.json";
 import rea from "@/data-sources/release/2026-12/evidence/2026-12-09-rea-admissions.json";
 import spbu from "@/data-sources/release/2026-12/evidence/2026-12-09-spbu-admissions.json";
+import vgik from "@/data-sources/release/2026-12/evidence/2026-12-16-vgik-admissions.json";
 
 /**
  * Program cards built from admissions evidence packages of one common layout
@@ -120,6 +121,7 @@ export const programPackages: ProgramsPackage[] = [
   mipt,
   ranepa,
   rea,
+  vgik,
 ];
 
 /** Earlier cards that a package card replaces; they are not published. */
