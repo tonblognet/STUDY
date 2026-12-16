@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-16T01:21:49.058Z",
+  "generatedAt": "2026-12-16T01:30:25.618Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
     "universitiesWithFields": 868,
-    "sourcedFields": 5468,
-    "universitiesWithFaculties": 497,
-    "faculties": 3533,
-    "universitiesWithEducationalListings": 649,
-    "educationalListings": 75804,
+    "sourcedFields": 5477,
+    "universitiesWithFaculties": 498,
+    "faculties": 3538,
+    "universitiesWithEducationalListings": 650,
+    "educationalListings": 75830,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 586,
-    "verifiedAdmissionPrograms": 388,
-    "universitiesWithoutFaculties": 728,
-    "universitiesWithoutAdmissionPrograms": 1196
+    "admissionPrograms": 602,
+    "verifiedAdmissionPrograms": 396,
+    "universitiesWithoutFaculties": 727,
+    "universitiesWithoutAdmissionPrograms": 1195
   },
   "cities": [
     {
@@ -957,8 +957,8 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 92,
-      "admissionPrograms": 441
+      "universitiesWithFaculties": 93,
+      "admissionPrograms": 457
     },
     {
       "city": "Мурманск",
@@ -2159,27 +2159,6 @@
       "officialWebsite": "https://vumo.mil.ru/"
     },
     {
-      "slug": "moscow-2003",
-      "name": "Высшая школа управления\" (ЦКО)",
-      "city": "Москва",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "http://www.miyu.ru"
-    },
-    {
       "slug": "moscow-110216",
       "name": "Институт деловой карьеры",
       "city": "Москва",
@@ -2528,6 +2507,20 @@
         "admissionPrograms"
       ],
       "officialWebsite": "http://rpa-mu.ru"
+    },
+    {
+      "slug": "mdab",
+      "name": "Духовная Академия \"Благодать\" христиан веры евангельской",
+      "city": "Москва",
+      "missing": [
+        "admissionsPhone",
+        "admissionsEmail",
+        "overview",
+        "faculties",
+        "educationalListings",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "http://mdab.ru/"
     }
   ],
   "universities": [
@@ -4036,36 +4029,22 @@
     },
     {
       "slug": "moscow-2003",
-      "name": "Высшая школа управления\" (ЦКО)",
+      "name": "Высшая школа управления (ЦКО)",
       "city": "Москва",
       "region": null,
       "scope": "existing",
       "organizationSourceYear": 2025,
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=2003",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
-      "officialWebsite": "http://www.miyu.ru",
-      "sourcedFields": 1,
-      "faculties": 0,
-      "educationalListings": 0,
+      "officialWebsite": "https://hsmanagement.ru/",
+      "sourcedFields": 10,
+      "faculties": 5,
+      "educationalListings": 26,
       "historicalEducationAreas": 4,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 16,
+      "verifiedAdmissionPrograms": 8,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": ["admissionsEmail"]
     },
     {
       "slug": "moscow-666669477",

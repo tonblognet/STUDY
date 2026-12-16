@@ -419,6 +419,513 @@
           "id": "raikin-official-58acf07af6fc7937"
         }
       ]
+    },
+    {
+      "universitySlug": "moscow-2003",
+      "fields": {
+        "fullName": {
+          "value": "Автономная некоммерческая организация высшего образования \"Высшая школа управления\" (ЦКО)",
+          "sourceUrl": "https://hsmanagement.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:16.895684Z",
+          "sourceSha256": "908334131497d3eec3d1b90a673f90802d6fbe43be4038c33a2efb80983931e5"
+        },
+        "shortName": {
+          "value": "АНО ВО \"Высшая школа управления\" (ЦКО)",
+          "sourceUrl": "https://hsmanagement.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:16.895684Z",
+          "sourceSha256": "908334131497d3eec3d1b90a673f90802d6fbe43be4038c33a2efb80983931e5"
+        },
+        "regDate": {
+          "value": "27 ноября 2002 г.",
+          "sourceUrl": "https://hsmanagement.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:16.895684Z",
+          "sourceSha256": "908334131497d3eec3d1b90a673f90802d6fbe43be4038c33a2efb80983931e5"
+        },
+        "address": {
+          "value": "111020 г. Москва, ул. 2-ая Синичкина, д. 9А",
+          "sourceUrl": "https://hsmanagement.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:16.895684Z",
+          "sourceSha256": "908334131497d3eec3d1b90a673f90802d6fbe43be4038c33a2efb80983931e5"
+        },
+        "telephone": {
+          "value": "+7 (495) 414-15-68",
+          "sourceUrl": "https://hsmanagement.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:16.895684Z",
+          "sourceSha256": "908334131497d3eec3d1b90a673f90802d6fbe43be4038c33a2efb80983931e5"
+        },
+        "email": {
+          "value": "info@hsmanagement.ru",
+          "sourceUrl": "https://hsmanagement.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:16.895684Z",
+          "sourceSha256": "908334131497d3eec3d1b90a673f90802d6fbe43be4038c33a2efb80983931e5"
+        },
+        "overview": {
+          "value": "ВШУ готовит бакалавров и специалистов. В институте есть очная, очно-заочная и заочная формы обучения.",
+          "sourceUrl": "https://hsmanagement.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:16.895684Z",
+          "sourceSha256": "908334131497d3eec3d1b90a673f90802d6fbe43be4038c33a2efb80983931e5"
+        },
+        "hostelInfo": {
+          "value": "В образовательной организации отсутствуют общежития и интернаты",
+          "sourceUrl": "https://hsmanagement.ru/sveden/objects/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:06:43.098367Z",
+          "sourceSha256": "4e13df4bdec1386e15026736c3a65da757df0d2ab09ae136887f6364de821821"
+        },
+        "admissionsPhone": {
+          "value": "+7 (495) 414-15-68",
+          "sourceUrl": "https://hsmanagement.ru/abitur/bachelor",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:08:33.753780Z",
+          "sourceSha256": "42b126e80df694128275d33660d7a8f3056056988d3ac11b21d88cea28a7d94b"
+        }
+      },
+      "faculties": [
+        {
+          "name": "Кафедра таможенного, сервисного и управленческого регулирования",
+          "url": null,
+          "sourceSection": "Структура и органы управления образовательной организацией. Кафедры",
+          "sourceUrl": "https://hsmanagement.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:08:33.915410Z",
+          "sourceSha256": "1885370f6aed3f5987518092be7f1e94036e8c616983ca3aa9c9fb1576c575ba"
+        },
+        {
+          "name": "Кафедра экономики и государственного управления",
+          "url": null,
+          "sourceSection": "Структура и органы управления образовательной организацией. Кафедры",
+          "sourceUrl": "https://hsmanagement.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:08:33.915410Z",
+          "sourceSha256": "1885370f6aed3f5987518092be7f1e94036e8c616983ca3aa9c9fb1576c575ba"
+        },
+        {
+          "name": "Кафедра психологии документационного обеспечения,гуманитарных и естественно-научных дисциплин",
+          "url": null,
+          "sourceSection": "Структура и органы управления образовательной организацией. Кафедры",
+          "sourceUrl": "https://hsmanagement.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:08:33.915410Z",
+          "sourceSha256": "1885370f6aed3f5987518092be7f1e94036e8c616983ca3aa9c9fb1576c575ba"
+        },
+        {
+          "name": "Кафедра гражданско-правовых и государственно-правовых дисциплин",
+          "url": null,
+          "sourceSection": "Структура и органы управления образовательной организацией. Кафедры",
+          "sourceUrl": "https://hsmanagement.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:08:33.915410Z",
+          "sourceSha256": "1885370f6aed3f5987518092be7f1e94036e8c616983ca3aa9c9fb1576c575ba"
+        },
+        {
+          "name": "Кафедра бизнес-информатики и цифровых технологий",
+          "url": null,
+          "sourceSection": "Структура и органы управления образовательной организацией. Кафедры",
+          "sourceUrl": "https://hsmanagement.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:08:33.915410Z",
+          "sourceSha256": "1885370f6aed3f5987518092be7f1e94036e8c616983ca3aa9c9fb1576c575ba"
+        }
+      ],
+      "offerings": [
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Экономика предприятий и организаций",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-344535ebfd922934"
+        },
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Экономика предприятий и организаций",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-61b6f220411e6b56"
+        },
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Экономика предприятий и организаций",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-981189c1444fbc09"
+        },
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": "Управление бизнес-процессами",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-1acd8af1a9eb4b6f"
+        },
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": "Управление бизнес-процессами",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-dcff097d0f647d16"
+        },
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": "Управление бизнес-процессами",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-5b7aebb9395cf05b"
+        },
+        {
+          "code": "37.03.01",
+          "title": "Психология",
+          "profile": "Практическая психология",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-47798f0fd1cfcbfe"
+        },
+        {
+          "code": "37.03.01",
+          "title": "Психология",
+          "profile": "Практическая психология",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-25ffaa6e456fbaa3"
+        },
+        {
+          "code": "38.03.04",
+          "title": "Государственное и муниципальное управление",
+          "profile": "Государственная и муниципальная служба",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-b3dc85e54dd2648b"
+        },
+        {
+          "code": "38.03.04",
+          "title": "Государственное и муниципальное управление",
+          "profile": "Государственная и муниципальная служба",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-c4494562d1ec9928"
+        },
+        {
+          "code": "38.03.04",
+          "title": "Государственное и муниципальное управление",
+          "profile": "Государственная и муниципальная служба",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-5922c2a42c373be7"
+        },
+        {
+          "code": "38.03.05",
+          "title": "Бизнес-информатика",
+          "profile": "Информационные системы в бизнесе",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-626137c5adc589f0"
+        },
+        {
+          "code": "38.03.05",
+          "title": "Бизнес-информатика",
+          "profile": "Информационные системы в бизнесе",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-261dfb25f74bd66f"
+        },
+        {
+          "code": "38.03.05",
+          "title": "Бизнес-информатика",
+          "profile": "Информационные системы в бизнесе",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-3ff262ba7a5abee5"
+        },
+        {
+          "code": "40.03.01",
+          "title": "Юриспруденция",
+          "profile": "Гражданско-правовой",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-047a81be93b522a4"
+        },
+        {
+          "code": "40.03.01",
+          "title": "Юриспруденция",
+          "profile": "Гражданско-правовой",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-760961c5f5f9ed85"
+        },
+        {
+          "code": "40.03.01",
+          "title": "Юриспруденция",
+          "profile": "Гражданско-правовой",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-7d9f808b054a7209"
+        },
+        {
+          "code": "43.03.02",
+          "title": "Туризм",
+          "profile": "Технология и организация туроператорских и турагентских услуг",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-f7614f509fe78c1b"
+        },
+        {
+          "code": "43.03.02",
+          "title": "Туризм",
+          "profile": "Технология и организация туроператорских и турагентских услуг",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-0c662051eaa2a3c7"
+        },
+        {
+          "code": "43.03.02",
+          "title": "Туризм",
+          "profile": "Технология и организация туроператорских и турагентских услуг",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-8cc7b90a5070e37e"
+        },
+        {
+          "code": "46.03.02",
+          "title": "Документоведение и архивоведение",
+          "profile": "Документационное обеспечение управления",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-cd49b2f9f3dd2c06"
+        },
+        {
+          "code": "46.03.02",
+          "title": "Документоведение и архивоведение",
+          "profile": "Документационное обеспечение управления",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-5ec60b21be1cfe91"
+        },
+        {
+          "code": "46.03.02",
+          "title": "Документоведение и архивоведение",
+          "profile": "Документационное обеспечение управления",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-6f88d3b45c79c8c6"
+        },
+        {
+          "code": "38.05.02",
+          "title": "Таможенное дело",
+          "profile": "Таможенные платежи и валютное регулирование",
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Очная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы специалитета",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-d1ac7fb669c93b88"
+        },
+        {
+          "code": "38.05.02",
+          "title": "Таможенное дело",
+          "profile": "Таможенные платежи и валютное регулирование",
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Очно-заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы специалитета",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-c77f87922166a9f0"
+        },
+        {
+          "code": "38.05.02",
+          "title": "Таможенное дело",
+          "profile": "Таможенные платежи и валютное регулирование",
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Заочная",
+          "duration": null,
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы специалитета",
+          "sourceUrl": "https://hsmanagement.ru/sveden/education/eduaccred",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:06:36.876199Z",
+          "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08",
+          "id": "moscow-2003-official-6e3f5e22a2b1ec96"
+        }
+      ]
     }
   ],
   "sources": [
@@ -521,6 +1028,56 @@
       "sourceSha256Basis": "response-bytes",
       "bytes": 19924,
       "sourceSha256": "adf5fdd7f07f74e8b525a190731a7f49f959905cc5e646795b85473c1dd575f2"
+    },
+    {
+      "universitySlug": "moscow-2003",
+      "id": "moscow-2003:common-90833413",
+      "url": "https://hsmanagement.ru/sveden/common/",
+      "checkedAt": "2026-12-16T01:06:16.895684Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 73140,
+      "sourceSha256": "908334131497d3eec3d1b90a673f90802d6fbe43be4038c33a2efb80983931e5"
+    },
+    {
+      "universitySlug": "moscow-2003",
+      "id": "moscow-2003:education-3fe94e0a",
+      "url": "https://hsmanagement.ru/sveden/education/eduaccred",
+      "checkedAt": "2026-12-16T01:06:36.876199Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 257970,
+      "sourceSha256": "3fe94e0adf64efd315e1ab028ab76e629aa17bbd2c64aa0791aaa55d876b7b08"
+    },
+    {
+      "universitySlug": "moscow-2003",
+      "id": "moscow-2003:vshfac",
+      "url": "https://hsmanagement.ru/sveden/struct/",
+      "checkedAt": "2026-12-16T01:08:33.915410Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 129046,
+      "sourceSha256": "1885370f6aed3f5987518092be7f1e94036e8c616983ca3aa9c9fb1576c575ba"
+    },
+    {
+      "universitySlug": "moscow-2003",
+      "id": "moscow-2003:vshb",
+      "url": "https://hsmanagement.ru/abitur/bachelor",
+      "checkedAt": "2026-12-16T01:08:33.753780Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 923645,
+      "sourceSha256": "42b126e80df694128275d33660d7a8f3056056988d3ac11b21d88cea28a7d94b"
+    },
+    {
+      "universitySlug": "moscow-2003",
+      "id": "moscow-2003:objects",
+      "url": "https://hsmanagement.ru/sveden/objects/",
+      "checkedAt": "2026-12-16T01:06:43.098367Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 161793,
+      "sourceSha256": "4e13df4bdec1386e15026736c3a65da757df0d2ab09ae136887f6364de821821"
     }
   ],
   "issues": [
@@ -555,12 +1112,23 @@
       "kind": "field_note",
       "note": "Контакты места приёма документов опубликованы в разделе приёмной кампании на 2026/27 учебный год. В разделе «Контакты» отдельно указан телефон комиссии +7 (495) 600-37-75.",
       "universitySlug": "raikin"
+    },
+    {
+      "kind": "aggregate_forms",
+      "note": "Девять строк с совмещёнными формами уже представлены отдельно в таблице зарегистрированных программ.",
+      "universitySlug": "moscow-2003"
+    },
+    {
+      "kind": "campus_address",
+      "note": "Указан фактический адрес учебного корпуса в Лефортове. Юридический адрес института относится к Сокольникам.",
+      "universitySlug": "moscow-2003"
     }
   ],
   "scopes": {
     "vgik": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор.",
-    "raikin": "ВШСИ. Сведения о факультетах и общежитиях, контакты комиссии 2026 года, перечень образовательных программ по формам обучения. Указание программы в перечне не подтверждает набор."
+    "raikin": "ВШСИ. Сведения о факультетах и общежитиях, контакты комиссии 2026 года, перечень образовательных программ по формам обучения. Указание программы в перечне не подтверждает набор.",
+    "moscow-2003": "ВШУ (ЦКО), Москва. Контакты, учебный корпус, кафедры, формы обучения и сведения об общежитиях. Условия приёма за 2026 год хранятся отдельно."
   },
-  "scope": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор. | ВШСИ. Сведения о факультетах и общежитиях, контакты комиссии 2026 года, перечень образовательных программ по формам обучения. Указание программы в перечне не подтверждает набор.",
-  "checkedAt": "2026-12-16T01:06:56.267340Z"
+  "scope": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор. | ВШСИ. Сведения о факультетах и общежитиях, контакты комиссии 2026 года, перечень образовательных программ по формам обучения. Указание программы в перечне не подтверждает набор. | ВШУ (ЦКО), Москва. Контакты, учебный корпус, кафедры, формы обучения и сведения об общежитиях. Условия приёма за 2026 год хранятся отдельно.",
+  "checkedAt": "2026-12-16T01:08:33.915410Z"
 }

@@ -38,6 +38,21 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("keeps conflicting VShU seat limits and tuition out of published values", () => {
+    const groups = programs.filter((p) => p.universitySlug === "moscow-2003");
+    expect(groups).toHaveLength(16);
+    expect(
+      groups
+        .filter((p) => p.paidPlaces === null)
+        .map((p) => p.code)
+        .sort(),
+    ).toEqual(["43.03.02", "43.03.02", "46.03.02", "46.03.02"]);
+    expect(groups.find((p) => p.code === "38.03.01")?.tuition).toBeNull();
+    expect(
+      getDirectoryDetails("moscow-2003")!.fields.admissionsPhone?.sourceUrl,
+    ).toContain("hsmanagement.ru/");
+  });
+
   it("counts the original Raikin plan once, including explicit zero budget places", () => {
     const school = getDirectoryDetails("raikin")!;
     expect(school.fields.hostelInfo?.value).toContain("отсутствуют общежития");
@@ -1013,7 +1028,7 @@ describe("official university profile evidence", () => {
   });
 
   it("dates a newly verified website separately from the monitoring record", () => {
-    for (const slug of ["mti", "guppros", "sportedu"]) {
+    for (const slug of ["mti", "guppros", "sportedu", "moscow-2003"]) {
       const university = universities.find((row) => row.slug === slug)!;
       const website = universityFactProfiles.find(
         (row) => row.universitySlug === slug,
