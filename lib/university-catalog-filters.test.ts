@@ -72,6 +72,19 @@ describe("nationwide university filters", () => {
     ).toEqual(["d"]);
     expect(find(entries, { q: "КАЗАНЬ" }).matched).toBe(2);
   });
+  it("matches an oblast independently of the adjacent city", () => {
+    const suburb = fixture("f", "Химки", "state");
+    suburb.directory!.region = "Московская область";
+    const result = find([...entries, suburb], { region: "Московская область" });
+    expect(result.rows.map(({ id }) => id)).toEqual(["f"]);
+    expect(result.regions).toEqual([["Московская область", 1]]);
+    expect(
+      new URL(
+        universityHref(result.query),
+        "http://localhost",
+      ).searchParams.get("region"),
+    ).toBe("Московская область");
+  });
   it("keeps a missing city empty and reset restores the complete directory", () => {
     expect(find(entries, { city: "Нет такого города" }).rows).toEqual([]);
     const all = find(entries, { sort: "name" });

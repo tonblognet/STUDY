@@ -12,6 +12,7 @@ import {
 } from "./search-index";
 import { catalogStorage, getCatalogPublication } from "./server";
 import { directionGroupOf } from "./direction-groups";
+import { locationKey, universityRegion } from "./locations";
 import type { CatalogSnapshot } from "./types";
 
 /**
@@ -27,6 +28,8 @@ export type SearchQuery = {
   form: ListingForm | "";
   funding: "budget" | "paid" | "";
   city: string;
+  region: string;
+  view: "" | "universities";
   group: string;
   university: string;
   /** Only programs with reviewed admission conditions. */
@@ -70,6 +73,8 @@ export function parseSearchQuery(search: RawSearch): SearchQuery {
     ),
     funding: oneOf(single(search.funding), ["budget", "paid"] as const),
     city: single(search.city),
+    region: single(search.region),
+    view: single(search.view) === "universities" ? "universities" : "",
     group: /^\d{2}$/.test(group) ? group : "",
     university: single(search.university),
     detailed: single(search.detailed) === "1",
@@ -90,6 +95,8 @@ export function searchHref(
   if (next.form) params.set("form", next.form);
   if (next.funding) params.set("funding", next.funding);
   if (next.city) params.set("city", next.city);
+  if (next.region) params.set("region", next.region);
+  if (next.view) params.set("view", next.view);
   if (next.group) params.set("group", next.group);
   if (next.university) params.set("university", next.university);
   if (next.detailed) params.set("detailed", "1");
@@ -103,6 +110,7 @@ export type IndexedRow = SearchRow & {
   /** Normalised text the query is matched against. */
   text: string;
   city: string;
+  region: string;
   universityName: string;
   group: string;
   titleText: string;
@@ -111,6 +119,7 @@ export type IndexedRow = SearchRow & {
 type SearchIndex = {
   rows: IndexedRow[];
   cities: Array<[city: string, count: number]>;
+  regions: Array<[region: string, count: number]>;
   universities: Map<string, { name: string; shortName: string; city: string }>;
 };
 
@@ -121,15 +130,26 @@ function prepare(
   const universities = new Map(
     catalog.universities.map((row) => [
       row.slug,
-      { name: row.name, shortName: row.shortName, city: row.city },
+      {
+        name: row.name,
+        shortName: row.shortName,
+        city: row.city,
+        region: universityRegion(row),
+      },
     ]),
   );
   const cityCounts = new Map<string, number>();
+  const regionCounts = new Map<string, number>();
   const indexed: IndexedRow[] = [];
   for (const row of rows) {
     const university = universities.get(row.universitySlug);
     if (!university) continue;
     cityCounts.set(university.city, (cityCounts.get(university.city) ?? 0) + 1);
+    if (university.region)
+      regionCounts.set(
+        university.region,
+        (regionCounts.get(university.region) ?? 0) + 1,
+      );
     indexed.push({
       ...row,
       href:
@@ -139,9 +159,10 @@ function prepare(
             ? `/universities/${row.universitySlug}#programs`
             : `/universities/${row.universitySlug}?code=${encodeURIComponent(row.code)}#directions`,
       text: normalizeSearchText(
-        `${row.code} ${row.title} ${row.profile ?? ""} ${university.shortName} ${university.name} ${university.city}`,
+        `${row.code} ${row.title} ${row.profile ?? ""} ${university.shortName} ${university.name} ${university.city} ${university.region}`,
       ),
       city: university.city,
+      region: university.region,
       universityName: university.shortName,
       group: directionGroupOf(row.code) ?? "",
       titleText: normalizeSearchText(row.title),
@@ -160,6 +181,7 @@ function prepare(
     rows: indexed,
     universities,
     cities: [...cityCounts].sort((a, b) => a[0].localeCompare(b[0], "ru")),
+    regions: [...regionCounts].sort((a, b) => a[0].localeCompare(b[0], "ru")),
   };
 }
 
@@ -209,8 +231,10 @@ async function databaseIndex(
   return building;
 }
 
-async function searchIndex(): Promise<SearchIndex> {
-  const publication = await getCatalogPublication();
+export async function searchIndex(
+  source?: Awaited<ReturnType<typeof getCatalogPublication>>,
+): Promise<SearchIndex> {
+  const publication = source ?? (await getCatalogPublication());
   if (catalogStorage() === "snapshot") {
     const rows = generatedSearchRows();
     let index = prepared.get(rows);
@@ -237,29 +261,62 @@ export type SearchResult = {
   funding: { budget: number; paid: number };
   detailed: number;
   cities: Array<[city: string, count: number]>;
+  regions: Array<[region: string, count: number]>;
+  /** Total matching programs per university, before pagination. */
+  universityCounts: Map<string, number>;
   groups: Array<[group: string, count: number]>;
   university: { slug: string; name: string } | null;
 };
 
 export async function searchCatalog(query: SearchQuery): Promise<SearchResult> {
   const index = await searchIndex();
+  return filterSearchIndex(index, query);
+}
+
+export function filterSearchIndex(
+  index: SearchIndex,
+  query: SearchQuery,
+): SearchResult {
+  const city =
+    index.cities.find(
+      ([name]) => locationKey(name) === locationKey(query.city),
+    )?.[0] ?? query.city;
+  const region =
+    index.regions.find(
+      ([name]) => locationKey(name) === locationKey(query.region),
+    )?.[0] ?? query.region;
   const terms = normalizeSearchText(query.q).split(" ").filter(Boolean);
   const levelCounts = new Map<ListingLevel, number>();
   const groupCounts = new Map<string, number>();
   const cityCounts = new Map<string, number>();
+  const regionCounts = new Map<string, number>();
   let budget = 0;
   let paid = 0;
   let detailed = 0;
   const leading: IndexedRow[] = [];
   const rest: IndexedRow[] = [];
   const phrase = terms.join(" ");
+  // A full doctoral code such as 1.3.1 must not match 1.3.10. The optional
+  // final full stop is editorial punctuation. Preserve partial searches (09.03.0).
+  const exactCode = /^(?:\d\.\d{1,2}\.\d{1,2}|\d{2}\.\d{2}\.\d{2})\.?$/.test(
+    phrase,
+  )
+    ? phrase.replace(/\.$/, "")
+    : "";
 
   for (const row of index.rows) {
     if (query.university && row.universitySlug !== query.university) continue;
     if (query.form && !row.forms.includes(query.form)) continue;
-    if (terms.length && !terms.every((term) => row.text.includes(term)))
+    if (
+      exactCode
+        ? !row.code
+            .split(/[\s,;/]+/)
+            .some((code) => code.replace(/\.$/, "") === exactCode)
+        : terms.length && !terms.every((term) => row.text.includes(term))
+    )
       continue;
-    const inCity = !query.city || row.city === query.city;
+    const inCity =
+      (!city || row.city === city) && (!region || row.region === region);
     const inGroup = !query.group || row.group === query.group;
     const inLevel = !query.level || row.level === query.level;
     const inFunding =
@@ -269,8 +326,11 @@ export async function searchCatalog(query: SearchQuery): Promise<SearchResult> {
     // Each facet counts rows matching every other filter.
     if (inCity && inGroup && inFunding && inDetailed)
       levelCounts.set(row.level, (levelCounts.get(row.level) ?? 0) + 1);
-    if (inLevel && inGroup && inFunding && inDetailed)
+    if (inLevel && inGroup && inFunding && inDetailed) {
       cityCounts.set(row.city, (cityCounts.get(row.city) ?? 0) + 1);
+      if (row.region)
+        regionCounts.set(row.region, (regionCounts.get(row.region) ?? 0) + 1);
+    }
     if (inLevel && inCity && inFunding && inDetailed && row.group)
       groupCounts.set(row.group, (groupCounts.get(row.group) ?? 0) + 1);
     if (inLevel && inCity && inGroup && inDetailed) {
@@ -285,7 +345,16 @@ export async function searchCatalog(query: SearchQuery): Promise<SearchResult> {
     else rest.push(row);
   }
 
-  const matchedRows = leading.concat(rest);
+  const universityCounts = new Map<string, number>();
+  const programs = leading.concat(rest);
+  const matchedRows =
+    query.view === "universities"
+      ? programs.filter(({ universitySlug }) => {
+          const count = universityCounts.get(universitySlug) ?? 0;
+          universityCounts.set(universitySlug, count + 1);
+          return count === 0;
+        })
+      : programs;
   const pages = Math.max(1, Math.ceil(matchedRows.length / SEARCH_PAGE_SIZE));
   const page = Math.min(query.page, pages);
   const university = query.university
@@ -307,6 +376,8 @@ export async function searchCatalog(query: SearchQuery): Promise<SearchResult> {
     funding: { budget, paid },
     detailed,
     cities: [...cityCounts].sort((a, b) => a[0].localeCompare(b[0], "ru")),
+    regions: [...regionCounts].sort((a, b) => a[0].localeCompare(b[0], "ru")),
+    universityCounts,
     groups: [...groupCounts].sort((a, b) => a[0].localeCompare(b[0])),
     university: university
       ? { slug: query.university, name: university.shortName }

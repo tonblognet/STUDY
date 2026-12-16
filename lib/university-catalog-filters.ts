@@ -1,5 +1,6 @@
 import type { University } from "./data";
 import type { directoryEvidenceSummary } from "@/lib/directory/model";
+import { locationKey, universityRegion } from "./catalog/locations";
 
 /** Values of one university used by the list: search, filters and the row. */
 export type UniversityCatalogEntry = Pick<
@@ -46,6 +47,7 @@ export type UniversityContent = (typeof contents)[number];
 export type UniversityQuery = {
   q: string;
   city: string;
+  region: string;
   ownership: "state" | "private" | "";
   has: UniversityContent | "";
   sort: "name" | "";
@@ -66,6 +68,7 @@ export function parseUniversityQuery(search: RawSearch): UniversityQuery {
   return {
     q: single(search.q),
     city: single(search.city),
+    region: single(search.region),
     ownership:
       ownership === "state" || ownership === "private" ? ownership : "",
     has: (contents as readonly string[]).includes(has)
@@ -84,6 +87,7 @@ export function universityHref(
   const params = new URLSearchParams();
   if (next.q) params.set("q", next.q);
   if (next.city) params.set("city", next.city);
+  if (next.region) params.set("region", next.region);
   if (next.ownership) params.set("ownership", next.ownership);
   if (next.has) params.set("has", next.has);
   if (next.sort) params.set("sort", next.sort);
@@ -91,9 +95,6 @@ export function universityHref(
   const text = params.toString();
   return text ? `/universities?${text}` : "/universities";
 }
-
-const normalize = (value: string) =>
-  value.trim().toLocaleLowerCase("ru").replaceAll("ё", "е");
 
 function holds(entry: UniversityCatalogEntry, content: UniversityContent) {
   switch (content) {
@@ -129,6 +130,7 @@ export type UniversitySearchResult = {
   pages: number;
   /** Cities of the entries matching every other filter. */
   cities: Array<[city: string, count: number]>;
+  regions: Array<[region: string, count: number]>;
   has: Record<UniversityContent, number>;
 };
 
@@ -137,8 +139,11 @@ export function searchUniversities(
   entries: UniversityCatalogEntry[],
   query: UniversityQuery,
 ): UniversitySearchResult {
-  const terms = normalize(query.q).split(/\s+/).filter(Boolean);
+  const terms = locationKey(query.q).split(/\s+/).filter(Boolean);
   const cities = new Map<string, number>();
+  const regions = new Map<string, number>();
+  const region = locationKey(query.region);
+  const city = locationKey(query.city);
   const has = Object.fromEntries(contents.map((key) => [key, 0])) as Record<
     UniversityContent,
     number
@@ -147,15 +152,20 @@ export function searchUniversities(
   for (const entry of entries) {
     if (query.ownership && entry.directory?.ownership !== query.ownership)
       continue;
+    const entryRegion = universityRegion(entry);
     if (terms.length) {
-      const text = normalize(
-        `${entry.name} ${entry.shortName ?? ""} ${entry.directory?.legalName ?? ""} ${entry.city} ${entry.address} ${entry.directory?.region ?? ""}`,
+      const text = locationKey(
+        `${entry.name} ${entry.shortName ?? ""} ${entry.directory?.legalName ?? ""} ${entry.city} ${entry.address} ${entryRegion}`,
       );
       if (!terms.every((term) => text.includes(term))) continue;
     }
-    const inCity = !query.city || entry.city === query.city;
+    const inCity =
+      (!city || locationKey(entry.city) === city) &&
+      (!region || locationKey(entryRegion) === region);
     const inContent = !query.has || holds(entry, query.has);
     if (inContent) cities.set(entry.city, (cities.get(entry.city) ?? 0) + 1);
+    if (inContent && entryRegion)
+      regions.set(entryRegion, (regions.get(entryRegion) ?? 0) + 1);
     if (inCity)
       for (const key of contents) if (holds(entry, key)) has[key] += 1;
     if (inCity && inContent) matched.push(entry);
@@ -178,6 +188,7 @@ export function searchUniversities(
     total: entries.length,
     pages,
     cities: [...cities].sort((a, b) => a[0].localeCompare(b[0], "ru")),
+    regions: [...regions].sort((a, b) => a[0].localeCompare(b[0], "ru")),
     has,
   };
 }

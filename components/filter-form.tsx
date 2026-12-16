@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import {
+  createContext,
   useEffect,
   useRef,
   useState,
@@ -9,6 +10,13 @@ import {
   type ReactNode,
 } from "react";
 import { Icon } from "@/components/icon";
+
+// A location can update the results without collapsing the filters or
+// interrupting the next control receiving focus.
+export const FilterActions = createContext<{
+  cancelSearch(): boolean;
+  submit(): void;
+} | null>(null);
 
 /**
  * Форма фильтров каталога. Состояние живёт в адресе страницы: фильтрует и
@@ -39,12 +47,22 @@ export function FilterForm({
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  useEffect(
-    () => () => void (timer.current && clearTimeout(timer.current)),
-    [],
-  );
+  function cancelSearch() {
+    if (timer.current === null) return false;
+    clearTimeout(timer.current);
+    timer.current = null;
+    return true;
+  }
+  useEffect(() => {
+    window.addEventListener("popstate", cancelSearch);
+    return () => {
+      cancelSearch();
+      window.removeEventListener("popstate", cancelSearch);
+    };
+  }, []);
 
   function submit() {
+    cancelSearch();
     if (!form.current) return;
     const params = new URLSearchParams();
     for (const [key, value] of new FormData(form.current))
@@ -64,20 +82,19 @@ export function FilterForm({
       className="stack"
       onSubmit={(event) => {
         event.preventDefault();
-        if (timer.current) clearTimeout(timer.current);
         submit();
         setOpen(false);
       }}
       onChange={(event) => {
         const target = event.target as HTMLElement;
-        if (timer.current) clearTimeout(timer.current);
+        cancelSearch();
         // Text waits for a pause in typing; a choice applies at once.
-        if (target instanceof HTMLInputElement && target.type === "search")
+        if (target instanceof HTMLInputElement && target.name === "q")
           timer.current = setTimeout(submit, 450);
         else submit();
       }}
     >
-      {search}
+      <FilterActions value={{ cancelSearch, submit }}>{search}</FilterActions>
       <div className="split split--filters">
         <div className="stack">
           <button
