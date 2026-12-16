@@ -77,6 +77,25 @@ describe("college directory", () => {
 });
 
 describe("college profiles from official sites", () => {
+  it("uses the specialty name instead of a qualification or a link to another document", () => {
+    const technical = getCollegeProfile("college-103512")!;
+    const byCode = (code: string) =>
+      technical.programs.find((p) => p.code === code);
+    expect(byCode("09.02.11")?.title).toBe(
+      "Разработка и управление программным обеспечением",
+    );
+    expect(byCode("15.02.17")?.title).toContain("промышленного оборудования");
+    const teaching = getCollegeProfile("college-103167")!;
+    expect(teaching.programs.find((p) => p.code === "44.02.01")?.title).toBe(
+      "Дошкольное образование",
+    );
+    for (const program of teaching.programs) {
+      expect(program.title).not.toMatch(
+        /аккредитовано|рабочие программы воспитания/i,
+      );
+    }
+  });
+
   it("preserves separate study forms and distinguishes an undated program list", () => {
     const medical = getCollegeProfile("college-103410")!;
     const medicine = medical.programs.filter(({ code }) => code === "31.02.01");
