@@ -38,6 +38,26 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("keeps GITIS commission contacts for 2027 separate from 2026 creative exams", () => {
+    const school = getDirectoryDetails("gitis")!;
+    expect(school.fields.admissionsEmail).toMatchObject({
+      value: "priem@gitis.net",
+      sourceYear: 2027,
+    });
+    const groups = programs.filter((p) => p.universitySlug === "gitis");
+    expect(groups).toHaveLength(29);
+    expect(
+      groups.every((p) => p.campus === "Москва" && p.passingScore === null),
+    ).toBe(true);
+    expect(groups.flatMap((p) => p.additionalExams ?? [])).toHaveLength(70);
+    expect(
+      groups.find((p) => p.title.includes("Блохина"))?.budgetPlacesValue,
+    ).toMatchObject({
+      value: 12,
+      year: 2026,
+    });
+  });
+
   it("keeps conflicting VShU seat limits and tuition out of published values", () => {
     const groups = programs.filter((p) => p.universitySlug === "moscow-2003");
     expect(groups).toHaveLength(16);

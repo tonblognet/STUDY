@@ -70,6 +70,11 @@ const QUOTA_LABELS: Record<string, string> = {
  * published passing scores, places and prices of every competition group.
  */
 function programsPackage(pkg: Json): Draft[] {
+  // GITIS publishes seats by course, but fees and minimum scores by broader
+  // groups. Its source rows already cover the cards as well as other levels.
+  if (pkg.universitySlug === "gitis") {
+    return (pkg.rows as Draft[]).map((row) => base(row));
+  }
   const out: Draft[] = [];
   for (const row of pkg.programs as Json[]) {
     const group = {
@@ -1458,6 +1463,7 @@ const COMMON_PACKAGES: [string, string][] = [
   ["vgik", "2026-12-16-vgik-admissions.json"],
   ["raikin", "2026-12-16-raikin-admissions.json"],
   ["moscow-2003", "2026-12-16-moscow-2003-admissions.json"],
+  ["gitis", "2026-12-16-gitis-admissions.json"],
 ];
 
 async function main() {

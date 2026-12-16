@@ -14,6 +14,7 @@ import spbu from "@/data-sources/release/2026-12/evidence/2026-12-09-spbu-admiss
 import vgik from "@/data-sources/release/2026-12/evidence/2026-12-16-vgik-admissions.json";
 import raikin from "@/data-sources/release/2026-12/evidence/2026-12-16-raikin-admissions.json";
 import vshu from "@/data-sources/release/2026-12/evidence/2026-12-16-moscow-2003-admissions.json";
+import gitis from "@/data-sources/release/2026-12/evidence/2026-12-16-gitis-admissions.json";
 
 /**
  * Program cards built from admissions evidence packages of one common layout
@@ -126,6 +127,7 @@ export const programPackages: ProgramsPackage[] = [
   vgik,
   raikin,
   vshu,
+  gitis,
 ];
 
 /** Earlier cards that a package card replaces; they are not published. */

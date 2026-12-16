@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-16T01:30:25.618Z",
+  "generatedAt": "2026-12-16T01:33:13.308Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
     "universitiesWithFields": 868,
-    "sourcedFields": 5477,
+    "sourcedFields": 5480,
     "universitiesWithFaculties": 498,
     "faculties": 3538,
     "universitiesWithEducationalListings": 650,
     "educationalListings": 75830,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 602,
-    "verifiedAdmissionPrograms": 396,
+    "admissionPrograms": 631,
+    "verifiedAdmissionPrograms": 425,
     "universitiesWithoutFaculties": 727,
-    "universitiesWithoutAdmissionPrograms": 1195
+    "universitiesWithoutAdmissionPrograms": 1194
   },
   "cities": [
     {
@@ -958,7 +958,7 @@
       "city": "Москва",
       "universities": 160,
       "universitiesWithFaculties": 93,
-      "admissionPrograms": 457
+      "admissionPrograms": 486
     },
     {
       "city": "Мурманск",
@@ -5718,19 +5718,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1717",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://gitis.net/",
-      "sourcedFields": 8,
+      "sourcedFields": 11,
       "faculties": 8,
       "educationalListings": 36,
       "historicalEducationAreas": 3,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 29,
+      "verifiedAdmissionPrograms": 29,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "cms",
