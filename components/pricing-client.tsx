@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { PLUS_PLAN } from "@/lib/payments/plans";
 
 export type PublicProduct = {
   code: string;
@@ -17,21 +18,21 @@ export type PublicProduct = {
 
 const featureLabels: Record<string, string> = {
   admission_full_data: "Полные данные о поступлении",
-  ai_level_1_discount: "AI Level 1 за 39 ₽ вместо 79 ₽",
+  ai_level_1_discount: "Скидка на разовую консультацию при её запуске",
   advanced_tracking: "Расширенный трекер поступления",
-  ai_level_1_request: "Одна grounded-рекомендация",
-  ai_level_2: "Персональный помощник Level 2",
-  ai_level_3: "Level 3 после запуска официальных интеграций",
+  ai_level_2: "Персональный подбор направлений с Максом",
   premium_notifications: "Расширенные уведомления",
 };
 
 export function PricingClient({
   products,
+  hasAccess = false,
   accountId = null,
   checkoutEnabled = false,
   environment = "live",
 }: {
   products: PublicProduct[];
+  hasAccess?: boolean;
   accountId?: string | null;
   checkoutEnabled?: boolean;
   environment?: "live" | "sandbox";
@@ -116,18 +117,16 @@ export function PricingClient({
         if (result.canStartNewAttempt) setCompletedPlan(planCode);
         setMessage(
           result.payment?.status === "SUCCEEDED"
-            ? "Оплата подтверждена. Проверьте доступ в истории платежей."
+            ? "Оплата подтверждена. Проверь доступ в истории платежей."
             : result.payment?.needsReview
-              ? "Результат оплаты требует сверки. Проверьте историю платежей и обратитесь в поддержку."
-              : "Попытка оплаты сохранена. Проверьте её результат в истории платежей.",
+              ? "Результат оплаты требует сверки. Проверь историю платежей и обратись в поддержку."
+              : "Попытка оплаты сохранена. Проверь её результат в истории платежей.",
         );
         return;
       }
       window.location.assign(result.paymentUrl);
     } catch {
-      setMessage(
-        "Не удалось связаться с платёжным сервисом. Попробуйте позже.",
-      );
+      setMessage("Не удалось связаться с платёжным сервисом. Попробуй позже.");
     } finally {
       setLoading(null);
     }
@@ -135,56 +134,71 @@ export function PricingClient({
 
   return (
     <div className="stack stack--loose">
-      <div className="cols cols--3">
-        {products.map((product) => (
-          <article
-            key={product.code}
-            className={
-              product.code === "default_12"
-                ? "panel panel--mark plan"
-                : "panel panel--line plan"
-            }
-          >
-            <h2 className="plan__name">{product.name}</h2>
-            <p className="plan__price">
-              {new Intl.NumberFormat("ru-RU").format(
-                product.amountKopecks / 100,
-              )}{" "}
-              ₽
-            </p>
-            {product.description && <p>{product.description}</p>}
-            {product.durationDays && (
-              <p className="ledger__note">
-                Срок доступа: {product.durationDays} дней.
-              </p>
-            )}
-            {product.features.length > 0 && (
-              <ul className="bullets">
-                {product.features.map((feature) => (
-                  <li key={feature}>{featureLabels[feature] ?? feature}</li>
-                ))}
-              </ul>
-            )}
-            <button
-              type="button"
-              className="btn btn--wide plan__action"
-              onClick={() => checkout(product.code)}
-              disabled={
-                !product.purchasable || !checkoutEnabled || loading !== null
+      <div className="cols">
+        {products.map((product) => {
+          const features =
+            product.code === PLUS_PLAN
+              ? product.features.filter((key) => key === "ai_level_2")
+              : product.features;
+          return (
+            <article
+              key={product.code}
+              className={
+                product.code === PLUS_PLAN
+                  ? "panel panel--mark plan"
+                  : "panel panel--line plan"
               }
             >
-              {loading === product.code
-                ? "Проверяем…"
-                : product.purchasable && checkoutEnabled
-                  ? environment === "sandbox"
-                    ? "Тестовая оплата"
-                    : "Перейти к оплате"
-                  : !checkoutEnabled && product.purchasable
-                    ? "Оплата пока недоступна"
-                    : "Скоро"}
-            </button>
-          </article>
-        ))}
+              <h2 className="plan__name">
+                {product.code === PLUS_PLAN
+                  ? "Плюс"
+                  : product.name.replace(/^Default/, "Стандарт")}
+              </h2>
+              <p className="plan__price">
+                {new Intl.NumberFormat("ru-RU").format(
+                  product.amountKopecks / 100,
+                )}{" "}
+                ₽
+              </p>
+              {product.description && <p>{product.description}</p>}
+              {product.durationDays && (
+                <p className="ledger__note">
+                  Срок доступа: {product.durationDays} дней.
+                </p>
+              )}
+              {features.length > 0 && (
+                <ul className="bullets">
+                  {features.map((feature) => (
+                    <li key={feature}>{featureLabels[feature] ?? feature}</li>
+                  ))}
+                </ul>
+              )}
+              <button
+                type="button"
+                className="btn btn--wide plan__action"
+                onClick={() => checkout(product.code)}
+                disabled={
+                  hasAccess ||
+                  !product.purchasable ||
+                  !checkoutEnabled ||
+                  loading !== null
+                }
+              >
+                {hasAccess
+                  ? "Подписка уже есть"
+                  : loading === product.code
+                    ? "Проверяем…"
+                    : product.purchasable && checkoutEnabled
+                      ? environment === "sandbox"
+                        ? "Тестовая оплата"
+                        : "Перейти к оплате"
+                      : !checkoutEnabled
+                        ? "Оплата пока недоступна"
+                        : "Скоро"}
+              </button>
+            </article>
+          );
+        })}
       </div>
       {message && (
         <p className="note note--ok" role="status" aria-live="polite">

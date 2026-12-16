@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BillingError } from "./errors";
+import { isSubscriptionPlan } from "./plans";
 
 export type PaymentEnvironment = "live" | "sandbox";
 export type BankConfiguration = {
@@ -128,9 +129,7 @@ export function getCheckoutSettings(
   );
   if (
     !enabledProducts.size ||
-    [...enabledProducts].some(
-      (code) => !["default_1", "default_3", "default_12"].includes(code),
-    )
+    [...enabledProducts].some((code) => !isSubscriptionPlan(code))
   )
     throw unavailable();
   const receipt = receiptSchema.safeParse({

@@ -1,7 +1,7 @@
 export class PayloadTooLarge extends Error {}
 // Bound the stream itself: Content-Length may be absent or dishonest.
 export async function readBoundedJson(
-  request: Request,
+  request: Pick<Request, "body">,
   maxBytes = 64000,
 ): Promise<unknown> {
   const reader = request.body?.getReader();

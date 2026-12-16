@@ -1,3 +1,9 @@
+export const PLUS_PLAN = "ai_level_2_3";
+
+export function isSubscriptionPlan(code: string) {
+  return ["default_1", "default_3", "default_12", PLUS_PLAN].includes(code);
+}
+
 export const DEFAULT_PRODUCTS = [
   {
     code: "default_1",
@@ -36,9 +42,9 @@ export const DEFAULT_PRODUCTS = [
     features: ["ai_level_1_request"],
   },
   {
-    code: "ai_level_2_3",
-    name: "AI Level 2 · 3 месяца",
-    description: "Персональный помощник по поступлению",
+    code: PLUS_PLAN,
+    name: "Плюс · 90 дней",
+    description: "Личный план поступления с Максом",
     amountKopecks: 129_900,
     durationMonths: 3,
     features: ["ai_level_2", "advanced_tracking", "premium_notifications"],

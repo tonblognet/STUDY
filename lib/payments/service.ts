@@ -13,6 +13,7 @@ import {
   type BankConfiguration,
 } from "./config";
 import { BillingError } from "./errors";
+import { PLUS_PLAN } from "./plans";
 import { decidePaymentTransition } from "./state";
 import type { PaymentNotification } from "./notification";
 import {
@@ -407,6 +408,10 @@ export async function startCheckout(
     });
     if (
       !product ||
+      (planCode === PLUS_PLAN &&
+        !product.entitlements.some(
+          ({ entitlement }) => entitlement.key === "ai_level_2",
+        )) ||
       product.currency !== "RUB" ||
       !Number.isSafeInteger(product.price) ||
       product.price <= 0 ||

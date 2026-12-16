@@ -22,6 +22,24 @@ const configured = {
   TBANK_RECEIPT_MEASUREMENT_UNIT: "шт",
 };
 describe("payment activation and receipt", () => {
+  it("only enables Plus explicitly and keeps future AI products unavailable", () => {
+    const plus = "ai_level_2_3";
+    expect(getCheckoutSettings(configured).enabledProducts.has(plus)).toBe(
+      false,
+    );
+    expect(
+      getCheckoutSettings({
+        ...configured,
+        PAYMENT_ENABLED_PRODUCTS: plus,
+      }).enabledProducts.has(plus),
+    ).toBe(true);
+    expect(() =>
+      getCheckoutSettings({
+        ...configured,
+        PAYMENT_ENABLED_PRODUCTS: plus + "_bundle",
+      }),
+    ).toThrow();
+  });
   it("requires the fiscal scheme and explicit Stage 1 products, beyond a ready flag", () => {
     expect(() => getCheckoutSettings({})).toThrow();
     expect(() =>

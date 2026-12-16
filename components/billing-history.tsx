@@ -65,7 +65,7 @@ export function BillingHistory({
         items: more ? [...data.items, ...result.items] : result.items,
       });
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : "Повторите позже.");
+      setError(problem instanceof Error ? problem.message : "Повтори позже.");
     } finally {
       setBusy(false);
     }
@@ -86,9 +86,11 @@ export function BillingHistory({
       {error && <p role="alert">{error}</p>}
       <h2>Действующий доступ</h2>
       <p>
-        {data.entitlements.includes("admission_full_data")
-          ? "Доступ Default активен."
-          : "Подтверждённого платного доступа сейчас нет."}
+        {data.entitlements.includes("ai_level_2")
+          ? "Плюс активен."
+          : data.entitlements.includes("admission_full_data")
+            ? "Стандарт активен."
+            : "Подтверждённого платного доступа сейчас нет."}
       </p>
       <h2>История платежей</h2>
       {!data.items.length && (
