@@ -55,6 +55,7 @@ const sparseUniversity = coverage.universities.find(
 assert.ok(sparseUniversity, "fixture needs a university without listings");
 const routes = [
   "/",
+  "/account/saved",
   "/programs",
   "/programs?level=master",
   "/programs?level=postgraduate",
@@ -74,6 +75,10 @@ const routes = [
 ];
 const flows = [
   "search-filters",
+  "suggestions",
+  "panorama",
+  "assistant",
+  "bookmarks",
   "pagination",
   "university",
   "sparse-university",
@@ -93,14 +98,20 @@ const call = (args) =>
     maxBuffer: 1024 * 1024,
   });
 try {
-  call(["open", origin, "--browser=chrome"]);
+  call([
+    "open",
+    origin,
+    process.env.BROWSER_CONFIG
+      ? `--config=${process.env.BROWSER_CONFIG}`
+      : "--browser=chrome",
+  ]);
   const result = call(["run-code", `--filename=${codeFile}`]);
   writeFileSync("output/playwright/catalog-browser.log", result);
   const match = result.match(/### Result\r?\n\s*(\[.*?\])(?=\s*###|\s*$)/s);
   assert.ok(match, "Playwright must return a structured result");
   const reports = JSON.parse(match[1]);
   assert.equal(reports.length, 2 * (routes.length + flows.length));
-  for (const width of [1440, 390])
+  for (const width of [375, 1440])
     for (const route of [...routes, ...flows.map((name) => `flow:${name}`)]) {
       const report = reports.find(
         (item) => item.width === width && item.route === route,

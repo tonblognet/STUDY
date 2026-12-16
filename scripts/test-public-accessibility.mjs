@@ -50,7 +50,13 @@ const call = (args) =>
     maxBuffer: 8 * 1024 * 1024,
   });
 try {
-  call(["open", origin, "--browser=chrome"]);
+  call([
+    "open",
+    origin,
+    process.env.BROWSER_CONFIG
+      ? `--config=${process.env.BROWSER_CONFIG}`
+      : "--browser=chrome",
+  ]);
   for (const width of [1440, 390]) {
     const config = { axePath, width, cases: accessibilityCases(width) };
     const codeFile = resolve(`tmp/public-accessibility-${width}.js`);

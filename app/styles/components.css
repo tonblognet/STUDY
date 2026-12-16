@@ -304,9 +304,9 @@
     gap: var(--s2);
     flex: none;
     min-height: 2.5rem;
-    padding: var(--s1) var(--s4);
+    padding: var(--s1) var(--s3);
     border: 1.5px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--r-control);
     background: var(--bg);
     font-size: var(--text-sm);
     font-weight: 600;
@@ -1595,30 +1595,6 @@
   }
   .art--state {
     width: 9rem;
-  }
-  .art--hero {
-    max-width: 30rem;
-    margin-inline: auto;
-  }
-
-  /* Плитка с иконкой */
-  .tile-icon {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 14px;
-    background: var(--accent-wash);
-    color: var(--accent);
-  }
-  .tile-icon .icon {
-    width: 1.6rem;
-    height: 1.6rem;
-  }
-  .tile-icon--quiet {
-    background: var(--surface-2);
-    color: var(--text);
   }
 
   /* Текст с иконкой в одну строку */

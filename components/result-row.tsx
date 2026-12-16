@@ -1,4 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
+import { campusBySlug } from "@/lib/more-campuses";
+import { DirectionBookmark } from "@/components/bookmarks";
 import type { ReactNode } from "react";
 import { Hint } from "@/components/hint";
 import { Icon } from "@/components/icon";
@@ -12,6 +15,7 @@ import {
   formatNumber,
   formatRange,
   formatRoubles,
+  plural,
   sourceHost,
 } from "@/lib/ui/format";
 
@@ -33,6 +37,19 @@ function Funding({
   const tone = kind === "budget" ? "mark mark--budget" : "mark mark--paid";
   return (
     <>
+      {summary.places && (
+        <span
+          className={
+            kind === "budget"
+              ? "ledger__num ledger__num--places"
+              : "ledger__num"
+          }
+        >
+          <b>{formatNumber(summary.places.value)}</b>
+          {plural(summary.places.value, ["место", "места", "мест"])}, {name}
+          {summary.places.year ? `, ${summary.places.year}` : ""}
+        </span>
+      )}
       {summary.score && (
         <span className="ledger__num">
           <b className={tone}>
@@ -41,15 +58,8 @@ function Funding({
           {name}, {summary.score.year}
         </span>
       )}
-      {summary.places && (
-        <span className="ledger__num">
-          <b>{formatNumber(summary.places.value)}</b>
-          мест, {name}
-          {summary.places.year ? `, ${summary.places.year}` : ""}
-        </span>
-      )}
       {summary.tuition && (
-        <span className="ledger__num">
+        <span className="ledger__num ledger__num--tuition">
           <b>
             {summary.tuition.min === summary.tuition.max
               ? formatRoubles(summary.tuition.min)
@@ -77,6 +87,7 @@ export function ResultRow({
   actions?: ReactNode;
 }) {
   const host = sourceHost(row.sourceUrl);
+  const campus = campusBySlug.get(row.universitySlug);
   const hasNumbers = Boolean(
     row.budget?.score ||
       row.budget?.places ||
@@ -103,22 +114,38 @@ export function ResultRow({
           {row.forms.length > 0 && (
             <span>{row.forms.map((form) => formLabel[form]).join(", ")}</span>
           )}
-          {row.duration && row.duration.length <= 24 && (
-            <span>
-              {/^\d+([.,]\d+)?$/.test(row.duration)
-                ? `срок: ${row.duration}`
-                : row.duration}
-            </span>
-          )}
+          {row.duration &&
+            row.duration !== "Срок уточняется" &&
+            row.duration.length <= 24 && (
+              <span>
+                {/^\d+([.,]\d+)?$/.test(row.duration)
+                  ? `срок: ${row.duration}`
+                  : row.duration}
+              </span>
+            )}
         </p>
         {showUniversity && (
-          <p className="ledger__sub">
-            <Link href={`/universities/${row.universitySlug}`} prefetch={false}>
-              {row.universityName}
-            </Link>
-            , {row.city}
+          <p className="ledger__campus">
+            {campus && (
+              <Image
+                src={`/campus/${campus.id}.jpg`}
+                alt=""
+                width={112}
+                height={80}
+              />
+            )}
+            <span>
+              <Link
+                href={`/universities/${row.universitySlug}`}
+                prefetch={false}
+              >
+                {row.universityName}
+              </Link>
+              , {row.city}
+            </span>
           </p>
         )}
+        {linked && <DirectionBookmark code={row.code} title={row.title} />}
       </div>
       <div className="stack stack--tight">
         {hasNumbers && (

@@ -17,6 +17,12 @@ export function Footer() {
             <h2 className="foot__title">Каталог</h2>
             <ul className="foot__list">
               <li>
+                <Link href="/programs#max">Спросить Макса</Link>
+              </li>
+              <li>
+                <Link href="/account/saved">Сохранённое</Link>
+              </li>
+              <li>
                 <Link href="/programs">Программы</Link>
               </li>
               <li>
@@ -50,6 +56,9 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/about">О проекте</Link>
+              </li>
+              <li>
+                <Link href="/about#photos">Авторы фотографий</Link>
               </li>
               <li>
                 <Link href="/privacy">Конфиденциальность</Link>

@@ -17,9 +17,9 @@ const complete = () =>
   }));
 test("audit covers public pages and opened panels at both viewport widths", () => {
   const reports = complete();
-  // 27 routes at two widths, the opened HSE campus at both and the filter
+  // 28 routes at two widths, the opened HSE campus at both and the filter
   // panel of two catalogs on a phone; all of it in the light and dark themes.
-  assert.equal(reports.length, (27 * 2 + 2 + 2) * 2);
+  assert.equal(reports.length, (28 * 2 + 2 + 2) * 2);
   validateAccessibilityReports(reports);
   reports[0].incomplete.push({ id: "manual-review-required" });
   validateAccessibilityReports(reports);

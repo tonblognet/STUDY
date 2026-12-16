@@ -163,7 +163,10 @@ test("program search filters by level, form, city, direction and funding and pag
   );
   assert.match(all.html, /<h1[^>]*>Программы<\/h1>/);
   assert.match(all.html, /aria-label="Уровень образования"/);
-  assert.match(all.html, /placeholder="Название, код направления или вуз"/);
+  assert.match(
+    all.html,
+    /<input(?=[^>]*role="combobox")(?=[^>]*name="q")(?=[^>]*placeholder="Направление, код или вуз")[^>]*>/,
+  );
   for (const label of [
     "Форма обучения",
     "Город",
@@ -204,12 +207,20 @@ test("program search filters by level, form, city, direction and funding and pag
     assert.match(row, /Бакалавриат/);
     assert.match(row, /очная/);
     assert.match(row, /Москва/);
-    assert.match(row, /mark mark--paid|в год|мест, платное/);
+    assert.match(row, /mark mark--paid|в год|мест[оа]?, платное/);
     // Every row names its source.
     assert.match(row, /class="src iconed">.*?<a href="https?:\/\//s);
   }
-  assert.match(narrowed.html, /value="Москва" selected=""/);
+  assert.match(
+    narrowed.html,
+    /<input(?=[^>]*role="combobox")(?=[^>]*name="city")(?=[^>]*value="Москва")[^>]*>/,
+  );
   assert.match(narrowed.html, /value="45" selected=""/);
+
+  const grouped = await page("/programs?q=09.03.04&view=universities");
+  assert.equal(grouped.response.status, 200);
+  assert.match(grouped.html, /class="university-view"[^>]*><img/);
+  assert.match(grouped.html, /placeholder="Хочу стать программистом"/);
 });
 
 for (const [query, label, evidence] of [
@@ -277,7 +288,10 @@ test("nationwide directory filters a city and keeps historical records separate 
       new URLSearchParams({ city: "Казань", q: sample.name.slice(0, 60) }),
   );
   assert.match(html, /<h1[^>]*>Вузы<\/h1>/);
-  assert.match(html, /value="Казань" selected=""/);
+  assert.match(
+    html,
+    /<input(?=[^>]*role="combobox")(?=[^>]*name="city")(?=[^>]*value="Казань")[^>]*>/,
+  );
   assert.match(html, new RegExp(`/universities/${sample.slug}`));
   const profile = (await page(`/universities/${sample.slug}`)).html;
   // The source of the record and its year stand in the header.
@@ -418,7 +432,21 @@ test("matching renders separate eligibility, strict filters and program-specific
 test("server-renders the home search, education levels and source-backed example records", async () => {
   const { response, html } = await page("/");
   assert.equal(response.status, 200);
-  assert.match(html, /<h1\b[^>]*id="home-title"[^>]*>Найдите, куда поступать/);
+  assert.match(html, /<h1\b[^>]*id="home-title"[^>]*>Ведущие вузы страны/);
+  assert.match(html, /href="\/universities">ждут<\/a>/);
+  assert.match(html, /href="\/programs#max"/);
+  assert.match(html, /href="\/account\/saved"/);
+  assert.match(html, /href="\/pricing#plus"/);
+  assert.match(html, /Поступить!/);
+  for (const slug of [
+    "russia-1771",
+    "bmstu",
+    "mgu",
+    "sechenov",
+    "russia-1519",
+  ]) {
+    assert.ok(html.includes('href="/universities/' + slug + '"'));
+  }
   assert.match(
     html,
     /<form(?=[^>]*action="\/programs")(?=[^>]*role="search")[^>]*>/,
@@ -462,7 +490,7 @@ test("server-renders the home search, education levels and source-backed example
 test("MGU page exposes sourced contest groups, archive and opt-in map", async () => {
   const { response, html } = await page("/universities/mgu");
   assert.equal(response.status, 200);
-  assert.match(html, /Найдите своё направление/);
+  assert.match(html, /Найди своё направление/);
   assert.equal((html.match(/class="fold mgu-program"/g) ?? []).length, 12);
   assert.match(html, /Показать ещё программы/);
   assert.match(html, /2011–2025/);

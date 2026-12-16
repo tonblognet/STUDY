@@ -1,0 +1,728 @@
+@layer pages {
+  .top__search {
+    overflow: visible;
+  }
+  .top__search .discovery__list {
+    width: 23rem;
+    left: auto;
+    right: 0;
+  }
+  .campus {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    color: var(--night-ink);
+    background: radial-gradient(
+      ellipse 96% 75% at 50% 101%,
+      var(--horizon) 0%,
+      color-mix(in srgb, var(--horizon) 41%, var(--sky)) 53%,
+      var(--sky) 100%
+    );
+    padding-top: clamp(2.5rem, 5.75vw, 6rem);
+  }
+  .campus__title {
+    max-width: 17ch;
+    margin: auto;
+    font-size: clamp(2.375rem, 8.95vw, 4rem);
+    font-weight: 710;
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+    text-align: center;
+    padding-inline: var(--s2);
+  }
+  .campus__title a {
+    text-underline-offset: 0.18em;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: 0.057em;
+    text-decoration-color: var(--signal);
+    transition: color 0.22s;
+  }
+  .campus__title a:is(:hover, :focus-visible) {
+    color: var(--signal);
+  }
+  .campus__scene {
+    overflow: clip;
+    container-type: inline-size;
+    position: relative;
+    margin: var(--s6) auto 0;
+    height: clamp(18rem, 39svh, 25rem);
+  }
+  .campus__link {
+    text-decoration: none;
+  }
+  .campus__link:focus-visible {
+    box-shadow: none;
+  }
+  .campus__photo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    bottom: 0;
+    filter: grayscale(1) contrast(1.05) brightness(0.87);
+    transition:
+      transform 450ms var(--ease),
+      filter 300ms;
+    transform-origin: 50% 100%;
+  }
+  .campus__link:is(:hover, :focus-visible) .campus__photo {
+    filter: grayscale(0.1) contrast(1.04) brightness(1.06);
+    transform: scale(1.035);
+  }
+  .campus__label {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s1);
+    color: var(--night-ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    z-index: 6;
+    padding: var(--s2);
+    background: var(--sky);
+    left: var(--s3);
+    bottom: var(--s4);
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .campus__label .icon {
+    width: 1em;
+    height: 1em;
+    color: var(--signal);
+  }
+  .campus__link:is(:hover, :focus-visible) .campus__label {
+    color: var(--sky);
+    background: var(--signal);
+  }
+  .campus__link:is(:hover, :focus-visible) .campus__label .icon {
+    color: inherit;
+  }
+  .campus__link:focus-visible .campus__label {
+    outline: 3px solid var(--night-ink);
+    outline-offset: 3px;
+  }
+  .campus__switch {
+    display: flex;
+    position: absolute;
+    gap: var(--s2);
+    bottom: var(--s3);
+    right: var(--s3);
+    z-index: 8;
+  }
+  .campus__switch button {
+    border: 1px solid var(--night-ink);
+    color: var(--night-ink);
+    background: var(--sky);
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+  }
+  .campus__switch button:first-of-type .icon {
+    transform: rotate(180deg);
+  }
+  .campus__switch button:hover {
+    color: var(--signal);
+  }
+  .campus__jump {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s2);
+    min-height: 3.625rem;
+    text-decoration: none;
+    color: var(--night-ink);
+    background: var(--sky);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .campus__jump:hover {
+    color: var(--signal);
+  }
+  .campus__jump .icon {
+    width: 1.15em;
+    color: var(--signal);
+  }
+  @media (max-width: 47.999rem) {
+    .campus__link:not([aria-current]) {
+      display: none;
+    }
+    .campus__link[aria-current] {
+      position: absolute;
+      inset: 0;
+    }
+    .campus__photo {
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        var(--sky) 32%,
+        var(--sky) 76%,
+        transparent
+      );
+      object-position: center;
+    }
+    .campus__link--mgu .campus__photo {
+      object-position: 40% center;
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        var(--sky) 20%,
+        var(--sky) 76%,
+        transparent
+      );
+    }
+    .campus__link--bmstu .campus__photo {
+      object-position: 54% center;
+    }
+  }
+  @media (min-width: 48rem) {
+    .campus__title {
+      max-width: none;
+      font-size: clamp(3.1rem, 5.85vw, 6.6rem);
+    }
+    .campus__title span {
+      display: block;
+    }
+    .campus__switch {
+      display: none;
+    }
+    .campus__scene {
+      max-width: 124rem;
+      height: min(27.5vw, 34.1rem);
+      margin-top: clamp(1.5rem, 2.4vw, 3rem);
+    }
+    .campus__scene::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: auto 0 0;
+      height: 32%;
+      z-index: 5;
+      background: linear-gradient(transparent, var(--sky));
+    }
+    .campus__photo {
+      width: var(--width);
+      height: auto;
+      max-width: none;
+      bottom: var(--base);
+      left: var(--start);
+      clip-path: var(--silhouette);
+      z-index: var(--depth);
+    }
+    .campus__label {
+      background: transparent;
+      font-size: clamp(0.875rem, 1.15vw, 1.25rem);
+      left: var(--x);
+      bottom: var(--y);
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .campus__label::before,
+    .campus__label::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      top: 100%;
+      left: 50%;
+      height: var(--stem);
+      width: 1px;
+      background: var(--night-ink);
+    }
+    .campus__label::after {
+      top: calc(100% + var(--stem));
+      width: 0.5rem;
+      height: 0.5rem;
+      transform: translate(-45%, -50%);
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--sky) 36%, transparent);
+    }
+    /* Контуры крыш заданы относительно размеров оригинальных фото. */
+    .campus__link--spbu {
+      --width: 37%;
+      --start: -9%;
+      --base: -6cqi;
+      --depth: 3;
+      --x: 8.5%;
+      --y: 20cqi;
+      --stem: 9cqi;
+      --silhouette: polygon(
+        9.58% 100.42%,
+        9.38% 40.17%,
+        13.54% 38.77%,
+        17.6% 34.17%,
+        31.35% 26.78%,
+        33.96% 27.75%,
+        33.96% 25.94%,
+        35.52% 25.24%,
+        36.77% 26.36%,
+        36.77% 29.15%,
+        40.1% 30.4%,
+        41.35% 29.99%,
+        42.71% 31.94%,
+        53.23% 36.68%,
+        53.23% 35.56%,
+        55.63% 36.54%,
+        55.63% 37.94%,
+        61.88% 40.86%,
+        62.5% 39.47%,
+        63.23% 39.75%,
+        63.54% 41.42%,
+        68.44% 43.51%,
+        70.31% 43.79%,
+        91.67% 56.9%,
+        91.67% 100.42%
+      );
+    }
+    .campus__link--bmstu {
+      --width: 48%;
+      --start: 2.5%;
+      --base: -11.5cqi;
+      --depth: 2;
+      --x: 26.5%;
+      --y: 16.5cqi;
+      --stem: 8cqi;
+      --silhouette: polygon(
+        10.21% 100%,
+        10.52% 29.81%,
+        14.48% 29.44%,
+        39.27% 32.04%,
+        39.58% 35.56%,
+        43.54% 36.11%,
+        43.65% 30.37%,
+        45.21% 28.89%,
+        45.21% 21.48%,
+        47.6% 19.26%,
+        57.08% 20.93%,
+        56.88% 29.63%,
+        58.54% 30%,
+        58.65% 37.22%,
+        67.29% 37.41%,
+        73.75% 35.19%,
+        89.27% 36.48%,
+        89.27% 100%
+      );
+    }
+    .campus__link--mgu {
+      --width: 49%;
+      --start: 27.6%;
+      --base: -5.5cqi;
+      --depth: 1;
+      --x: 44.5%;
+      --y: 24cqi;
+      --stem: 18.5cqi;
+      --silhouette: polygon(
+        13.33% 100%,
+        13.44% 59.06%,
+        15% 58.91%,
+        15% 50.63%,
+        15.63% 47.97%,
+        15.94% 50.16%,
+        16.56% 49.84%,
+        16.56% 46.72%,
+        17.08% 46.41%,
+        17.19% 44.69%,
+        18.44% 44.69%,
+        18.65% 46.41%,
+        19.17% 47.5%,
+        19.27% 50.31%,
+        20.1% 49.53%,
+        20.52% 52.97%,
+        20.52% 59.69%,
+        23.75% 60.63%,
+        24.17% 57.34%,
+        24.58% 57.19%,
+        24.69% 55.47%,
+        25.83% 55.47%,
+        26.04% 57.19%,
+        26.46% 57.97%,
+        27.29% 63.13%,
+        34.17% 63.28%,
+        34.06% 60.63%,
+        34.69% 58.91%,
+        35.1% 60.16%,
+        35.83% 60.63%,
+        36.04% 63.28%,
+        37.71% 63.28%,
+        37.71% 48.75%,
+        38.02% 45.63%,
+        38.75% 47.19%,
+        38.75% 45.78%,
+        39.58% 45.78%,
+        40.21% 40.94%,
+        40.94% 42.5%,
+        41.35% 45.47%,
+        41.67% 45.47%,
+        41.56% 32.81%,
+        41.88% 29.84%,
+        42.19% 32.34%,
+        43.02% 30.47%,
+        43.44% 30.63%,
+        43.33% 24.84%,
+        44.06% 23.75%,
+        44.27% 20.94%,
+        45.1% 20%,
+        44.79% 17.19%,
+        45.21% 16.41%,
+        45.52% 6.88%,
+        44.69% 5.31%,
+        45% 3.75%,
+        45.63% 3.13%,
+        46.56% 4.38%,
+        46.67% 5.63%,
+        45.94% 7.03%,
+        46.25% 16.41%,
+        46.77% 17.66%,
+        46.25% 20.16%,
+        47.19% 21.09%,
+        47.5% 23.59%,
+        48.13% 24.84%,
+        48.02% 30.31%,
+        48.85% 32.03%,
+        49.48% 30.16%,
+        49.79% 32.97%,
+        49.79% 45.47%,
+        50.42% 43.59%,
+        51.15% 40.78%,
+        51.77% 45.31%,
+        52.6% 45.94%,
+        52.6% 48.44%,
+        53.23% 45.94%,
+        53.85% 48.44%,
+        53.75% 63.44%,
+        55.42% 63.44%,
+        55.83% 60%,
+        56.35% 59.06%,
+        57.19% 60.78%,
+        57.29% 63.44%,
+        64.06% 63.44%,
+        64.48% 58.44%,
+        65.31% 57.5%,
+        65.31% 55.78%,
+        66.46% 55.94%,
+        66.67% 57.5%,
+        67.19% 58.59%,
+        67.81% 61.09%,
+        70% 60.16%,
+        70.1% 52.03%,
+        70.83% 50.16%,
+        71.25% 51.09%,
+        71.35% 47.81%,
+        71.88% 47.34%,
+        71.88% 45.78%,
+        73.13% 45.78%,
+        73.23% 47.5%,
+        73.75% 47.81%,
+        73.85% 51.41%,
+        74.58% 49.22%,
+        75.1% 51.72%,
+        75.1% 59.38%,
+        76.25% 59.53%,
+        76.46% 100%
+      );
+    }
+    .campus__link--sechenov {
+      --width: 34%;
+      --start: 55%;
+      --base: -4cqi;
+      --depth: 2;
+      --x: 73%;
+      --y: 16.75cqi;
+      --stem: 8cqi;
+      --silhouette: polygon(
+        2.71% 100%,
+        2.71% 22.5%,
+        7.92% 19.38%,
+        25.21% 27.29%,
+        33.33% 23.75%,
+        36.46% 25.21%,
+        73.23% 10.21%,
+        78.13% 15.63%,
+        77.81% 37.5%,
+        77.92% 100%
+      );
+    }
+    .campus__link--kfu {
+      --width: 39%;
+      --start: 77%;
+      --base: -4.3cqi;
+      --depth: 3;
+      --x: 92%;
+      --y: 21cqi;
+      --stem: 11cqi;
+      --silhouette: polygon(
+        0% 100%,
+        0% 40.74%,
+        18.23% 40.56%,
+        15.83% 36.85%,
+        18.02% 36.85%,
+        16.88% 30.19%,
+        34.79% 30%,
+        34.79% 25.74%,
+        34.38% 25%,
+        41.77% 25.19%,
+        41.77% 23.89%,
+        49.38% 23.89%,
+        49.48% 13.52%,
+        51.46% 14.44%,
+        49.69% 15.93%,
+        49.69% 23.89%,
+        56.56% 23.89%,
+        56.56% 25%,
+        64.06% 25%,
+        63.44% 26.11%,
+        63.44% 29.44%,
+        68.96% 29.44%,
+        68.96% 31.11%,
+        81.56% 30.56%,
+        80.21% 36.85%,
+        82.81% 36.85%,
+        80.83% 40.37%,
+        100% 40.74%,
+        100% 100%
+      );
+    }
+    .campus__jump {
+      min-height: 4rem;
+      padding-bottom: var(--s3);
+      font-size: var(--text-md);
+    }
+  }
+  .feature {
+    padding-block: clamp(3rem, 7vw, 7.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .feature__layout {
+    display: grid;
+    align-items: center;
+    gap: var(--s6);
+  }
+  .feature__title {
+    font-size: clamp(2rem, 4.8vw, 4.25rem);
+    font-weight: 730;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+  .feature__intro {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-weight: 700;
+    color: var(--accent-strong);
+  }
+  .feature__intro .icon {
+    width: 1.325em;
+    height: 1.325em;
+  }
+  .feature__lead {
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    max-width: 38ch;
+    line-height: 1.35;
+    color: var(--text-soft);
+  }
+  .feature__action {
+    min-height: 3.5rem;
+    padding: var(--s3) var(--s5);
+    gap: var(--s4);
+    font-size: var(--text-lg);
+  }
+  .feature__examples {
+    display: grid;
+  }
+  .feature__examples li {
+    border-top: 1px solid var(--line);
+  }
+  .feature__examples li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .feature__examples a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s4);
+    text-decoration: none;
+    padding: var(--s4) 0;
+    font-size: var(--text-lg);
+    font-weight: 530;
+    line-height: 1.3;
+  }
+  .feature__examples .icon {
+    flex: none;
+    width: 1.3rem;
+    transition: transform 0.18s;
+  }
+  .feature__examples a:hover .icon {
+    transform: translate(2px, -2px);
+  }
+  .feature__plan {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    max-width: 58ch;
+  }
+  .feature__plan a {
+    color: var(--text);
+    font-weight: 650;
+  }
+  .finder__form {
+    overflow: visible;
+  }
+  .finder__form .search__go {
+    border-radius: 0 var(--r-control) var(--r-control) 0;
+  }
+  .finder__links {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s2) var(--s5);
+    flex-wrap: wrap;
+  }
+  .finder__links a {
+    text-decoration: none;
+    padding-block: var(--s1);
+    font-weight: 600;
+  }
+  .finder__links span {
+    margin-left: var(--s1);
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  .finder__links .icon {
+    vertical-align: middle;
+    display: inline;
+    margin-right: var(--s2);
+    width: 1.2em;
+    height: 1.2em;
+    color: var(--accent);
+  }
+  .finder__levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    column-gap: var(--s6);
+  }
+  .finder__levels a {
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-block: var(--s3);
+    font-weight: 550;
+  }
+  .finder__levels span {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .finder__levels .icon {
+    width: 1.125em;
+    height: 1.125em;
+  }
+  .finder__levels b {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-weight: 600;
+  }
+  .ledger__nums .ledger__num--places b {
+    color: var(--accent-strong);
+    font-size: 1.875rem;
+    font-weight: 770;
+  }
+  .ledger__nums .ledger__num .mark--budget {
+    font-size: 1.5rem;
+  }
+  .ledger__num--tuition b {
+    font-size: var(--text-md);
+    color: var(--text-soft);
+    font-weight: 550;
+  }
+  .ledger__num--tuition {
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+  .ledger__row:hover .ledger__title a {
+    text-decoration-color: currentColor;
+  }
+  .ledger__campus {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    font-size: var(--text-sm);
+    color: var(--text-soft);
+  }
+  .passport__photo {
+    margin-inline-start: auto;
+    flex: none;
+    width: 29%;
+    align-self: stretch;
+    position: relative;
+    min-height: 8.5rem;
+  }
+  .passport__photo img {
+    object-fit: cover;
+    border-radius: var(--r-control);
+  }
+  .university-view {
+    display: block;
+    position: relative;
+    height: 7.5rem;
+    overflow: hidden;
+  }
+  .university-view img {
+    object-fit: cover;
+    transition: transform 300ms var(--ease);
+  }
+  .university-view:hover img {
+    transform: scale(1.05);
+  }
+  @media (max-width: 47.999rem) {
+    .passport__top:has(.passport__photo) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .passport__photo {
+      grid-column: 1/-1;
+      width: 100%;
+      height: 10rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .chips--scroll {
+      flex-wrap: wrap;
+    }
+  }
+  .ledger__campus img {
+    width: 3.5rem;
+    height: 2.5rem;
+    object-fit: cover;
+    flex: none;
+    border-radius: var(--r-control);
+  }
+  @media (min-width: 48rem) {
+    .feature__layout {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: var(--s8);
+    }
+    .feature__action {
+      min-height: 4rem;
+      padding-inline: var(--s6);
+    }
+    .finder__form .search__go {
+      padding-inline: var(--s6);
+      font-size: var(--text-lg);
+    }
+  }
+  @media (max-width: 39.99rem) {
+    .finder__form .search__input {
+      padding-left: var(--s2);
+      font-size: var(--text-md);
+    }
+    .finder__form .search__go {
+      padding-inline: var(--s3);
+    }
+    .finder__form .search__go .icon {
+      display: none;
+    }
+  }
+}

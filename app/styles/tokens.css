@@ -69,8 +69,12 @@
     --s9: 6rem;
 
     /* Скругления по роли: поле и кнопка, панель */
-    --r-control: 10px;
-    --r-panel: 18px;
+    --r-control: 5px;
+    --r-panel: 8px;
+    --sky: #0a101d;
+    --horizon: #1d5bcf;
+    --night-ink: #ffffff;
+    --signal: #91beff;
 
     /* Сетка страницы */
     --page: 73.75rem;
@@ -97,6 +101,10 @@
     --accent-strong: #ff7a1f;
     --on-accent: #000000;
     --accent-wash: #2b1404;
+    --sky: #0a0a0b;
+    --horizon: #ac410c;
+    --night-ink: #ffffff;
+    --signal: #ff853d;
     --danger: #ff6b61;
     --danger-wash: #2a0f0d;
 

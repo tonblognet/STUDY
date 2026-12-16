@@ -11,6 +11,11 @@ import "./styles/base.css";
 import "./styles/layout.css";
 import "./styles/components.css";
 import "./styles/pages.css";
+import "./styles/campus.css";
+import "./styles/discovery.css";
+import "./styles/bookmarks.css";
+import "./styles/assistant.css";
+import "./styles/occupancy.css";
 
 // Medeo Sans (SIL OFL 1.1, app/fonts/medeo/OFL.txt): один вариативный файл на
 // весь сайт. Оси: толщина 100–900 и оптический размер 14–32.

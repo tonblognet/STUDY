@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 export const axeVersion = "4.14.0";
 export const publicRoutes = [
   "/",
+  "/account/saved",
   "/programs",
   "/programs?level=master",
   "/programs?level=postgraduate",

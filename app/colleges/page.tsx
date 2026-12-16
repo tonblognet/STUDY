@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SearchBookmark } from "@/components/bookmarks";
+import { CatalogInput, LocationInput } from "@/components/catalog-input";
 import { FilterForm } from "@/components/filter-form";
 import { Hint } from "@/components/hint";
 import { Icon } from "@/components/icon";
 import { EmptyState } from "@/components/page-state";
 import { Pagination } from "@/components/pagination";
 import {
-  collegeEntries,
+  collegeCities,
   collegeRegions,
   historicalNotice,
   ownershipLabels,
@@ -18,7 +20,7 @@ import { formatNumber } from "@/lib/ui/format";
 export const metadata: Metadata = {
   title: "Колледжи",
   description:
-    "Найдите колледж или техникум по названию, региону, городу и форме собственности.",
+    "Найди колледж или техникум по названию, региону, городу и форме собственности.",
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -58,23 +60,30 @@ export default async function CollegesPage({
         active={active}
         resetHref={href(1, true)}
         search={
-          <div className="search" role="search">
-            <input
-              className="search__input"
-              type="search"
-              name="q"
-              maxLength={160}
-              defaultValue={result.query}
-              placeholder="Например, медицинский колледж"
-              aria-label="Название или адрес колледжа"
-              autoComplete="off"
-              enterKeyHint="search"
+          <div
+            className="discovery-row"
+            role="search"
+            aria-label="Поиск колледжей"
+          >
+            <div className="search">
+              <CatalogInput
+                scope="colleges"
+                defaultValue={result.query}
+                placeholder="Например, медицинский колледж"
+                label="Название или адрес колледжа"
+              />
+              <button className="search__go" type="submit">
+                <Icon name="search" />
+                <span className="only-wide">Найти</span>
+                <span className="sr only-narrow">Найти</span>
+              </button>
+            </div>
+            <LocationInput
+              city={result.city}
+              region={result.region}
+              cities={collegeCities("")}
+              regions={collegeRegions}
             />
-            <button className="search__go" type="submit">
-              <Icon name="search" />
-              <span className="only-wide">Найти</span>
-              <span className="sr only-narrow">Найти</span>
-            </button>
           </div>
         }
         results={
@@ -85,6 +94,7 @@ export default async function CollegesPage({
                   ? `Найдено: ${formatNumber(result.total)}`
                   : "Ничего не найдено"}
               </p>
+              <SearchBookmark href={href(result.page)} />
             </div>
             {result.entries.length > 0 ? (
               <ul className="ledger">
@@ -147,40 +157,6 @@ export default async function CollegesPage({
           </section>
         }
       >
-        <div className="field">
-          <label className="field__label" htmlFor="college-region">
-            Регион
-          </label>
-          <select
-            className="select"
-            id="college-region"
-            name="region"
-            defaultValue={result.region}
-            key={`region:${result.region}`}
-          >
-            <option value="">Все регионы</option>
-            {collegeRegions.map((region) => (
-              <option key={region}>{region}</option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label className="field__label" htmlFor="college-city">
-            Город или населённый пункт
-          </label>
-          <select
-            className="select"
-            id="college-city"
-            name="city"
-            defaultValue={result.city}
-            key={`city:${result.region}:${result.city}`}
-          >
-            <option value="">Все населённые пункты</option>
-            {result.cities.map((city) => (
-              <option key={city}>{city}</option>
-            ))}
-          </select>
-        </div>
         <div className="field">
           <label className="field__label" htmlFor="college-ownership">
             Форма собственности

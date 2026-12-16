@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { campusBySlug } from "@/lib/more-campuses";
 import { notFound } from "next/navigation";
 import { DataSourceLink } from "@/components/data-status";
 import { HseCampusAdmissions } from "@/components/hse-campus-admissions";
@@ -17,6 +19,7 @@ import { UniversityAdmissionFacts } from "@/components/university-admission-fact
 import { UniversityFaculties } from "@/components/university-faculties";
 import { UniversityLevelConditions } from "@/components/university-level-conditions";
 import { UniversityLogo } from "@/components/university-logo";
+import { UniversityBookmark } from "@/components/bookmarks";
 import { UniversityVerifiedDetails } from "@/components/university-verified-details";
 import { directoryOfferings } from "@/lib/catalog/offerings";
 import {
@@ -75,6 +78,7 @@ export default async function UniversityPage({
   const catalog = await getCatalog();
   const university = catalog.universities.find((item) => item.slug === slug);
   if (!university) notFound();
+  const campus = campusBySlug.get(slug);
   const related = catalog.programs.filter(
     (program) => program.universitySlug === slug,
   );
@@ -184,6 +188,20 @@ export default async function UniversityPage({
                 {university.name}
               </h1>
             </div>
+            {campus && (
+              <Link
+                className="passport__photo"
+                href={`/about#photo-${campus.id}`}
+                title={`${campus.caption} · ${campus.credit}`}
+              >
+                <Image
+                  src={`/campus/${campus.id}.jpg`}
+                  fill
+                  alt={`${campus.caption}. Об авторе фотографии`}
+                  sizes="(max-width:767px) 100vw, 350px"
+                />
+              </Link>
+            )}
           </div>
           <div className="passport__actions">
             {admissionsUrl && (
@@ -211,6 +229,10 @@ export default async function UniversityPage({
                 Шансы по ЕГЭ
               </Link>
             )}
+            <UniversityBookmark
+              slug={slug}
+              title={university.shortName || university.name}
+            />
           </div>
           {(related.length > 0 ||
             allDirections.matched > 0 ||

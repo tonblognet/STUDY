@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CampusPreview } from "@/components/campus-preview";
+import { SearchBookmark, UniversityBookmark } from "@/components/bookmarks";
+import { CatalogInput, LocationInput } from "@/components/catalog-input";
 import { FilterForm } from "@/components/filter-form";
 import { Hint } from "@/components/hint";
 import { Icon } from "@/components/icon";
@@ -41,11 +44,9 @@ export default async function UniversitiesPage({
     parseUniversityQuery(await searchParams),
   );
   const q = result.query;
-  const active = [q.city, q.ownership, q.has, q.sort].filter(Boolean).length;
-  const cityOptions =
-    q.city && !result.cities.some(([city]) => city === q.city)
-      ? [[q.city, 0] as [string, number], ...result.cities]
-      : result.cities;
+  const active = [q.city, q.region, q.ownership, q.has, q.sort].filter(
+    Boolean,
+  ).length;
 
   return (
     <div className="shell">
@@ -63,29 +64,33 @@ export default async function UniversitiesPage({
         active={active}
         resetHref={universityHref(q, {
           city: "",
+          region: "",
           ownership: "",
           has: "",
           sort: "",
           page: 1,
         })}
         search={
-          <div className="search" role="search">
-            <input
-              className="search__input"
-              type="search"
-              name="q"
-              defaultValue={q.q}
-              maxLength={120}
-              placeholder="Название, город или адрес"
-              aria-label="Найти вуз: название, город или адрес"
-              autoComplete="off"
-              enterKeyHint="search"
+          <div className="discovery-row" role="search" aria-label="Поиск вузов">
+            <div className="search">
+              <CatalogInput
+                scope="universities"
+                defaultValue={q.q}
+                placeholder="Название вуза или адрес"
+                label="Найти вуз: название, город или адрес"
+              />
+              <button className="search__go" type="submit">
+                <Icon name="search" />
+                <span className="only-wide">Найти</span>
+                <span className="sr only-narrow">Найти</span>
+              </button>
+            </div>
+            <LocationInput
+              city={q.city}
+              region={q.region}
+              cities={result.cities.map(([city]) => city)}
+              regions={result.regions.map(([region]) => region)}
             />
-            <button className="search__go" type="submit">
-              <Icon name="search" />
-              <span className="only-wide">Найти</span>
-              <span className="sr only-narrow">Найти</span>
-            </button>
           </div>
         }
         results={
@@ -96,6 +101,7 @@ export default async function UniversitiesPage({
                   ? `Найдено: ${formatNumber(result.matched)}`
                   : "Ничего не найдено"}
               </p>
+              <SearchBookmark href={universityHref(q)} />
             </div>
             {result.rows.length > 0 ? (
               <ul className="ledger">
@@ -126,8 +132,13 @@ export default async function UniversitiesPage({
                           <span>есть военный учебный центр</span>
                         )}
                       </p>
+                      <UniversityBookmark
+                        slug={u.slug}
+                        title={u.shortName ?? u.name}
+                      />
                     </div>
                     <div className="stack stack--tight">
+                      <CampusPreview slug={u.slug} />
                       <p className="ledger__nums">
                         {u.catalogProgramCount > 0 && (
                           <span className="ledger__num">
@@ -188,25 +199,6 @@ export default async function UniversitiesPage({
           </section>
         }
       >
-        <div className="field">
-          <label className="field__label" htmlFor="university-city">
-            Город
-          </label>
-          <select
-            className="select"
-            id="university-city"
-            name="city"
-            defaultValue={q.city}
-            key={`city:${q.city}`}
-          >
-            <option value="">Все города</option>
-            {cityOptions.map(([city, count]) => (
-              <option key={city} value={city}>
-                {city} — {formatNumber(count)}
-              </option>
-            ))}
-          </select>
-        </div>
         <div className="field">
           <label className="field__label" htmlFor="university-ownership">
             Тип вуза

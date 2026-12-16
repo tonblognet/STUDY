@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Brand } from "@/components/brand";
+import { CatalogInput } from "@/components/catalog-input";
 import { Icon, type IconName } from "@/components/icon";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useUserState } from "@/components/user-state-provider";
@@ -70,14 +71,11 @@ export function HeaderClient({
               className="search search--compact top__search"
               action="/programs"
               role="search"
+              aria-label="Быстрый поиск"
             >
-              <input
-                className="search__input"
-                type="search"
-                name="q"
-                maxLength={120}
-                placeholder="Программа, код или вуз"
-                aria-label="Поиск по программам и вузам"
+              <CatalogInput
+                label="Поиск по программам и вузам"
+                placeholder="Направление, вуз"
               />
               <button className="search__go" type="submit" aria-label="Найти">
                 <Icon name="search" />

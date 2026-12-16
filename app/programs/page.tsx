@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Assistant } from "@/components/assistant";
+import { CampusPreview } from "@/components/campus-preview";
+import { SearchBookmark, UniversityBookmark } from "@/components/bookmarks";
+import { CatalogInput, LocationInput } from "@/components/catalog-input";
 import { FilterForm } from "@/components/filter-form";
 import { Hint } from "@/components/hint";
 import { Icon } from "@/components/icon";
@@ -7,6 +11,7 @@ import { EmptyState } from "@/components/page-state";
 import { Pagination } from "@/components/pagination";
 import { ResultRow } from "@/components/result-row";
 import { SavedProgramActions } from "@/components/saved-program-actions";
+import { UniversityLogo } from "@/components/university-logo";
 import { directionGroups } from "@/lib/catalog/direction-groups";
 import {
   parseSearchQuery,
@@ -37,31 +42,34 @@ export default async function ProgramsPage({
     catalog.programs.map((program) => [`p:${program.slug}`, program.id]),
   );
   const q = result.query;
+  const grouped = q.view === "universities";
+  const schools = new Map(
+    catalog.universities.map((school) => [school.slug, school]),
+  );
   const active = [
     q.form,
     q.city,
+    q.region,
     q.group,
     q.funding,
     q.detailed ? "1" : "",
     q.university,
   ].filter(Boolean).length;
   const anyLevel = result.levels.reduce((sum, level) => sum + level.count, 0);
-  const cityOptions =
-    q.city && !result.cities.some(([city]) => city === q.city)
-      ? [[q.city, 0] as [string, number], ...result.cities]
-      : result.cities;
 
   return (
     <div className="shell">
       <header className="page-head">
         <h1>Программы</h1>
       </header>
+      <Assistant />
 
       <FilterForm
         active={active}
         resetHref={searchHref(q, {
           form: "",
           city: "",
+          region: "",
           group: "",
           funding: "",
           detailed: false,
@@ -70,24 +78,31 @@ export default async function ProgramsPage({
         })}
         search={
           <div className="stack">
-            <div className="search" role="search">
-              <input
-                className="search__input"
-                type="search"
-                name="q"
-                defaultValue={q.q}
-                maxLength={120}
-                placeholder="Название, код направления или вуз"
-                aria-label="Название программы, код направления или вуз"
-                autoComplete="off"
-                enterKeyHint="search"
+            <div
+              className="discovery-row"
+              role="search"
+              aria-label="Поиск программ"
+            >
+              <div className="search">
+                <CatalogInput
+                  defaultValue={q.q}
+                  placeholder="Направление, код или вуз"
+                  label="Название программы, код направления или вуз"
+                />
+                <button className="search__go" type="submit">
+                  <Icon name="search" />
+                  <span className="only-wide">Найти</span>
+                  <span className="sr only-narrow">Найти</span>
+                </button>
+              </div>
+              <LocationInput
+                city={q.city}
+                region={q.region}
+                cities={result.cities.map(([city]) => city)}
+                regions={result.regions.map(([region]) => region)}
               />
-              <button className="search__go" type="submit">
-                <Icon name="search" />
-                <span className="only-wide">Найти</span>
-                <span className="sr only-narrow">Найти</span>
-              </button>
             </div>
+            {grouped && <input type="hidden" name="view" value={q.view} />}
             <input type="hidden" name="level" value={q.level} />
             {q.university && (
               <input type="hidden" name="university" value={q.university} />
@@ -132,12 +147,31 @@ export default async function ProgramsPage({
         }
         results={
           <section aria-label="Результаты поиска">
+            {!q.university && (
+              <nav className="discovery-tabs" aria-label="Вид результатов">
+                <Link
+                  href={searchHref(q, { view: "", page: 1 })}
+                  aria-current={grouped ? undefined : "page"}
+                  scroll={false}
+                >
+                  Программы
+                </Link>
+                <Link
+                  href={searchHref(q, { view: "universities", page: 1 })}
+                  aria-current={grouped ? "page" : undefined}
+                  scroll={false}
+                >
+                  Вузы
+                </Link>
+              </nav>
+            )}
             <div className="result-bar">
               <p className="result-bar__count" role="status">
                 {result.matched > 0
                   ? `Найдено: ${formatNumber(result.matched)}`
                   : "Ничего не найдено"}
               </p>
+              <SearchBookmark href={searchHref(q)} />
             </div>
             {result.university && (
               <p className="cluster">
@@ -150,7 +184,61 @@ export default async function ProgramsPage({
                 </Link>
               </p>
             )}
-            {result.rows.length > 0 ? (
+            {grouped && result.rows.length > 0 ? (
+              <ul className="ledger">
+                {result.rows.map((row) => {
+                  const u = schools.get(row.universitySlug)!;
+                  return (
+                    <li className="ledger__row ledger__row--logo" key={u.slug}>
+                      <div className="ledger__logo">
+                        <UniversityLogo
+                          university={{
+                            shortName: u.shortName,
+                            logoUrl: u.logoUrl,
+                            logoBackground: u.logoBackground,
+                          }}
+                        />
+                      </div>
+                      <div className="stack stack--tight">
+                        <h2 className="ledger__title">
+                          <Link
+                            prefetch={false}
+                            href={`/universities/${u.slug}`}
+                          >
+                            {u.name}
+                          </Link>
+                        </h2>
+                        <p className="ledger__meta">
+                          {u.shortName !== u.name && <b>{u.shortName}</b>}
+                          <span className="iconed">
+                            <Icon name="pin" />
+                            {u.city}
+                          </span>
+                        </p>
+                        <Link href={row.href} prefetch={false}>
+                          {row.title}
+                        </Link>
+                      </div>
+                      <div className="stack stack--tight">
+                        <CampusPreview slug={u.slug} />
+                        <Link
+                          href={searchHref(q, {
+                            university: u.slug,
+                            view: "",
+                            page: 1,
+                          })}
+                          prefetch={false}
+                        >
+                          Программы (
+                          {formatNumber(result.universityCounts.get(u.slug)!)})
+                        </Link>
+                        <UniversityBookmark slug={u.slug} title={u.shortName} />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : result.rows.length > 0 ? (
               <ol className="ledger" start={(q.page - 1) * 20 + 1}>
                 {result.rows.map((row) => (
                   <ResultRow
@@ -216,31 +304,12 @@ export default async function ProgramsPage({
           </select>
         </div>
         <div className="field">
-          <label className="field__label" htmlFor="filter-city">
-            Город
-          </label>
-          <select
-            className="select"
-            id="filter-city"
-            name="city"
-            defaultValue={q.city}
-            key={`city:${q.city}`}
-          >
-            <option value="">Все города</option>
-            {cityOptions.map(([city, count]) => (
-              <option key={city} value={city}>
-                {city} — {formatNumber(count)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
           <span className="with-hint">
             <label className="field__label" htmlFor="filter-group">
               Направление
             </label>
             <Hint label="Что такое направление">
-              Группа по первым двум цифрам кода. Точное название ищите строкой
+              Группа по первым двум цифрам кода. Введи точное название в строку
               поиска.
             </Hint>
           </span>

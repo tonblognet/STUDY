@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Hint } from "@/components/hint";
 import { Icon, type IconName } from "@/components/icon";
-import { HeroArt } from "@/components/illustrations";
+import { CampusPanorama } from "@/components/campus-panorama";
+import { CatalogInput } from "@/components/catalog-input";
+import { HomeGuide } from "@/components/home-guide";
+import { getSessionUser } from "@/lib/auth/session";
 import { ResultRow } from "@/components/result-row";
 import { offeringCount } from "@/lib/catalog/offering-sets";
 import {
@@ -19,7 +22,7 @@ import { formatNumber } from "@/lib/ui/format";
 export const metadata: Metadata = {
   title: { absolute: "Поступай — вузы, колледжи и программы России" },
   description:
-    "Найдите программу, вуз или колледж. Проходные баллы, места и цены с годом и ссылкой на источник.",
+    "Найди программу, вуз или колледж. Проходные баллы, места и цены с годом и ссылкой на источник.",
 };
 
 const levelIcons: Record<ListingLevel, IconName> = {
@@ -33,7 +36,8 @@ const levelIcons: Record<ListingLevel, IconName> = {
 };
 
 export default async function HomePage() {
-  const [catalog, totals, examples] = await Promise.all([
+  const [user, catalog, totals, examples] = await Promise.all([
+    getSessionUser(),
     getCatalog(),
     searchTotals(),
     searchCatalog(parseSearchQuery({ level: "bachelor", funding: "budget" })),
@@ -54,89 +58,58 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="shell hero" aria-labelledby="home-title">
-        <div className="hero__main">
-          <h1 id="home-title" className="hero__title">
-            Найдите, куда поступать
-          </h1>
-          <form
-            className="search search--hero hero__search"
-            action="/programs"
-            role="search"
-          >
-            <input
-              className="search__input"
-              type="search"
-              name="q"
-              maxLength={120}
-              placeholder="Программа, код или вуз"
-              aria-label="Программа, код направления или вуз"
-              autoComplete="off"
-              enterKeyHint="search"
-            />
-            <button className="search__go" type="submit">
-              <Icon name="search" />
-              Найти
-            </button>
-          </form>
-          <ul className="stats hero__stats">
-            <li>
-              <Link className="stat" href="/universities">
-                <Icon name="university" />
-                <b>{formatNumber(catalog.universities.length)}</b> вузов
-              </Link>
-            </li>
-            <li>
-              <Link className="stat" href="/colleges">
-                <Icon name="college" />
-                <b>{formatNumber(colleges)}</b> колледжей
-              </Link>
-            </li>
-            <li>
-              <Link className="stat" href="/programs">
-                <Icon name="bachelor" />
-                <b>{formatNumber(totals.total)}</b> программ
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div className="hero__art">
-          <HeroArt />
-        </div>
-      </section>
-
-      <section className="shell section" aria-labelledby="home-levels-title">
-        <div className="section__head">
-          <h2 id="home-levels-title">Уровни</h2>
-        </div>
-        <ul className="tiles">
+      <CampusPanorama />
+      <HomeGuide />
+      <section
+        className="feature shell stack stack--loose"
+        id="finder"
+        aria-labelledby="finder-title"
+      >
+        <h2 className="feature__title" id="finder-title">
+          Выбери направление или вуз
+        </h2>
+        <form
+          className="search search--hero finder__form"
+          action="/programs"
+          role="search"
+          aria-label="Подбор программ"
+        >
+          <CatalogInput />
+          <button className="search__go" type="submit">
+            <Icon name="search" />
+            Поступить!
+          </button>
+        </form>
+        <nav className="finder__links" aria-label="Каталоги">
+          <Link href="/programs">
+            <Icon name="bachelor" />
+            Программы <span>{formatNumber(totals.total)}</span>
+          </Link>
+          <Link href="/universities">
+            <Icon name="university" />
+            Вузы <span>{formatNumber(catalog.universities.length)}</span>
+          </Link>
+          <Link href="/colleges">
+            <Icon name="college" />
+            Колледжи <span>{formatNumber(colleges)}</span>
+          </Link>
+        </nav>
+        <ul className="finder__levels" aria-label="Уровни образования">
           {totals.levels
             .filter((level) => level.count > 0 && level.key !== "other")
             .map((level) => (
               <li key={level.key}>
-                <Link className="tile" href={`/programs?level=${level.key}`}>
-                  <span className="tile-icon">
+                <Link href={`/programs?level=${level.key}`}>
+                  <b>
                     <Icon name={levelIcons[level.key]} />
-                  </span>
-                  <span className="tile__name">{level.label}</span>
-                  <span className="tile__count">
-                    {formatNumber(level.count)}
-                  </span>
+                    {level.label}
+                  </b>
+                  <span>{formatNumber(level.count)}</span>
                 </Link>
               </li>
             ))}
-          <li>
-            <Link className="tile" href="/colleges">
-              <span className="tile-icon">
-                <Icon name="college" />
-              </span>
-              <span className="tile__name">Колледжи</span>
-              <span className="tile__count">{formatNumber(colleges)}</span>
-            </Link>
-          </li>
         </ul>
       </section>
-
       {examples.rows.length > 0 && (
         <section className="band" aria-labelledby="home-example-title">
           <div className="shell section">
@@ -163,41 +136,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
-      <section className="shell section" aria-labelledby="home-tools-title">
-        <div className="section__head">
-          <h2 id="home-tools-title">Инструменты</h2>
-        </div>
-        <ul className="tiles tiles--wide">
-          <li>
-            <Link className="tile tile--tool" href="/match">
-              <span className="tile-icon">
-                <Icon name="chances" />
-              </span>
-              <span className="tile__name">Шансы по ЕГЭ</span>
-              <span className="tile__note">Баллы против проходных</span>
-            </Link>
-          </li>
-          <li>
-            <Link className="tile tile--tool" href="/compare">
-              <span className="tile-icon">
-                <Icon name="compare" />
-              </span>
-              <span className="tile__name">Сравнение</span>
-              <span className="tile__note">До 20 программ рядом</span>
-            </Link>
-          </li>
-          <li>
-            <Link className="tile tile--tool" href="/account">
-              <span className="tile-icon">
-                <Icon name="tracker" />
-              </span>
-              <span className="tile__name">Трекер</span>
-              <span className="tile__note">Сроки и документы</span>
-            </Link>
-          </li>
-        </ul>
-      </section>
 
       <section className="shell section" aria-labelledby="home-coverage-title">
         <div className="section__head">
@@ -234,6 +172,57 @@ export default async function HomePage() {
             </dd>
           </div>
         </dl>
+      </section>
+      <section
+        className="feature shell feature__layout"
+        aria-labelledby="home-tools-title"
+      >
+        <div className="stack">
+          <h2 id="home-tools-title" className="feature__title">
+            Твой список вузов
+          </h2>
+          <p className="feature__lead">
+            {user
+              ? "Сохраняй программы и вузы, следи за сроками и документами в кабинете."
+              : "Добавляй вузы и направления в избранное. Войди, чтобы открыть свой список на другом устройстве и следить за сроками."}
+          </p>
+          <div className="cluster">
+            <Link
+              href={user ? "/account" : "/login?returnTo=/account"}
+              className="btn feature__action"
+            >
+              {user ? "В кабинет" : "Войти"}
+              <Icon name="forward" />
+            </Link>
+            {!user && <Link href="/register">Создать аккаунт</Link>}
+          </div>
+        </div>
+        <ul className="feature__examples">
+          <li>
+            <Link href="/account/saved">
+              Сохранённое
+              <Icon name="bookmark" />
+            </Link>
+          </li>
+          <li>
+            <Link href="/match">
+              Шансы по ЕГЭ
+              <Icon name="chances" />
+            </Link>
+          </li>
+          <li>
+            <Link href="/compare">
+              Сравнение программ
+              <Icon name="compare" />
+            </Link>
+          </li>
+          <li>
+            <Link href="/account">
+              Трекер поступления
+              <Icon name="tracker" />
+            </Link>
+          </li>
+        </ul>
       </section>
     </>
   );
