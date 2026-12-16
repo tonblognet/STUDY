@@ -206,6 +206,219 @@
           "id": "vgik-official-c83b415369e9c7db"
         }
       ]
+    },
+    {
+      "universitySlug": "raikin",
+      "fields": {
+        "admissionsPhone": {
+          "value": "+7(495) 600-37-88 +7(495) 600-37-75",
+          "sourceUrl": "https://www.raikin-school.com/abitur/bachelor/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:04:58.919038Z",
+          "sourceSha256": "0804103921f3c813dc406ab44013dc96bdca89d3e3c92655a4b46c6ccece17e0"
+        },
+        "hostelInfo": {
+          "value": "В образовательной организации отсутствуют общежития и интернаты",
+          "sourceUrl": "https://www.raikin-school.com/sveden/objects/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:05:21.956784Z",
+          "sourceSha256": "bb4bed59d595fd12188e703e2b3eb07cefbb7121527d04ead8ec5d6c1d2844ae"
+        },
+        "overview": {
+          "value": "В Высшей школе сценических искусств два факультета. На актёрском факультете работает кафедра актёрского мастерства и режиссуры, на факультете театроведения и театральных технологий — учебная лаборатория технологий художественного оформления спектакля.",
+          "sourceUrl": "https://www.raikin-school.com/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:04:26.742738Z",
+          "sourceSha256": "42c0eb25e21bd0e37dda677ca00373ec05b0f9522006cf26fb6f7fac371485bc"
+        }
+      },
+      "faculties": [
+        {
+          "name": "Актерский факультет",
+          "url": "https://www.raikin-school.com/",
+          "sourceSection": "Структура и органы управления образовательной организацией",
+          "sourceUrl": "https://www.raikin-school.com/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:04:26.742738Z",
+          "sourceSha256": "42c0eb25e21bd0e37dda677ca00373ec05b0f9522006cf26fb6f7fac371485bc"
+        },
+        {
+          "name": "Факультет театроведения и театральных технологий",
+          "url": "https://www.raikin-school.com/",
+          "sourceSection": "Структура и органы управления образовательной организацией",
+          "sourceUrl": "https://www.raikin-school.com/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-16T01:04:26.742738Z",
+          "sourceSha256": "42c0eb25e21bd0e37dda677ca00373ec05b0f9522006cf26fb6f7fac371485bc"
+        }
+      ],
+      "offerings": [
+        {
+          "code": "52.03.04",
+          "title": "Технология художественного оформления спектакля",
+          "profile": null,
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-c297f89f35551d76"
+        },
+        {
+          "code": "52.03.04",
+          "title": "Технология художественного оформления спектакля",
+          "profile": null,
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-0f90600151d15bb9"
+        },
+        {
+          "code": "52.03.05",
+          "title": "Театроведение",
+          "profile": "Театроведение и продюсирование",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-d6a516a1af7a39a2"
+        },
+        {
+          "code": "52.03.05",
+          "title": "Театроведение",
+          "profile": "Театроведение и драматургия",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-fc94fbdfd464b3f1"
+        },
+        {
+          "code": "52.03.05",
+          "title": "Театроведение",
+          "profile": "Театроведение и драматургия",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-b1f948a2d937cbc8"
+        },
+        {
+          "code": "52.05.01",
+          "title": "Актерское искусство",
+          "profile": null,
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы специалитета",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-19364e77702bb7e2"
+        },
+        {
+          "code": "52.05.01",
+          "title": "Актерское искусство",
+          "profile": null,
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Очно-заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы специалитета",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-ff000af09ab244bb"
+        },
+        {
+          "code": "52.05.01",
+          "title": "Актерское искусство",
+          "profile": null,
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы специалитета",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-7f47502a68715b9f"
+        },
+        {
+          "code": "52.05.02",
+          "title": "Режиссура театра",
+          "profile": null,
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Очная",
+          "duration": "5 лет",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы специалитета",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-6666b7c7403c77ab"
+        },
+        {
+          "code": "52.05.02",
+          "title": "Режиссура театра",
+          "profile": null,
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Очно-заочная",
+          "duration": "5 лет 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы специалитета",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-3b05c9406d554ce6"
+        },
+        {
+          "code": "52.05.02",
+          "title": "Режиссура театра",
+          "profile": null,
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Заочная",
+          "duration": "5 лет 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы специалитета",
+          "sourceUrl": "https://www.raikin-school.com/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-16T01:04:30.360005Z",
+          "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc",
+          "id": "raikin-official-58acf07af6fc7937"
+        }
+      ]
     }
   ],
   "sources": [
@@ -248,6 +461,66 @@
       "sourceSha256Basis": "response-bytes",
       "bytes": 177029,
       "sourceSha256": "e6f4f986f87c72f5fa811eccde1f40e1ae91a4c783b60dd7a62c417b5fa9e2b9"
+    },
+    {
+      "universitySlug": "raikin",
+      "id": "raikin:struct-42c0eb25",
+      "url": "https://www.raikin-school.com/sveden/struct/",
+      "checkedAt": "2026-12-16T01:04:26.742738Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 77123,
+      "sourceSha256": "42c0eb25e21bd0e37dda677ca00373ec05b0f9522006cf26fb6f7fac371485bc"
+    },
+    {
+      "universitySlug": "raikin",
+      "id": "raikin:education-abc259bd",
+      "url": "https://www.raikin-school.com/sveden/education/eduaccred/",
+      "checkedAt": "2026-12-16T01:04:30.360005Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 114539,
+      "sourceSha256": "abc259bd4bed5f835db5dc821ba12d0b9734d7a15e6b67733861de9772adb8cc"
+    },
+    {
+      "universitySlug": "raikin",
+      "id": "raikin:objects",
+      "url": "https://www.raikin-school.com/sveden/objects/",
+      "checkedAt": "2026-12-16T01:05:21.956784Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 96653,
+      "sourceSha256": "bb4bed59d595fd12188e703e2b3eb07cefbb7121527d04ead8ec5d6c1d2844ae"
+    },
+    {
+      "universitySlug": "raikin",
+      "id": "raikin:entry",
+      "url": "https://www.raikin-school.com/abitur/bachelor/",
+      "checkedAt": "2026-12-16T01:04:58.919038Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 405523,
+      "sourceSha256": "0804103921f3c813dc406ab44013dc96bdca89d3e3c92655a4b46c6ccece17e0"
+    },
+    {
+      "universitySlug": "raikin",
+      "id": "raikin:about",
+      "url": "https://www.raikin-school.com/about/",
+      "checkedAt": "2026-12-16T01:06:25.908148Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 17027,
+      "sourceSha256": "22c73cb0088a4af3aedb19ade3293e12b0776d9899844c97651106722bcd3632"
+    },
+    {
+      "universitySlug": "raikin",
+      "id": "raikin:science",
+      "url": "https://www.raikin-school.com/about/nauchno-issledovatelskaya-deyatelnost/",
+      "checkedAt": "2026-12-16T01:06:26.825559Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 19924,
+      "sourceSha256": "adf5fdd7f07f74e8b525a190731a7f49f959905cc5e646795b85473c1dd575f2"
     }
   ],
   "issues": [
@@ -262,11 +535,32 @@
       "kind": "offerings_already_in_catalog",
       "note": "Оставлены новые сочетания кода и формы. Повторы из учебных планов и сводные строки с несколькими формами исключены. По СПО 55.02.02 выбрано полное название «Анимация и анимационное кино (по видам)».",
       "universitySlug": "vgik"
+    },
+    {
+      "kind": "directory_note",
+      "note": "Раздел «О школе» приводит старый список из трёх факультетов. В карточку включены два действующих факультета по разделу «Структура и органы управления образовательной организацией».",
+      "universitySlug": "raikin"
+    },
+    {
+      "kind": "education_levels",
+      "note": "В реестре программ и разделе приёма представлены бакалавриат и специалитет. Формулировка уровня «специалитет, магистратура» у специальностей 52.05.01 и 52.05.02 не доказывает наличие самостоятельной магистратуры. В образовательных и научных разделах не найдены отдельные предложения магистратуры, аспирантуры, докторантуры и СПО.",
+      "universitySlug": "raikin"
+    },
+    {
+      "kind": "duplicates",
+      "note": "Четыре строки сводного перечня eduop повторяют детализацию по формам обучения в eduaccred. Сохранены строки со сроками.",
+      "universitySlug": "raikin"
+    },
+    {
+      "kind": "field_note",
+      "note": "Контакты места приёма документов опубликованы в разделе приёмной кампании на 2026/27 учебный год. В разделе «Контакты» отдельно указан телефон комиссии +7 (495) 600-37-75.",
+      "universitySlug": "raikin"
     }
   ],
   "scopes": {
-    "vgik": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор."
+    "vgik": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор.",
+    "raikin": "ВШСИ. Сведения о факультетах и общежитиях, контакты комиссии 2026 года, перечень образовательных программ по формам обучения. Указание программы в перечне не подтверждает набор."
   },
-  "scope": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор.",
+  "scope": "ВГИК, Москва. Сведения об основании, общежитие для поступивших в 2026/27 году, новые подразделения и ранее отсутствовавшие сочетания кода и формы обучения. Перечень отдельных программ не подтверждает набор. | ВШСИ. Сведения о факультетах и общежитиях, контакты комиссии 2026 года, перечень образовательных программ по формам обучения. Указание программы в перечне не подтверждает набор.",
   "checkedAt": "2026-12-16T01:06:56.267340Z"
 }

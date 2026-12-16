@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-16T01:15:26.660Z",
+  "generatedAt": "2026-12-16T01:21:49.058Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
     "universitiesWithFields": 868,
-    "sourcedFields": 5465,
-    "universitiesWithFaculties": 496,
-    "faculties": 3531,
-    "universitiesWithEducationalListings": 648,
-    "educationalListings": 75793,
+    "sourcedFields": 5468,
+    "universitiesWithFaculties": 497,
+    "faculties": 3533,
+    "universitiesWithEducationalListings": 649,
+    "educationalListings": 75804,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 583,
-    "verifiedAdmissionPrograms": 385,
-    "universitiesWithoutFaculties": 729,
-    "universitiesWithoutAdmissionPrograms": 1197
+    "admissionPrograms": 586,
+    "verifiedAdmissionPrograms": 388,
+    "universitiesWithoutFaculties": 728,
+    "universitiesWithoutAdmissionPrograms": 1196
   },
   "cities": [
     {
@@ -957,8 +957,8 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 91,
-      "admissionPrograms": 438
+      "universitiesWithFaculties": 92,
+      "admissionPrograms": 441
     },
     {
       "city": "Мурманск",
@@ -2993,21 +2993,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=112814",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://www.raikin-school.com/",
-      "sourcedFields": 8,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 2,
+      "educationalListings": 11,
       "historicalEducationAreas": 1,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 3,
+      "verifiedAdmissionPrograms": 3,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsPhone",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "moscow-110188",

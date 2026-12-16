@@ -12,6 +12,7 @@ import ranepa from "@/data-sources/release/2026-12/evidence/2026-12-09-ranepa-ad
 import rea from "@/data-sources/release/2026-12/evidence/2026-12-09-rea-admissions.json";
 import spbu from "@/data-sources/release/2026-12/evidence/2026-12-09-spbu-admissions.json";
 import vgik from "@/data-sources/release/2026-12/evidence/2026-12-16-vgik-admissions.json";
+import raikin from "@/data-sources/release/2026-12/evidence/2026-12-16-raikin-admissions.json";
 
 /**
  * Program cards built from admissions evidence packages of one common layout
@@ -122,6 +123,7 @@ export const programPackages: ProgramsPackage[] = [
   ranepa,
   rea,
   vgik,
+  raikin,
 ];
 
 /** Earlier cards that a package card replaces; they are not published. */

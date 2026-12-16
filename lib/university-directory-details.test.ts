@@ -38,6 +38,17 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("counts the original Raikin plan once, including explicit zero budget places", () => {
+    const school = getDirectoryDetails("raikin")!;
+    expect(school.fields.hostelInfo?.value).toContain("отсутствуют общежития");
+    const groups = programs.filter((p) => p.universitySlug === "raikin");
+    expect(groups).toHaveLength(3);
+    expect(groups.every((p) => p.budgetPlaces === 0)).toBe(true);
+    expect(
+      groups.map((p) => p.paidPlaces).sort((a, b) => Number(a) - Number(b)),
+    ).toEqual([5, 10, 30]);
+  });
+
   it("keeps the VGIK housing allocation separate from its published programs", () => {
     const vgik = getDirectoryDetails("vgik")!;
     expect(vgik.fields.hostelInfo).toMatchObject({
