@@ -79,7 +79,7 @@ export function AccountSecurity({ enabled }: { enabled: boolean }) {
         )}
         <button className="btn" disabled={busy}>
           {busy
-            ? "Подождите…"
+            ? "Подожди…"
             : challenge
               ? "Подтвердить изменение"
               : enabled
@@ -89,7 +89,7 @@ export function AccountSecurity({ enabled }: { enabled: boolean }) {
       </form>
       {challenge && (
         <div>
-          <p role="status">Код отправлен на ваш email и действует 10 минут.</p>
+          <p role="status">Код отправлен на твою почту и действует 10 минут.</p>
           <button
             type="button"
             className="link-btn"

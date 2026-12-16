@@ -85,7 +85,7 @@ export function ExamMatcher({
     };
     const parsed = scoreSetSchema.safeParse(item);
     if (!parsed.success) {
-      setSaveError("Проверьте баллы и название набора.");
+      setSaveError("Проверь баллы и название набора.");
       return;
     }
     setSaveError("");
@@ -147,7 +147,7 @@ export function ExamMatcher({
       )}
       <FundingSelect value={funding} onChange={setFunding} />
       <fieldset className="stack stack--tight">
-        <legend className="field__label">Выберите предметы</legend>
+        <legend className="field__label">Выбери предметы</legend>
         <div className="chips">
           {EXAM_SUBJECTS.map((subject) => (
             <label
@@ -294,7 +294,7 @@ export function ExamMatcher({
                 <p className="ledger__nums">
                   {match.consideredScore !== null && (
                     <span className="ledger__num">
-                      <b>{match.consideredScore}</b>ваши баллы
+                      <b>{match.consideredScore}</b>твои баллы
                     </span>
                   )}
                   {match.passingScore !== null && (

@@ -26,7 +26,7 @@ export default async function SupportPage() {
             <SupportInbox showCreate />
           ) : (
             <div className="state">
-              <h2 className="state__title">Войдите, чтобы написать</h2>
+              <h2 className="state__title">Войди, чтобы написать</h2>
 
               <Link href="/login?returnTo=/support" className="btn">
                 Войти

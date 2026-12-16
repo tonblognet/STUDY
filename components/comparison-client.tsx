@@ -217,7 +217,7 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
   if (!selected.length)
     return (
       <EmptyState
-        title="Добавьте программы для сравнения"
+        title="Добавь программы для сравнения"
         actions={
           <>
             <Link className="btn btn--small" href="/programs">

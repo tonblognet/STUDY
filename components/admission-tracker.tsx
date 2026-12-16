@@ -68,7 +68,7 @@ export function AdmissionTracker({ programs }: { programs: Program[] }) {
           Программа
           <select name="programKey" required defaultValue="">
             <option value="" disabled>
-              Выберите программу
+              Выбери программу
             </option>
             {[...programs]
               .sort(

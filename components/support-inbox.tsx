@@ -60,7 +60,7 @@ type List = { tickets: SupportTicketView[]; page: number; hasMore: boolean };
 const failureText = (error: unknown) =>
   error instanceof Error
     ? error.message
-    : "Не удалось загрузить обращения. Попробуйте позже";
+    : "Не удалось загрузить обращения. Попробуй позже";
 
 export function SupportInbox({
   staff = false,
@@ -271,8 +271,8 @@ export function SupportInbox({
               <p className="state">
                 Обращений пока нет.{" "}
                 {staff
-                  ? "Попробуйте другой фильтр."
-                  : "Создайте обращение, если нужна помощь."}
+                  ? "Попробуй другой фильтр."
+                  : "Создай обращение, если нужна помощь."}
               </p>
             )}
             <ul className="stack">
@@ -340,7 +340,7 @@ export function SupportInbox({
           <div className="stack" aria-busy={threadBusy || busy}>
             {!selected && (
               <p className="state">
-                Выберите обращение, чтобы открыть переписку.
+                Выбери обращение, чтобы открыть переписку.
               </p>
             )}
             {selected && (

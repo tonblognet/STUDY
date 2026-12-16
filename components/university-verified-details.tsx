@@ -1,7 +1,4 @@
-import {
-  directoryEvidenceSummary,
-  type DirectoryDetails,
-} from "@/lib/directory/model";
+import type { DirectoryDetails } from "@/lib/directory/model";
 import { formatDate, sourceHost } from "@/lib/ui/format";
 import { Hint } from "@/components/hint";
 
@@ -24,7 +21,6 @@ export function UniversityVerifiedDetails({
 }: {
   details: DirectoryDetails;
 }) {
-  const evidence = directoryEvidenceSummary(details);
   const fields = Object.entries(labels).filter(
     ([key]) => details.fields[key as keyof typeof labels],
   );

@@ -69,7 +69,7 @@ export function MguPrograms({ rows }: { rows: MguProgramRow[] }) {
         <div>
           <div className="with-hint">
             <h2 id="mgu-programs-heading">
-              Найдите своё направление
+              Найди своё направление
               <span className="section__count">{rows.length}</span>
             </h2>
             <Hint label="О конкурсных группах">

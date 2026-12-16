@@ -25,7 +25,7 @@ describe("comparison capacity", () => {
     expect(buttons[1]).toContain('disabled=""');
     expect(buttons[1]).toContain('aria-label="Лимит сравнения: 20 программ"');
     expect(html).toContain("Лимит сравнения: 20");
-    expect(html).toContain("Удалите одну, чтобы добавить новую");
+    expect(html).toContain("Удали одну, чтобы добавить новую");
   });
 
   it("keeps removal available at the capacity limit", () => {

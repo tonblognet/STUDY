@@ -134,7 +134,7 @@ export function EgeMatcherWorkspace({
     });
     if (!parsed.success) {
       setSaveError(
-        "Проверьте название и баллы: нужны целые числа в допустимом диапазоне.",
+        "Проверь название и баллы: нужны целые числа в допустимом диапазоне.",
       );
       return;
     }
@@ -170,7 +170,7 @@ export function EgeMatcherWorkspace({
         <div className="with-hint">
           <h1>Шансы по ЕГЭ</h1>
           <Hint label="Как считается">
-            Сумма ваших баллов сравнивается с проходным прошлых лет: виден запас
+            Сумма твоих баллов сравнивается с проходным прошлых лет: виден запас
             или нехватка. Программы без проверенных экзаменов и проходного
             остаются в группе «Без сравнения».{" "}
             <Link href="/methodology">Методика</Link>
@@ -181,7 +181,7 @@ export function EgeMatcherWorkspace({
       <div className="split split--filters">
         <aside className="stack" aria-label="Профиль ЕГЭ">
           <div className="panel stack">
-            <h2 className="panel__title">Ваши баллы</h2>
+            <h2 className="panel__title">Твои баллы</h2>
             <FundingSelect
               value={referenceFunding}
               onChange={(value) =>
@@ -269,7 +269,7 @@ export function EgeMatcherWorkspace({
             />
             {profile.dviScore !== undefined && (
               <p className="note">
-                Балл ДВИ укажите отдельно для каждой программы.
+                Балл ДВИ укажи отдельно для каждой программы.
               </p>
             )}
             <div className="field">
@@ -632,7 +632,7 @@ export function EgeMatcherWorkspace({
                       <p className="ledger__nums">
                         {match.consideredScore !== null && (
                           <span className="ledger__num">
-                            <b>{match.consideredScore}</b>ваши
+                            <b>{match.consideredScore}</b>твои
                           </span>
                         )}
                         {match.passingScore !== null && (
