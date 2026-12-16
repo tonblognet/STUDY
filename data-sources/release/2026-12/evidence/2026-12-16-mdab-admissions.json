@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "universitySlug": "mdab",
+  "checkedAt": "2026-12-16T01:27:09.754359Z",
+  "scope": "Минимальные баллы по каждому из двух собственных испытаний академии. У каждой кампании свои правила приёма.",
+  "sources": {
+    "rules2026": {
+      "url": "http://mdab.ru/sveden/files/eiy/Pravila_priema_na_2026-2027_god(1).pdf",
+      "checkedAt": "2026-12-16T01:27:09.003073Z",
+      "sourceSha256": "9e1d7a951b1f4cd67eddffd23816b45f100d0db8a855aa90a0ba9f7534454aef",
+      "sourceSha256Basis": "response-bytes",
+      "kind": "pdf",
+      "title": "Правила приёма в Духовную академию «Благодать» на 2026/2027 учебный год"
+    },
+    "rules2027": {
+      "url": "http://mdab.ru/sveden/files/vif/Pravila_priema_na_2027-2028_god.pdf",
+      "checkedAt": "2026-12-16T01:27:09.754359Z",
+      "sourceSha256": "1db8297527ebe39b880295e2b190998cc56471aa0e718eaee2470fb42eed0fbc",
+      "sourceSha256Basis": "response-bytes",
+      "kind": "pdf",
+      "title": "Правила приёма в Духовную академию «Благодать» на 2027/2028 учебный год"
+    }
+  },
+  "rows": [
+    {
+      "year": 2026,
+      "kind": "minimum_to_apply",
+      "funding": null,
+      "competition": null,
+      "code": null,
+      "label": "Тестирование на знание основ Священного Писания",
+      "stage": "внутренние вступительные испытания",
+      "form": "Заочная",
+      "campus": "Москва",
+      "value": 60,
+      "period": null,
+      "note": "Программа «Бакалавр богословия». Испытание проводит академия.",
+      "sourceId": "rules2026",
+      "section": "Правила приёма на 2026/2027 учебный год, с. 4, раздел III, пункт 15"
+    },
+    {
+      "year": 2026,
+      "kind": "minimum_to_apply",
+      "funding": null,
+      "competition": null,
+      "code": null,
+      "label": "Диктант по русскому языку",
+      "stage": "внутренние вступительные испытания",
+      "form": "Заочная",
+      "campus": "Москва",
+      "value": 60,
+      "period": null,
+      "note": "Программа «Бакалавр богословия». Испытание проводит академия.",
+      "sourceId": "rules2026",
+      "section": "Правила приёма на 2026/2027 учебный год, с. 4, раздел III, пункт 15"
+    },
+    {
+      "year": 2027,
+      "kind": "minimum_to_apply",
+      "funding": null,
+      "competition": null,
+      "code": null,
+      "label": "Тестирование на знание основ Священного Писания",
+      "stage": "внутренние вступительные испытания",
+      "form": "Заочная",
+      "campus": "Москва",
+      "value": 60,
+      "period": null,
+      "note": "Программа «Бакалавр богословия». Испытание проводит академия.",
+      "sourceId": "rules2027",
+      "section": "Правила приёма на 2027/2028 учебный год, с. 4, раздел III, пункт 15"
+    },
+    {
+      "year": 2027,
+      "kind": "minimum_to_apply",
+      "funding": null,
+      "competition": null,
+      "code": null,
+      "label": "Диктант по русскому языку",
+      "stage": "внутренние вступительные испытания",
+      "form": "Заочная",
+      "campus": "Москва",
+      "value": 60,
+      "period": null,
+      "note": "Программа «Бакалавр богословия». Испытание проводит академия.",
+      "sourceId": "rules2027",
+      "section": "Правила приёма на 2027/2028 учебный год, с. 4, раздел III, пункт 15"
+    }
+  ],
+  "issues": [
+    "Указанные в разделе вакансий места относятся ко всем курсам и не принимаются за план приёма. Числовая стоимость не публикуется."
+  ]
+}

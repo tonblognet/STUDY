@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-16T01:42:49.811Z",
+  "generatedAt": "2026-12-16T01:46:00.329Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
     "universitiesWithFields": 869,
-    "sourcedFields": 5491,
+    "sourcedFields": 5494,
     "universitiesWithFaculties": 499,
     "faculties": 3542,
-    "universitiesWithEducationalListings": 651,
-    "educationalListings": 75846,
+    "universitiesWithEducationalListings": 652,
+    "educationalListings": 75847,
     "historicalEducationAreas": 8757,
     "admissionPrograms": 646,
     "verifiedAdmissionPrograms": 434,
@@ -2487,20 +2487,6 @@
       "officialWebsite": "http://rpa-mu.ru"
     },
     {
-      "slug": "mdab",
-      "name": "Духовная Академия \"Благодать\" христиан веры евангельской",
-      "city": "Москва",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "http://mdab.ru/"
-    },
-    {
       "slug": "moscow-1860",
       "name": "Институт непрерывного образования",
       "city": "Москва",
@@ -2513,6 +2499,20 @@
         "admissionPrograms"
       ],
       "officialWebsite": "http://www.icone.ru"
+    },
+    {
+      "slug": "moscow-120266",
+      "name": "Институт образовательных технологий и гуманитарных наук",
+      "city": "Москва",
+      "missing": [
+        "admissionsPhone",
+        "admissionsEmail",
+        "overview",
+        "faculties",
+        "educationalListings",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "https://iotgn.institute/"
     }
   ],
   "universities": [
@@ -4604,21 +4604,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=666669002",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "http://mdab.ru/",
-      "sourcedFields": 8,
+      "sourcedFields": 11,
       "faculties": 0,
-      "educationalListings": 0,
+      "educationalListings": 1,
       "historicalEducationAreas": 1,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": ["faculties", "admissionPrograms"]
     },
     {
       "slug": "mhpi",

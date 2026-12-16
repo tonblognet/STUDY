@@ -70,11 +70,9 @@ const QUOTA_LABELS: Record<string, string> = {
  * published passing scores, places and prices of every competition group.
  */
 function programsPackage(pkg: Json): Draft[] {
-  // GITIS publishes seats by course, but fees and minimum scores by broader
-  // groups. Its source rows already cover the cards as well as other levels.
-  if (pkg.universitySlug === "gitis") {
-    return (pkg.rows as Draft[]).map((row) => base(row));
-  }
+  // GITIS publishes places by course but minimum scores and prices by
+  // broader groups. Its source rows cover the cards and additional levels.
+  if (pkg.universitySlug === "gitis") return publishedRows(pkg);
   const out: Draft[] = [];
   for (const row of pkg.programs as Json[]) {
     const group = {
@@ -169,7 +167,12 @@ function base(
   };
 }
 
+function publishedRows(pkg: Json): Draft[] {
+  return (pkg.rows as Draft[]).map((row) => base(row));
+}
+
 const readers: Record<string, (pkg: Json) => Draft[]> = {
+  mdab: publishedRows,
   vavt(pkg) {
     return (pkg.rows as Draft[]).map((row) =>
       base({
@@ -1452,8 +1455,8 @@ const PACKAGES: Record<string, string> = {
   vavt: "2026-12-08-vavt-admissions.json",
 };
 
-// Packages of the common layout; a university may also keep an earlier
-// package above, so these are listed separately.
+// Additional packages in publication order. A university can also have
+// an earlier package above. Append new files to preserve the existing order.
 const COMMON_PACKAGES: [string, string][] = [
   ["russia-234", "2026-12-09-itmo-admissions.json"],
   ["russia-1771", "2026-12-09-spbu-admissions.json"],
@@ -1465,6 +1468,7 @@ const COMMON_PACKAGES: [string, string][] = [
   ["moscow-2003", "2026-12-16-moscow-2003-admissions.json"],
   ["gitis", "2026-12-16-gitis-admissions.json"],
   ["moscow-110188", "2026-12-16-moscow-110188-admissions.json"],
+  ["mdab", "2026-12-16-mdab-admissions.json"],
 ];
 
 async function main() {

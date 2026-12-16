@@ -198,6 +198,12 @@
       "file": "2026-12-16-moscow-110188-admissions.json",
       "sha256": "18ef5ec3a5a87535414fc4dd5931ab8cba275a28f3f887414b157baf8c9ec81c",
       "facts": 15
+    },
+    {
+      "universitySlug": "mdab",
+      "file": "2026-12-16-mdab-admissions.json",
+      "sha256": "2689d54c91857ca2ece7df42faffbf3639036cca1226b8d35f03f824723391ad",
+      "facts": 4
     }
   ],
   "facts": [
@@ -189811,6 +189817,98 @@
         "checkedAt": "2026-12-16T01:31:06.698Z",
         "sha256": "4e62d19056eeb79f279577814a477c94a136e08b06f7ee36096ec1bba56d5ac2",
         "section": "Раздел I. Общие положения, условия приёма по договорам об оказании платных образовательных услуг."
+      }
+    },
+    {
+      "id": "1775a9efdd3a8d61",
+      "universitySlug": "mdab",
+      "year": 2026,
+      "kind": "minimum_to_apply",
+      "funding": null,
+      "competition": null,
+      "stage": "внутренние вступительные испытания",
+      "code": null,
+      "label": "Тестирование на знание основ Священного Писания",
+      "form": "Заочная",
+      "campus": "Москва",
+      "value": 60,
+      "unit": "points",
+      "period": null,
+      "note": "Программа «Бакалавр богословия». Испытание проводит академия.",
+      "source": {
+        "url": "http://mdab.ru/sveden/files/eiy/Pravila_priema_na_2026-2027_god(1).pdf",
+        "checkedAt": "2026-12-16T01:27:09.003073Z",
+        "sha256": "9e1d7a951b1f4cd67eddffd23816b45f100d0db8a855aa90a0ba9f7534454aef",
+        "section": "Правила приёма на 2026/2027 учебный год, с. 4, раздел III, пункт 15"
+      }
+    },
+    {
+      "id": "3bbc5ca3282adc90",
+      "universitySlug": "mdab",
+      "year": 2026,
+      "kind": "minimum_to_apply",
+      "funding": null,
+      "competition": null,
+      "stage": "внутренние вступительные испытания",
+      "code": null,
+      "label": "Диктант по русскому языку",
+      "form": "Заочная",
+      "campus": "Москва",
+      "value": 60,
+      "unit": "points",
+      "period": null,
+      "note": "Программа «Бакалавр богословия». Испытание проводит академия.",
+      "source": {
+        "url": "http://mdab.ru/sveden/files/eiy/Pravila_priema_na_2026-2027_god(1).pdf",
+        "checkedAt": "2026-12-16T01:27:09.003073Z",
+        "sha256": "9e1d7a951b1f4cd67eddffd23816b45f100d0db8a855aa90a0ba9f7534454aef",
+        "section": "Правила приёма на 2026/2027 учебный год, с. 4, раздел III, пункт 15"
+      }
+    },
+    {
+      "id": "7e24416694f86356",
+      "universitySlug": "mdab",
+      "year": 2027,
+      "kind": "minimum_to_apply",
+      "funding": null,
+      "competition": null,
+      "stage": "внутренние вступительные испытания",
+      "code": null,
+      "label": "Тестирование на знание основ Священного Писания",
+      "form": "Заочная",
+      "campus": "Москва",
+      "value": 60,
+      "unit": "points",
+      "period": null,
+      "note": "Программа «Бакалавр богословия». Испытание проводит академия.",
+      "source": {
+        "url": "http://mdab.ru/sveden/files/vif/Pravila_priema_na_2027-2028_god.pdf",
+        "checkedAt": "2026-12-16T01:27:09.754359Z",
+        "sha256": "1db8297527ebe39b880295e2b190998cc56471aa0e718eaee2470fb42eed0fbc",
+        "section": "Правила приёма на 2027/2028 учебный год, с. 4, раздел III, пункт 15"
+      }
+    },
+    {
+      "id": "489b871960d52fdd",
+      "universitySlug": "mdab",
+      "year": 2027,
+      "kind": "minimum_to_apply",
+      "funding": null,
+      "competition": null,
+      "stage": "внутренние вступительные испытания",
+      "code": null,
+      "label": "Диктант по русскому языку",
+      "form": "Заочная",
+      "campus": "Москва",
+      "value": 60,
+      "unit": "points",
+      "period": null,
+      "note": "Программа «Бакалавр богословия». Испытание проводит академия.",
+      "source": {
+        "url": "http://mdab.ru/sveden/files/vif/Pravila_priema_na_2027-2028_god.pdf",
+        "checkedAt": "2026-12-16T01:27:09.754359Z",
+        "sha256": "1db8297527ebe39b880295e2b190998cc56471aa0e718eaee2470fb42eed0fbc",
+        "section": "Правила приёма на 2027/2028 учебный год, с. 4, раздел III, пункт 15"
       }
     }
   ]

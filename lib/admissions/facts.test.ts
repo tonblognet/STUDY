@@ -11,6 +11,34 @@ const of = (slug: string) =>
   facts.filter((fact) => fact.universitySlug === slug);
 
 describe("published admission facts (TASK-2026-11-25, step 4)", () => {
+  it("uses each year's own MDAB rules for minimums and keeps them separate from passing scores", () => {
+    const facts = of("mdab");
+    const rules = new Set<string>();
+    for (const year of [2026, 2027]) {
+      const exams = facts.filter((fact) => fact.year === year);
+      expect(exams).toHaveLength(2);
+      expect(new Set(exams.map((exam) => exam.label)).size).toBe(2);
+      for (const exam of exams) {
+        expect(exam).toMatchObject({
+          kind: "minimum_to_apply",
+          value: 60,
+          form: "Заочная",
+        });
+        expect(exam.source.url).toContain(year + "-" + (year + 1));
+        rules.add(exam.source.url);
+      }
+    }
+    expect(rules.size).toBe(2);
+    expect(getDirectoryDetails("mdab")!.offerings).toContainEqual(
+      expect.objectContaining({
+        code: "00.03.00",
+        forms: "Заочная",
+        duration: "4 года",
+        admissionsStatus: "pending_review",
+      }),
+    );
+  });
+
   it("are valid, unique and reproduce their stable ids", () => {
     const ids = new Set<string>();
     for (const fact of facts) {
