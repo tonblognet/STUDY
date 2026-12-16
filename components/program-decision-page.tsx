@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   calculateCompleteness,
   isReviewed,
@@ -25,6 +25,7 @@ import { MatchExplanation } from "./match-explanation";
 import { ProgramContacts } from "./program-contacts";
 import { ProgramRequirement } from "./program-requirement";
 import { SavedProgramActions } from "./saved-program-actions";
+import { DirectionBookmark } from "./bookmarks";
 import { Hint } from "@/components/hint";
 import { Icon } from "@/components/icon";
 
@@ -67,7 +68,13 @@ function ScoreFact({
   );
 }
 
-export function ProgramDecisionPage({ program }: { program: Program }) {
+export function ProgramDecisionPage({
+  program,
+  occupancy,
+}: {
+  program: Program;
+  occupancy?: ReactNode;
+}) {
   const [funding, setFunding] = useState<Funding>("budget");
   const [scores, setScores] = useState<Record<string, number>>({});
   const [achievements, setAchievements] = useState(0);
@@ -162,6 +169,7 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
           </p>
           <div className="passport__actions">
             <SavedProgramActions id={program.id} />
+            <DirectionBookmark code={program.code} title={program.title} />
             <a
               className="btn btn--quiet btn--small out"
               href={program.sourceUrl}
@@ -196,6 +204,7 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
               format={formatRoubles}
             />
           </dl>
+          {occupancy}
           <p className="with-hint passport__trust" role="status">
             {isReviewed(program) ? (
               <>
@@ -245,7 +254,7 @@ export function ProgramDecisionPage({ program }: { program: Program }) {
               <div className="with-hint">
                 <h2 id="fit-heading">Шансы</h2>
                 <Hint label="Как считается">
-                  Сумма ваших баллов сравнивается с проходным прошлой кампании.
+                  Сумма твоих баллов сравнивается с проходным прошлой кампании.
                 </Hint>
               </div>
             </div>

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProgramDecisionPage } from "@/components/program-decision-page";
+import { OccupancyMeter } from "@/components/budget-occupancy";
+import { readOccupancy } from "@/lib/admissions/occupancy";
 import { getCatalog } from "@/lib/catalog/server";
 import { UniversityAdmissionFacts } from "@/components/university-admission-facts";
 
@@ -28,6 +30,12 @@ export default async function ProgramPage({
   const { slug } = await params;
   const program = catalog.programs.find((item) => item.slug === slug);
   if (!program) notFound();
+  const occupancy = await readOccupancy(
+    program,
+    catalog.universities.find(
+      (school) => school.slug === program.universitySlug,
+    ),
+  );
   // Published results of the same direction code at this university
   // (TASK-2026-11-25, step 4). Groups stay as the university published them.
   const facts = (
@@ -37,7 +45,10 @@ export default async function ProgramPage({
   ).filter((fact) => fact.code?.split(/[\s,/;]+/).includes(program.code));
   return (
     <>
-      <ProgramDecisionPage program={program} />
+      <ProgramDecisionPage
+        program={program}
+        occupancy={occupancy && <OccupancyMeter data={occupancy} />}
+      />
       {facts.length > 0 && (
         <div className="shell">
           <UniversityAdmissionFacts
