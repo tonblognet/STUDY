@@ -18,12 +18,18 @@ import {
 } from "@/lib/admissions/storage";
 import { mergeUserStates, userStatesEqual } from "@/lib/user-state/merge";
 import { getUnimportedGuestState } from "@/lib/user-state/guest-import";
+import {
+  bookmarkKey,
+  fitsBookmarks,
+  type Bookmark,
+} from "@/lib/user-state/bookmarks";
 import { EMPTY_USER_STATE, type UserState } from "@/lib/user-state/types";
 
 type StorageMode = "loading" | "local" | "account" | "unavailable";
 
 type UserStateContextValue = UserState & {
   storageMode: StorageMode;
+  deviceScope: string | null;
   syncing: boolean;
   error: string | null;
   hasGuestData: boolean;
@@ -31,6 +37,7 @@ type UserStateContextValue = UserState & {
   importGuestData(): void;
   discardGuestData(): void;
   toggleFavorite(id: string): void;
+  toggleBookmark(item: Bookmark): boolean;
   toggleComparison(id: string): void;
   removeFromComparison(id: string): void;
   saveScoreSet(profile: ScoreSet): void;
@@ -89,7 +96,7 @@ export function UserStateProvider({
         });
         if (!active) return;
         if (response.status === 401) {
-          if (signedIn) throw new Error("Сессия истекла. Войдите снова");
+          if (signedIn) throw new Error("Сессия истекла. Войди снова");
           applyState(local);
           modeRef.current = "local";
           setStorageMode("local");
@@ -130,12 +137,19 @@ export function UserStateProvider({
         blockedRef.current
       )
         return;
-      applyState(next);
       if (modeRef.current === "local") {
-        writeLocalUserState(next);
+        try {
+          writeLocalUserState(next);
+          applyState(next);
+        } catch {
+          setError(
+            "Браузер не смог сохранить изменения. Проверь доступ к хранилищу и свободное место",
+          );
+        }
         return;
       }
 
+      applyState(next);
       setSyncing(true);
       pendingRef.current += 1;
       saveQueue.current = saveQueue.current
@@ -157,7 +171,7 @@ export function UserStateProvider({
           if (!response.ok)
             throw new Error(
               response.status === 409
-                ? "Данные изменены в другой вкладке. Загрузите серверную версию перед продолжением"
+                ? "Данные изменены в другой вкладке. Загрузи серверную версию перед продолжением"
                 : "Не удалось сохранить изменения. Они остаются только в этой открытой вкладке",
             );
           const result = await response.json();
@@ -174,13 +188,13 @@ export function UserStateProvider({
               );
               setGuestImportMessage(
                 userStatesEqual(remaining, EMPTY_USER_STATE)
-                  ? "Гостевые данные сохранены в аккаунте. Локальная копия остаётся на устройстве; её можно удалить кнопкой ниже."
-                  : "Некоторые гостевые данные не перенесены. Локальная копия сохранена целиком; проверьте доступность программ, лимиты списков и версии наборов перед удалением.",
+                  ? "Гостевые данные сохранены в аккаунте. Локальная копия остаётся на устройстве. Её можно удалить кнопкой ниже."
+                  : "Некоторые гостевые данные не перенесены. Локальная копия сохранена целиком. Проверь доступность программ, лимиты списков и версии наборов перед удалением.",
               );
             } catch {
               setHasGuestData(true);
               setGuestImportMessage(
-                "Данные сохранены в аккаунте. Локальная копия сохранена целиком; не удалось проверить завершение переноса.",
+                "Данные сохранены в аккаунте. Локальная копия сохранена целиком. Не удалось проверить завершение переноса.",
               );
             }
             importingRef.current = null;
@@ -205,6 +219,7 @@ export function UserStateProvider({
     () => ({
       ...state,
       storageMode,
+      deviceScope: storageMode === "local" ? "guest" : (accountId ?? null),
       syncing,
       error,
       hasGuestData,
@@ -234,6 +249,17 @@ export function UserStateProvider({
             ? current.favoriteIds.filter((item) => item !== id)
             : [...current.favoriteIds, id],
         });
+      },
+      toggleBookmark(item) {
+        const current = stateRef.current;
+        const saved = current.bookmarks ?? [];
+        const key = bookmarkKey(item);
+        const others = saved.filter((entry) => bookmarkKey(entry) !== key);
+        const bookmarks =
+          others.length === saved.length ? [item, ...saved] : others;
+        if (!fitsBookmarks(bookmarks)) return false;
+        persist({ ...current, bookmarks });
+        return true;
       },
       toggleComparison(id) {
         const current = stateRef.current;
@@ -270,6 +296,7 @@ export function UserStateProvider({
       },
     }),
     [
+      accountId,
       error,
       hasGuestData,
       guestImportMessage,
@@ -284,8 +311,8 @@ export function UserStateProvider({
     <UserStateContext.Provider value={value}>
       {error && (
         <div className="note note--caution" role="alert">
-          Сохранение в аккаунт приостановлено: {error}.{" "}
-          <a href="/account">Открыть кабинет</a>
+          Сохранение приостановлено. {error}.{" "}
+          <a href="/account/saved">Открыть сохранённое</a>
         </div>
       )}
       {children}
@@ -325,7 +352,7 @@ export function UserStateStatus() {
           className="btn btn--quiet"
           onClick={() => window.location.reload()}
         >
-          Загрузить серверную версию, отменив несохранённое
+          Загрузить сохранённую версию, отменив несохранённое
         </button>
       </div>
     );
@@ -337,8 +364,8 @@ export function UserStateStatus() {
         {guestImportMessage && <p>{guestImportMessage}</p>}
         {hasGuestData && (
           <div>
-            На устройстве есть гостевые программы и баллы. Переносите их только
-            если это ваши данные.
+            На устройстве есть гостевые данные. Перенеси их, только если они
+            принадлежат тебе.
             <button
               type="button"
               className="btn btn--quiet"
@@ -361,7 +388,7 @@ export function UserStateStatus() {
     );
   return (
     <div className="note" role="status">
-      <b>Локальный режим.</b> Войдите, чтобы перенести баллы, избранное и
+      <b>Локальный режим.</b> Войди, чтобы перенести баллы, избранное и
       сравнение в аккаунт.
     </div>
   );

@@ -4,7 +4,16 @@ import Link from "next/link";
 import { useUserState } from "@/components/user-state-provider";
 import type { Program } from "@/lib/data";
 
-export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
+type SavedProgram = Pick<
+  Program,
+  "id" | "slug" | "title" | "universityShort" | "code"
+>;
+
+export function AccountSavedPrograms({
+  programs,
+}: {
+  programs: SavedProgram[];
+}) {
   const {
     favoriteIds,
     comparisonIds,
@@ -33,9 +42,9 @@ export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
       remove: toggleFavorite,
       from: "избранного",
       loadingText: "Загружаем избранное…",
-      failed: "Не удалось получить избранное. Повторите загрузку данных выше.",
-      empty:
-        "Здесь появятся программы, которые вы отметили закладкой в поиске или на странице программы.",
+      failed:
+        "Не удалось получить избранное. Попробуй загрузить данные ещё раз.",
+      empty: "Нажми «Избранное» в поиске или на странице программы.",
       href: "/programs",
       action: "Найти программу",
     },
@@ -46,16 +55,17 @@ export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
       remove: removeFromComparison,
       from: "сравнения",
       loadingText: "Загружаем сравнение…",
-      failed: "Не удалось получить сравнение. Повторите загрузку данных выше.",
+      failed:
+        "Не удалось получить сравнение. Попробуй загрузить данные ещё раз.",
       empty:
-        "Выберите две или больше программы, чтобы увидеть различия в одной таблице.",
+        "Выбери хотя бы две программы, чтобы увидеть различия в одной таблице.",
       href: "/compare",
       action: "Открыть сравнение",
     },
   ];
 
   return (
-    <div className="stack" aria-labelledby="saved-programs-title">
+    <section className="stack" aria-labelledby="saved-programs-title">
       <div className="section__head">
         <h2 id="saved-programs-title">Сохранённые программы</h2>
         <span className="tag">
@@ -129,6 +139,6 @@ export function AccountSavedPrograms({ programs }: { programs: Program[] }) {
           </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

@@ -2,7 +2,7 @@
 
 import type { FormEvent } from "react";
 import { useState } from "react";
-import { accountRequest } from "@/lib/account/client";
+import { accountRequest, afterLogin } from "@/lib/account/client";
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [error, setError] = useState("");
@@ -26,12 +26,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         return;
       }
       if (mode === "register") {
-        setMessage(json.message ?? "Проверьте почту и подтвердите адрес.");
+        setMessage(json.message ?? "Проверь почту и подтверди адрес.");
         return;
       }
       // Full navigation clears sensitive client state after authentication changes.
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      window.location.assign("/account");
+      window.location.assign(afterLogin(window.location.search));
     } catch (caught) {
       setError(
         caught instanceof Error
@@ -71,7 +70,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           </label>
           {mode === "register" && (
             <label>
-              Как вас зовут
+              Как тебя зовут
               <input
                 required
                 name="name"
@@ -125,7 +124,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       )}
       <button className="btn" disabled={loading}>
         {loading
-          ? "Подождите…"
+          ? "Подожди…"
           : challengeId
             ? "Подтвердить вход"
             : mode === "login"

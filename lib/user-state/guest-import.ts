@@ -1,5 +1,6 @@
 import type { ScoreSet } from "@/lib/admissions/types";
 import type { UserState } from "./types";
+import { bookmarkKey } from "./bookmarks";
 
 function scoresEqual(
   left: Record<string, number> | undefined,
@@ -30,6 +31,10 @@ export function getUnimportedGuestState(
   snapshot: UserState,
   acknowledged: UserState,
 ): UserState {
+  const saved = new Set(acknowledged.bookmarks?.map(bookmarkKey));
+  const remaining = snapshot.bookmarks?.filter(
+    (item) => !saved.has(bookmarkKey(item)),
+  );
   return {
     favoriteIds: snapshot.favoriteIds.filter(
       (id) => !acknowledged.favoriteIds.includes(id),
@@ -41,5 +46,6 @@ export function getUnimportedGuestState(
       (profile) =>
         !acknowledged.scoreSets.some((saved) => profilesEqual(profile, saved)),
     ),
+    ...(remaining?.length ? { bookmarks: remaining } : {}),
   };
 }

@@ -60,6 +60,9 @@ function seedGuest(state: UserState) {
   values.set(STORAGE_KEYS.favorites, JSON.stringify(state.favoriteIds));
   values.set(STORAGE_KEYS.comparison, JSON.stringify(state.comparisonIds));
   values.set(STORAGE_KEYS.scoreSets, JSON.stringify(state.scoreSets));
+  if (state.bookmarks) {
+    values.set(STORAGE_KEYS.bookmarks, JSON.stringify(state.bookmarks));
+  }
 }
 
 async function initialize(guest: UserState) {
@@ -98,6 +101,36 @@ afterEach(() => {
 });
 
 describe("account provider guest import", () => {
+  it("only imports bookmarks after confirmation and sends explicit removal to the server", async () => {
+    const bookmark = { kind: "university", slug: "hse", title: "ВШЭ" } as const;
+    const local = { ...guest, bookmarks: [bookmark] };
+    await initialize(local);
+    expect(context().deviceScope).toBe("account-a");
+    expect(context().bookmarks).toBeUndefined();
+    expect(context().hasGuestData).toBe(true);
+    fetchMock.mockResolvedValueOnce(
+      Response.json({ state: local, version: 1 }),
+    );
+    context().importGuestData();
+    await vi.waitFor(() => expect(context().syncing).toBe(false));
+    expect(context().bookmarks).toEqual([bookmark]);
+    expect(JSON.parse(fetchMock.mock.calls[1][1]!.body as string)).toEqual({
+      ...local,
+      version: 0,
+    });
+    fetchMock.mockResolvedValueOnce(
+      Response.json({ state: guest, version: 2 }),
+    );
+    context().toggleBookmark(bookmark);
+    await vi.waitFor(() => expect(context().syncing).toBe(false));
+    expect(JSON.parse(fetchMock.mock.calls[2][1]!.body as string)).toEqual({
+      ...guest,
+      bookmarks: [],
+      version: 1,
+    });
+    expect(context().bookmarks).toBeUndefined();
+    expect(values.get(STORAGE_KEYS.bookmarks)).toBe(JSON.stringify([bookmark]));
+  });
   it("preserves another tab's complete local copy after the server acknowledges the submitted snapshot", async () => {
     await initialize(guest);
     let acknowledge!: (response: Response) => void;
@@ -176,11 +209,12 @@ describe("account provider guest import", () => {
     await vi.waitFor(() => expect(context().syncing).toBe(false));
     context().discardGuestData();
     expect(values).toEqual(new Map([["unrelated-key", "keep"]]));
-    expect(storage.removeItem).toHaveBeenCalledTimes(3);
+    expect(storage.removeItem).toHaveBeenCalledTimes(4);
     for (const key of [
       STORAGE_KEYS.favorites,
       STORAGE_KEYS.comparison,
       STORAGE_KEYS.scoreSets,
+      STORAGE_KEYS.bookmarks,
     ])
       expect(storage.removeItem).toHaveBeenCalledWith(key);
     expect(context().favoriteIds).toEqual(guest.favoriteIds);

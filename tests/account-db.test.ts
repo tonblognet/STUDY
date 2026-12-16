@@ -265,6 +265,11 @@ describe("account HTTP and PostgreSQL security", { concurrency: false }, () => {
       version: current.version,
       favoriteIds: ["hse-economics"],
       comparisonIds: ["hse-economics"],
+      bookmarks: [
+        { kind: "university", slug: "hse", title: "ВШЭ" },
+        { kind: "direction", code: "01.03.01", title: "Математика" },
+        { kind: "search", href: "/programs?q=01.03.01&funding=budget" },
+      ],
       scoreSets: [
         {
           id: "main",
@@ -284,19 +289,23 @@ describe("account HTTP and PostgreSQL security", { concurrency: false }, () => {
       await api("/api/user-state", "GET", undefined, cookieA)
     ).json();
     assert.equal(saved.state.scoreSets[0].scores.Математика, 90);
-    assert.deepEqual(
-      (
-        await (
-          await api(
-            `/api/user-state?userId=${userA}`,
-            "GET",
-            undefined,
-            cookieB,
-          )
-        ).json()
-      ).state.scoreSets,
-      [],
+    assert.deepEqual(saved.state.bookmarks, state.bookmarks);
+    const otherUser = await (
+      await api(`/api/user-state?userId=${userA}`, "GET", undefined, cookieB)
+    ).json();
+    assert.deepEqual(otherUser.state.scoreSets, []);
+    assert.deepEqual(otherUser.state.bookmarks ?? [], []);
+    const unsafe = await api(
+      "/api/user-state",
+      "PUT",
+      {
+        ...saved.state,
+        version: saved.version,
+        bookmarks: [{ kind: "search", href: "//example.org" }],
+      },
+      cookieA,
     );
+    assert.equal(unsafe.status, 400);
     const oversized = await api(
       "/api/user-state",
       "PUT",

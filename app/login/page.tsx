@@ -10,7 +10,7 @@ export default function LoginPage() {
         <h1>Вход</h1>
         <AuthForm mode="login" />
         <div className="cluster auth__links">
-          <Link href="/forgot-password">Забыли пароль?</Link>
+          <Link href="/forgot-password">Забыл пароль?</Link>
           <Link href="/register">Создать аккаунт</Link>
           <Link href="/verify-email">Подтвердить почту</Link>
         </div>

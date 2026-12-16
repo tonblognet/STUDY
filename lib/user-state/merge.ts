@@ -1,5 +1,6 @@
 import type { ScoreSet } from "@/lib/admissions/types";
 import type { UserState } from "./types";
+import { mergeBookmarks } from "./bookmarks";
 
 export function mergeUserStates(
   server: UserState,
@@ -22,6 +23,10 @@ export function mergeUserStates(
     scoreSets: [...profiles.values()]
       .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
       .slice(0, 8),
+    ...mergeBookmarks([
+      ...(server.bookmarks ?? []),
+      ...(local.bookmarks ?? []),
+    ]),
   };
 }
 

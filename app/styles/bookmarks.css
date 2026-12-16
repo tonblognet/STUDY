@@ -1,0 +1,57 @@
+@layer components {
+  .bookmark {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    width: fit-content;
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s1);
+    min-height: 2.75rem;
+    color: var(--text-soft);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    text-align: left;
+  }
+  .bookmark .icon {
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .bookmark:hover,
+  .bookmark[aria-pressed="true"] {
+    color: var(--accent-strong);
+  }
+  .bookmark[aria-pressed="true"] .icon {
+    fill: currentColor;
+  }
+  .bookmark:disabled {
+    color: var(--muted);
+    cursor: default;
+  }
+  .bookmarks {
+    display: grid;
+    gap: var(--s6);
+  }
+  .bookmarks:empty {
+    display: none;
+  }
+  .bookmarks__item {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .bookmarks .ledger__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s3);
+    padding-block: var(--s2);
+  }
+  .bookmarks .link-btn {
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+  }
+}

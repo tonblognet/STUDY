@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  bookmarkSchema,
+  fitsBookmarks,
+  maxBookmarks,
+  mergeBookmarks,
+} from "./bookmarks";
 import { EMPTY_USER_STATE, type UserState } from "./types";
 
 export const scoreSetSchema = z.object({
@@ -27,6 +33,11 @@ export const userStateSchema = z.object({
   favoriteIds: z.array(z.string().trim().min(1).max(100)).max(200),
   comparisonIds: z.array(z.string().trim().min(1).max(100)).max(20),
   scoreSets: z.array(scoreSetSchema).max(8),
+  bookmarks: z
+    .array(bookmarkSchema)
+    .max(maxBookmarks)
+    .refine(fitsBookmarks)
+    .optional(),
 });
 
 export function normalizeUserState(
@@ -61,5 +72,7 @@ export function normalizeUserState(
     ]
       .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
       .slice(0, 8),
+    // Older clients omit this field. Only a submitted empty list clears it.
+    ...mergeBookmarks(state.bookmarks ?? previousState.bookmarks ?? []),
   };
 }

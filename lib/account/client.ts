@@ -1,4 +1,18 @@
 let accountIdentity: string | null = null;
+const destinations = new Set([
+  "/account/saved",
+  "/pricing",
+  "/account/billing",
+  "/support",
+  "/admin/users",
+  "/admin/support",
+]);
+
+export function afterLogin(search: string) {
+  const path = new URLSearchParams(search).get("returnTo");
+  return path && destinations.has(path) ? path : "/account";
+}
+
 export function setAccountIdentity(id: string | null) {
   accountIdentity = id;
 }
@@ -27,8 +41,8 @@ export async function accountRequest(
   if (!response.ok)
     throw new Error(
       response.status === 401 && !url.startsWith("/api/auth/")
-        ? "Сессия истекла. Войдите снова"
-        : (data.error ?? "Сервис временно недоступен. Попробуйте ещё раз"),
+        ? "Сессия истекла. Войди снова"
+        : (data.error ?? "Сервис временно недоступен. Попробуй ещё раз"),
     );
   return data;
 }

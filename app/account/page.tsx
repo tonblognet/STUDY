@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AccountSavedPrograms } from "@/components/account-saved-programs";
+import { AccountBookmarks } from "@/components/account-bookmarks";
 import { AdmissionTracker } from "@/components/admission-tracker";
 import {
   AccountSecurity,
@@ -44,7 +45,8 @@ export default async function AccountPage() {
         <Link href="/support#history">Поддержка</Link>
       </nav>
       <UserStateStatus />
-      <section id="saved" className="section">
+      <section id="saved" className="section stack">
+        <AccountBookmarks />
         <AccountSavedPrograms programs={programs} />
       </section>
       <section id="tracker" className="section" aria-labelledby="tracker-title">
