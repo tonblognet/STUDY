@@ -1,0 +1,156 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import { officialWebsite } from "@/lib/website-health";
+import { getCollege, safeWebsite } from "./directory";
+
+const text = z.string().trim().min(1).max(500);
+const year = z.int().min(2000).max(2100);
+const source = z.strictObject({
+  kind: z.enum(["html", "pdf"]),
+  status: z.literal("verified"),
+  url: z.url({ protocol: /^https$/ }),
+  section: text,
+  checkedAt: z.iso.datetime({ offset: true }),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+});
+
+const specialty = {
+  code: z.string().regex(/^\d{2}\.0[12]\.\d{2}$/),
+  title: text,
+  afterGrade: z.union([z.literal(9), z.literal(11)]).nullable(),
+};
+
+const planGroup = z
+  .strictObject({
+    ...specialty,
+    form: z.enum(["Очная", "Очно-заочная", "Заочная"]),
+    campus: text.nullable(),
+    qualification: text.nullable(),
+    durationMonths: z.int().positive().nullable(),
+    selection: text.nullable(),
+    note: text.optional(),
+    budgetPlaces: z.int().nonnegative().nullable(),
+    nonBudgetPlaces: z.int().nonnegative().nullable(),
+    tuitionRoubles: z.int().nonnegative().nullable(),
+    enrollmentDate: z.iso.date().nullable(),
+  })
+  .refine(
+    (group) =>
+      group.budgetPlaces !== null ||
+      group.nonBudgetPlaces !== null ||
+      group.tuitionRoubles !== null,
+    "У группы нет ни плана, ни стоимости",
+  );
+
+// A historical row can omit the entry grade or form. Keep it independent
+// of the current admission plan instead of attributing it by code alone.
+const historicalGroup = z.strictObject({
+  ...specialty,
+  scores: z
+    .array(
+      z.strictObject({
+        year,
+        value: z.number().min(1).max(5).multipleOf(0.01),
+      }),
+    )
+    .min(1),
+});
+
+function unique<T>(items: T[], key: (item: T) => string | number) {
+  return new Set(items.map(key)).size === items.length;
+}
+
+const college = z
+  .strictObject({
+    slug: z.string().regex(/^college-\d+$/),
+    plan: z.strictObject({
+      year,
+      source,
+      note: text.optional(),
+      tuitionPeriod: z.enum(["first_year", "year"]).nullable(),
+      nonBudgetKind: z.enum(["contract", "nonbudget"]),
+      groups: z.array(planGroup).min(1),
+    }),
+    history: z
+      .strictObject({
+        funding: z.literal("budget"),
+        source,
+        groups: z.array(historicalGroup).min(1),
+      })
+      .nullable(),
+  })
+  .refine(
+    ({ plan }) =>
+      plan.groups.some((group) => group.tuitionRoubles !== null) ===
+      (plan.tuitionPeriod !== null),
+    "Стоимость обучения и период оплаты должны быть указаны вместе",
+  )
+  .refine(({ slug, plan, history }) => {
+    const entry = getCollege(slug);
+    const site = entry && safeWebsite(officialWebsite(entry));
+    if (!site) return false;
+    const domain = new URL(site).hostname.replace(/^www\./, "");
+    const matches = (url: string) => {
+      if (!safeWebsite(url)) return false;
+      const { hostname, port } = new URL(url);
+      return !port && (hostname === domain || hostname.endsWith(`.${domain}`));
+    };
+    return (
+      matches(plan.source.url) && (!history || matches(history.source.url))
+    );
+  }, "Нужна ссылка на официальный сайт колледжа")
+  .refine(
+    ({ plan }) =>
+      unique(plan.groups, ({ code, form, afterGrade, campus }) =>
+        JSON.stringify([code, form, afterGrade, campus]),
+      ),
+    "Повтор группы приёма",
+  )
+  .refine(
+    ({ plan }) =>
+      plan.groups.every(
+        ({ enrollmentDate }) =>
+          !enrollmentDate || enrollmentDate.startsWith(`${plan.year}-`),
+      ),
+    "Дата зачисления не соответствует году приёма",
+  )
+  .refine(
+    ({ history, plan }) =>
+      !history ||
+      (unique(history.groups, ({ code, afterGrade }) =>
+        JSON.stringify([code, afterGrade]),
+      ) &&
+        history.groups.every(
+          ({ scores }) =>
+            unique(scores, (score) => score.year) &&
+            scores.every((score) => score.year < plan.year),
+        )),
+    "Дубли или неверный год в истории проходных баллов",
+  );
+
+export const collegeAdmissionsSchema = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    colleges: z.array(college),
+  })
+  .refine(
+    ({ colleges }) => unique(colleges, (item) => item.slug),
+    "Повтор колледжа",
+  );
+
+export type CollegeAdmissions = z.infer<typeof college>;
+
+const { colleges } = collegeAdmissionsSchema.parse(
+  JSON.parse(
+    readFileSync(
+      join(process.cwd(), "data-sources/colleges/admissions.json"),
+      "utf8",
+    ),
+  ),
+);
+const bySlug = new Map(colleges.map((entry) => [entry.slug, entry]));
+
+export function getCollegeAdmissions(slug: string) {
+  return bySlug.get(slug);
+}

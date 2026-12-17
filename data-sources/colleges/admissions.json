@@ -1,0 +1,1530 @@
+{
+  "schemaVersion": 1,
+  "colleges": [
+    {
+      "slug": "college-103410",
+      "plan": {
+        "year": 2026,
+        "source": {
+          "kind": "html",
+          "status": "verified",
+          "url": "https://vbmk33.ru/index/abiturientu/0-48",
+          "section": "Раздел I. Перечень специальностей и план приёма на 2026/27 учебный год",
+          "checkedAt": "2026-12-17T00:05:12.185790Z",
+          "sha256": "edf9b681d5b85bf5119cfe41558f51a086c04670a73c07b94f16cdc9b7bc68ec"
+        },
+        "nonBudgetKind": "contract",
+        "groups": [
+          {
+            "code": "34.02.01",
+            "title": "Сестринское дело",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "медицинская сестра/брат",
+            "durationMonths": 34,
+            "selection": "Психологическое тестирование",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": 50,
+            "enrollmentDate": null,
+            "tuitionRoubles": 190000
+          },
+          {
+            "code": "31.02.03",
+            "title": "Лабораторная диагностика",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "медицинский лабораторный техник",
+            "durationMonths": 34,
+            "selection": null,
+            "budgetPlaces": 15,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "31.02.01",
+            "title": "Лечебное дело",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "фельдшер",
+            "durationMonths": 46,
+            "selection": "Психологическое тестирование",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "34.02.01",
+            "title": "Сестринское дело",
+            "afterGrade": 11,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "медицинская сестра/брат",
+            "durationMonths": 22,
+            "selection": "Психологическое тестирование",
+            "budgetPlaces": 40,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "31.02.01",
+            "title": "Лечебное дело",
+            "afterGrade": 11,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "фельдшер",
+            "durationMonths": 34,
+            "selection": "Психологическое тестирование",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 150000
+          },
+          {
+            "code": "31.02.06",
+            "title": "Стоматология профилактическая",
+            "afterGrade": 11,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "гигиенист стоматологический",
+            "durationMonths": 22,
+            "selection": null,
+            "budgetPlaces": 15,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 110000
+          },
+          {
+            "code": "31.02.05",
+            "title": "Стоматология ортопедическая",
+            "afterGrade": 11,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "зубной техник",
+            "durationMonths": 22,
+            "selection": "Лепка",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 22,
+            "enrollmentDate": null,
+            "tuitionRoubles": 190000
+          },
+          {
+            "code": "33.02.01",
+            "title": "Фармация",
+            "afterGrade": 11,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "фармацевт",
+            "durationMonths": 22,
+            "selection": null,
+            "budgetPlaces": 15,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "34.02.01",
+            "title": "Сестринское дело",
+            "afterGrade": null,
+            "form": "Очно-заочная",
+            "campus": "Владимир",
+            "qualification": "медицинская сестра/брат",
+            "durationMonths": 28,
+            "selection": "Психологическое тестирование",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 75,
+            "enrollmentDate": null,
+            "tuitionRoubles": 120000
+          },
+          {
+            "code": "34.02.01",
+            "title": "Сестринское дело",
+            "afterGrade": null,
+            "form": "Очно-заочная",
+            "campus": "Гусь-Хрустальный",
+            "qualification": "медицинская сестра/брат",
+            "durationMonths": 28,
+            "selection": "Психологическое тестирование",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 120000
+          },
+          {
+            "code": "31.02.01",
+            "title": "Лечебное дело",
+            "afterGrade": null,
+            "form": "Очно-заочная",
+            "campus": "Владимир",
+            "qualification": "фельдшер",
+            "durationMonths": 40,
+            "selection": "Психологическое тестирование",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 75,
+            "enrollmentDate": null,
+            "tuitionRoubles": 140000
+          },
+          {
+            "code": "31.02.07",
+            "title": "Стоматологическое дело",
+            "afterGrade": null,
+            "form": "Очно-заочная",
+            "campus": null,
+            "qualification": "фельдшер стоматологический",
+            "durationMonths": 40,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 20,
+            "enrollmentDate": null,
+            "tuitionRoubles": 190000
+          }
+        ],
+        "tuitionPeriod": "first_year"
+      },
+      "history": {
+        "funding": "budget",
+        "source": {
+          "kind": "html",
+          "status": "verified",
+          "url": "https://vbmk33.ru/index/statistika_prijomnykh_kampanij/0-132",
+          "section": "Проходные баллы по специальностям на бюджет (статистика)",
+          "checkedAt": "2026-12-17T00:05:14.259623Z",
+          "sha256": "049f06b818df1cb3959b5872f7175b3ed4d1f45e3414a365352275ff4bda9498"
+        },
+        "groups": [
+          {
+            "code": "34.02.01",
+            "title": "Сестринское дело",
+            "afterGrade": 9,
+            "scores": [
+              {
+                "year": 2025,
+                "value": 4.89
+              },
+              {
+                "year": 2024,
+                "value": 4.78
+              },
+              {
+                "year": 2023,
+                "value": 4.72
+              },
+              {
+                "year": 2022,
+                "value": 4.67
+              }
+            ]
+          },
+          {
+            "code": "34.02.01",
+            "title": "Сестринское дело",
+            "afterGrade": null,
+            "scores": [
+              {
+                "year": 2025,
+                "value": 3.53
+              },
+              {
+                "year": 2024,
+                "value": 3.27
+              },
+              {
+                "year": 2023,
+                "value": 3.83
+              },
+              {
+                "year": 2022,
+                "value": 4.13
+              }
+            ]
+          },
+          {
+            "code": "31.02.01",
+            "title": "Лечебное дело",
+            "afterGrade": null,
+            "scores": [
+              {
+                "year": 2025,
+                "value": 4.21
+              },
+              {
+                "year": 2024,
+                "value": 4.25
+              },
+              {
+                "year": 2023,
+                "value": 4.0
+              },
+              {
+                "year": 2022,
+                "value": 4.11
+              }
+            ]
+          },
+          {
+            "code": "31.02.06",
+            "title": "Стоматология профилактическая",
+            "afterGrade": null,
+            "scores": [
+              {
+                "year": 2025,
+                "value": 4.25
+              },
+              {
+                "year": 2024,
+                "value": 4.22
+              },
+              {
+                "year": 2023,
+                "value": 4.35
+              },
+              {
+                "year": 2022,
+                "value": 4.11
+              }
+            ]
+          },
+          {
+            "code": "31.02.03",
+            "title": "Лабораторная диагностика",
+            "afterGrade": 9,
+            "scores": [
+              {
+                "year": 2025,
+                "value": 4.31
+              },
+              {
+                "year": 2024,
+                "value": 4.25
+              },
+              {
+                "year": 2023,
+                "value": 4.39
+              },
+              {
+                "year": 2022,
+                "value": 3.79
+              }
+            ]
+          },
+          {
+            "code": "31.02.03",
+            "title": "Лабораторная диагностика",
+            "afterGrade": null,
+            "scores": [
+              {
+                "year": 2025,
+                "value": 3.86
+              }
+            ]
+          },
+          {
+            "code": "33.02.01",
+            "title": "Фармация",
+            "afterGrade": null,
+            "scores": [
+              {
+                "year": 2025,
+                "value": 4.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "college-103176",
+      "plan": {
+        "year": 2026,
+        "source": {
+          "kind": "html",
+          "status": "verified",
+          "url": "https://kotlas-college.ru/abiturientam",
+          "section": "Приём на 2026/27 учебный год. Очное обучение на базе 9 и 11 классов",
+          "checkedAt": "2026-12-17T00:05:12.857744Z",
+          "sha256": "0b22c93b1f9204f4f28352cdb86c8b2b6c1d1f14d5a994b9493e9d614b111bd0"
+        },
+        "nonBudgetKind": "nonbudget",
+        "groups": [
+          {
+            "code": "44.02.01",
+            "title": "Дошкольное образование",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "воспитатель детей дошкольного возраста",
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов + собеседование",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": 5,
+            "enrollmentDate": "2026-08-17",
+            "tuitionRoubles": null
+          },
+          {
+            "code": "44.02.02",
+            "title": "Преподавание в начальных классах",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "учитель начальных классов",
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов + собеседование",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": 5,
+            "enrollmentDate": "2026-08-17",
+            "tuitionRoubles": null
+          },
+          {
+            "code": "49.02.01",
+            "title": "Физическая культура",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "педагог по физической культуре и спорту",
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов + сдача нормативов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": 5,
+            "enrollmentDate": "2026-08-17",
+            "tuitionRoubles": null
+          },
+          {
+            "code": "43.02.16",
+            "title": "Туризм и гостеприимство",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "специалист по туризму и гостеприимству",
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": "2026-08-17",
+            "tuitionRoubles": null
+          },
+          {
+            "code": "43.02.17",
+            "title": "Технологии индустрии красоты",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "специалист индустрии красоты",
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов + творческая работа",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": 5,
+            "enrollmentDate": "2026-08-17",
+            "tuitionRoubles": null
+          },
+          {
+            "code": "43.01.09",
+            "title": "Повар, кондитер",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "повар, кондитер",
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": "2026-08-17",
+            "tuitionRoubles": null
+          },
+          {
+            "code": "44.02.02",
+            "title": "Преподавание в начальных классах",
+            "afterGrade": 11,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "учитель начальных классов",
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов + собеседование",
+            "budgetPlaces": 15,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": "2026-08-17",
+            "tuitionRoubles": null
+          }
+        ],
+        "tuitionPeriod": null
+      },
+      "history": null
+    },
+    {
+      "slug": "college-102802",
+      "plan": {
+        "year": 2026,
+        "source": {
+          "kind": "html",
+          "status": "verified",
+          "url": "https://agrteh.ru/professionalitet/postupayushchim",
+          "section": "ФП «Профессионалитет». Набор на 2026 год по очным специальностям на базе 9 классов, столбец «УАПК». Без Ханкайского филиала.",
+          "checkedAt": "2026-12-17T00:19:32.332971Z",
+          "sha256": "971e391a0affbf4b3d95f49794f4b5549cc6e0f5be6479360a5688a510f004c4"
+        },
+        "nonBudgetKind": "contract",
+        "groups": [
+          {
+            "code": "19.02.11",
+            "title": "Технология продуктов питания из растительного сырья",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "Техник-технолог",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "19.02.12",
+            "title": "Технология продуктов питания животного происхождения",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "Техник-технолог",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": 30,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "35.02.05",
+            "title": "Агрономия",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "Агроном",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": 40,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "35.02.16",
+            "title": "Эксплуатация и ремонт сельскохозяйственной техники и оборудования",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "Техник-механик",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": 75,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "36.02.01",
+            "title": "Ветеринария",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "Ветеринарный фельдшер",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": 75,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "36.02.03",
+            "title": "Зоотехния",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "Зоотехник",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          }
+        ],
+        "tuitionPeriod": null
+      },
+      "history": null
+    },
+    {
+      "slug": "college-104957",
+      "plan": {
+        "year": 2026,
+        "source": {
+          "kind": "html",
+          "status": "verified",
+          "url": "https://elkollege.ru/abitur/kontrolnye-cifry-priema/",
+          "section": "Контрольные цифры приёма за счёт бюджета Московской области на 2026/27 учебный год. Очная форма на базе 9 классов, специальности и профессии СПО.",
+          "checkedAt": "2026-12-17T00:19:33.644089Z",
+          "sha256": "91744b44af2d357604a6070d58c40a557addc19577d2a034445fad02180cca1c"
+        },
+        "nonBudgetKind": "contract",
+        "groups": [
+          {
+            "code": "09.02.11",
+            "title": "Разработка и управление программным обеспечением",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "09.02.06",
+            "title": "Сетевое и системное администрирование",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "36.02.01",
+            "title": "Ветеринария",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 30,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "43.02.17",
+            "title": "Технологии индустрии красоты",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов, вступительное испытание",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "15.02.16",
+            "title": "Технология машиностроения",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "15.02.18",
+            "title": "Техническая эксплуатация и обслуживание роботизированного производства",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 30,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "13.02.13",
+            "title": "Эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "35.02.12",
+            "title": "Садово-парковое и ландшафтное строительство",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов, вступительное испытание",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "07.02.01",
+            "title": "Архитектура",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Второй корпус (ул. Первомайская д. 19)",
+            "qualification": null,
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов, вступительное испытание",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "08.02.01",
+            "title": "Строительство и эксплуатация зданий и сооружений",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Второй корпус (ул. Первомайская д. 19)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 30,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "08.02.15",
+            "title": "Информационное моделирование в строительстве",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Второй корпус (ул. Первомайская д. 19)",
+            "qualification": null,
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "20.02.04",
+            "title": "Пожарная безопасность",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Второй корпус (ул. Первомайская д. 19)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов, вступительное испытание",
+            "budgetPlaces": 30,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "23.02.07",
+            "title": "Техническое обслуживание и ремонт автотранспортных средств",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Второй корпус (ул. Первомайская д. 19)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "54.02.01",
+            "title": "Дизайн (по отраслям)",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Второй корпус (ул. Первомайская д. 19)",
+            "qualification": null,
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов, вступительное испытание",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "43.02.16",
+            "title": "Туризм и гостеприимство",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Второй корпус (ул. Первомайская д. 19)",
+            "qualification": null,
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "09.01.03",
+            "title": "Оператор информационных систем и ресурсов",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 30,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "15.01.35",
+            "title": "Мастер слесарных работ",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 34,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "15.01.05",
+            "title": "Сварщик (ручной и частично механизированной сварки (наплавки))",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "15.01.38",
+            "title": "Оператор-наладчик металлообрабатывающих станков",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Центральный корпус (ул. Сталеваров д. 19)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "54.01.20",
+            "title": "Графический дизайнер",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "08.01.24",
+            "title": "Мастер столярно-плотничных, паркетных и стекольных работ",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "08.01.28",
+            "title": "Мастер отделочных строительных и декоративных работ",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "08.01.29",
+            "title": "Мастер по ремонту и обслуживанию инженерных систем жилищно-коммунального хозяйства",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "29.01.33",
+            "title": "Мастер по изготовлению швейных изделий",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "15.01.37",
+            "title": "Слесарь-наладчик контрольно-измерительных приборов и автоматики",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": 50,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "35.01.26",
+            "title": "Мастер растениеводства",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "43.01.09",
+            "title": "Повар, кондитер",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Первый корпус (ул. Спортивная д. 12)",
+            "qualification": null,
+            "durationMonths": 34,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "23.01.17",
+            "title": "Мастер по ремонту и обслуживанию автомобилей",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "Второй корпус (ул. Первомайская д. 19)",
+            "qualification": null,
+            "durationMonths": 22,
+            "selection": "Преимущественное право на зачисление, конкурс аттестатов",
+            "budgetPlaces": 25,
+            "nonBudgetPlaces": null,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          }
+        ],
+        "tuitionPeriod": null
+      },
+      "history": null
+    },
+    {
+      "slug": "college-105055",
+      "plan": {
+        "year": 2026,
+        "source": {
+          "kind": "html",
+          "status": "verified",
+          "url": "https://tep-mspk.ru/abiturientu.html",
+          "section": "План приёма на 2026/27 учебный год и годовая стоимость обучения для поступающих в 2026 году. Места и цены указаны по форме обучения без разделения по классам. Расписание очных вступительных испытаний на договорные места в августе 2026 года.",
+          "checkedAt": "2026-12-17T00:19:54.262484Z",
+          "sha256": "9bf00a70b40c0a1e187ce82d961ffa65416347e7e0e88cd81524ff672d4cbd4c"
+        },
+        "nonBudgetKind": "contract",
+        "groups": [
+          {
+            "code": "08.02.01",
+            "title": "Строительство и эксплуатация зданий и сооружений",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "техник",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 150000
+          },
+          {
+            "code": "08.02.01",
+            "title": "Строительство и эксплуатация зданий и сооружений",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "техник",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          },
+          {
+            "code": "09.02.11",
+            "title": "Разработка и управление программным обеспечением",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "программист",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 180000
+          },
+          {
+            "code": "09.02.12",
+            "title": "Техническая эксплуатация и сопровождение информационных систем",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "специалист по технической эксплуатации и сопровождению информационных систем",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 180000
+          },
+          {
+            "code": "15.02.10",
+            "title": "Мехатроника и робототехника (по отраслям)",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "Специалист по мехатронике и робототехнике",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 160000
+          },
+          {
+            "code": "15.02.10",
+            "title": "Мехатроника и робототехника (по отраслям)",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "Специалист по мехатронике и робототехнике",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": null
+          },
+          {
+            "code": "38.02.01",
+            "title": "Экономика и бухгалтерский учет (по отраслям)",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "бухгалтер",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 140000
+          },
+          {
+            "code": "38.02.01",
+            "title": "Экономика и бухгалтерский учет (по отраслям)",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "бухгалтер",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          },
+          {
+            "code": "38.02.07",
+            "title": "Банковское дело",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "Специалист банковского дела",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 140000
+          },
+          {
+            "code": "38.02.07",
+            "title": "Банковское дело",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "Специалист банковского дела",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          },
+          {
+            "code": "38.02.08",
+            "title": "Торговое дело",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "специалист торгового дела",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 140000
+          },
+          {
+            "code": "38.02.08",
+            "title": "Торговое дело",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "специалист торгового дела",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          },
+          {
+            "code": "40.02.04",
+            "title": "Юриспруденция",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "юрист",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 75,
+            "enrollmentDate": null,
+            "tuitionRoubles": 150000
+          },
+          {
+            "code": "40.02.04",
+            "title": "Юриспруденция",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "юрист",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          },
+          {
+            "code": "42.02.01",
+            "title": "Реклама",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "специалист по рекламе",
+            "durationMonths": null,
+            "selection": "Эссе · 11 августа 2026 года, 11:00",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 150000
+          },
+          {
+            "code": "42.02.01",
+            "title": "Реклама",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "специалист по рекламе",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          },
+          {
+            "code": "43.02.17",
+            "title": "Технологии индустрии красоты",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "специалист индустрии красоты",
+            "durationMonths": null,
+            "selection": "Графическая орнаментальная композиция · 13 августа 2026 года, 11:00",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 140000
+          },
+          {
+            "code": "43.02.17",
+            "title": "Технологии индустрии красоты",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "специалист индустрии красоты",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          },
+          {
+            "code": "44.02.01",
+            "title": "Дошкольное образование",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "воспитатель детей дошкольного возраста",
+            "durationMonths": null,
+            "selection": "Эссе · 12 августа 2026 года, 11:00",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 140000
+          },
+          {
+            "code": "44.02.01",
+            "title": "Дошкольное образование",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "воспитатель детей дошкольного возраста",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          },
+          {
+            "code": "44.02.02",
+            "title": "Преподавание в начальных классах",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "учитель начальных классов",
+            "durationMonths": null,
+            "selection": "Эссе · 12 августа 2026 года, 11:00",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 140000
+          },
+          {
+            "code": "44.02.02",
+            "title": "Преподавание в начальных классах",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "учитель начальных классов",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          },
+          {
+            "code": "51.02.02",
+            "title": "Социально-культурная деятельность (по видам)",
+            "afterGrade": null,
+            "form": "Очная",
+            "campus": null,
+            "qualification": "менеджер социально-культурной деятельности",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 140000
+          },
+          {
+            "code": "51.02.02",
+            "title": "Социально-культурная деятельность (по видам)",
+            "afterGrade": null,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "менеджер социально-культурной деятельности",
+            "durationMonths": null,
+            "selection": null,
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 90000
+          }
+        ],
+        "tuitionPeriod": "year",
+        "note": "В плане приёма места указаны по формам обучения, без разделения по классам."
+      },
+      "history": null
+    },
+    {
+      "slug": "college-104958",
+      "plan": {
+        "year": 2026,
+        "source": {
+          "kind": "pdf",
+          "status": "verified",
+          "url": "https://xn--b1aecfrgavb2a.xn--p1ai/files/0001/%D0%9F%D0%A0%D0%98%D0%95%D0%9C_%D0%92%D0%9D%D0%95%D0%91%D0%AE%D0%94%D0%96%D0%95%D0%A2_2026-2027.pdf",
+          "section": "Контрольные цифры приёма на внебюджетной основе на 2026/27 учебный год, с. 1–2. Очное и заочное обучение, места и годовая стоимость. На 18.02.14 обучение оплачивает филиал «ВМУ» компании «УРАЛХИМ».",
+          "checkedAt": "2026-12-17T00:21:21.866003Z",
+          "sha256": "60fddc829ef4052a1bc3a3d0ee061ef24bbe5513b68e27cb8b2fb7f944d5ec74"
+        },
+        "nonBudgetKind": "nonbudget",
+        "groups": [
+          {
+            "code": "09.02.13",
+            "title": "Интеграция решений с применением технологий искусственного интеллекта",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "СП № 1, Воскресенск, ул. Ленинская, д. 1А",
+            "qualification": "Специалист по работе с искусственным интеллектом",
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 30,
+            "enrollmentDate": null,
+            "tuitionRoubles": 110000
+          },
+          {
+            "code": "40.02.02",
+            "title": "Правоохранительная деятельность",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "СП № 1, Воскресенск, ул. Ленинская, д. 1А",
+            "qualification": "Юрист",
+            "durationMonths": 42,
+            "selection": "Вступительное испытание и конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 30,
+            "enrollmentDate": null,
+            "tuitionRoubles": 120000
+          },
+          {
+            "code": "18.02.14",
+            "title": "Химическая технология производства химических соединений",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "СП № 1, Воскресенск, ул. Ленинская, д. 1А",
+            "qualification": "Техник-технолог",
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 20,
+            "enrollmentDate": null,
+            "tuitionRoubles": null,
+            "note": "Обучение оплачивает филиал «ВМУ» компании «УРАЛХИМ»."
+          },
+          {
+            "code": "54.02.01",
+            "title": "Дизайн (по отраслям)",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "СП № 2, Воскресенск, ул. Ломоносова, д. 117",
+            "qualification": "Дизайнер",
+            "durationMonths": 46,
+            "selection": "Вступительное испытание и конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 130000
+          },
+          {
+            "code": "20.02.04",
+            "title": "Пожарная безопасность",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "СП № 2, Воскресенск, ул. Ломоносова, д. 117",
+            "qualification": "Специалист по пожарной безопасности",
+            "durationMonths": 46,
+            "selection": "Вступительное испытание и конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 120000
+          },
+          {
+            "code": "40.02.04",
+            "title": "Юриспруденция",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "СП № 3, Воскресенск, ул. Коммуны, д. 3",
+            "qualification": "Юрист",
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 30,
+            "enrollmentDate": null,
+            "tuitionRoubles": 110000
+          },
+          {
+            "code": "38.02.01",
+            "title": "Экономика и бухгалтерский учет (по отраслям)",
+            "afterGrade": 9,
+            "form": "Очная",
+            "campus": "СП № 3, Воскресенск, ул. Коммуны, д. 3",
+            "qualification": "Бухгалтер",
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 25,
+            "enrollmentDate": null,
+            "tuitionRoubles": 110000
+          },
+          {
+            "code": "40.02.02",
+            "title": "Правоохранительная деятельность",
+            "afterGrade": 11,
+            "form": "Очная",
+            "campus": "СП № 1, Воскресенск, ул. Ленинская, д. 1А",
+            "qualification": "Юрист",
+            "durationMonths": 30,
+            "selection": "Вступительное испытание и конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 20,
+            "enrollmentDate": null,
+            "tuitionRoubles": 120000
+          },
+          {
+            "code": "13.02.13",
+            "title": "Эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+            "afterGrade": 11,
+            "form": "Заочная",
+            "campus": "СП № 1, Воскресенск, ул. Ленинская, д. 1А",
+            "qualification": "Техник",
+            "durationMonths": 42,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 50000
+          },
+          {
+            "code": "40.02.04",
+            "title": "Юриспруденция",
+            "afterGrade": 11,
+            "form": "Заочная",
+            "campus": "СП № 3, Воскресенск, ул. Коммуны, д. 3",
+            "qualification": "Юрист",
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 20,
+            "enrollmentDate": null,
+            "tuitionRoubles": 50000
+          },
+          {
+            "code": "38.02.01",
+            "title": "Экономика и бухгалтерский учет (по отраслям)",
+            "afterGrade": 11,
+            "form": "Заочная",
+            "campus": "СП № 3, Воскресенск, ул. Коммуны, д. 3",
+            "qualification": "Бухгалтер",
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 50000
+          },
+          {
+            "code": "38.02.03",
+            "title": "Операционная деятельность в логистике",
+            "afterGrade": 11,
+            "form": "Заочная",
+            "campus": "СП № 3, Воскресенск, ул. Коммуны, д. 3",
+            "qualification": "Операционный логист",
+            "durationMonths": 34,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 50000
+          },
+          {
+            "code": "38.02.01",
+            "title": "Экономика и бухгалтерский учет (по отраслям)",
+            "afterGrade": 9,
+            "form": "Заочная",
+            "campus": null,
+            "qualification": "Бухгалтер",
+            "durationMonths": 46,
+            "selection": "Конкурс аттестатов",
+            "budgetPlaces": null,
+            "nonBudgetPlaces": 15,
+            "enrollmentDate": null,
+            "tuitionRoubles": 50000
+          }
+        ],
+        "tuitionPeriod": "year"
+      },
+      "history": null
+    }
+  ]
+}

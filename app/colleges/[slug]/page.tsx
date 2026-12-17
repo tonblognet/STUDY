@@ -8,12 +8,184 @@ import {
   ownershipLabels,
   safeWebsite,
 } from "@/lib/colleges/directory";
+import {
+  getCollegeAdmissions,
+  type CollegeAdmissions,
+} from "@/lib/colleges/admissions";
 import { getCollegeProfile } from "@/lib/colleges/profiles";
 import { officialWebsite } from "@/lib/website-health";
-import { formatDate, formatNumber, sourceHost } from "@/lib/ui/format";
+import {
+  formatDate,
+  formatNumber,
+  formatRoubles,
+  plural,
+  sourceHost,
+} from "@/lib/ui/format";
+import { SourceLine } from "@/components/source-line";
 import { Hint } from "@/components/hint";
 
 type Props = { params: Promise<{ slug: string }> };
+
+function durationLabel(months: number) {
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  return [
+    years && `${years} ${plural(years, ["год", "года", "лет"])}`,
+    rest && `${rest} мес.`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+function placesLabel(count: number, kind: "budget" | "contract" | "nonbudget") {
+  if (kind === "contract") {
+    return plural(count, [
+      "место по договору",
+      "места по договору",
+      "мест по договору",
+    ]);
+  }
+  return kind === "budget"
+    ? plural(count, ["бюджетное место", "бюджетных места", "бюджетных мест"])
+    : plural(count, [
+        "внебюджетное место",
+        "внебюджетных места",
+        "внебюджетных мест",
+      ]);
+}
+
+function Admissions({ data }: { data: CollegeAdmissions }) {
+  const { plan, history } = data;
+  return (
+    <section
+      id="admissions"
+      className="section"
+      aria-labelledby="college-admissions"
+    >
+      <div className="section__head">
+        <div>
+          <div className="with-hint">
+            <h2 id="college-admissions">
+              Приём {plan.year}
+              <span className="section__count">{plan.groups.length}</span>
+            </h2>
+            {plan.note && <Hint label="О плане приёма">{plan.note}</Hint>}
+          </div>
+        </div>
+      </div>
+      {history && (
+        <details className="fold">
+          <summary className="fold__head">
+            Проходные баллы на бюджет по годам
+          </summary>
+          <div className="fold__body">
+            <ul className="ledger">
+              {history.groups.map(({ code, title, afterGrade, scores }) => (
+                <li className="ledger__row" key={`${code}-${afterGrade}`}>
+                  <div className="stack stack--tight">
+                    <h3 className="ledger__title">{title}</h3>
+                    <p className="ledger__meta">
+                      <b>{code}</b>
+                      {afterGrade && <span>После {afterGrade} класса</span>}
+                    </p>
+                  </div>
+                  <div className="stack stack--tight">
+                    <p className="ledger__nums">
+                      {scores.map(({ year, value }) => (
+                        <span className="ledger__num" key={year}>
+                          {year} <b>{value.toFixed(2).replace(".", ",")}</b>
+                        </span>
+                      ))}
+                    </p>
+                    <div className="ledger__side">
+                      <SourceLine
+                        label="Статистика приёма"
+                        url={history.source.url}
+                        checkedAt={history.source.checkedAt}
+                      />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      )}
+      <ul className="ledger">
+        {plan.groups.map((group) => (
+          <li
+            className="ledger__row"
+            key={JSON.stringify([
+              group.code,
+              group.form,
+              group.afterGrade,
+              group.campus,
+            ])}
+          >
+            <div className="stack stack--tight">
+              <h3 className="ledger__title">
+                {group.title}
+                {group.campus && ` · ${group.campus}`}
+              </h3>
+              <p className="ledger__meta">
+                <b>{group.code}</b>
+                {group.afterGrade && (
+                  <span>После {group.afterGrade} класса</span>
+                )}
+                <span>{group.form}</span>
+                {group.durationMonths !== null && (
+                  <span>{durationLabel(group.durationMonths)}</span>
+                )}
+              </p>
+              {group.qualification && (
+                <p className="ledger__sub">{group.qualification}</p>
+              )}
+              {group.note && <p className="ledger__sub">{group.note}</p>}
+              {group.selection && (
+                <p className="ledger__sub">{group.selection}</p>
+              )}
+            </div>
+            <div className="stack stack--tight">
+              <p className="ledger__nums">
+                {group.budgetPlaces !== null && (
+                  <span className="ledger__num">
+                    <b className="mark">{formatNumber(group.budgetPlaces)}</b>{" "}
+                    {placesLabel(group.budgetPlaces, "budget")}
+                  </span>
+                )}
+                {group.nonBudgetPlaces !== null && (
+                  <span className="ledger__num">
+                    <b>{formatNumber(group.nonBudgetPlaces)}</b>{" "}
+                    {placesLabel(group.nonBudgetPlaces, plan.nonBudgetKind)}
+                  </span>
+                )}
+                {group.tuitionRoubles !== null && (
+                  <span className="ledger__num">
+                    <b>{formatRoubles(group.tuitionRoubles)}</b>{" "}
+                    {plan.tuitionPeriod === "year" ? "в год" : "за 1-й год"}
+                  </span>
+                )}
+              </p>
+              {group.enrollmentDate && (
+                <p className="ledger__side">
+                  Зачисление {formatDate(group.enrollmentDate)}
+                </p>
+              )}
+              <div className="ledger__side">
+                <SourceLine
+                  year={plan.year}
+                  label="план приёма"
+                  url={plan.source.url}
+                  checkedAt={plan.source.checkedAt}
+                />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const college = getCollege((await params).slug);
@@ -33,6 +205,60 @@ export default async function CollegePage({ params }: Props) {
     { label: "Электронная почта", fact: profile?.contacts.email },
   ].filter((item) => item.fact);
   const programs = profile?.programs ?? [];
+  const admissions = getCollegeAdmissions(college.slug);
+  const programList = programs.length > 0 && (
+    <section
+      id="programs"
+      className="section"
+      aria-labelledby="college-programs"
+    >
+      <div className="section__head">
+        <div>
+          <div className="with-hint">
+            <h2 id="college-programs">
+              Специальности
+              <span className="section__count">{programs.length}</span>
+            </h2>
+            <Hint label="О перечне">Перечень программ с сайта колледжа.</Hint>
+          </div>
+        </div>
+      </div>
+      <ul className="ledger">
+        {programs.map((program) => (
+          <li
+            className="ledger__row"
+            key={JSON.stringify([
+              program.code,
+              program.title,
+              program.profile,
+              program.forms,
+            ])}
+          >
+            <div className="stack stack--tight">
+              <h3 className="ledger__title">{program.title}</h3>
+              {program.profile && (
+                <p className="ledger__sub">{program.profile}</p>
+              )}
+              <p className="ledger__meta">
+                <b>{program.code}</b>
+                {program.forms && <span>Форма обучения: {program.forms}</span>}
+              </p>
+            </div>
+            <p className="ledger__side src">
+              <span>
+                {program.sourceYear ? `${program.sourceYear} год, ` : ""}
+                <a href={program.sourceUrl} target="_blank" rel="noreferrer">
+                  {sourceHost(program.sourceUrl) ?? "источник программы"}
+                </a>
+                , проверено {formatDate(program.checkedAt)}
+              </span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
   return (
     <>
       <header className="passport">
@@ -62,16 +288,23 @@ export default async function CollegePage({ params }: Props) {
           {college.legalName !== college.name && (
             <p className="passport__lead">{college.legalName}</p>
           )}
-          {website && (
+          {(website || admissions) && (
             <div className="passport__actions">
-              <a
-                className="btn out"
-                href={website}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Сайт колледжа
-              </a>
+              {admissions && (
+                <a className="btn btn--mark" href="#admissions">
+                  Приём {admissions.plan.year}
+                </a>
+              )}
+              {website && (
+                <a
+                  className="btn out"
+                  href={website}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Сайт колледжа
+                </a>
+              )}
             </div>
           )}
           {(college.studentsAsPublished !== null ||
@@ -112,67 +345,7 @@ export default async function CollegePage({ params }: Props) {
       </header>
 
       <div className="shell">
-        {programs.length > 0 && (
-          <section
-            id="programs"
-            className="section"
-            aria-labelledby="college-programs"
-          >
-            <div className="section__head">
-              <div>
-                <div className="with-hint">
-                  <h2 id="college-programs">
-                    Специальности
-                    <span className="section__count">{programs.length}</span>
-                  </h2>
-                  <Hint label="О перечне">
-                    Перечень программ с сайта колледжа.
-                  </Hint>
-                </div>
-              </div>
-            </div>
-            <ul className="ledger">
-              {programs.map((program) => (
-                <li
-                  className="ledger__row"
-                  key={JSON.stringify([
-                    program.code,
-                    program.title,
-                    program.profile,
-                    program.forms,
-                  ])}
-                >
-                  <div className="stack stack--tight">
-                    <h3 className="ledger__title">{program.title}</h3>
-                    {program.profile && (
-                      <p className="ledger__sub">{program.profile}</p>
-                    )}
-                    <p className="ledger__meta">
-                      <b>{program.code}</b>
-                      {program.forms && (
-                        <span>Форма обучения: {program.forms}</span>
-                      )}
-                    </p>
-                  </div>
-                  <p className="ledger__side src">
-                    <span>
-                      {program.sourceYear ? `${program.sourceYear} год, ` : ""}
-                      <a
-                        href={program.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {sourceHost(program.sourceUrl) ?? "источник программы"}
-                      </a>
-                      , проверено {formatDate(program.checkedAt)}
-                    </span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
+        {!admissions && programList}
         <section className="section" aria-labelledby="directory-title">
           <div className="section__head">
             <div>
@@ -237,6 +410,13 @@ export default async function CollegePage({ params }: Props) {
             ))}
           </dl>
         </section>
+
+        {admissions && (
+          <>
+            <Admissions data={admissions} />
+            {programList}
+          </>
+        )}
 
         {branches.length > 0 && (
           <section className="section" aria-labelledby="branches-title">

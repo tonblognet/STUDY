@@ -45,6 +45,30 @@ const vguyuFarEastWebsite: ConfirmedWebsite = {
 };
 
 export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
+  "college-102716": {
+    website: "http://www.pedcolledge.ru",
+    reason: "unrelated_content",
+    observed:
+      "По адресу из мониторинга открыт сайт Старооскольского педагогического колледжа",
+    bodySha256Prefix: "b6465a2276938b78",
+    checkedAt: "2026-12-17T00:03:52.412296Z",
+    replacement: {
+      website: "https://www.pedcollege.ru/",
+      sourceUrl: "https://www.pedcollege.ru/p/about/",
+      sourceSection:
+        "Основные сведения. Красноярский педагогический колледж № 2, ул. Академика Киренского, 70",
+      sourceSha256Prefix: "8614c63b8d36b902",
+      checkedAt: "2026-12-17T00:20:06.093923Z",
+    },
+  },
+  "college-104703": {
+    website: "http://kii48.ru",
+    reason: "unrelated_content",
+    observed:
+      "Список сторонних доменов без сведений об образовательной организации",
+    bodySha256Prefix: "ab7fc0d5dbfaddde",
+    checkedAt: "2026-12-17T00:04:55.969691Z",
+  },
   imeii: {
     website: "http://www.anoimei.ru/",
     reason: "parked_domain",

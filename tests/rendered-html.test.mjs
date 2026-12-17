@@ -125,6 +125,26 @@ test("college search and public cards expose historical and official-site source
   assert.equal((await fetch(base + "/colleges/unknown")).status, 404);
 });
 
+test("college intake links to the plan and keeps budget cutoffs in a separate history", async () => {
+  const { response, html } = await page("/colleges/college-103410");
+  assert.equal(response.status, 200);
+  assert.match(html, /href="#admissions"/);
+  const section = html.match(
+    /<section id="admissions"[^>]*>(.*?)<\/section>/s,
+  )?.[1];
+  assert.ok(section);
+  const [history, plan] = section.split("</details>");
+  assert.match(history, /4,89/);
+  assert.match(
+    history,
+    /vbmk33\.ru\/index\/statistika_prijomnykh_kampanij\/0-132/,
+  );
+  assert.equal((plan.match(/class="ledger__row"/g) ?? []).length, 12);
+  assert.match(plan, /за 1-й год/);
+  assert.match(plan, /vbmk33\.ru\/index\/abiturientu\/0-48/);
+  assert.doesNotMatch(plan, /4,89/);
+});
+
 test("filters are applied on the server from the address and invalid values recover", async () => {
   for (const [route, text] of [
     ["/programs?q=no-such-program-xyz", /Подходящих программ не найдено/],

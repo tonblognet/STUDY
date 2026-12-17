@@ -70,6 +70,7 @@ describe("withdrawn organisation websites", () => {
     const replaced = entries.filter(([, entry]) => entry.replacement);
     expect(replaced.map(([slug]) => slug).sort()).toEqual([
       "college-10006805",
+      "college-102716",
       "russia-10006805",
     ]);
     for (const [slug, entry] of replaced) {

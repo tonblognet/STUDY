@@ -10,6 +10,7 @@ import {
   unresolved,
 } from "./directory";
 import { collegeProfiles, getCollegeProfile } from "./profiles";
+import { officialWebsite } from "@/lib/website-health";
 
 describe("college directory", () => {
   it("accounts for every historical entry and keeps branches off independent routes", () => {
@@ -77,6 +78,14 @@ describe("college directory", () => {
 });
 
 describe("college profiles from official sites", () => {
+  it("uses the reviewed Krasnoyarsk address and hides the unrelated Lipetsk site", () => {
+    const entry = getCollege("college-102716")!;
+    expect(entry.website).toBe("http://www.pedcolledge.ru");
+    expect(officialWebsite(entry)).toBe("https://www.pedcollege.ru/");
+    expect(getCollegeProfile(entry.slug)?.programs).toHaveLength(6);
+    expect(officialWebsite(getCollege("college-104703")!)).toBeNull();
+  });
+
   it("uses the specialty name instead of a qualification or a link to another document", () => {
     const technical = getCollegeProfile("college-103512")!;
     const byCode = (code: string) =>
@@ -125,7 +134,7 @@ describe("college profiles from official sites", () => {
       seen.add(profile.slug);
       const college = getCollege(profile.slug);
       expect(college, profile.slug).toBeDefined();
-      const site = hostOf(college!.website!);
+      const site = hostOf(officialWebsite(college!)!);
       const facts = [...Object.values(profile.contacts), ...profile.programs];
       expect(facts.length, profile.slug).toBeGreaterThan(0);
       for (const fact of facts) {
