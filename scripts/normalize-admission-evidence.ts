@@ -142,6 +142,11 @@ function programsPackage(pkg: Json): Draft[] {
         }),
       );
   }
+  // Keep admissions data outside undergraduate cards (graduate programs,
+  // internal exams and historical groups) in the source's own granularity.
+  if (pkg.additionalRows !== undefined) {
+    for (const row of pkg.additionalRows as Draft[]) out.push(base(row));
+  }
   return out;
 }
 
@@ -1469,6 +1474,7 @@ const COMMON_PACKAGES: [string, string][] = [
   ["gitis", "2026-12-16-gitis-admissions.json"],
   ["moscow-110188", "2026-12-16-moscow-110188-admissions.json"],
   ["mdab", "2026-12-16-mdab-admissions.json"],
+  ["moscow-120266", "2026-12-17-moscow-120266-admissions.json"],
 ];
 
 async function main() {

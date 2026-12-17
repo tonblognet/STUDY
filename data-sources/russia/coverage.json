@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-17T00:13:06.420Z",
+  "generatedAt": "2026-12-17T00:18:39.749Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
     "universitiesWithFields": 870,
-    "sourcedFields": 5495,
-    "universitiesWithFaculties": 499,
-    "faculties": 3542,
-    "universitiesWithEducationalListings": 652,
-    "educationalListings": 75847,
+    "sourcedFields": 5498,
+    "universitiesWithFaculties": 500,
+    "faculties": 3543,
+    "universitiesWithEducationalListings": 653,
+    "educationalListings": 75857,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 646,
-    "verifiedAdmissionPrograms": 434,
-    "universitiesWithoutFaculties": 726,
-    "universitiesWithoutAdmissionPrograms": 1193
+    "admissionPrograms": 655,
+    "verifiedAdmissionPrograms": 443,
+    "universitiesWithoutFaculties": 725,
+    "universitiesWithoutAdmissionPrograms": 1192
   },
   "cities": [
     {
@@ -957,8 +957,8 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 94,
-      "admissionPrograms": 501
+      "universitiesWithFaculties": 95,
+      "admissionPrograms": 510
     },
     {
       "city": "Мурманск",
@@ -2500,8 +2500,8 @@
       "officialWebsite": "http://www.icone.ru"
     },
     {
-      "slug": "moscow-120266",
-      "name": "Институт образовательных технологий и гуманитарных наук",
+      "slug": "moscow-666669570",
+      "name": "МЕДИА ИНСТИТУТ ТЕЛЕВИДЕНИЯ И РАДИОВЕЩАНИЯ \"ОСТАНКИНО",
       "city": "Москва",
       "missing": [
         "admissionsPhone",
@@ -2511,7 +2511,7 @@
         "educationalListings",
         "admissionPrograms"
       ],
-      "officialWebsite": "https://iotgn.institute/"
+      "officialWebsite": "https://vuz-tv.ru/"
     }
   ],
   "universities": [
@@ -4203,21 +4203,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=120266",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://iotgn.institute/",
-      "sourcedFields": 8,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 1,
+      "educationalListings": 10,
       "historicalEducationAreas": 1,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 9,
+      "verifiedAdmissionPrograms": 9,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "mpsu",

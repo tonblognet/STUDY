@@ -38,6 +38,25 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("keeps the IOTiGN annual fee by form and separates the graduate minimums", () => {
+    const groups = programs.filter((p) => p.universitySlug === "moscow-120266");
+    expect(groups).toHaveLength(9);
+    expect(
+      groups.every((p) => p.budgetPlaces === 0 && p.paidPlaces === null),
+    ).toBe(true);
+    const fees = new Map(groups.map((p) => [p.form, p.tuition]));
+    expect(Object.fromEntries(fees)).toEqual({
+      Очная: 120000,
+      "Очно-заочная": 96000,
+      Заочная: 64000,
+    });
+    const profile = getDirectoryDetails("moscow-120266")!;
+    expect(profile.fields.admissionsEmail?.value).toBe("do@iotgn.institute");
+    expect(
+      profile.admissionFacts?.some((fact) => fact.code?.startsWith("38.04.")),
+    ).toBe(true);
+  });
+
   it("keeps the IMEII registry name separate from its inactive admission website", () => {
     const imeii = getDirectoryDetails("imeii")!;
     expect(imeii.fields.fullName).toMatchObject({

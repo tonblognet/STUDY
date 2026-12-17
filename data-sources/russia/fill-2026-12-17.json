@@ -14,6 +14,195 @@
       },
       "faculties": [],
       "offerings": []
+    },
+    {
+      "universitySlug": "moscow-120266",
+      "fields": {
+        "admissionsPhone": {
+          "value": "+7 (495) 784-2221",
+          "sourceUrl": "https://iotgn.institute/upload/iblock/0e6/2m5ir5ag6movs41kou8xtc59zxng5ne8.pdf",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:04:25.992877Z",
+          "sourceSha256": "4e4f8d47640763d7cc35dc4470f74c9bb01af181ee1d5e9e59c92fb3aa2fe562"
+        },
+        "admissionsEmail": {
+          "value": "do@iotgn.institute",
+          "sourceUrl": "https://iotgn.institute/upload/iblock/0e6/2m5ir5ag6movs41kou8xtc59zxng5ne8.pdf",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:04:25.992877Z",
+          "sourceSha256": "4e4f8d47640763d7cc35dc4470f74c9bb01af181ee1d5e9e59c92fb3aa2fe562"
+        },
+        "overview": {
+          "value": "Институт готовит бакалавров по экономике и менеджменту. Среди профилей есть «Финансы и кредит» и «Экономика предприятия».",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b"
+        }
+      },
+      "faculties": [
+        {
+          "name": "Факультет экономики и управления",
+          "url": null,
+          "sourceSection": "Структура и органы управления образовательной организацией",
+          "sourceUrl": "https://iotgn.institute/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:03:09.145479Z",
+          "sourceSha256": "97d6f8b4afcf0116a378fa33f7498d1346a75e395e57387f11988961508687e9"
+        }
+      ],
+      "offerings": [
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": "Производственный менеджмент",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-82b184c8745c2261"
+        },
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": "Производственный менеджмент",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-35f2e3d626257907"
+        },
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": "Производственный менеджмент",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Заочная",
+          "duration": "5 лет",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-359b6d80ec5e341a"
+        },
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": "Финансовый менеджмент",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-ebf19741e323bd1c"
+        },
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": "Финансовый менеджмент",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-9b533e0c828e4e43"
+        },
+        {
+          "code": "38.03.02",
+          "title": "Менеджмент",
+          "profile": "Финансовый менеджмент",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Заочная",
+          "duration": "5 лет",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-167da3ee08cd4961"
+        },
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Финансы и кредит",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-a99e2d4e24bfe5da"
+        },
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Финансы и кредит",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-6ee496196d00b3ab"
+        },
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Финансы и кредит",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Заочная",
+          "duration": "5 лет",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-a2900c93ffc5b1f9"
+        },
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Экономика предприятия",
+          "level": "Высшее образование - Бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Информация о сроке действия государственной аккредитации образовательной программы, о языках, на которых осуществляется образование (обучение)",
+          "sourceUrl": "https://iotgn.institute/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.912715Z",
+          "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b",
+          "id": "moscow-120266-official-112a5e707e793284"
+        }
+      ]
     }
   ],
   "sources": [
@@ -26,6 +215,49 @@
       "sourceSha256Basis": "response-bytes",
       "bytes": 1503413,
       "sourceSha256": "af9b151ffe45a45b462a875d71c543c504b63b8c68f8da70393cb72d86c1ae97"
+    },
+    {
+      "universitySlug": "moscow-120266",
+      "id": "moscow-120266:struct-97d6f8b4",
+      "url": "https://iotgn.institute/sveden/struct/",
+      "checkedAt": "2026-12-17T00:03:09.145479Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 274429,
+      "sourceSha256": "97d6f8b4afcf0116a378fa33f7498d1346a75e395e57387f11988961508687e9"
+    },
+    {
+      "universitySlug": "moscow-120266",
+      "id": "moscow-120266:education-b06763e0",
+      "url": "https://iotgn.institute/sveden/education/",
+      "checkedAt": "2026-12-17T00:03:11.912715Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 337949,
+      "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b"
+    },
+    {
+      "universitySlug": "moscow-120266",
+      "id": "moscow-120266:contacts",
+      "url": "https://iotgn.institute/upload/iblock/0e6/2m5ir5ag6movs41kou8xtc59zxng5ne8.pdf",
+      "checkedAt": "2026-12-17T00:04:25.992877Z",
+      "sourceYear": 2026,
+      "verificationTextBasis": "reviewed-extraction",
+      "extractText": "Page 1\n \nОбразовательная Автономная некоммерческая организация высшего образования \n«Институт образовательных технологий и гуманитарных наук» \n \n105005, г. Москва, ул. Малая Почтовая, д. 2/2, стр.8.  \nИНН  9701043009/ КПП  770101001  \ne-mail: info@iotgn.institute  тел: +7(495)798 -3555  \n \n \n \nУТВЕРЖДАЮ \nПредседатель приемной комиссии,  \n Президент С.В. Петров \n«24» февраля 2026 г. \n \n \n \n \n \nИнформация о местах приема документов, о почтовых адресах для \nнаправления, документов, необходимых для поступления, электронных \nадресах для взаимодействия с поступающими \n \n \n \n \n \n \n \n \n \n \n \n \n  \n\nPage 2\n \nОбразовательная Автономная некоммерческая организация высшего образования \n«Институт образовательных технологий и гуманитарных наук» \n \n105005, г. Москва, ул. Малая Почтовая, д. 2/2, стр.8.  \nИНН  9701043009/ КПП  770101001  \ne-mail: info@iotgn.institute  тел: +7(495)798 -3555  \n \nПрием документов, необходимых для поступления в Образовательную Автономную \nнекоммерческую организацию высшего образования «Институт образовательных технологий и \nгуманитарных наук» будет осуществляться по адресу: 105005, г. Москва, ул. Малая Почтовая, д. \n2/2 стр. 8, приемная комиссия, телефон: +7 (495) 784-2221, электронный адрес: do@iotgn.institute. \n \n ",
+      "extractTextSha256": "bbc197b2262f849195852aaf27bc8274d4ab153d8089f446012da88444849dfc",
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 410702,
+      "sourceSha256": "4e4f8d47640763d7cc35dc4470f74c9bb01af181ee1d5e9e59c92fb3aa2fe562"
+    },
+    {
+      "universitySlug": "moscow-120266",
+      "id": "moscow-120266:about",
+      "url": "https://iotgn.institute/sveden/education/",
+      "checkedAt": "2026-12-17T00:03:11.912715Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 337949,
+      "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b"
     }
   ],
   "issues": [
@@ -33,11 +265,21 @@
       "kind": "website",
       "note": "В мониторинге 2024 года (https://monitoring.miccedu.ru/iam/2024/_vpo/inst.php?id=110230) указан www.anoimei.ru, сейчас на нём заглушка хостинга. Домен imeii.ru из прежней карточки не подтверждён как действующий сайт. В мониторинге за 2025 год нет данных отчёта. Телефоны и условия приёма с сайтов посредников не используются.",
       "universitySlug": "imeii"
+    },
+    {
+      "kind": "hostel_microdata",
+      "sourceUrl": "https://iotgn.institute/sveden/objects/",
+      "values": {
+        "hostelInterOvz": "Общежитие не предоставляется."
+      },
+      "note": "Общежития найдены в микроразметке. Формулировку hostelInfo составляет редактор: наличие общежития не гарантирует место.",
+      "universitySlug": "moscow-120266"
     }
   ],
   "scopes": {
-    "imeii": "Наименование по официальному перечню Минобрнауки за 2025 год. Условия приёма за 2026 и 2027 годы не подтверждены."
+    "imeii": "Наименование по официальному перечню Минобрнауки за 2025 год. Условия приёма за 2026 и 2027 годы не подтверждены.",
+    "moscow-120266": "ИОТиГН, Москва. Опубликованные программы бакалавриата и факультет. Контакты приёмной комиссии по документу института. Условия приёма за 2026 год хранятся отдельно."
   },
-  "scope": "Наименование по официальному перечню Минобрнауки за 2025 год. Условия приёма за 2026 и 2027 годы не подтверждены.",
+  "scope": "Наименование по официальному перечню Минобрнауки за 2025 год. Условия приёма за 2026 и 2027 годы не подтверждены. | ИОТиГН, Москва. Опубликованные программы бакалавриата и факультет. Контакты приёмной комиссии по документу института. Условия приёма за 2026 год хранятся отдельно.",
   "checkedAt": "2026-12-17T00:05:10.406806Z"
 }
