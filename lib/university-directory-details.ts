@@ -51,6 +51,7 @@ import catalogFillNovember25A07 from "@/data-sources/russia/fill-2026-11-25-a07.
 import catalogFillNovember25A08 from "@/data-sources/russia/fill-2026-11-25-a08.json";
 import catalogFillDecember08A09 from "@/data-sources/russia/fill-2026-12-08-a09.json";
 import catalogFillDecember16 from "@/data-sources/russia/fill-2026-12-16.json";
+import catalogFillDecember17 from "@/data-sources/russia/fill-2026-12-17.json";
 import admissionFactsData from "@/data-sources/admissions/facts.json";
 import type { AdmissionFact } from "@/lib/admissions/facts";
 import { hsePostgraduateOfferings } from "@/lib/hse-postgraduate-admissions";
@@ -125,6 +126,7 @@ export const directoryDetails = mergeDirectoryEnrichment(
     ...catalogFillNovember25A08.profiles,
     ...catalogFillDecember08A09.profiles,
     ...catalogFillDecember16.profiles,
+    ...catalogFillDecember17.profiles,
   ] as DirectoryEnrichment[],
 )
   .map((profile) =>

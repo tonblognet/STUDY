@@ -45,6 +45,13 @@ const vguyuFarEastWebsite: ConfirmedWebsite = {
 };
 
 export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
+  imeii: {
+    website: "http://www.anoimei.ru/",
+    reason: "parked_domain",
+    observed: "Заглушка хостинга Beget, домен не привязан к сайту",
+    bodySha256Prefix: "558b25e93f64fdd4",
+    checkedAt: "2026-12-17T00:05:08.634981Z",
+  },
   "russia-2094": {
     website: "https://www.daok-derbent.ru",
     reason: "hijacked_domain",

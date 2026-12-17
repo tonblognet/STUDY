@@ -38,6 +38,21 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("keeps the IMEII registry name separate from its inactive admission website", () => {
+    const imeii = getDirectoryDetails("imeii")!;
+    expect(imeii.fields.fullName).toMatchObject({
+      sourceYear: 2025,
+      value: expect.stringContaining(
+        "Институт менеджмента, экономики и инноваций",
+      ),
+    });
+    expect(imeii.fields.admissionsUrl).toBeUndefined();
+    expect(
+      universityFactProfiles.find((u) => u.universitySlug === "imeii")?.facts
+        .website.value,
+    ).toBeNull();
+  });
+
   it("uses the Moscow admissions office and the published postgraduate specialties of the Humanities Institute", () => {
     const school = getDirectoryDetails("moscow-110188")!;
     expect(school.fields.admissionsEmail).toMatchObject({

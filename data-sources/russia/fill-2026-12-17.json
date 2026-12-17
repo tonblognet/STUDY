@@ -1,0 +1,43 @@
+{
+  "sourceYear": null,
+  "profiles": [
+    {
+      "universitySlug": "imeii",
+      "fields": {
+        "fullName": {
+          "value": "Автономная некоммерческая организация высшего образования \"Институт менеджмента, экономики и инноваций\"",
+          "sourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/material.php?id=10301&type=2",
+          "sourceYear": 2025,
+          "checkedAt": "2026-12-17T00:05:10.406806Z",
+          "sourceSha256": "af9b151ffe45a45b462a875d71c543c504b63b8c68f8da70393cb72d86c1ae97"
+        }
+      },
+      "faculties": [],
+      "offerings": []
+    }
+  ],
+  "sources": [
+    {
+      "universitySlug": "imeii",
+      "id": "imeii:im25",
+      "url": "https://monitoring.miccedu.ru/iam/2025/_vpo/material.php?id=10301&type=2",
+      "checkedAt": "2026-12-17T00:05:10.406806Z",
+      "sourceYear": 2025,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 1503413,
+      "sourceSha256": "af9b151ffe45a45b462a875d71c543c504b63b8c68f8da70393cb72d86c1ae97"
+    }
+  ],
+  "issues": [
+    {
+      "kind": "website",
+      "note": "В мониторинге 2024 года (https://monitoring.miccedu.ru/iam/2024/_vpo/inst.php?id=110230) указан www.anoimei.ru, сейчас на нём заглушка хостинга. Домен imeii.ru из прежней карточки не подтверждён как действующий сайт. В мониторинге за 2025 год нет данных отчёта. Телефоны и условия приёма с сайтов посредников не используются.",
+      "universitySlug": "imeii"
+    }
+  ],
+  "scopes": {
+    "imeii": "Наименование по официальному перечню Минобрнауки за 2025 год. Условия приёма за 2026 и 2027 годы не подтверждены."
+  },
+  "scope": "Наименование по официальному перечню Минобрнауки за 2025 год. Условия приёма за 2026 и 2027 годы не подтверждены.",
+  "checkedAt": "2026-12-17T00:05:10.406806Z"
+}

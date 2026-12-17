@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-16T01:46:00.329Z",
+  "generatedAt": "2026-12-17T00:13:06.420Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
-    "universitiesWithFields": 869,
-    "sourcedFields": 5494,
+    "universitiesWithFields": 870,
+    "sourcedFields": 5495,
     "universitiesWithFaculties": 499,
     "faculties": 3542,
     "universitiesWithEducationalListings": 652,
@@ -1941,28 +1941,6 @@
   ],
   "nextExistingBatch": [
     {
-      "slug": "imeii",
-      "name": "Институт менеджмента, экономики и инноваций",
-      "city": "Москва",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "https://imeii.ru/"
-    },
-    {
       "slug": "moscow-1882",
       "name": "Институт стран Востока",
       "city": "Москва",
@@ -2177,6 +2155,27 @@
         "admissionPrograms"
       ],
       "officialWebsite": "https://imtp.ru/"
+    },
+    {
+      "slug": "imeii",
+      "name": "Институт менеджмента, экономики и инноваций",
+      "city": "Москва",
+      "missing": [
+        "shortName",
+        "regDate",
+        "address",
+        "telephone",
+        "email",
+        "admissionsUrl",
+        "admissionsPhone",
+        "admissionsEmail",
+        "hostelInfo",
+        "overview",
+        "faculties",
+        "educationalListings",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "http://www.anoimei.ru/"
     },
     {
       "slug": "madi",
@@ -6328,8 +6327,8 @@
       "organizationSourceYear": 2025,
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/material.php?id=10301&type=2",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
-      "officialWebsite": "https://imeii.ru/",
-      "sourcedFields": 0,
+      "officialWebsite": "http://www.anoimei.ru/",
+      "sourcedFields": 1,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 0,
@@ -6337,7 +6336,6 @@
       "verifiedAdmissionPrograms": 0,
       "currentLicenseStatus": "not_checked",
       "missing": [
-        "fullName",
         "shortName",
         "regDate",
         "address",

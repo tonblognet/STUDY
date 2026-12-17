@@ -5114,9 +5114,9 @@
       "description": "Негосударственный вуз.",
       "city": "Москва",
       "address": "Москва",
-      "website": "https://imeii.ru/",
+      "website": "http://www.anoimei.ru/",
       "programsCount": 0,
-      "logoSourceUrl": "https://imeii.ru/",
+      "logoSourceUrl": "https://monitoring.miccedu.ru/iam/2024/_vpo/inst.php?id=110230",
       "militaryCenter": null,
       "factsSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/material.php?id=10301&type=2",
       "directory": {
@@ -5128,7 +5128,9 @@
         "kind": "university",
         "legalName": "Институт менеджмента, экономики и инноваций",
         "authority": "Частные организации",
-        "websiteSourceUrl": "https://imeii.ru/",
+        "websiteSourceUrl": "https://monitoring.miccedu.ru/iam/2024/_vpo/inst.php?id=110230",
+        "websiteSourceYear": 2024,
+        "websiteCheckedAt": "2026-12-17T00:05:08.436441Z",
         "addressSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/material.php?id=10301&type=2",
         "note": "Вуз присутствует в московском перечне организаций, не представивших сведения мониторинга 2025. Текущие условия приёма и адрес требуют дополнительного подтверждения."
       }
