@@ -38,6 +38,53 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("keeps MADI admission scores, places and fees attached to their own level, year and form", () => {
+    const profile = getDirectoryDetails("madi")!;
+    const groups = programs.filter((p) => p.universitySlug === "madi");
+    expect(groups).toHaveLength(30);
+    expect(profile.fields.admissionsEmail?.value).toBe("priem@madi.ru");
+    expect(profile.fields.hostelInfo?.value).toContain(
+      "341 место для первокурсников",
+    );
+    expect(profile.offerings?.some((s) => s.code === "15.03.04")).toBe(true);
+    expect(profile.offerings?.some((s) => s.code === "2.1.8")).toBe(true);
+    const facts = profile.admissionFacts!;
+    expect(facts.filter((f) => f.kind === "passing_score")).toHaveLength(134);
+    expect(facts).toContainEqual(
+      expect.objectContaining({
+        code: "09.03.02",
+        form: "Очная",
+        kind: "places",
+        year: 2026,
+        value: 22,
+        stage: "после перераспределения квот",
+      }),
+    );
+    expect(facts).toContainEqual(
+      expect.objectContaining({
+        code: "01.03.04",
+        kind: "passing_score",
+        year: 2026,
+        value: 243,
+        funding: "budget",
+      }),
+    );
+    expect(
+      facts.some(
+        (f) =>
+          f.kind === "passing_score" &&
+          f.code === "01.03.04" &&
+          f.year === 2024,
+      ),
+    ).toBe(false);
+    expect(
+      facts.some((f) => f.kind === "tuition" && f.code?.includes(".04.")),
+    ).toBe(true);
+    expect(facts.some((f) => f.kind === "places" && f.code === "2.1.8")).toBe(
+      true,
+    );
+  });
+
   it("separates the Institute of Oriental Countries' current fees from its older intake plan", () => {
     const groups = programs.filter((p) => p.universitySlug === "moscow-1882");
     expect(groups).toHaveLength(5);

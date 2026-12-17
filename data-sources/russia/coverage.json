@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-17T00:23:19.196Z",
+  "generatedAt": "2026-12-17T00:31:46.563Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
     "universitiesWithFields": 871,
-    "sourcedFields": 5509,
-    "universitiesWithFaculties": 501,
-    "faculties": 3548,
-    "universitiesWithEducationalListings": 654,
-    "educationalListings": 75868,
+    "sourcedFields": 5519,
+    "universitiesWithFaculties": 502,
+    "faculties": 3553,
+    "universitiesWithEducationalListings": 655,
+    "educationalListings": 76006,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 660,
-    "verifiedAdmissionPrograms": 448,
-    "universitiesWithoutFaculties": 724,
-    "universitiesWithoutAdmissionPrograms": 1191
+    "admissionPrograms": 690,
+    "verifiedAdmissionPrograms": 476,
+    "universitiesWithoutFaculties": 723,
+    "universitiesWithoutAdmissionPrograms": 1190
   },
   "cities": [
     {
@@ -957,8 +957,8 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 96,
-      "admissionPrograms": 515
+      "universitiesWithFaculties": 97,
+      "admissionPrograms": 545
     },
     {
       "city": "Мурманск",
@@ -2156,27 +2156,6 @@
       "officialWebsite": "http://www.anoimei.ru/"
     },
     {
-      "slug": "madi",
-      "name": "Московский автомобильно-дорожный государственный технический университет (МАДИ)",
-      "city": "Москва",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "https://www.madi.ru"
-    },
-    {
       "slug": "msei",
       "name": "Московский социально-экономический институт",
       "city": "Москва",
@@ -2504,6 +2483,20 @@
         "admissionPrograms"
       ],
       "officialWebsite": "http://www.mabiu.ru"
+    },
+    {
+      "slug": "moscow-1818",
+      "name": "Международная академия управления и права",
+      "city": "Москва",
+      "missing": [
+        "admissionsPhone",
+        "admissionsEmail",
+        "overview",
+        "faculties",
+        "educationalListings",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "https://мауп.рф/"
     }
   ],
   "universities": [
@@ -4892,28 +4885,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=132",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://www.madi.ru",
-      "sourcedFields": 1,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 5,
+      "educationalListings": 138,
       "historicalEducationAreas": 9,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 30,
+      "verifiedAdmissionPrograms": 28,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "marhi",
