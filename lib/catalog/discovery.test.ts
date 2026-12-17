@@ -5,6 +5,7 @@ import {
   filterSearchIndex,
   parseSearchQuery,
   searchHref,
+  summarizeSearchRows,
   type IndexedRow,
 } from "./search";
 import { catalogSuggestions } from "./suggestions";
@@ -56,6 +57,28 @@ const index: Parameters<typeof filterSearchIndex>[0] = {
 };
 
 describe("поиск направления и места обучения", () => {
+  it("оставляет места в поиске, а примеры с проходными баллами выбирает по всему индексу", () => {
+    const score = { year: 2025, min: 240, max: 240 };
+    const entries: IndexedRow[] = [
+      ...Array.from({ length: 21 }, (_, id) => ({
+        ...row("a", id),
+        budget: { places: { year: 2026, value: 10 } },
+        paid: { score },
+      })),
+      { ...row("b", 21), level: "master", budget: { score } },
+      ...[22, 23, 24, 25].map((id) => ({ ...row("c", id), budget: { score } })),
+    ];
+    const result = filterSearchIndex(
+      { ...index, rows: entries },
+      parseSearchQuery({ level: "bachelor", funding: "budget" }),
+    );
+    expect(result.matched).toBe(25);
+    expect(
+      summarizeSearchRows(entries).examples.map((item) => item.id),
+    ).toEqual(["22", "23", "24"]);
+    expect(summarizeSearchRows(result.rows).examples).toEqual([]);
+  });
+
   it("предлагает город и область отдельно, учитывает ё и регистр", () => {
     const options = locationChoices(
       "Мос",

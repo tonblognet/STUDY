@@ -8,11 +8,7 @@ import { HomeGuide } from "@/components/home-guide";
 import { getSessionUser } from "@/lib/auth/session";
 import { ResultRow } from "@/components/result-row";
 import { offeringCount } from "@/lib/catalog/offering-sets";
-import {
-  parseSearchQuery,
-  searchCatalog,
-  searchTotals,
-} from "@/lib/catalog/search";
+import { searchTotals } from "@/lib/catalog/search";
 import type { ListingLevel } from "@/lib/catalog/search-index";
 import { getCatalog } from "@/lib/catalog/server";
 import { collegeDirectoryEntries } from "@/lib/colleges/directory";
@@ -36,11 +32,10 @@ const levelIcons: Record<ListingLevel, IconName> = {
 };
 
 export default async function HomePage() {
-  const [user, catalog, totals, examples] = await Promise.all([
+  const [user, catalog, totals] = await Promise.all([
     getSessionUser(),
     getCatalog(),
     searchTotals(),
-    searchCatalog(parseSearchQuery({ level: "bachelor", funding: "budget" })),
   ]);
   const colleges = collegeDirectoryEntries.filter(
     (entry) => entry.kind === "college",
@@ -110,7 +105,7 @@ export default async function HomePage() {
             ))}
         </ul>
       </section>
-      {examples.rows.length > 0 && (
+      {totals.examples.length > 0 && (
         <section className="band" aria-labelledby="home-example-title">
           <div className="shell section">
             <div className="section__head">
@@ -125,11 +120,11 @@ export default async function HomePage() {
                 className="btn btn--quiet btn--small"
                 href="/programs?level=bachelor&funding=budget"
               >
-                Все {formatNumber(examples.matched)}
+                Бакалавриат на бюджете
               </Link>
             </div>
             <ol className="ledger">
-              {examples.rows.slice(0, 3).map((row) => (
+              {totals.examples.map((row) => (
                 <ResultRow key={row.id} row={row} />
               ))}
             </ol>

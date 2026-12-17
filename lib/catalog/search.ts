@@ -385,20 +385,30 @@ export function filterSearchIndex(
   };
 }
 
-/** Totals for the home page and navigation. */
-export async function searchTotals(): Promise<{
-  total: number;
-  levels: Array<{ key: ListingLevel; label: string; count: number }>;
-}> {
-  const index = await searchIndex();
+/** The home page needs published scores. Budget search also includes places alone. */
+export function summarizeSearchRows(rows: readonly IndexedRow[]) {
   const counts = new Map<ListingLevel, number>();
-  for (const row of index.rows)
+  const examples: IndexedRow[] = [];
+  for (const row of rows) {
     counts.set(row.level, (counts.get(row.level) ?? 0) + 1);
+    if (
+      examples.length < 3 &&
+      row.level === "bachelor" &&
+      row.budget?.score &&
+      row.sourceUrl
+    )
+      examples.push(row);
+  }
   return {
-    total: index.rows.length,
+    total: rows.length,
+    examples,
     levels: listingLevels.map((level) => ({
       ...level,
       count: counts.get(level.key) ?? 0,
     })),
   };
+}
+
+export async function searchTotals() {
+  return summarizeSearchRows((await searchIndex()).rows);
 }
