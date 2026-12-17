@@ -203,6 +203,302 @@
           "id": "moscow-120266-official-112a5e707e793284"
         }
       ]
+    },
+    {
+      "universitySlug": "moscow-1882",
+      "fields": {
+        "fullName": {
+          "value": "Автономная некоммерческая организация высшего образования \"Институт стран Востока\"",
+          "sourceUrl": "https://www.orun.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:03:07.519802Z",
+          "sourceSha256": "a1497546c8d0120e9c8e5cf17908b83491be096443ef68a729d28a2e9096114e"
+        },
+        "shortName": {
+          "value": "АНО ВО \"Институт стран Востока\"",
+          "sourceUrl": "https://www.orun.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:03:07.519802Z",
+          "sourceSha256": "a1497546c8d0120e9c8e5cf17908b83491be096443ef68a729d28a2e9096114e"
+        },
+        "regDate": {
+          "value": "15 декабря 1994 г.",
+          "sourceUrl": "https://www.orun.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:03:07.519802Z",
+          "sourceSha256": "a1497546c8d0120e9c8e5cf17908b83491be096443ef68a729d28a2e9096114e"
+        },
+        "address": {
+          "value": "117418, Москва, ул. Профсоюзная, д. 23",
+          "sourceUrl": "https://www.orun.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:03:07.519802Z",
+          "sourceSha256": "a1497546c8d0120e9c8e5cf17908b83491be096443ef68a729d28a2e9096114e"
+        },
+        "telephone": {
+          "value": "+ 7 (499) 724-59-65",
+          "sourceUrl": "https://www.orun.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:03:07.519802Z",
+          "sourceSha256": "a1497546c8d0120e9c8e5cf17908b83491be096443ef68a729d28a2e9096114e"
+        },
+        "email": {
+          "value": "entrance@orun.ru",
+          "sourceUrl": "https://www.orun.ru/sveden/common/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:03:07.519802Z",
+          "sourceSha256": "a1497546c8d0120e9c8e5cf17908b83491be096443ef68a729d28a2e9096114e"
+        },
+        "hostelInfo": {
+          "value": "Институт не располагает общежитием для размещения поступающих и студентов",
+          "sourceUrl": "https://www.orun.ru/entrant/campaign",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:06:22.270161Z",
+          "sourceSha256": "9b2a3a06c70dfb4bc66987ec268719608fae1606bfca4338b7277a1b56bfc60b"
+        },
+        "admissionsUrl": {
+          "value": "https://www.orun.ru/entrant/campaign",
+          "sourceUrl": "https://www.orun.ru/entrant/campaign",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:06:22.270161Z",
+          "sourceSha256": "9b2a3a06c70dfb4bc66987ec268719608fae1606bfca4338b7277a1b56bfc60b"
+        },
+        "admissionsPhone": {
+          "value": "+ 7 (499) 724-59-65",
+          "sourceUrl": "https://www.orun.ru/entrant/campaign",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:06:22.270161Z",
+          "sourceSha256": "9b2a3a06c70dfb4bc66987ec268719608fae1606bfca4338b7277a1b56bfc60b"
+        },
+        "admissionsEmail": {
+          "value": "entrance@orun.ru",
+          "sourceUrl": "https://www.orun.ru/entrant/campaign",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:06:22.270161Z",
+          "sourceSha256": "9b2a3a06c70dfb4bc66987ec268719608fae1606bfca4338b7277a1b56bfc60b"
+        },
+        "overview": {
+          "value": "В институте изучают языки, экономику и политику стран Востока. В магистратуре есть программа «Международно-политический анализ стран Азии и Африки».",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc"
+        }
+      },
+      "faculties": [
+        {
+          "name": "Кафедра регионоведения и международных отношений",
+          "url": null,
+          "sourceSection": "Структура и органы управления. Кафедры",
+          "sourceUrl": "https://www.orun.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:06:28.490032Z",
+          "sourceSha256": "a8cc3feb7fc0490077300f77a5536b1f5b22b75c246e5bedf12f55d545aebc4c"
+        },
+        {
+          "name": "Кафедра мировой экономики и социально-экономических дисциплин",
+          "url": null,
+          "sourceSection": "Структура и органы управления. Кафедры",
+          "sourceUrl": "https://www.orun.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:06:28.490032Z",
+          "sourceSha256": "a8cc3feb7fc0490077300f77a5536b1f5b22b75c246e5bedf12f55d545aebc4c"
+        },
+        {
+          "name": "Кафедра гуманитарных и естественно-научных дисциплин",
+          "url": null,
+          "sourceSection": "Структура и органы управления. Кафедры",
+          "sourceUrl": "https://www.orun.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:06:28.490032Z",
+          "sourceSha256": "a8cc3feb7fc0490077300f77a5536b1f5b22b75c246e5bedf12f55d545aebc4c"
+        },
+        {
+          "name": "Кафедра восточных языков",
+          "url": null,
+          "sourceSection": "Структура и органы управления. Кафедры",
+          "sourceUrl": "https://www.orun.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:06:28.490032Z",
+          "sourceSha256": "a8cc3feb7fc0490077300f77a5536b1f5b22b75c246e5bedf12f55d545aebc4c"
+        },
+        {
+          "name": "Кафедра западно-европейских языков",
+          "url": null,
+          "sourceSection": "Структура и органы управления. Кафедры",
+          "sourceUrl": "https://www.orun.ru/sveden/struct/",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-17T00:06:28.490032Z",
+          "sourceSha256": "a8cc3feb7fc0490077300f77a5536b1f5b22b75c246e5bedf12f55d545aebc4c"
+        }
+      ],
+      "offerings": [
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Экономика и бизнес стран Востока",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-cba724efbff906bc"
+        },
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Экономика и бизнес стран Востока",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-1bd03b462dd2aab8"
+        },
+        {
+          "code": "38.03.01",
+          "title": "Экономика",
+          "profile": "Экономика и бизнес стран Востока",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-7669f9ab217943d8"
+        },
+        {
+          "code": "41.03.01",
+          "title": "Зарубежное регионоведение",
+          "profile": "Политика и экономика стран Азии и Африки",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-17fbeb99688819e6"
+        },
+        {
+          "code": "41.03.05",
+          "title": "Международные отношения",
+          "profile": "Мировая политика: роль стран Востока",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-6f8a0f77cd45ae0c"
+        },
+        {
+          "code": "41.03.05",
+          "title": "Международные отношения",
+          "profile": "Международные экономические отношения стран Востока",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-52e3cecf48108ed8"
+        },
+        {
+          "code": "45.03.02",
+          "title": "Лингвистика",
+          "profile": "Перевод и переводоведение (языки стран Востока)",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очная",
+          "duration": "4 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-e7f48989c31455f9"
+        },
+        {
+          "code": "45.03.02",
+          "title": "Лингвистика",
+          "profile": "Перевод и переводоведение (языки стран Востока)",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Очно-заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-689a36065f345ddb"
+        },
+        {
+          "code": "45.03.02",
+          "title": "Лингвистика",
+          "profile": "Перевод и переводоведение (языки стран Востока)",
+          "level": "Высшее образование — бакалавриат",
+          "forms": "Заочная",
+          "duration": "4 года 6 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы бакалавриата",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-5bd2fbbca0f0f5c1"
+        },
+        {
+          "code": "41.04.01",
+          "title": "Зарубежное регионоведение",
+          "profile": "Международно-политический анализ стран Азии и Африки",
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Очная",
+          "duration": "2 года",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы магистратуры",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-d55ba5219f63cfa8"
+        },
+        {
+          "code": "41.04.01",
+          "title": "Зарубежное регионоведение",
+          "profile": "Международно-политический анализ стран Азии и Африки",
+          "level": "Высшее образование — специалитет, магистратура",
+          "forms": "Очно-заочная",
+          "duration": "2 года 5 месяцев",
+          "admissionsStatus": "pending_review",
+          "sourceSection": "Программы магистратуры",
+          "sourceUrl": "https://www.orun.ru/sveden/education/eduaccred/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-17T00:03:11.033299Z",
+          "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc",
+          "id": "moscow-1882-official-353ff21704126bab"
+        }
+      ]
     }
   ],
   "sources": [
@@ -258,6 +554,56 @@
       "sourceSha256Basis": "response-bytes",
       "bytes": 337949,
       "sourceSha256": "b06763e0fec3ac2bcc975e14fb7eab7b5aa577a416efa3cf470e50aa1ec53f7b"
+    },
+    {
+      "universitySlug": "moscow-1882",
+      "id": "moscow-1882:common-a1497546",
+      "url": "https://www.orun.ru/sveden/common/",
+      "checkedAt": "2026-12-17T00:03:07.519802Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 45795,
+      "sourceSha256": "a1497546c8d0120e9c8e5cf17908b83491be096443ef68a729d28a2e9096114e"
+    },
+    {
+      "universitySlug": "moscow-1882",
+      "id": "moscow-1882:education-7200d4f3",
+      "url": "https://www.orun.ru/sveden/education/eduaccred/",
+      "checkedAt": "2026-12-17T00:03:11.033299Z",
+      "sourceYear": null,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 67748,
+      "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc"
+    },
+    {
+      "universitySlug": "moscow-1882",
+      "id": "moscow-1882:ori",
+      "url": "https://www.orun.ru/entrant/campaign",
+      "checkedAt": "2026-12-17T00:06:22.270161Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 101578,
+      "sourceSha256": "9b2a3a06c70dfb4bc66987ec268719608fae1606bfca4338b7277a1b56bfc60b"
+    },
+    {
+      "universitySlug": "moscow-1882",
+      "id": "moscow-1882:orstruct",
+      "url": "https://www.orun.ru/sveden/struct/",
+      "checkedAt": "2026-12-17T00:06:28.490032Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 67451,
+      "sourceSha256": "a8cc3feb7fc0490077300f77a5536b1f5b22b75c246e5bedf12f55d545aebc4c"
+    },
+    {
+      "universitySlug": "moscow-1882",
+      "id": "moscow-1882:about",
+      "url": "https://www.orun.ru/sveden/education/eduaccred/",
+      "checkedAt": "2026-12-17T00:03:11.033299Z",
+      "sourceYear": 2026,
+      "sourceSha256Basis": "response-bytes",
+      "bytes": 67748,
+      "sourceSha256": "7200d4f355e1703d2387459161faf0e913bf02f229de6b71f803355ece67c6bc"
     }
   ],
   "issues": [
@@ -274,12 +620,18 @@
       },
       "note": "Общежития найдены в микроразметке. Формулировку hostelInfo составляет редактор: наличие общежития не гарантирует место.",
       "universitySlug": "moscow-120266"
+    },
+    {
+      "kind": "aggregate_forms",
+      "note": "Три строки с совмещёнными формами обучения уже представлены раздельно в перечне программ. Взяты данные головного института.",
+      "universitySlug": "moscow-1882"
     }
   ],
   "scopes": {
     "imeii": "Наименование по официальному перечню Минобрнауки за 2025 год. Условия приёма за 2026 и 2027 годы не подтверждены.",
-    "moscow-120266": "ИОТиГН, Москва. Опубликованные программы бакалавриата и факультет. Контакты приёмной комиссии по документу института. Условия приёма за 2026 год хранятся отдельно."
+    "moscow-120266": "ИОТиГН, Москва. Опубликованные программы бакалавриата и факультет. Контакты приёмной комиссии по документу института. Условия приёма за 2026 год хранятся отдельно.",
+    "moscow-1882": "Институт стран Востока, Москва. Программы бакалавриата и магистратуры, пять кафедр, приёмная комиссия. Даты проверки справочных страниц отделены от года приёма."
   },
-  "scope": "Наименование по официальному перечню Минобрнауки за 2025 год. Условия приёма за 2026 и 2027 годы не подтверждены. | ИОТиГН, Москва. Опубликованные программы бакалавриата и факультет. Контакты приёмной комиссии по документу института. Условия приёма за 2026 год хранятся отдельно.",
-  "checkedAt": "2026-12-17T00:05:10.406806Z"
+  "scope": "Наименование по официальному перечню Минобрнауки за 2025 год. Условия приёма за 2026 и 2027 годы не подтверждены. | ИОТиГН, Москва. Опубликованные программы бакалавриата и факультет. Контакты приёмной комиссии по документу института. Условия приёма за 2026 год хранятся отдельно. | Институт стран Востока, Москва. Программы бакалавриата и магистратуры, пять кафедр, приёмная комиссия. Даты проверки справочных страниц отделены от года приёма.",
+  "checkedAt": "2026-12-17T00:06:28.490032Z"
 }

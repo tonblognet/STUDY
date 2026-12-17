@@ -17,6 +17,7 @@ import vshu from "@/data-sources/release/2026-12/evidence/2026-12-16-moscow-2003
 import gitis from "@/data-sources/release/2026-12/evidence/2026-12-16-gitis-admissions.json";
 import humanities from "@/data-sources/release/2026-12/evidence/2026-12-16-moscow-110188-admissions.json";
 import iotgn from "@/data-sources/release/2026-12/evidence/2026-12-17-moscow-120266-admissions.json";
+import orun from "@/data-sources/release/2026-12/evidence/2026-12-17-moscow-1882-admissions.json";
 
 /**
  * Program cards built from admissions evidence packages of one common layout
@@ -132,6 +133,7 @@ export const programPackages: ProgramsPackage[] = [
   gitis,
   humanities,
   iotgn,
+  orun,
 ];
 
 /** Earlier cards that a package card replaces; they are not published. */

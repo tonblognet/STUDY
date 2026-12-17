@@ -38,6 +38,30 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("separates the Institute of Oriental Countries' current fees from its older intake plan", () => {
+    const groups = programs.filter((p) => p.universitySlug === "moscow-1882");
+    expect(groups).toHaveLength(5);
+    expect(
+      groups.every((p) => p.paidPlaces === null && p.passingScore === null),
+    ).toBe(true);
+    const profile = getDirectoryDetails("moscow-1882")!;
+    expect(profile.fields.hostelInfo?.value).toContain(
+      "не располагает общежитием",
+    );
+    expect(profile.admissionFacts).toContainEqual(
+      expect.objectContaining({
+        year: 2026,
+        code: "41.04.01",
+        form: "Очно-заочная",
+        kind: "tuition",
+        value: 228000,
+      }),
+    );
+    expect(
+      profile.offerings?.filter((s) => s.code === "41.04.01"),
+    ).toHaveLength(2);
+  });
+
   it("keeps the IOTiGN annual fee by form and separates the graduate minimums", () => {
     const groups = programs.filter((p) => p.universitySlug === "moscow-120266");
     expect(groups).toHaveLength(9);

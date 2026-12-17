@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-17T00:18:39.749Z",
+  "generatedAt": "2026-12-17T00:23:19.196Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
-    "universitiesWithFields": 870,
-    "sourcedFields": 5498,
-    "universitiesWithFaculties": 500,
-    "faculties": 3543,
-    "universitiesWithEducationalListings": 653,
-    "educationalListings": 75857,
+    "universitiesWithFields": 871,
+    "sourcedFields": 5509,
+    "universitiesWithFaculties": 501,
+    "faculties": 3548,
+    "universitiesWithEducationalListings": 654,
+    "educationalListings": 75868,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 655,
-    "verifiedAdmissionPrograms": 443,
-    "universitiesWithoutFaculties": 725,
-    "universitiesWithoutAdmissionPrograms": 1192
+    "admissionPrograms": 660,
+    "verifiedAdmissionPrograms": 448,
+    "universitiesWithoutFaculties": 724,
+    "universitiesWithoutAdmissionPrograms": 1191
   },
   "cities": [
     {
@@ -957,8 +957,8 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 95,
-      "admissionPrograms": 510
+      "universitiesWithFaculties": 96,
+      "admissionPrograms": 515
     },
     {
       "city": "Мурманск",
@@ -1941,28 +1941,6 @@
   ],
   "nextExistingBatch": [
     {
-      "slug": "moscow-1882",
-      "name": "Институт стран Востока",
-      "city": "Москва",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "http://www.orun.ru"
-    },
-    {
       "slug": "shaninka",
       "name": "Московская высшая школа социальных и экономических наук",
       "city": "Москва",
@@ -2512,6 +2490,20 @@
         "admissionPrograms"
       ],
       "officialWebsite": "https://vuz-tv.ru/"
+    },
+    {
+      "slug": "moscow-110295",
+      "name": "Международная академия бизнеса и управления",
+      "city": "Москва",
+      "missing": [
+        "admissionsPhone",
+        "admissionsEmail",
+        "overview",
+        "faculties",
+        "educationalListings",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "http://www.mabiu.ru"
     }
   ],
   "universities": [
@@ -3173,29 +3165,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1882",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "http://www.orun.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 5,
+      "educationalListings": 11,
       "historicalEducationAreas": 1,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 5,
+      "verifiedAdmissionPrograms": 5,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "moscow-110271",
