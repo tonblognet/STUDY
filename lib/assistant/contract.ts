@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { EXAM_SUBJECTS } from "@/lib/admissions/constants";
 
 export const maxMessageLength = 500;
 export const historyLimit = 6;
@@ -26,10 +27,31 @@ export const answerSchema = z.strictObject({
   results: z.array(link).max(4),
   offerPlus: z.boolean(),
   showMatch: z.boolean(),
+  refinements: z
+    .array(
+      z.enum([
+        "Только бюджет",
+        "Только платное",
+        "Бюджет и платное",
+        "По всей России",
+      ]),
+    )
+    .max(2)
+    .optional(),
+  draft: z
+    .strictObject({
+      referenceFunding: z.enum(["budget", "paid"]),
+      exams: z.partialRecord(
+        z.enum(EXAM_SUBJECTS),
+        z.number().int().min(0).max(100).nullable(),
+      ),
+    })
+    .optional(),
 });
 export const historySchema = z
   .array(
     z.strictObject({
+      id: z.uuid().optional(),
       question: message,
       answer: answerSchema,
     }),

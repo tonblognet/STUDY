@@ -83,6 +83,149 @@ const answer = (question: string, previous: string[] = []) =>
   );
 
 describe("Подбор с Максом", () => {
+  it("сохраняет платную программу при расширении поиска и передаёт верную основу", () => {
+    const paidIndex: Index = {
+      ...index,
+      rows: [
+        {
+          ...row,
+          code: "43.03.03",
+          budget: null,
+          paid: { places: { value: 60, year: 2026 } },
+        },
+      ],
+    };
+    const paidProgram: Program = {
+      ...program,
+      passingScoreValue: { ...program.passingScoreValue, value: null },
+      paidPassingHistory: [
+        { ...program.passingScoreValue, value: 221, examScale: 300 },
+      ],
+      paidPlacesValue: { ...program.budgetPlacesValue, value: 60 },
+    };
+    const first = "43.03.03 Москва на платное, 221 балл";
+    const paid = recommend(ask(first), paidIndex, [paidProgram], false);
+    expect(paid.results).toHaveLength(1);
+    expect(paid.refinements).not.toContain("Бюджет и платное");
+    const expanded = recommend(
+      ask("Бюджет и платное", [first]),
+      paidIndex,
+      [paidProgram],
+      false,
+    );
+    expect(expanded.results).toEqual(paid.results);
+    expect(expanded.draft?.referenceFunding).toBe("paid");
+    expect(expanded.paragraphs[0]).toContain("Платное");
+    const subjects = recommend(
+      ask("Сдаю русский, математику и информатику"),
+      paidIndex,
+      [paidProgram],
+      false,
+    );
+    expect(subjects.draft?.referenceFunding).toBe("paid");
+    expect(subjects.results).toEqual(paid.results);
+    expect(
+      recommend(ask("Только бюджет", [first]), paidIndex, [paidProgram], false)
+        .results,
+    ).toEqual([]);
+  });
+  it("отличает количество мест от суммы ЕГЭ и склоняет слово «балл»", () => {
+    for (const question of [
+      "120 мест в Москве",
+      "230 тысяч в год",
+      "2027 год",
+    ]) {
+      expect(answer(question).showMatch).toBe(false);
+    }
+    for (const phrase of [
+      "221 балл",
+      "222 балла",
+      "211 баллов",
+      "215 баллов",
+    ]) {
+      expect(answer("Москва " + phrase).paragraphs[0]).toContain(phrase);
+    }
+  });
+  it("приоритет у баллов по предметам, даже когда сумма написана в том же сообщении", () => {
+    const reply = answer("ЕГЭ 250. Русский 78, математика 90, информатика 85");
+    expect(reply.paragraphs.join(" ")).not.toMatch(/250|напиши баллы/);
+    expect(reply.results[0].facts.at(-1)?.label).toContain("у тебя 253");
+  });
+  it("дополнительный ЕГЭ оставляет программы с ДВИ без сравнения, если выполнены минимумы", () => {
+    const art: Program = {
+      ...program,
+      examRequirements: ["Русский язык", "Литература"].map((subject) => ({
+        ...program.examRequirements[0],
+        subjects: [subject],
+      })),
+      dviValue: { ...program.budgetPlacesValue, value: "Рисунок" },
+      dviMinimum: { ...program.budgetPlacesValue, value: 40 },
+      dviMax: { ...program.budgetPlacesValue, value: 100 },
+    };
+    const followup = ask("Ещё обществознание 75", [
+      "Русский 65, литература 62",
+    ]);
+    const reply = recommend(followup, index, [art], false);
+    expect(reply.results).toHaveLength(1);
+    expect(reply.results[0].facts.at(-1)?.label).not.toContain("у тебя");
+    expect(reply.paragraphs.join(" ")).toContain("ДВИ");
+    expect(
+      recommend(
+        ask("Русский 15, литература 62, обществознание 75"),
+        index,
+        [art],
+        false,
+      ).results,
+    ).toEqual([]);
+    expect(
+      recommend(followup, index, [{ ...art, dviMinimum: undefined }], false)
+        .results,
+    ).toEqual([]);
+  });
+  it("предлагает расширить пустой поиск, сохраняя остальные условия", () => {
+    const first = "Программирование на платном в Казани";
+    const reply = answer(first);
+    expect(reply.results).toEqual([]);
+    expect(reply.refinements).toEqual(["По всей России", "Бюджет и платное"]);
+    const next = answer("По всей России", [first]);
+    expect(next.results).toEqual([]);
+    expect(next.refinements).toEqual(["Бюджет и платное"]);
+    const expanded = answer("Бюджет и платное", [first, "По всей России"]);
+    expect(expanded.results[0].href).toBe("/programs/code");
+    expect(expanded.refinements).toEqual(["Только бюджет"]);
+    expect(expanded.paragraphs[0]).toBe("Программирование");
+  });
+  it("понимает краткую запись суммы ЕГЭ и уточнение без слова «баллов»", () => {
+    expect(answer("Хочу в IT, ЕГЭ 230").paragraphs[0]).toContain("230 баллов");
+    expect(answer("245", ["У меня 230 баллов"]).paragraphs[0]).toContain(
+      "245 баллов",
+    );
+    expect(answer("Ищу программирование в Москве в 2027").showMatch).toBe(
+      false,
+    );
+  });
+  it("передаёт в расчёт только названные предметы и баллы после исправлений", () => {
+    const reply = answer("Математика 78", [
+      "На платное. Сдаю русский 0, математику 45 и информатику",
+    ]);
+    expect(reply.draft).toEqual({
+      referenceFunding: "paid",
+      exams: { "Русский язык": 0, Математика: 78, Информатика: null },
+    });
+    expect(answer("Хочу в IT, 230 баллов").draft?.exams).toEqual({});
+    expect(answer("Программирование").draft).toBeUndefined();
+  });
+  it("учитывает подходящий набор из четырёх ЕГЭ и сравнивает только проверенные баллы", () => {
+    const reply = answer(
+      "Русский 78, математика 90, информатика 85, физика 87",
+    );
+    expect(reply.results[0]?.href).toBe("/programs/code");
+    expect(reply.results[0]?.facts.at(-1)?.label).toContain("у тебя 253");
+    expect(answer("Русский, математика, физика").results).toEqual([]);
+    expect(
+      answer("Русский, математика, информатика").results[0].facts.at(-1)?.label,
+    ).not.toContain("у тебя");
+  });
   it("подбирает проверенные программы и использует конкретный источник каждого числа", () => {
     const result = answer(
       "Хочу стать программистом в Москве. Сдаю информатику, математику и русский. У меня примерно 230 баллов.",

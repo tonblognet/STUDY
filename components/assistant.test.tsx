@@ -10,6 +10,13 @@ vi.mock("./user-state-provider", () => ({
 }));
 
 describe("Макс в каталоге", () => {
+  it("на главной оставляет только вопрос, примеры и отправку", () => {
+    const html = renderToStaticMarkup(<Assistant compact />);
+    expect(html).toContain('aria-label="Спросить Макса"');
+    expect(html).toContain('placeholder="Хочу в IT, 230 баллов"');
+    expect(html).not.toContain("Персональный разбор");
+    expect(html).not.toContain("Хочу учиться в Москве");
+  });
   it("принимает пример с главной, ожидает отправки и не включает внешнюю модель гостю", () => {
     const html = renderToStaticMarkup(<Assistant />);
     expect(html).toContain('id="max"');

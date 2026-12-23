@@ -2,26 +2,23 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { Hint } from "@/components/hint";
 import { Icon } from "@/components/icon";
 import { useUserState } from "@/components/user-state-provider";
 import {
   answerSchema,
-  historySchema,
   historyLimit,
   maxMessageLength,
   type History,
 } from "@/lib/assistant/contract";
-
-function storedHistory(key: string | null): History {
-  if (!key || typeof window === "undefined") return [];
-  try {
-    return historySchema.parse(JSON.parse(sessionStorage.getItem(key) ?? "[]"));
-  } catch {
-    return [];
-  }
-}
+import { matchHref, saveHistory, storedHistory } from "@/lib/assistant/history";
 
 function Turn({ item }: { item: History[number] }) {
   const { question, answer } = item;
@@ -74,7 +71,9 @@ function Turn({ item }: { item: History[number] }) {
             </Link>
           )}
           {answer.showMatch && (
-            <Link href="/match">Проверить шансы по ЕГЭ</Link>
+            <Link href={matchHref(item)} prefetch={false}>
+              Проверить шансы по ЕГЭ
+            </Link>
           )}
         </div>
       )}
@@ -82,25 +81,35 @@ function Turn({ item }: { item: History[number] }) {
   );
 }
 
-function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
-  const key = scope ? "postupai:max:" + scope : null;
-  const [history, setHistory] = useState<History>(() => storedHistory(key));
+function Dialog({
+  scope,
+  initial,
+  compact,
+}: {
+  scope: string | null;
+  initial: string;
+  compact: boolean;
+}) {
+  const [history, setHistory] = useState<History>(() => storedHistory(scope));
   const [value, setValue] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [modelAvailable, setModelAvailable] = useState(false);
   const [useModel, setUseModel] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const reply = useRef<HTMLDivElement>(null);
+  const focusReply = useRef(false);
+
+  useEffect(() => {
+    if (!focusReply.current) return;
+    focusReply.current = false;
+    reply.current?.focus({ preventScroll: true });
+    reply.current?.scrollIntoView({ block: "start" });
+  }, [history]);
 
   function save(next: History) {
     setHistory(next);
-    if (!key) return;
-    try {
-      if (next.length) sessionStorage.setItem(key, JSON.stringify(next));
-      else sessionStorage.removeItem(key);
-    } catch {
-      // Private browsing may disable storage. Keep the current chat in memory.
-    }
+    saveHistory(scope, next);
   }
 
   function clear() {
@@ -111,8 +120,9 @@ function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
     input.current?.focus();
   }
 
-  async function send(consult: boolean) {
-    const question = value.trim() || (consult ? "Кем мне стать?" : "");
+  async function send(consult: boolean, refinement?: string) {
+    const question =
+      refinement || value.trim() || (consult ? "Кем мне стать?" : "");
     if (busy || !question) return;
     setBusy(true);
     setError("");
@@ -127,7 +137,7 @@ function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
           question,
           previous: history.map((turn) => turn.question),
           consult,
-          useModel,
+          useModel: useModel && !refinement,
         }),
         signal: AbortSignal.timeout(20000),
       });
@@ -141,7 +151,12 @@ function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
         return;
       }
       const answer = answerSchema.parse(payload.answer);
-      save([...history, { question, answer }].slice(-historyLimit));
+      focusReply.current = true;
+      save(
+        [...history, { id: crypto.randomUUID(), question, answer }].slice(
+          -historyLimit,
+        ),
+      );
       setModelAvailable(payload.modelAvailable === true);
       setValue("");
     } catch {
@@ -161,26 +176,32 @@ function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
   const last = history.at(-1);
   return (
     <section className="assistant" id="max" aria-labelledby="max-heading">
-      <div className="assistant__title">
-        <div className="with-hint">
-          <h2 id="max-heading">Подбор с Максом</h2>
-          <Hint label="Как работает Макс">
-            Напиши, что тебе нравится, где хочешь учиться и какие предметы
-            сдаёшь. Макс ищет программы в каталоге и помнит последние шесть
-            вопросов в этой вкладке. Источники откроются по нажатию на цифры.
-          </Hint>
+      {compact && !last ? (
+        <h2 className="sr" id="max-heading">
+          Подбор с Максом
+        </h2>
+      ) : (
+        <div className="assistant__title">
+          <div className="with-hint">
+            <h2 id="max-heading">Подбор с Максом</h2>
+            <Hint label="Как работает Макс">
+              Напиши, что тебе нравится, где хочешь учиться и какие предметы
+              сдаёшь. Макс ищет программы в каталоге и помнит последние шесть
+              вопросов в этой вкладке. Источники откроются по нажатию на цифры.
+            </Hint>
+          </div>
+          {last && (
+            <button
+              className="link-btn"
+              type="button"
+              onClick={clear}
+              disabled={busy}
+            >
+              Очистить чат
+            </button>
+          )}
         </div>
-        {last && (
-          <button
-            className="link-btn"
-            type="button"
-            onClick={clear}
-            disabled={busy}
-          >
-            Очистить чат
-          </button>
-        )}
-      </div>
+      )}
       {history.length > 1 && (
         <details className="assistant__more">
           <summary>Предыдущие ответы ({history.length - 1})</summary>
@@ -189,7 +210,13 @@ function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
           ))}
         </details>
       )}
-      <div aria-live="polite" aria-busy={busy} hidden={!last}>
+      <div
+        ref={reply}
+        tabIndex={-1}
+        aria-live="polite"
+        aria-busy={busy}
+        hidden={!last}
+      >
         {last && <Turn item={last} />}
       </div>
       <form className="assistant__form" onSubmit={submit}>
@@ -200,7 +227,13 @@ function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
           maxLength={maxMessageLength}
           required
           aria-label="Вопрос Максу"
-          placeholder={last ? "Уточни свой вопрос" : "Хочу стать программистом"}
+          placeholder={
+            last
+              ? "Уточни свой вопрос"
+              : compact
+                ? "Хочу в IT, 230 баллов"
+                : "Хочу стать программистом"
+          }
           value={value}
           onChange={(event) => setValue(event.target.value)}
           readOnly={busy || !scope}
@@ -209,10 +242,12 @@ function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
         <button
           type="submit"
           className="btn"
-          aria-label="Написать Максу"
+          aria-label={compact ? "Спросить Макса" : "Написать Максу"}
           disabled={busy || !scope}
         >
-          <span className="only-wide">Написать</span>
+          <span className="only-wide">
+            {compact ? "Спросить Макса" : "Написать"}
+          </span>
           <Icon name="send" />
         </button>
       </form>
@@ -232,14 +267,28 @@ function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
               {example}
             </button>
           ))}
-        <button
-          type="button"
-          className="link-btn"
-          disabled={busy || !scope}
-          onClick={() => void send(true)}
-        >
-          Персональный разбор · Плюс
-        </button>
+        {!value &&
+          last?.answer.refinements?.map((refinement) => (
+            <button
+              type="button"
+              className="link-btn"
+              key={refinement}
+              disabled={busy || !scope}
+              onClick={() => void send(false, refinement)}
+            >
+              {refinement}
+            </button>
+          ))}
+        {(!compact || last) && (
+          <button
+            type="button"
+            className="link-btn"
+            disabled={busy || !scope}
+            onClick={() => void send(true)}
+          >
+            Персональный разбор · Плюс
+          </button>
+        )}
         {modelAvailable && (
           <label className="check">
             <input
@@ -263,9 +312,11 @@ function Dialog({ scope, initial }: { scope: string | null; initial: string }) {
 }
 
 const subscribe = () => () => {};
-export function Assistant() {
-  const initial =
-    useSearchParams().get("ask")?.slice(0, maxMessageLength) ?? "";
+export function Assistant({ compact = false }: { compact?: boolean }) {
+  const params = useSearchParams();
+  const initial = compact
+    ? ""
+    : (params.get("ask")?.slice(0, maxMessageLength) ?? "");
   const { deviceScope } = useUserState();
   // Session history belongs to this tab, so mount the dialog with its
   // history only after hydration. Account identity comes from the layout.
@@ -280,6 +331,7 @@ export function Assistant() {
       key={JSON.stringify([scope, initial])}
       scope={scope}
       initial={initial}
+      compact={compact}
     />
   );
 }

@@ -74,11 +74,12 @@ const routes = [
   "/compare",
 ];
 const flows = [
-  "search-filters",
-  "suggestions",
   "panorama",
+  "home-assistant",
   "assistant",
   "bookmarks",
+  "search-filters",
+  "suggestions",
   "pagination",
   "university",
   "sparse-university",

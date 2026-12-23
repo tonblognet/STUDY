@@ -99,6 +99,25 @@ export default async function checkAccessibility(page, config) {
             ),
           );
         }
+        if (item.route === "/match") {
+          phase = "match_scores";
+          const subjects = tab.getByRole("group", { name: "Предметы" });
+          await subjects.waitFor();
+          confirm(
+            (await subjects
+              .getByRole("checkbox", { checked: true })
+              .count()) === 0,
+          );
+          for (const [subject, score] of [
+            ["Русский язык", "82"],
+            ["Математика", "84"],
+            ["Информатика", "88"],
+          ]) {
+            await subjects.getByText(subject, { exact: true }).click();
+            await tab.locator(`[id="match-${subject}"]`).fill(score);
+          }
+          await tab.locator("ol.ledger > li").first().waitFor();
+        }
         phase = "axe_injection";
         await tab.addScriptTag({ path: config.axePath });
         phase = "axe_scan";

@@ -1,55 +1,40 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { Assistant } from "@/components/assistant";
 import { Icon } from "@/components/icon";
-
-const prompts = [
-  "Хочу программировать. Куда поступать в Москве?",
-  "Люблю биологию и химию. Какие есть направления?",
-  "Где изучать экономику на бюджете?",
-];
 
 export function HomeGuide() {
   return (
-    <section className="feature" id="assistant" aria-labelledby="guide-title">
-      <div className="shell feature__layout">
-        <div className="stack">
-          <p className="feature__intro">
-            <Icon name="send" />
-            Твой помощник Макс
-          </p>
-          <h2 className="feature__title" id="guide-title">
-            Не знаешь, куда поступить?
-          </h2>
-          <p className="feature__lead">
-            Расскажи Максу, что тебе интересно и какие предметы сдаёшь. Он
-            найдёт подходящие направления и вузы.
-          </p>
-          <div className="cluster">
-            <Link href="/programs#max" className="btn feature__action">
-              Написать Максу <Icon name="send" />
-            </Link>
-            <a href="#finder">Искать самому</a>
-          </div>
-        </div>
-        <div className="stack">
-          <ul className="feature__examples">
-            {prompts.map((prompt) => (
-              <li key={prompt}>
-                <Link
-                  prefetch={false}
-                  href={`/programs?ask=${encodeURIComponent(prompt)}#max`}
-                >
-                  {prompt}
-                  <Icon name="open" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="feature__plan">
-            Поиск бесплатный. С{" "}
-            <Link href="/pricing#plus">подпиской «Плюс»</Link> Макс разберёт
-            твои интересы и поможет составить личный план поступления.
-          </p>
-        </div>
+    <section
+      className="guide shell"
+      id="assistant"
+      aria-labelledby="guide-title"
+    >
+      <div>
+        <h2 className="guide__title" id="guide-title">
+          Куда поступить?
+        </h2>
+        <p className="guide__lead">
+          Макс подберёт программы по твоим интересам, предметам и баллам ЕГЭ.
+        </p>
+      </div>
+      <div className="guide__dialog stack stack--tight">
+        <Suspense fallback={<p role="status">Загружаем подбор…</p>}>
+          <Assistant compact />
+        </Suspense>
+        <p className="guide__plan">
+          Подбор бесплатный. С{" "}
+          <Link href="/pricing#plus">подпиской «Плюс»</Link> Макс поможет
+          составить личный план поступления.
+        </p>
+      </div>
+      <div className="guide__actions">
+        <Link href="/programs#max">
+          Открыть чат в каталоге <Icon name="open" />
+        </Link>
+        <a href="#finder">
+          Искать самому <Icon name="down" />
+        </a>
       </div>
     </section>
   );

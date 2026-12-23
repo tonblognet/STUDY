@@ -12,23 +12,30 @@
     isolation: isolate;
     overflow: clip;
     color: var(--night-ink);
-    background: radial-gradient(
-      ellipse 96% 75% at 50% 101%,
-      var(--horizon) 0%,
-      color-mix(in srgb, var(--horizon) 41%, var(--sky)) 53%,
-      var(--sky) 100%
-    );
-    padding-top: clamp(2.5rem, 5.75vw, 6rem);
+    background:
+      linear-gradient(
+        transparent calc(100% - 6rem),
+        var(--sky) calc(100% - 3.25rem)
+      ),
+      radial-gradient(
+        ellipse 96% 75% at 50% 101%,
+        var(--horizon) 0%,
+        color-mix(in srgb, var(--horizon) 41%, var(--sky)) 53%,
+        var(--sky) 100%
+      );
+    padding-top: clamp(1.5rem, 4.5svh, 4rem);
   }
   .campus__title {
-    max-width: 17ch;
     margin: auto;
-    font-size: clamp(2.375rem, 8.95vw, 4rem);
-    font-weight: 710;
+    font-size: clamp(1.75rem, 8.65vw, 4rem);
+    font-weight: 760;
     line-height: 1.04;
     letter-spacing: -0.032em;
     text-align: center;
     padding-inline: var(--s2);
+  }
+  .campus__title span {
+    display: block;
   }
   .campus__title a {
     text-underline-offset: 0.18em;
@@ -44,8 +51,8 @@
     overflow: clip;
     container-type: inline-size;
     position: relative;
-    margin: var(--s6) auto 0;
-    height: clamp(18rem, 39svh, 25rem);
+    margin: var(--s4) auto 0;
+    height: clamp(12.5rem, 33svh, 24rem);
   }
   .campus__link {
     text-decoration: none;
@@ -59,21 +66,19 @@
     height: 100%;
     object-fit: cover;
     bottom: 0;
-    filter: grayscale(1) contrast(1.05) brightness(0.87);
+    filter: saturate(0.65) contrast(1.06);
     transition:
       transform 450ms var(--ease),
       filter 300ms;
     transform-origin: 50% 100%;
   }
   .campus__link:is(:hover, :focus-visible) .campus__photo {
-    filter: grayscale(0.1) contrast(1.04) brightness(1.06);
+    filter: saturate(1.15) contrast(1.04) brightness(1.08);
     transform: scale(1.035);
   }
   .campus__label {
     position: absolute;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s1);
+    display: block;
     color: var(--night-ink);
     font-size: var(--text-sm);
     font-weight: 600;
@@ -81,16 +86,26 @@
     z-index: 6;
     padding: var(--s2);
     background: var(--sky);
-    left: var(--s3);
-    bottom: var(--s4);
+    left: var(--gutter);
+    bottom: var(--s3);
+    max-width: calc(100% - var(--gutter) * 2 - 9.5rem);
     transition:
       color 0.2s,
       background-color 0.2s;
   }
   .campus__label .icon {
+    display: inline;
+    vertical-align: middle;
     width: 1em;
     height: 1em;
+    margin-left: var(--s1);
     color: var(--signal);
+  }
+  .campus__city {
+    display: block;
+    margin-top: var(--s1);
+    font-size: var(--text-xs);
+    font-weight: 450;
   }
   .campus__link:is(:hover, :focus-visible) .campus__label {
     color: var(--sky);
@@ -105,10 +120,14 @@
   }
   .campus__switch {
     display: flex;
+    align-items: center;
     position: absolute;
     gap: var(--s2);
     bottom: var(--s3);
-    right: var(--s3);
+    right: var(--gutter);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    background: var(--sky);
     z-index: 8;
   }
   .campus__switch button {
@@ -128,43 +147,52 @@
   }
   .campus__jump {
     display: flex;
+    position: relative;
+    z-index: 6;
     align-items: center;
     justify-content: center;
     gap: var(--s2);
-    min-height: 3.625rem;
+    min-height: 2.75rem;
+    width: fit-content;
+    margin: 0 auto var(--s2);
+    padding-inline: var(--s3);
     text-decoration: none;
     color: var(--night-ink);
-    background: var(--sky);
     font-weight: 600;
     font-size: var(--text-sm);
   }
   .campus__jump:hover {
     color: var(--signal);
   }
+  .campus__jump:is(:hover, :focus-visible) .icon {
+    transform: translateY(3px);
+  }
   .campus__jump .icon {
     width: 1.15em;
     color: var(--signal);
+    transition: transform 200ms var(--ease);
   }
   @media (max-width: 47.999rem) {
-    .campus__link:not([aria-current]) {
+    .campus__link:not([data-active]) {
       display: none;
     }
-    .campus__link[aria-current] {
+    .campus__link[data-active] {
       position: absolute;
       inset: 0;
+      touch-action: pan-y pinch-zoom;
     }
     .campus__photo {
       mask-image: linear-gradient(
         to bottom,
         transparent,
-        var(--sky) 32%,
+        var(--sky) 25%,
         var(--sky) 76%,
         transparent
       );
       object-position: center;
     }
     .campus__link--mgu .campus__photo {
-      object-position: 40% center;
+      object-position: 40% top;
       mask-image: linear-gradient(
         to bottom,
         transparent,
@@ -179,19 +207,17 @@
   }
   @media (min-width: 48rem) {
     .campus__title {
-      max-width: none;
-      font-size: clamp(3.1rem, 5.85vw, 6.6rem);
-    }
-    .campus__title span {
-      display: block;
+      font-size: clamp(3rem, min(5.85vw, 8svh), 6.6rem);
     }
     .campus__switch {
       display: none;
     }
     .campus__scene {
-      max-width: 124rem;
-      height: min(27.5vw, 34.1rem);
-      margin-top: clamp(1.5rem, 2.4vw, 3rem);
+      max-width: min(124rem, max(64rem, 195svh));
+      aspect-ratio: 100 / 27.5;
+      height: auto;
+      min-height: min(24vw + 2.75rem, 21.5rem);
+      margin-top: clamp(1rem, 2.5svh, 2rem);
     }
     .campus__scene::after {
       content: "";
@@ -210,14 +236,33 @@
       left: var(--start);
       clip-path: var(--silhouette);
       z-index: var(--depth);
+      filter: saturate(0.24) contrast(1.05) brightness(0.94);
     }
     .campus__label {
       background: transparent;
+      max-width: none;
       font-size: clamp(0.875rem, 1.15vw, 1.25rem);
       left: var(--x);
       bottom: var(--y);
       transform: translateX(-50%);
       white-space: nowrap;
+      text-align: center;
+    }
+    .campus__city {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+      background: var(--signal);
+      color: var(--sky);
+      min-width: 100%;
+      padding: 0 var(--s2) var(--s2);
+      margin: 0;
+      visibility: hidden;
+      z-index: 1;
+    }
+    .campus__link:is(:hover, :focus-visible) .campus__city {
+      visibility: visible;
     }
     .campus__label::before,
     .campus__label::after {
@@ -238,6 +283,10 @@
       border-radius: 50%;
       background: var(--signal);
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--sky) 36%, transparent);
+      transition: box-shadow 250ms var(--ease);
+    }
+    .campus__link:is(:hover, :focus-visible) .campus__label::after {
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 40%, transparent);
     }
     /* Контуры крыш заданы относительно размеров оригинальных фото. */
     .campus__link--spbu {
@@ -485,9 +534,129 @@
       );
     }
     .campus__jump {
-      min-height: 4rem;
-      padding-bottom: var(--s3);
+      margin-top: -1rem;
       font-size: var(--text-md);
+    }
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 16/9) {
+    .campus__title {
+      font-size: clamp(2.875rem, min(4.6vw, 8svh), 6.6rem);
+    }
+    .campus__title span {
+      display: inline;
+    }
+  }
+  @media (min-width: 124rem), (min-width: 64rem) and (min-aspect-ratio: 39/20) {
+    .campus__scene {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        var(--sky) 5%,
+        var(--sky) 95%,
+        transparent
+      );
+    }
+  }
+  .guide {
+    padding-block: clamp(1.25rem, 4svh, 3.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+    align-items: start;
+    border-bottom: 1px solid var(--line);
+  }
+  .guide__dialog {
+    min-width: 0;
+  }
+  .guide__title {
+    font-size: clamp(2rem, 4vw, 3.75rem);
+    letter-spacing: -0.035em;
+  }
+  .guide__lead {
+    margin-top: var(--s2);
+    color: var(--text-soft);
+    font-size: clamp(var(--text-md), 1.4vw, 1.25rem);
+    line-height: 1.35;
+  }
+  .guide .assistant {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    gap: var(--s2);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide .assistant__form .btn,
+  .guide .assistant__form .input {
+    min-height: 3.25rem;
+  }
+  .guide .assistant__form .input {
+    border: 2px solid var(--muted);
+  }
+  .guide .assistant__form .input:focus-visible {
+    border-color: var(--accent);
+  }
+  .guide .assistant__form .btn {
+    padding-inline: var(--s4);
+  }
+  .guide .assistant__options {
+    column-gap: var(--s3);
+  }
+  .guide__plan {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  .guide__plan a {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .guide__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .guide__actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s1);
+    min-height: 2rem;
+  }
+  @media (max-width: 47.999rem) and (max-height: 46rem) {
+    .campus {
+      padding-top: var(--s4);
+    }
+    .campus__scene {
+      height: clamp(9rem, 29svh, 13rem);
+      margin-top: var(--s3);
+    }
+    .campus__jump {
+      min-height: 2.25rem;
+      margin-bottom: 0;
+    }
+    .guide {
+      padding-block: var(--s4);
+      gap: var(--s3);
+    }
+  }
+  @media (min-width: 48rem) {
+    .guide {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-rows: auto 1fr;
+      column-gap: clamp(2rem, 4vw, 4rem);
+    }
+    .guide__actions {
+      grid-area: 2 / 1;
+    }
+    .guide__dialog {
+      grid-area: 1 / 2 / 3;
+      padding-top: var(--s1);
+    }
+    .guide .assistant__form .btn,
+    .guide .assistant__form .input {
+      min-height: 3.75rem;
+      padding-inline: var(--s4);
+      font-size: var(--text-lg);
     }
   }
   .feature {
@@ -504,17 +673,6 @@
     font-weight: 730;
     letter-spacing: -0.04em;
     line-height: 1.02;
-  }
-  .feature__intro {
-    display: flex;
-    align-items: center;
-    gap: var(--s2);
-    font-weight: 700;
-    color: var(--accent-strong);
-  }
-  .feature__intro .icon {
-    width: 1.325em;
-    height: 1.325em;
   }
   .feature__lead {
     font-size: clamp(1.125rem, 1.6vw, 1.375rem);
@@ -555,15 +713,6 @@
   }
   .feature__examples a:hover .icon {
     transform: translate(2px, -2px);
-  }
-  .feature__plan {
-    font-size: var(--text-sm);
-    color: var(--muted);
-    max-width: 58ch;
-  }
-  .feature__plan a {
-    color: var(--text);
-    font-weight: 650;
   }
   .finder__form {
     overflow: visible;

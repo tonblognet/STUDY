@@ -1,5 +1,7 @@
 import { matchProgram } from "@/lib/admissions/matching";
 import { isReviewed } from "@/lib/admissions/completeness";
+import { getAdditionalExams, isCurrentFact } from "@/lib/admissions/exams";
+import { counted } from "@/lib/ui/format";
 import type { IndexedRow } from "@/lib/catalog/search";
 import type { Program } from "@/lib/data";
 import type { Answer, Question } from "./contract";
@@ -26,6 +28,7 @@ function result(
   row: IndexedRow,
   program: Program | undefined,
   paid: boolean,
+  comparableScore?: number,
 ): Result {
   const facts: Result["facts"] = [];
   if (program && isReviewed(program)) {
@@ -53,7 +56,8 @@ function result(
           " " +
           score.value +
           " · " +
-          score.year,
+          score.year +
+          (comparableScore === undefined ? "" : " · у тебя " + comparableScore),
         url: score.sourceUrl,
       });
   }
@@ -66,9 +70,36 @@ function result(
   };
 }
 
-function byExam(program: Program, intent: Intent) {
+function hasConfirmedExams(program: Program) {
+  const exams = getAdditionalExams(program);
+  const year = program.trust.dataYear;
+  return (
+    exams.length > 0 &&
+    exams.every(
+      (exam) =>
+        isCurrentFact(exam.title, year) &&
+        isCurrentFact(exam.minimum, year) &&
+        isCurrentFact(exam.maximum, year) &&
+        Number.isInteger(exam.minimum.value) &&
+        Number.isInteger(exam.maximum.value) &&
+        exam.minimum.value >= 0 &&
+        exam.maximum.value > 0 &&
+        exam.maximum.value <= 100 &&
+        exam.minimum.value <= exam.maximum.value,
+    )
+  );
+}
+
+function byExam(
+  program: Program,
+  intent: Intent,
+): false | { comparableScore?: number } {
   const requirements = program.examRequirements.filter((r) => r.required);
+  if (intent.subjects.length && !requirements.length) return false;
+  // With a full list, any valid subset can count. An extra ЕГЭ does not
+  // disqualify an applicant. A partial list still narrows by each subject.
   if (
+    intent.subjects.length < 3 &&
     !intent.subjects.every((name) =>
       requirements.some((r) => r.subjects.includes(name)),
     )
@@ -81,7 +112,7 @@ function byExam(program: Program, intent: Intent) {
     )
   )
     return false;
-  if (!Object.keys(intent.scores).length) return true;
+  if (!Object.keys(intent.scores).length) return {};
   const match = matchProgram(
     program,
     {
@@ -93,17 +124,35 @@ function byExam(program: Program, intent: Intent) {
     },
     intent.funding || "budget",
   );
-  return (
-    match.eligibility !== "ineligible" &&
-    (Object.keys(intent.scores).length < 3 || match.eligibility === "eligible")
-  );
+  if (match.eligibility === "ineligible") return false;
+  if (
+    match.eligibility === "unknown" &&
+    Object.keys(intent.scores).length >= 3
+  ) {
+    // The chat never supplies ДВИ marks. Each verified extra exam accounts
+    // for one missing result. A further gap means ЕГЭ eligibility is unknown.
+    if (
+      !hasConfirmedExams(program) ||
+      match.requirementsMissing.length !== getAdditionalExams(program).length
+    )
+      return false;
+  }
+  return {
+    comparableScore:
+      match.margin !== null ? (match.consideredScore ?? undefined) : undefined,
+  };
 }
 
 function shortlist(intent: Intent, index: Index, programs: Program[]) {
   const bySlug = new Map(programs.map((p) => ["p:" + p.slug, p]));
   const groups = new Set(intent.topics.flatMap((t) => t.groups));
   const terms = intent.term.split(" ").filter(Boolean);
-  const candidates: { row: IndexedRow; program?: Program; rank: number }[] = [];
+  const candidates: {
+    row: IndexedRow;
+    program?: Program;
+    rank: number;
+    comparableScore?: number;
+  }[] = [];
   const paid = intent.funding === "paid";
   for (const row of index.rows) {
     if (
@@ -124,16 +173,20 @@ function shortlist(intent: Intent, index: Index, programs: Program[]) {
       continue;
     const program = bySlug.get(row.id);
     let rank =
-      (row.verified ? 8 : row.kind === "program" ? 4 : 0) +
+      (row.verified ? 24 : row.kind === "program" ? 4 : 0) +
       (row.level === "bachelor" || row.level === "specialist" ? 3 : 0) +
       (row.budget?.places && !paid ? 1 : 0) +
       (intent.titleHints.some((hint) => row.titleText.includes(hint))
         ? 14
         : 0) +
       (intent.topics.some((topic) => topic.clue.test(row.titleText)) ? 5 : 0);
+    let comparableScore: number | undefined;
     if (intent.subjects.length || intent.total !== undefined) {
-      if (!program || !isReviewed(program) || !byExam(program, intent))
-        continue;
+      if (!program || !isReviewed(program)) continue;
+      const match = byExam(program, intent);
+      if (!match) continue;
+      comparableScore = match.comparableScore;
+      if (comparableScore !== undefined) rank += 4;
       if (intent.total !== undefined) {
         const previous = scoreFor(program, paid);
         const scale = paid
@@ -152,14 +205,15 @@ function shortlist(intent: Intent, index: Index, programs: Program[]) {
         rank -= Math.abs(previous.value - intent.total) * 40;
       }
     }
-    candidates.push({ row, program, rank });
+    candidates.push({ row, program, rank, comparableScore });
   }
   candidates.sort((a, b) => b.rank - a.rank);
   const chosen: Result[] = [];
+  let needsDvi = false;
   const seen = new Set<string>();
   const universities = new Set<string>();
   for (const unique of [true, false]) {
-    for (const { row, program } of candidates) {
+    for (const { row, program, comparableScore } of candidates) {
       if (
         seen.has(row.href) ||
         (unique && universities.has(row.universitySlug))
@@ -167,11 +221,13 @@ function shortlist(intent: Intent, index: Index, programs: Program[]) {
         continue;
       seen.add(row.href);
       universities.add(row.universitySlug);
-      chosen.push(result(row, program, paid));
-      if (chosen.length === 4) return chosen;
+      chosen.push(result(row, program, paid, comparableScore));
+      if (program && intent.subjects.length && hasConfirmedExams(program))
+        needsDvi = true;
+      if (chosen.length === 4) return { results: chosen, needsDvi };
     }
   }
-  return chosen;
+  return { results: chosen, needsDvi };
 }
 
 export function recommend(
@@ -196,6 +252,14 @@ export function recommend(
   } = intent;
   const paragraphs: string[] = [];
   const showMatch = subjects.length > 0 || total !== undefined;
+  const draft: Answer["draft"] = showMatch
+    ? {
+        referenceFunding: intent.funding || "budget",
+        exams: Object.fromEntries(
+          subjects.map((subject) => [subject, intent.scores[subject] ?? null]),
+        ),
+      }
+    : undefined;
   const offerPlus = consult && !plus;
   const hasCriteria =
     city ||
@@ -257,21 +321,41 @@ export function recommend(
     paragraphs.push(
       "Укажи баллы по каждому предмету отдельно, чтобы я учёл набор испытаний.",
     );
-    return { paragraphs, results: [], offerPlus, showMatch };
+    return { paragraphs, results: [], offerPlus, showMatch, draft };
   }
-  const results = shortlist(intent, index, programs);
+  // The calculator checks a single funding basis at a time. Without an
+  // explicit preference, try paid admission if budget has no matches.
+  let selection = shortlist(
+    draft ? { ...intent, funding: draft.referenceFunding } : intent,
+    index,
+    programs,
+  );
+  if (draft && !intent.funding && !selection.results.length) {
+    selection = shortlist({ ...intent, funding: "paid" }, index, programs);
+    if (selection.results.length) draft.referenceFunding = "paid";
+  }
+  const { results, needsDvi } = selection;
+  const funding = draft?.referenceFunding ?? intent.funding;
+  const refinements: NonNullable<Answer["refinements"]> = [];
+  if (city || region || university) refinements.push("По всей России");
+  if (draft)
+    refinements.push(funding === "paid" ? "Только бюджет" : "Только платное");
+  else if (intent.funding) refinements.push("Бюджет и платное");
+  else if (results.length) refinements.push("Только бюджет");
   const criteria = [
     city || region,
     index.universities.get(university)?.shortName,
     code || term,
     ...topics.map((t) => t.title),
-    subjects.join(", "),
-    intent.funding === "budget"
-      ? "Бюджет"
-      : intent.funding === "paid"
-        ? "Платное"
-        : "",
-    total ? total + " баллов" : "",
+    subjects
+      .map((subject) =>
+        intent.scores[subject] === undefined
+          ? subject
+          : subject + " " + intent.scores[subject],
+      )
+      .join(", "),
+    funding === "budget" ? "Бюджет" : funding === "paid" ? "Платное" : "",
+    total ? counted(total, ["балл", "балла", "баллов"]) : "",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -286,6 +370,10 @@ export function recommend(
     paragraphs.push(
       "Выбрал ближайшие к твоей сумме проходные прошлой кампании по шкале до 300. Для проверки минимумов напиши баллы по каждому предмету.",
     );
+  else if (needsDvi)
+    paragraphs.push(
+      "В подборке есть программы с ДВИ. Для сравнения введи результаты в разделе «Дополнительные испытания» в расчёте шансов.",
+    );
   else if (subjects.length)
     paragraphs.push(
       "Подобрал программы по предметам. Отдельно проверь все требования и дополнительные испытания в карточке.",
@@ -296,5 +384,5 @@ export function recommend(
         ? "Вот варианты из каталога. Можешь уточнить предметы ЕГЭ."
         : "Вот варианты из каталога. В каком городе хочешь учиться?",
     );
-  return { paragraphs, results, offerPlus, showMatch };
+  return { paragraphs, results, offerPlus, showMatch, draft, refinements };
 }

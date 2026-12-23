@@ -7,6 +7,7 @@ import { CatalogInput } from "@/components/catalog-input";
 import { HomeGuide } from "@/components/home-guide";
 import { getSessionUser } from "@/lib/auth/session";
 import { ResultRow } from "@/components/result-row";
+import { campuses } from "@/lib/campuses";
 import { offeringCount } from "@/lib/catalog/offering-sets";
 import { searchTotals } from "@/lib/catalog/search";
 import type { ListingLevel } from "@/lib/catalog/search-index";
@@ -50,10 +51,17 @@ export default async function HomePage() {
     (sum, details) => sum + details.admissionFacts!.length,
     0,
   );
+  const cities = Object.fromEntries(
+    catalog.universities
+      .filter((school) =>
+        campuses.some((campus) => campus.slug === school.slug),
+      )
+      .map((school) => [school.slug, school.city]),
+  );
 
   return (
     <>
-      <CampusPanorama />
+      <CampusPanorama cities={cities} />
       <HomeGuide />
       <section
         className="feature shell stack stack--loose"

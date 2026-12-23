@@ -442,7 +442,8 @@ test("matching renders separate eligibility, strict filters and program-specific
   assert.match(html, /Аккредитация программы/);
   assert.match(html, /Подтверждённые платные/);
   assert.match(html, /Дополнительные испытания/);
-  assert.match(html, /aria-label="Добавить в сравнение"/);
+  assert.match(html, /Выбери предметы и введи баллы ЕГЭ/);
+  assert.doesNotMatch(html, /class="ledger__num"|id="match-Математика"/);
   const details = (await page("/programs/hse-economics")).html;
   // The verdict appears only after the visitor enters scores.
   assert.doesNotMatch(details, /fit__verdict/);

@@ -1,0 +1,95 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { historySchema, type History } from "./contract";
+import { matchDraft, matchHref, saveHistory, storedHistory } from "./history";
+
+const turn: History[number] = {
+  id: crypto.randomUUID(),
+  question: "Сдаю русский, математику 78 и информатику 0",
+  answer: {
+    showMatch: true,
+    offerPlus: false,
+    paragraphs: [],
+    results: [
+      {
+        href: "/programs/code",
+        title: "Тест",
+        university: "АУ",
+        city: "Москва",
+        facts: [],
+      },
+    ],
+    draft: {
+      referenceFunding: "paid",
+      exams: { "Русский язык": null, Математика: 78, Информатика: 0 },
+    },
+  },
+};
+
+describe("Переход из ответа Макса к расчёту", () => {
+  afterEach(() => {
+    saveHistory("guest", []);
+    vi.unstubAllGlobals();
+  });
+  it("оставляет в адресе только идентификатор и основу для проверки", () => {
+    const url = new URL(matchHref(turn), "https://example.test");
+    expect(url.pathname).toBe("/match");
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      fromMax: turn.id,
+      filters: JSON.stringify({ referenceFunding: "paid" }),
+    });
+  });
+  it.each([true, false])(
+    "использует выбранный ответ своей вкладки и аккаунта, хранилище доступно — %s",
+    (available) => {
+      const entries = new Map<string, string>();
+      vi.stubGlobal(
+        "sessionStorage",
+        available
+          ? {
+              setItem: entries.set.bind(entries),
+              getItem: entries.get.bind(entries),
+              removeItem: entries.delete.bind(entries),
+            }
+          : undefined,
+      );
+      const next = {
+        ...turn,
+        id: crypto.randomUUID(),
+        answer: { ...turn.answer, draft: undefined },
+      };
+      saveHistory("guest", [turn, next]);
+      expect(matchDraft("guest", turn.id)).toEqual({
+        scores: { Математика: 78, Информатика: 0 },
+        subjects: ["Русский язык", "Математика", "Информатика"],
+        programs: new Set(["/programs/code"]),
+      });
+      expect(matchDraft("guest", next.id)).toBeUndefined();
+      expect(matchDraft("other", turn.id)).toBeUndefined();
+      expect(matchDraft("guest")).toBeUndefined();
+      saveHistory("guest", []);
+      expect(matchDraft("guest", turn.id)).toBeUndefined();
+    },
+  );
+  it("отбрасывает неизвестные предметы и баллы вне шкалы, сохраняет совместимость с прежними ответами", () => {
+    for (const exams of [
+      { Математика: 120 },
+      { Алгебра: 42 },
+      { История: -1 },
+    ]) {
+      const invalid = {
+        ...turn,
+        answer: {
+          ...turn.answer,
+          draft: { referenceFunding: "budget", exams },
+        },
+      };
+      expect(historySchema.safeParse([invalid]).success).toBe(false);
+    }
+    const old = [
+      { question: turn.question, answer: { ...turn.answer, draft: undefined } },
+    ];
+    vi.stubGlobal("sessionStorage", { getItem: () => JSON.stringify(old) });
+    expect(storedHistory("previousVersion")).toHaveLength(1);
+    expect(matchHref(old[0])).toBe("/match");
+  });
+});

@@ -119,7 +119,8 @@ export function parseIntent(
       university = "";
     }
     if (place) university = place;
-    if (/бюджет|бесплат/.test(text)) funding = "budget";
+    if (/бюджет (и|или) платн/.test(text)) funding = "";
+    else if (/бюджет|бесплат/.test(text)) funding = "budget";
     else if (/платн|контракт/.test(text)) funding = "paid";
     else if (/любо[ей] финанс|без фильтра/.test(text)) funding = "";
     if (/ординатур/.test(text)) level = "residency";
@@ -173,13 +174,16 @@ export function parseIntent(
         updatedScores = true;
       }
     }
-    // Keep an explicitly stated total for this message only when individual
-    // scores replace a prior estimate. Do not infer the total from exams.
-    const points = text.match(/\b([1-4]\d{2}) (?:балл|по егэ)/)?.[1];
+    // Individual scores take precedence over a total, even in one message.
+    // Without an exam marker, accept a number only as the whole reply.
+    const points =
+      text.match(/^([1-9]\d{2})$/)?.[1] ??
+      text.match(/\b([1-9]\d{2}) (?:балл|по егэ)/)?.[1] ??
+      text.match(/(?:^| )(?:егэ|сумма|всего|баллы) ([1-9]\d{2})(?= |$)/)?.[1];
     if (updatedScores) total = undefined;
-    if (points && Number(points) > 100) {
+    else if (points && Number(points) > 100) {
       total = Number(points);
-      if (!updatedScores) scores = {};
+      scores = {};
     }
     // Exam names specify constraints, not career choices.
     let interestText = text;

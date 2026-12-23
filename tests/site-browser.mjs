@@ -103,22 +103,70 @@ export default async function checkSite(page, fixture) {
 
     await flow("panorama", async () => {
       await open("/");
+      await tab.locator("#max button[type=submit]:enabled").waitFor();
       const scene = tab.getByRole("navigation", { name: "Вузы на панораме" });
       if (width < 768) {
         await scene.getByRole("button", { name: "Следующий вуз" }).click();
         await scene.getByRole("link", { name: "Сеченовский" }).waitFor();
+        await scene.getByText("4 / 5", { exact: true }).waitFor();
         await scene.getByRole("button", { name: "Предыдущий вуз" }).click();
       }
-      const campus = scene.getByRole("link", { name: "МГУ", exact: true });
-      await campus.focus();
+      const campus = scene.getByRole("link", {
+        name: "МГУ Москва",
+        exact: true,
+      });
+      await tab.getByRole("link", { name: "ждут", exact: true }).focus();
+      for (let i = 0; i < (width < 768 ? 1 : 3); i++)
+        await tab.keyboard.press("Tab");
+      confirm(
+        await campus.evaluate((link) => link === document.activeElement),
+        "keyboard reaches the campus",
+      );
+      await campus.getByText("Москва", { exact: true }).waitFor();
       await campus.press("Enter");
       await tab.waitForURL(/universities\/mgu$/);
       await tab.goBack();
       await tab.getByRole("link", { name: "Помоги мне выбрать" }).click();
       await tab.waitForURL(/#assistant$/);
-      await tab.getByRole("link", { name: "Написать Максу" }).click();
+      await tab.getByRole("link", { name: "Открыть чат в каталоге" }).click();
       await tab.waitForURL(/programs#max$/);
       await tab.getByLabel("Вопрос Максу", { exact: true }).waitFor();
+    });
+
+    await flow("home-assistant", async () => {
+      await open("/");
+      const question = tab.getByLabel("Вопрос Максу", { exact: true });
+      await tab.locator("#max button[type=submit]:enabled").waitFor();
+      confirm(
+        await question.evaluate((input) => {
+          const bottom =
+            document.querySelector(".tabbar")?.getBoundingClientRect().top ||
+            window.innerHeight;
+          return input.getBoundingClientRect().bottom <= bottom;
+        }),
+        "first screen includes the assistant input",
+      );
+      await tab.getByRole("button", { name: "Медицина в Москве" }).click();
+      confirm(
+        (await question.inputValue()) === "Медицина в Москве",
+        "example fills in the question",
+      );
+      await question.press("Enter");
+      await tab.locator("#max .assistant__result a").first().waitFor();
+      confirm(tab.url() === origin + "/", "the question stays out of the URL");
+      confirm(await fits(), "answer fits the screen");
+      await tab.getByRole("link", { name: "Открыть чат в каталоге" }).click();
+      await tab.waitForURL(/programs#max$/);
+      await tab
+        .getByText("Медицина в Москве", { exact: true })
+        .first()
+        .waitFor();
+      await tab.locator("#max .assistant__result a").first().waitFor();
+      await tab.getByRole("button", { name: "Очистить чат" }).click();
+      await tab
+        .locator("#max .assistant__result")
+        .first()
+        .waitFor({ state: "detached" });
     });
 
     await flow("assistant", async () => {
@@ -127,6 +175,35 @@ export default async function checkSite(page, fixture) {
       await question.fill("Хочу стать программистом в Москве");
       await question.press("Enter");
       await tab.locator(".assistant__result a").first().waitFor();
+      await question.fill("Русский 78, математика 90, информатика 85");
+      await question.press("Enter");
+      await tab.getByRole("link", { name: "Проверить шансы по ЕГЭ" }).click();
+      await tab.waitForURL(/\/match\?fromMax=/);
+      confirm(
+        !decodeURIComponent(tab.url()).includes("Математика"),
+        "private exam data stays out of the URL",
+      );
+      await tab
+        .getByRole("checkbox", { name: "Только программы из ответа Макса" })
+        .waitFor();
+      confirm(
+        (await tab.locator("#match-Математика").inputValue()) === "90",
+        "assistant carries scores over",
+      );
+      const suggestions = tab.locator(".ledger__row");
+      confirm(
+        (await suggestions.count()) > 0 && (await suggestions.count()) <= 4,
+        "shortlist shown first",
+      );
+      await tab
+        .getByRole("button", { name: "Добавить в сравнение" })
+        .first()
+        .waitFor();
+      await tab
+        .getByRole("checkbox", { name: "Только программы из ответа Макса" })
+        .uncheck();
+      await suggestions.nth(4).waitFor();
+      await open("/programs#max");
       await tab.getByRole("button", { name: "Очистить чат" }).click();
       await tab
         .locator(".assistant__result")

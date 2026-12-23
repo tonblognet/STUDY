@@ -3,7 +3,8 @@ import { FundingSelect } from "./funding-select";
 import { Hint } from "@/components/hint";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { matchDraft } from "@/lib/assistant/history";
 import { matchViewSchema } from "@/lib/catalog/view-state";
 import { useSavedFilters } from "./use-saved-filters";
 import { useUserState } from "@/components/user-state-provider";
@@ -41,25 +42,52 @@ const categories: Array<{ id: MatchCategory | "all"; label: string }> = [
 const makeDraft = (): ScoreSet => ({
   id: "match-draft",
   name: "Основной набор",
-  scores: { "Русский язык": 82, Математика: 84, Информатика: 88 },
+  scores: {},
   individualAchievements: 0,
   updatedAt: new Date().toISOString(),
 });
 
-export function EgeMatcherWorkspace({
-  programs,
-  universities,
-  initialView,
-}: {
+type WorkspaceProps = {
   programs: Program[];
   universities: University[];
   initialView?: string;
+  fromMax?: string;
+};
+
+const subscribe = () => () => {};
+export function EgeMatcherWorkspace(props: WorkspaceProps) {
+  const { deviceScope } = useUserState();
+  const scope = useSyncExternalStore(
+    subscribe,
+    () => deviceScope,
+    () => null,
+  );
+  return (
+    <Workspace
+      key={JSON.stringify([scope, props.fromMax])}
+      {...props}
+      scope={scope}
+    />
+  );
+}
+
+function Workspace({
+  programs,
+  universities,
+  initialView,
+  fromMax,
+  scope,
+}: WorkspaceProps & {
+  scope: string | null;
 }) {
   const { scoreSets, saveScoreSet, removeScoreSet } = useUserState();
-  const [profile, setProfile] = useState<ScoreSet>(makeDraft);
-  const [selected, setSelected] = useState<string[]>(
-    Object.keys(profile.scores),
-  );
+  const [draft] = useState(() => matchDraft(scope, fromMax));
+  const [profile, setProfile] = useState<ScoreSet>(() => ({
+    ...makeDraft(),
+    scores: draft?.scores ?? {},
+  }));
+  const [selected, setSelected] = useState<string[]>(draft?.subjects ?? []);
+  const [onlySuggested, setOnlySuggested] = useState(!!draft?.programs.size);
   const [filters, setFilters] = useSavedFilters(
     "/match",
     matchViewSchema,
@@ -85,20 +113,32 @@ export function EgeMatcherWorkspace({
 
   const filteredPrograms = useMemo(
     () =>
-      programs.filter((program) => matchesAdmissionFilters(program, filters)),
-    [programs, filters],
+      programs.filter(
+        (program) =>
+          (!onlySuggested ||
+            draft?.programs.has("/programs/" + program.slug)) &&
+          matchesAdmissionFilters(program, filters),
+      ),
+    [programs, filters, onlySuggested, draft],
   );
 
+  const ready =
+    selected.length > 0 &&
+    selected.every((subject) => profile.scores[subject] !== undefined);
   const matches = useMemo(
-    () => groupMatches(filteredPrograms, profile, referenceFunding),
-    [filteredPrograms, profile, referenceFunding],
+    () =>
+      ready
+        ? groupMatches(filteredPrograms, profile, referenceFunding).filter(
+            ({ match }) =>
+              eligibility === "all" || match.eligibility === eligibility,
+          )
+        : [],
+    [filteredPrograms, profile, referenceFunding, eligibility, ready],
   );
   const visible = matches.filter(
-    ({ match }) =>
-      (category === "all" || match.category === category) &&
-      (eligibility === "all" || match.eligibility === eligibility),
+    ({ match }) => category === "all" || match.category === category,
   );
-  const resultKey = JSON.stringify([filters, category, eligibility, profile]);
+  const resultKey = JSON.stringify([filters, onlySuggested, profile]);
   const [page, setPage] = useState({ key: "", limit: 24 });
   const visibleLimit = page.key === resultKey ? page.limit : 24;
   const counts = useMemo(
@@ -324,7 +364,12 @@ export function EgeMatcherWorkspace({
               </p>
             )}
             <div className="cluster">
-              <button className="btn btn--small" type="button" onClick={save}>
+              <button
+                className="btn btn--small"
+                type="button"
+                onClick={save}
+                disabled={!ready}
+              >
                 {savedNotice ? "Набор сохранён" : "Сохранить набор"}
               </button>
               {profile.id !== "match-draft" && (
@@ -543,33 +588,60 @@ export function EgeMatcherWorkspace({
         </aside>
 
         <section className="stack" aria-label="Результаты подбора">
-          <div className="result-bar">
-            <h2 className="result-bar__count" role="status">
-              {visible.length} программ
-            </h2>
-            <Link href="/programs">Все программы</Link>
-          </div>
-          <div
-            className="chips chips--scroll"
-            role="group"
-            aria-label="Категории результата"
-          >
-            {categories.map((item) => (
-              <button
-                type="button"
-                className="chip"
-                aria-pressed={category === item.id}
-                key={item.id}
-                onClick={() => setCategory(item.id)}
+          {!!draft?.programs.size && (
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={onlySuggested}
+                onChange={(event) => setOnlySuggested(event.target.checked)}
+              />
+              Только программы из ответа Макса
+            </label>
+          )}
+          {!ready ? (
+            <div className="state" role="status">
+              <h2 className="state__title">
+                {selected.length
+                  ? "Введи баллы по выбранным предметам"
+                  : "Выбери предметы и введи баллы ЕГЭ"}
+              </h2>
+              <p className="state__text">
+                Сравним твою сумму с проходными баллами прошлых лет и проверим
+                минимумы по каждому экзамену.
+              </p>
+              <Link href="/programs#max">Подбор с Максом</Link>
+            </div>
+          ) : (
+            <>
+              <div className="result-bar">
+                <h2 className="result-bar__count" role="status">
+                  Найдено: {visible.length}
+                </h2>
+                <Link href="/programs">Все программы</Link>
+              </div>
+              <div
+                className="chips chips--scroll"
+                role="group"
+                aria-label="Категории результата"
               >
-                {item.label}
-                <span className="chip__count">
-                  {item.id === "all" ? matches.length : counts[item.id]}
-                </span>
-              </button>
-            ))}
-          </div>
-          {visible.length === 0 && (
+                {categories.map((item) => (
+                  <button
+                    type="button"
+                    className="chip"
+                    aria-pressed={category === item.id}
+                    key={item.id}
+                    onClick={() => setCategory(item.id)}
+                  >
+                    {item.label}
+                    <span className="chip__count">
+                      {item.id === "all" ? matches.length : counts[item.id]}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          {ready && visible.length === 0 && (
             <div className="state" role="status">
               <h3 className="state__title">Нет программ по этим условиям</h3>
             </div>
@@ -578,6 +650,12 @@ export function EgeMatcherWorkspace({
             <ol className="ledger">
               {visible.slice(0, visibleLimit).map(({ program, match }) => {
                 const open = expanded === program.id;
+                const source =
+                  match.funding === "paid"
+                    ? program.paidPassingHistory?.find(
+                        (score) => score.year === match.referenceYear,
+                      )?.sourceUrl
+                    : program.passingScoreValue.sourceUrl;
                 return (
                   <li className="ledger__row" key={program.id}>
                     <div className="stack stack--tight">
@@ -635,21 +713,29 @@ export function EgeMatcherWorkspace({
                             <b>{match.consideredScore}</b>твои
                           </span>
                         )}
-                        {match.passingScore !== null && (
-                          <span className="ledger__num">
-                            <b
-                              className={
-                                match.funding === "paid"
-                                  ? "mark mark--paid"
-                                  : "mark mark--budget"
-                              }
-                            >
-                              {match.passingScore}
-                            </b>
-                            {match.funding === "paid" ? "договор" : "бюджет"},{" "}
-                            {match.referenceYear}
-                          </span>
-                        )}
+                        {match.passingScore !== null &&
+                          source &&
+                          /^https?:\/\//.test(source) && (
+                            <span className="ledger__num">
+                              <a
+                                href={source}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <b
+                                  className={
+                                    match.funding === "paid"
+                                      ? "mark mark--paid"
+                                      : "mark mark--budget"
+                                  }
+                                >
+                                  {match.passingScore}
+                                </b>
+                              </a>
+                              {match.funding === "paid" ? "договор" : "бюджет"},{" "}
+                              {match.referenceYear}
+                            </span>
+                          )}
                         {match.margin !== null && (
                           <span className="ledger__num">
                             <b>
