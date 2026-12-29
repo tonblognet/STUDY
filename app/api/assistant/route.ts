@@ -79,6 +79,7 @@ export async function POST(request: Request) {
       publication.snapshot.programs,
       plus,
       suggestions ?? undefined,
+      publication.snapshot.directoryDetails,
     );
     if (note) answer.paragraphs.unshift(note);
     return reply({ answer, modelAvailable: !!model });

@@ -55,6 +55,8 @@ const sparseUniversity = coverage.universities.find(
 assert.ok(sparseUniversity, "fixture needs a university without listings");
 const routes = [
   "/",
+  "/admissions/2027",
+  "/programs/academy-gps-40-05-03-full-time",
   "/account/saved",
   "/programs",
   "/programs?level=master",
@@ -74,6 +76,7 @@ const routes = [
   "/compare",
 ];
 const flows = [
+  "campaign",
   "panorama",
   "home-assistant",
   "assistant",

@@ -25,7 +25,7 @@ const turn: History[number] = {
   },
 };
 
-describe("Переход из ответа Макса к расчёту", () => {
+describe("Переход из ответа Скаута к расчёту", () => {
   afterEach(() => {
     saveHistory("guest", []);
     vi.unstubAllGlobals();
@@ -34,9 +34,25 @@ describe("Переход из ответа Макса к расчёту", () => 
     const url = new URL(matchHref(turn), "https://example.test");
     expect(url.pathname).toBe("/match");
     expect(Object.fromEntries(url.searchParams)).toEqual({
-      fromMax: turn.id,
+      fromScout: turn.id,
       filters: JSON.stringify({ referenceFunding: "paid" }),
     });
+  });
+  it("читает прежний диалог до первого сохранения и очищает оба ключа", () => {
+    const entries = new Map([["postupai:max:legacy", JSON.stringify([turn])]]);
+    vi.stubGlobal("sessionStorage", {
+      getItem: entries.get.bind(entries),
+      setItem: entries.set.bind(entries),
+      removeItem: entries.delete.bind(entries),
+    });
+    expect(storedHistory("legacy")).toEqual([turn]);
+    expect(storedHistory("other")).toEqual([]);
+    saveHistory("legacy", [turn]);
+    expect([...entries.keys()]).toEqual(["postupai:assistant:legacy"]);
+    entries.set("postupai:max:legacy", JSON.stringify([turn]));
+    saveHistory("legacy", []);
+    expect(entries.size).toBe(0);
+    expect(storedHistory("legacy")).toEqual([]);
   });
   it.each([true, false])(
     "использует выбранный ответ своей вкладки и аккаунта, хранилище доступно — %s",

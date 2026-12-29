@@ -51,7 +51,7 @@ type WorkspaceProps = {
   programs: Program[];
   universities: University[];
   initialView?: string;
-  fromMax?: string;
+  fromScout?: string;
 };
 
 const subscribe = () => () => {};
@@ -64,7 +64,7 @@ export function EgeMatcherWorkspace(props: WorkspaceProps) {
   );
   return (
     <Workspace
-      key={JSON.stringify([scope, props.fromMax])}
+      key={JSON.stringify([scope, props.fromScout])}
       {...props}
       scope={scope}
     />
@@ -75,13 +75,13 @@ function Workspace({
   programs,
   universities,
   initialView,
-  fromMax,
+  fromScout,
   scope,
 }: WorkspaceProps & {
   scope: string | null;
 }) {
   const { scoreSets, saveScoreSet, removeScoreSet } = useUserState();
-  const [draft] = useState(() => matchDraft(scope, fromMax));
+  const [draft] = useState(() => matchDraft(scope, fromScout));
   const [profile, setProfile] = useState<ScoreSet>(() => ({
     ...makeDraft(),
     scores: draft?.scores ?? {},
@@ -216,6 +216,9 @@ function Workspace({
             <Link href="/methodology">Методика</Link>
           </Hint>
         </div>
+        <p className="page-head__meta">
+          <Link href="/admissions/2027">ЕГЭ 2027 · даты и минимумы</Link>
+        </p>
       </header>
 
       <div className="split split--filters">
@@ -595,7 +598,7 @@ function Workspace({
                 checked={onlySuggested}
                 onChange={(event) => setOnlySuggested(event.target.checked)}
               />
-              Только программы из ответа Макса
+              Только программы из ответа Скаута
             </label>
           )}
           {!ready ? (
@@ -609,7 +612,7 @@ function Workspace({
                 Сравним твою сумму с проходными баллами прошлых лет и проверим
                 минимумы по каждому экзамену.
               </p>
-              <Link href="/programs#max">Подбор с Максом</Link>
+              <Link href="/programs#scout">Подбор со Скаутом</Link>
             </div>
           ) : (
             <>

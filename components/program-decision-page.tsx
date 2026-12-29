@@ -18,6 +18,7 @@ import type {
 import type { Program } from "@/lib/data";
 import { formatDate, formatNumber, formatRoubles } from "@/lib/ui/format";
 import { AdditionalExamInputs } from "./additional-exam-inputs";
+import { UpcomingIntake } from "./upcoming-intake";
 import { DataSourceLink, hasSourcedValue, SourcedMetric } from "./data-status";
 import { FundingSelect } from "./funding-select";
 import { HistoryChart } from "./history-chart";
@@ -122,8 +123,18 @@ export function ProgramDecisionPage({
     hasSourcedValue(program.dviValue);
 
   const nav = [
-    ["#fit", "Шансы"],
-    hasExams ? ["#exams", "Экзамены"] : null,
+    program.nextIntake
+      ? ["#next-intake", `Приём ${program.nextIntake.year}`]
+      : null,
+    ["#fit", program.nextIntake ? `Шансы ${program.trust.dataYear}` : "Шансы"],
+    hasExams
+      ? [
+          "#exams",
+          program.nextIntake
+            ? `Экзамены ${program.trust.dataYear}`
+            : "Экзамены",
+        ]
+      : null,
     hasCost ? ["#cost", "По годам"] : null,
     hasQuotas ? ["#quotas", "Квоты"] : null,
     ["#sources", "Источник"],
@@ -248,11 +259,15 @@ export function ProgramDecisionPage({
       </nav>
 
       <div className="shell">
+        {program.nextIntake && <UpcomingIntake intake={program.nextIntake} />}
         <section id="fit" className="section" aria-labelledby="fit-heading">
           <div className="section__head">
             <div>
               <div className="with-hint">
-                <h2 id="fit-heading">Шансы</h2>
+                <h2 id="fit-heading">
+                  Шансы
+                  {program.nextIntake ? ` · ${program.trust.dataYear}` : ""}
+                </h2>
                 <Hint label="Как считается">
                   Сумма твоих баллов сравнивается с проходным прошлой кампании.
                 </Hint>
@@ -387,7 +402,10 @@ export function ProgramDecisionPage({
             <div className="section__head">
               <div>
                 <div className="with-hint">
-                  <h2 id="exams-heading">Экзамены</h2>
+                  <h2 id="exams-heading">
+                    Экзамены
+                    {program.nextIntake ? ` · ${program.trust.dataYear}` : ""}
+                  </h2>
                   <Hint label="Об испытаниях">
                     Альтернативные предметы объединены в один выбор. Минимумы
                     относятся к указанной кампании.

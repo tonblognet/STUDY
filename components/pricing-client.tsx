@@ -20,7 +20,7 @@ const featureLabels: Record<string, string> = {
   admission_full_data: "Полные данные о поступлении",
   ai_level_1_discount: "Скидка на разовую консультацию при её запуске",
   advanced_tracking: "Расширенный трекер поступления",
-  ai_level_2: "Персональный подбор направлений с Максом",
+  ai_level_2: "Персональный подбор направлений со Скаутом",
   premium_notifications: "Расширенные уведомления",
 };
 

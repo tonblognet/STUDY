@@ -11,14 +11,24 @@ export const questionSchema = z.strictObject({
   useModel: z.boolean().default(false),
 });
 
+// URL normalizes Cyrillic .рф domains to ASCII. z.httpUrl rejects that TLD.
+const sourceUrl = z
+  .url({
+    protocol: /^https?$/,
+    hostname:
+      /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i,
+  })
+  .refine((value) => {
+    const url = new URL(value);
+    return !url.username && !url.password;
+  });
+
 const link = z.strictObject({
   title: z.string(),
-  href: z.string().regex(/^\/(?:programs|universities)(?:[/?#]|$)/),
+  href: z.string().regex(/^\/(?:programs|universities|colleges)(?:[/?#]|$)/),
   university: z.string(),
   city: z.string(),
-  facts: z
-    .array(z.strictObject({ label: z.string(), url: z.httpUrl() }))
-    .max(2),
+  facts: z.array(z.strictObject({ label: z.string(), url: sourceUrl })).max(2),
 });
 
 // Validate the same structure in the response and in this tab's stored history.
@@ -27,6 +37,24 @@ export const answerSchema = z.strictObject({
   results: z.array(link).max(4),
   offerPlus: z.boolean(),
   showMatch: z.boolean(),
+  campaign: z
+    .enum(["calendar", "minimums", "universities", "colleges"])
+    .optional(),
+  calendarPeriod: z
+    .enum([
+      "main",
+      "early",
+      "reserve",
+      "retake",
+      "earlyReserve",
+      "autumn",
+      "autumnReserve",
+    ])
+    .optional(),
+  references: z
+    .array(z.strictObject({ label: z.string(), url: sourceUrl }))
+    .max(3)
+    .optional(),
   refinements: z
     .array(
       z.enum([

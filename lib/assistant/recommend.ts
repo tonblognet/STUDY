@@ -3,10 +3,12 @@ import { isReviewed } from "@/lib/admissions/completeness";
 import { getAdditionalExams, isCurrentFact } from "@/lib/admissions/exams";
 import { counted } from "@/lib/ui/format";
 import type { IndexedRow } from "@/lib/catalog/search";
+import type { DirectoryDetails } from "@/lib/directory/model";
 import type { Program } from "@/lib/data";
 import type { Answer, Question } from "./contract";
 import { parseIntent, wantsConsultation, type Index } from "./intent";
 import type { topicsIn } from "./interests";
+import { admissionAnswer } from "./admission-answer";
 
 type Intent = ReturnType<typeof parseIntent>;
 type Result = Answer["results"][number];
@@ -117,7 +119,7 @@ function byExam(
     program,
     {
       id: "assistant",
-      name: "Макс",
+      name: "Скаут",
       scores: intent.scores,
       individualAchievements: 0,
       updatedAt: "",
@@ -236,9 +238,18 @@ export function recommend(
   programs: Program[],
   plus: boolean,
   modelTopics?: ReturnType<typeof topicsIn>,
+  directoryDetails?: DirectoryDetails[],
 ): Answer {
   const consult = wantsConsultation(input);
   const intent = parseIntent(input, index, plus ? modelTopics : undefined);
+  const campaign = admissionAnswer(
+    input,
+    intent,
+    index,
+    programs,
+    directoryDetails,
+  );
+  if (campaign) return campaign;
   const {
     topics,
     city,

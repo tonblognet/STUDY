@@ -46,7 +46,7 @@ export default async function checkSite(page, fixture) {
       await tab.getByRole("main").waitFor({ state: "visible" });
       await tab.evaluate(() => document.fonts.ready.then(() => undefined));
       if (new URL(target).pathname === "/programs")
-        await tab.locator("#max button[type=submit]:enabled").waitFor();
+        await tab.locator("#scout button[type=submit]:enabled").waitFor();
     };
 
     for (const route of fixture.routes) {
@@ -103,7 +103,7 @@ export default async function checkSite(page, fixture) {
 
     await flow("panorama", async () => {
       await open("/");
-      await tab.locator("#max button[type=submit]:enabled").waitFor();
+      await tab.locator("#scout button[type=submit]:enabled").waitFor();
       const scene = tab.getByRole("navigation", { name: "Вузы на панораме" });
       if (width < 768) {
         await scene.getByRole("button", { name: "Следующий вуз" }).click();
@@ -129,14 +129,14 @@ export default async function checkSite(page, fixture) {
       await tab.getByRole("link", { name: "Помоги мне выбрать" }).click();
       await tab.waitForURL(/#assistant$/);
       await tab.getByRole("link", { name: "Открыть чат в каталоге" }).click();
-      await tab.waitForURL(/programs#max$/);
-      await tab.getByLabel("Вопрос Максу", { exact: true }).waitFor();
+      await tab.waitForURL(/programs#scout$/);
+      await tab.getByLabel("Вопрос Скауту", { exact: true }).waitFor();
     });
 
     await flow("home-assistant", async () => {
       await open("/");
-      const question = tab.getByLabel("Вопрос Максу", { exact: true });
-      await tab.locator("#max button[type=submit]:enabled").waitFor();
+      const question = tab.getByLabel("Вопрос Скауту", { exact: true });
+      await tab.locator("#scout button[type=submit]:enabled").waitFor();
       confirm(
         await question.evaluate((input) => {
           const bottom =
@@ -152,39 +152,39 @@ export default async function checkSite(page, fixture) {
         "example fills in the question",
       );
       await question.press("Enter");
-      await tab.locator("#max .assistant__result a").first().waitFor();
+      await tab.locator("#scout .assistant__result a").first().waitFor();
       confirm(tab.url() === origin + "/", "the question stays out of the URL");
       confirm(await fits(), "answer fits the screen");
       await tab.getByRole("link", { name: "Открыть чат в каталоге" }).click();
-      await tab.waitForURL(/programs#max$/);
+      await tab.waitForURL(/programs#scout$/);
       await tab
         .getByText("Медицина в Москве", { exact: true })
         .first()
         .waitFor();
-      await tab.locator("#max .assistant__result a").first().waitFor();
+      await tab.locator("#scout .assistant__result a").first().waitFor();
       await tab.getByRole("button", { name: "Очистить чат" }).click();
       await tab
-        .locator("#max .assistant__result")
+        .locator("#scout .assistant__result")
         .first()
         .waitFor({ state: "detached" });
     });
 
     await flow("assistant", async () => {
-      await open("/programs#max");
-      const question = tab.getByLabel("Вопрос Максу", { exact: true });
+      await open("/programs#scout");
+      const question = tab.getByLabel("Вопрос Скауту", { exact: true });
       await question.fill("Хочу стать программистом в Москве");
       await question.press("Enter");
       await tab.locator(".assistant__result a").first().waitFor();
       await question.fill("Русский 78, математика 90, информатика 85");
       await question.press("Enter");
       await tab.getByRole("link", { name: "Проверить шансы по ЕГЭ" }).click();
-      await tab.waitForURL(/\/match\?fromMax=/);
+      await tab.waitForURL(/\/match\?fromScout=/);
       confirm(
         !decodeURIComponent(tab.url()).includes("Математика"),
         "private exam data stays out of the URL",
       );
       await tab
-        .getByRole("checkbox", { name: "Только программы из ответа Макса" })
+        .getByRole("checkbox", { name: "Только программы из ответа Скаута" })
         .waitFor();
       confirm(
         (await tab.locator("#match-Математика").inputValue()) === "90",
@@ -200,15 +200,61 @@ export default async function checkSite(page, fixture) {
         .first()
         .waitFor();
       await tab
-        .getByRole("checkbox", { name: "Только программы из ответа Макса" })
+        .getByRole("checkbox", { name: "Только программы из ответа Скаута" })
         .uncheck();
       await suggestions.nth(4).waitFor();
-      await open("/programs#max");
+      await open("/programs#scout");
       await tab.getByRole("button", { name: "Очистить чат" }).click();
       await tab
         .locator(".assistant__result")
         .first()
         .waitFor({ state: "detached" });
+    });
+
+    await flow("campaign", async () => {
+      await open("/programs#scout");
+      const question = tab.getByLabel("Вопрос Скауту", { exact: true });
+      await question.fill("Когда ЕГЭ по информатике в 2027 году?");
+      await question.press("Enter");
+      await tab.getByText(/18 июня или 19 июня/).waitFor();
+      await tab
+        .locator("#scout")
+        .getByRole("link", { name: "Приём 2027", exact: true })
+        .click();
+      await tab.waitForURL(/admissions\/2027#calendar$/);
+      await tab.getByRole("link", { name: "Пересдача", exact: true }).click();
+      await tab.getByText("8 июля", { exact: true }).waitFor();
+      confirm(tab.url().includes("period=retake"), "calendar period in URL");
+      await tab
+        .getByRole("combobox", { name: "Предмет ЕГЭ", exact: true })
+        .selectOption("Физика");
+      const input = tab.getByLabel("Твой балл по предмету");
+      await input.fill("40");
+      await tab.getByText("Минимум набран", { exact: true }).waitFor();
+      await tab.getByText("До минимума ещё 1", { exact: true }).waitFor();
+      await input.fill("101");
+      await tab.getByText("Введи целое число от 0 до 100.").waitFor();
+      await tab.getByRole("button", { name: "Очистить баллы" }).click();
+      confirm((await input.inputValue()) === "", "clear private score");
+      confirm(await fits(), "calendar fits");
+      await tab.getByText("После 9 класса · мест на бюджете 500").waitFor();
+      await tab.getByText("После 9 класса · мест на бюджете 275").waitFor();
+      await tab.getByText("После 11 класса · мест на бюджете 75").waitFor();
+      await tab
+        .getByRole("link", { name: /Судебная экспертиза/ })
+        .first()
+        .click();
+      await tab.waitForURL(/academy-gps-40-05-03-full-time#next-intake$/);
+      const next = tab.locator("#next-intake");
+      await next.getByLabel(/Русский язык/).fill("36");
+      await next.getByLabel(/Обществознание/).fill("42");
+      await next.getByLabel(/Информатика/).fill("40");
+      await next.getByText("Минимумы ЕГЭ выполнены").waitFor();
+      await next.getByLabel(/Информатика/).fill("39");
+      await next.getByLabel(/История/).fill("0");
+      await next.getByText(/Ниже минимума/).waitFor();
+      await open("/programs#max");
+      await tab.getByRole("button", { name: "Очистить чат" }).click();
     });
 
     await flow("bookmarks", async () => {

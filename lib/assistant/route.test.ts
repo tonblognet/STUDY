@@ -35,7 +35,7 @@ function post(payload: unknown, account = "one", base = origin) {
     }),
   );
 }
-describe("Доступ к Максу", () => {
+describe("Доступ к Скауту", () => {
   beforeEach(() => {
     vi.stubEnv("APP_URL", origin);
     vi.stubEnv("ASSISTANT_URL", "https://model.example/v1/chat/completions");

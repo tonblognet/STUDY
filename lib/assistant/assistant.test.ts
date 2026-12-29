@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { IndexedRow } from "@/lib/catalog/search";
 import type { Program } from "@/lib/data";
+import { gpsPaidIntake } from "@/data-sources/universities/academy-gps/intake-2027";
 import { questionSchema, answerSchema, historySchema } from "./contract";
 import { parseIntent, type Index } from "./intent";
 import { inferTopics, modelSettings } from "./model";
@@ -82,7 +83,104 @@ const answer = (question: string, previous: string[] = []) =>
     recommend(ask(question, previous), index, [program], false),
   );
 
-describe("Подбор с Максом", () => {
+describe("Подбор со Скаутом", () => {
+  it("подбирает конкурс 2027 по баллам выбранной альтернативы", () => {
+    const code = "40.05.03";
+    const programs = [
+      {
+        ...program,
+        code,
+        form: "Очная" as const,
+        title: "Судебная экспертиза",
+        nextIntake: gpsPaidIntake(code, "Очная"),
+      },
+    ];
+    const current = { ...index, rows: [{ ...row, code, group: "40" }] };
+    const check = (request: string) =>
+      answerSchema.parse(
+        recommend(ask(code + " в 2027 " + request), current, programs, false),
+      );
+    const match = check(
+      "на платное, сдаю русский 36, обществознание 42, историю 32",
+    );
+    expect(match.results[0].href).toBe("/programs/code#next-intake");
+    expect(match.results[0].facts[0].label).toContain("20 августа 2027");
+    expect(
+      check("на платное, сдаю русский 36, обществознание 42, историю 31")
+        .results,
+    ).toEqual([]);
+    expect(check("на бюджет").results).toEqual([]);
+    expect(answer("09.03.04 на бюджет 2028").results).toEqual([]);
+  });
+  it("разделяет бюджет СПО 2027 по классам, городу и коду", () => {
+    const first = "Колледжи 2027 в СПб после 9 класса";
+    const unsafe = answer(first);
+    for (const url of [
+      "https://localhost/",
+      "javascript:alert(1)",
+      "https://test@university.example/",
+    ]) {
+      unsafe.results[0].facts[0].url = url;
+      expect(answerSchema.safeParse(unsafe).success).toBe(false);
+    }
+    const places = answer(first).results.map((row) => row.facts[0].label);
+    expect(places).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("275 · 2027"),
+        expect.stringContaining("500 · 2027"),
+      ]),
+    );
+    expect(answer("А 08.02.01?", [first]).results[0].facts[0].label).toContain(
+      "150 · 2027",
+    );
+    const result = answer("СПО 2027 после 11 класса 07.02.01").results[0];
+    expect(result.href).toBe("/colleges/college-109725#admissions");
+    expect(result.facts[0].label).toContain("25 · 2027");
+    expect(answer("Колледжи 2027 в Москве").results).toEqual([]);
+    expect(answer("Колледжи 2027 платно в Петербурге").results).toEqual([]);
+  });
+  it("различает сроки вступительных и периоды ЕГЭ", () => {
+    expect(answer("Когда вступительные экзамены в МДАБ 2027?").campaign).toBe(
+      "universities",
+    );
+    expect(answer("Когда подать документы по ЕГЭ 2027?").campaign).toBe(
+      "universities",
+    );
+    const previous = answer(
+      "Когда ЕГЭ по истории для выпускников прошлых лет 2027?",
+    );
+    expect(previous.calendarPeriod).toBe("reserve");
+    expect(previous.paragraphs.join(" ")).toContain("23 июня или 26 июня");
+    const autumn = answer("Когда ЕГЭ по русскому в сентябре 2027?");
+    expect(autumn.calendarPeriod).toBe("autumn");
+    expect(autumn.paragraphs.join(" ")).toContain("3 сентября");
+    expect(
+      answer("ЕГЭ математика профильная в сентябре 2027").paragraphs.join(" "),
+    ).toContain("не назначен");
+    expect(
+      answer("Когда резервный ЕГЭ по химии в апреле?").paragraphs.join(" "),
+    ).toContain("19 апреля");
+  });
+  it("называет дни ЕГЭ и ведомственные минимумы 2027 отдельно от проходных", () => {
+    const calendar = answer("Когда ЕГЭ 2027 по информатике?");
+    expect(calendar.paragraphs.join(" ")).toContain("18 июня или 19 июня");
+    expect(calendar.references?.[0].url).toContain("0001202612170019");
+    const minimums = answer("А минимумы по физике?", ["ЕГЭ 2027"]);
+    expect(minimums.paragraphs.join(" ")).toContain(
+      "41 для вузов Минобрнауки, 40 для вузов Минпросвещения",
+    );
+    expect(minimums.references).toHaveLength(2);
+    expect(minimums.showMatch).toBe(false);
+  });
+  it("берёт первый год учебного года и не выдаёт старую карточку за новый набор", () => {
+    expect(parseIntent(ask("приём 2026/2027"), index).year).toBe(2026);
+    for (const year of ["2027", "2027/28", "2027/2028"]) {
+      const query = answer("09.03.04 на бюджет " + year);
+      expect(query.campaign).toBe("universities");
+      expect(query.results).toHaveLength(0);
+      expect(query.draft).toBeUndefined();
+    }
+  });
   it("сохраняет платную программу при расширении поиска и передаёт верную основу", () => {
     const paidIndex: Index = {
       ...index,

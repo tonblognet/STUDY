@@ -5,11 +5,15 @@ const fallback = new Map<string, History>();
 
 export function storedHistory(scope: string | null): History {
   if (!scope) return [];
-  const key = "postupai:max:" + scope;
+  const key = "postupai:assistant:" + scope;
   const cached = fallback.get(key);
   if (cached) return cached;
   try {
-    return historySchema.parse(JSON.parse(sessionStorage.getItem(key) ?? "[]"));
+    // Keep an open conversation across the rename, limited to this tab and account.
+    const raw =
+      sessionStorage.getItem(key) ??
+      sessionStorage.getItem("postupai:max:" + scope);
+    return historySchema.parse(JSON.parse(raw ?? "[]"));
   } catch {
     return [];
   }
@@ -17,10 +21,11 @@ export function storedHistory(scope: string | null): History {
 
 export function saveHistory(scope: string | null, history: History) {
   if (!scope) return;
-  const key = "postupai:max:" + scope;
+  const key = "postupai:assistant:" + scope;
   try {
     if (history.length) sessionStorage.setItem(key, JSON.stringify(history));
     else sessionStorage.removeItem(key);
+    sessionStorage.removeItem("postupai:max:" + scope);
     fallback.delete(key);
   } catch {
     fallback.set(key, history);
@@ -32,7 +37,7 @@ export function saveHistory(scope: string | null, history: History) {
 export function matchHref({ id, answer }: History[number]) {
   if (!id || !answer.draft) return "/match";
   const params = new URLSearchParams({
-    fromMax: id,
+    fromScout: id,
     filters: JSON.stringify({
       referenceFunding: answer.draft.referenceFunding,
     }),
@@ -40,10 +45,10 @@ export function matchHref({ id, answer }: History[number]) {
   return "/match?" + params;
 }
 
-export function matchDraft(scope: string | null, fromMax?: string) {
-  if (!fromMax || !scope) return;
+export function matchDraft(scope: string | null, fromScout?: string) {
+  if (!fromScout || !scope) return;
   const answer = storedHistory(scope).find(
-    (item) => item.id === fromMax,
+    (item) => item.id === fromScout,
   )?.answer;
   if (!answer?.draft) return;
   const { exams } = answer.draft;

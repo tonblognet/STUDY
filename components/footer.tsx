@@ -17,7 +17,10 @@ export function Footer() {
             <h2 className="foot__title">Каталог</h2>
             <ul className="foot__list">
               <li>
-                <Link href="/programs#max">Спросить Макса</Link>
+                <Link href="/programs#scout">Спросить Скаута</Link>
+              </li>
+              <li>
+                <Link href="/admissions/2027">Приём 2027</Link>
               </li>
               <li>
                 <Link href="/account/saved">Сохранённое</Link>

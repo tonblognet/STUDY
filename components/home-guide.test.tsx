@@ -25,9 +25,9 @@ describe("Главная страница", () => {
   it("предлагает сразу задать вопрос или перейти к обычному поиску", () => {
     const html = renderToStaticMarkup(<HomeGuide />);
     expect(html).toContain('id="assistant"');
-    expect(html).toContain('aria-label="Вопрос Максу"');
-    expect(html).toContain('aria-label="Спросить Макса"');
-    expect(html).toContain('href="/programs#max"');
+    expect(html).toContain('aria-label="Вопрос Скауту"');
+    expect(html).toContain('aria-label="Спросить Скаута"');
+    expect(html).toContain('href="/programs#scout"');
     expect(html).toContain('href="#finder"');
     expect(html).not.toContain("?ask=");
   });

@@ -5,6 +5,7 @@ import { topicsIn } from "./interests";
 import type { Question } from "./contract";
 
 export type Index = Awaited<ReturnType<typeof searchIndex>>;
+const admissionYear = /\b(20\d{2})(?:\s*\/\s*(?:20)?\d{2})?\b/g;
 type Topics = ReturnType<typeof topicsIn>;
 
 const exams: [string, string][] = [
@@ -20,7 +21,7 @@ const exams: [string, string][] = [
   ["Литература", "литератур[а-я]*"],
   [
     "Иностранный язык",
-    "(?:английск|иностранн|немецк|французск)[а-я]*(?: язык[а-я]*)?",
+    "(?:английск|иностранн|немецк|французск|испанск|китайск)[а-я]*(?: язык[а-я]*)?",
   ],
 ];
 const normalize = (text: string) =>
@@ -31,6 +32,15 @@ const normalize = (text: string) =>
     .replace(/\.(?!\d)/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+
+export function mentionedExams(question: string) {
+  const text = normalize(question);
+  return exams
+    .filter(([, pattern]) =>
+      new RegExp("(^| )(?:" + pattern + ")(?= |$)", "u").test(text),
+    )
+    .map(([subject]) => subject);
+}
 
 function findLocation(text: string, index: Index) {
   const words =
@@ -109,8 +119,19 @@ export function parseIntent(
   let scores: Record<string, number> = {};
   let difficulty: Topics = [];
   const messages = [...input.previous, input.question];
+  let year: number | undefined;
+  let grade: 9 | 11 | undefined;
   for (const [i, message] of messages.entries()) {
-    const text = normalize(message);
+    const text = normalize(
+      message.replace(admissionYear, (_, start: string) => {
+        year = Number(start);
+        return " ";
+      }),
+    );
+    const after = text.match(/после (9|11)(?!\d)/)?.[1];
+    if (after) grade = after === "9" ? 9 : 11;
+    if (/после (?:любого класса|9 и 11)|все классы/.test(text))
+      grade = undefined;
     const location = findLocation(text, index);
     const place = school(text, index);
     if (location || /любо[мй] город|по всей россии|город не важ/.test(text)) {
@@ -128,7 +149,7 @@ export function parseIntent(
     else if (/магистр/.test(text)) level = "master";
     else if (/бакалав/.test(text)) level = "bachelor";
     else if (/специалитет/.test(text)) level = "specialist";
-    else if (/колледж|техникум/.test(text)) level = "college";
+    else if (/колледж|техникум|(?:^| )спо(?: |$)/.test(text)) level = "college";
     if (/очно заоч/.test(text)) form = "part";
     else if (/заочн/.test(text)) form = "distance";
     else if (/очно|очн[ау]/.test(text)) form = "full";
@@ -250,6 +271,8 @@ export function parseIntent(
     }
   }
   return {
+    year,
+    grade,
     city,
     region,
     university,

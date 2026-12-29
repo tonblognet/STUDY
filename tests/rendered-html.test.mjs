@@ -455,7 +455,7 @@ test("server-renders the home search, education levels and source-backed example
   assert.equal(response.status, 200);
   assert.match(html, /<h1\b[^>]*id="home-title"[^>]*>Ведущие вузы страны/);
   assert.match(html, /href="\/universities">ждут<\/a>/);
-  assert.match(html, /href="\/programs#max"/);
+  assert.match(html, /href="\/programs#scout"/);
   assert.match(html, /href="\/account\/saved"/);
   assert.match(html, /href="\/pricing#plus"/);
   assert.match(html, /Поступить!/);

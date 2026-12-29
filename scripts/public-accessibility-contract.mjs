@@ -5,6 +5,8 @@ export const publicRoutes = [
   "/",
   "/account/saved",
   "/programs",
+  "/admissions/2027",
+  "/programs/academy-gps-40-05-03-full-time",
   "/programs?level=master",
   "/programs?level=postgraduate",
   "/programs?level=college",

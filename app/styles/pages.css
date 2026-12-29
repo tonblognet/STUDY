@@ -168,4 +168,60 @@
     display: grid;
     gap: var(--s2);
   }
+
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s7);
+    padding-block: var(--s4) var(--s7);
+  }
+  .campaign-day {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    gap: var(--s3);
+    padding-block: var(--s4);
+    border-bottom: 1px solid var(--line);
+  }
+  .campaign-day time {
+    font-weight: 700;
+    color: var(--accent-strong);
+  }
+  .campaign-exam {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s2);
+    align-items: baseline;
+  }
+  .campaign-exam small {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .campaign-exam .input {
+    width: 5rem;
+    text-align: center;
+  }
+  .campaign-scores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s4);
+  }
+  .campaign-scores strong {
+    font-size: var(--numeral);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .campaign-scores a {
+    overflow-wrap: anywhere;
+    font-size: var(--text-sm);
+  }
+  @media (min-width: 64rem) {
+    .campaign-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .campaign-day {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+  }
 }

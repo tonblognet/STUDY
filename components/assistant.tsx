@@ -63,6 +63,33 @@ function Turn({ item }: { item: History[number] }) {
           ))}
         </ul>
       )}
+      {answer.campaign && (
+        <div className="cluster">
+          <Link
+            href={
+              "/admissions/2027" +
+              (answer.calendarPeriod && answer.calendarPeriod !== "main"
+                ? "?period=" + answer.calendarPeriod
+                : "") +
+              "#" +
+              answer.campaign
+            }
+          >
+            Приём 2027
+          </Link>
+          {answer.references?.map((ref) => (
+            <a
+              className="assistant__fact out"
+              key={ref.url}
+              href={ref.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {ref.label}
+            </a>
+          ))}
+        </div>
+      )}
       {(answer.offerPlus || answer.showMatch) && (
         <div className="cluster">
           {answer.offerPlus && (
@@ -175,18 +202,21 @@ function Dialog({
   }
   const last = history.at(-1);
   return (
-    <section className="assistant" id="max" aria-labelledby="max-heading">
+    <section className="assistant" id="scout" aria-labelledby="scout-heading">
       {compact && !last ? (
-        <h2 className="sr" id="max-heading">
-          Подбор с Максом
+        <h2 className="sr" id="scout-heading">
+          Подбор со Скаутом
         </h2>
       ) : (
         <div className="assistant__title">
           <div className="with-hint">
-            <h2 id="max-heading">Подбор с Максом</h2>
-            <Hint label="Как работает Макс">
+            <h2 className="iconed" id="scout-heading">
+              <Icon name="scout" />
+              Подбор со Скаутом
+            </h2>
+            <Hint label="Как работает Скаут">
               Напиши, что тебе нравится, где хочешь учиться и какие предметы
-              сдаёшь. Макс ищет программы в каталоге и помнит последние шесть
+              сдаёшь. Скаут ищет программы в каталоге и помнит последние шесть
               вопросов в этой вкладке. Источники откроются по нажатию на цифры.
             </Hint>
           </div>
@@ -226,7 +256,7 @@ function Dialog({
           type="text"
           maxLength={maxMessageLength}
           required
-          aria-label="Вопрос Максу"
+          aria-label="Вопрос Скауту"
           placeholder={
             last
               ? "Уточни свой вопрос"
@@ -242,31 +272,33 @@ function Dialog({
         <button
           type="submit"
           className="btn"
-          aria-label={compact ? "Спросить Макса" : "Написать Максу"}
+          aria-label={compact ? "Спросить Скаута" : "Написать Скауту"}
           disabled={busy || !scope}
         >
           <span className="only-wide">
-            {compact ? "Спросить Макса" : "Написать"}
+            {compact ? "Спросить Скаута" : "Написать"}
           </span>
-          <Icon name="send" />
+          <Icon name={compact ? "scout" : "send"} />
         </button>
       </form>
       <div className="assistant__options">
         {!last &&
-          ["Дизайн на бюджете", "Медицина в Москве"].map((example) => (
-            <button
-              key={example}
-              type="button"
-              className="link-btn"
-              disabled={busy || !scope}
-              onClick={() => {
-                setValue(example);
-                input.current?.focus();
-              }}
-            >
-              {example}
-            </button>
-          ))}
+          ["Дизайн на бюджете", "Медицина в Москве", "Когда ЕГЭ 2027?"].map(
+            (example) => (
+              <button
+                key={example}
+                type="button"
+                className="link-btn"
+                disabled={busy || !scope}
+                onClick={() => {
+                  setValue(example);
+                  input.current?.focus();
+                }}
+              >
+                {example}
+              </button>
+            ),
+          )}
         {!value &&
           last?.answer.refinements?.map((refinement) => (
             <button

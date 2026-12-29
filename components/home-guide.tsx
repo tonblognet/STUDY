@@ -15,7 +15,7 @@ export function HomeGuide() {
           Куда поступить?
         </h2>
         <p className="guide__lead">
-          Макс подберёт программы по твоим интересам, предметам и баллам ЕГЭ.
+          Скаут подберёт программы по твоим интересам, предметам и баллам ЕГЭ.
         </p>
       </div>
       <div className="guide__dialog stack stack--tight">
@@ -24,12 +24,15 @@ export function HomeGuide() {
         </Suspense>
         <p className="guide__plan">
           Подбор бесплатный. С{" "}
-          <Link href="/pricing#plus">подпиской «Плюс»</Link> Макс поможет
+          <Link href="/pricing#plus">подпиской «Плюс»</Link> Скаут поможет
           составить личный план поступления.
         </p>
       </div>
       <div className="guide__actions">
-        <Link href="/programs#max">
+        <Link href="/admissions/2027">
+          Приём 2027 <Icon name="forward" />
+        </Link>
+        <Link href="/programs#scout">
           Открыть чат в каталоге <Icon name="open" />
         </Link>
         <a href="#finder">

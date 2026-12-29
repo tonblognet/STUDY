@@ -44,7 +44,7 @@ export const DEFAULT_PRODUCTS = [
   {
     code: PLUS_PLAN,
     name: "Плюс · 90 дней",
-    description: "Личный план поступления с Максом",
+    description: "Личный план поступления со Скаутом",
     amountKopecks: 129_900,
     durationMonths: 3,
     features: ["ai_level_2", "advanced_tracking", "premium_notifications"],

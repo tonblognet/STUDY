@@ -16,16 +16,19 @@ export const metadata: Metadata = {
 export default async function MatchPage({
   searchParams,
 }: {
-  searchParams: Promise<ViewSearch & { fromMax?: string | string[] }>;
+  searchParams: Promise<
+    ViewSearch & { fromScout?: string | string[]; fromMax?: string | string[] }
+  >;
 }) {
   const params = await searchParams;
+  const answer = params.fromScout ?? params.fromMax;
   const { programs, universities } = await getCatalog();
   return (
     <EgeMatcherWorkspace
       programs={programs}
       universities={universities}
       initialView={initialView(matchViewSchema, params)}
-      fromMax={typeof params.fromMax === "string" ? params.fromMax : undefined}
+      fromScout={typeof answer === "string" ? answer : undefined}
     />
   );
 }

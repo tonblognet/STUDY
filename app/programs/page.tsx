@@ -62,7 +62,10 @@ export default async function ProgramsPage({
       <header className="page-head">
         <h1>Программы</h1>
       </header>
-      <Assistant />
+      {/* Keep existing bookmarks to the conversation working. */}
+      <div id="max">
+        <Assistant />
+      </div>
 
       <FilterForm
         active={active}
