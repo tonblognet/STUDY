@@ -44,6 +44,17 @@ const vguyuFarEastWebsite: ConfirmedWebsite = {
   checkedAt: "2026-12-09T16:53:05Z",
 };
 
+// В разделе «Основные сведения» совпадают название, московский адрес
+// головной организации и названия всех 18 филиалов из мониторинга.
+const moscowMedicalCollegeWebsite: ConfirmedWebsite = {
+  website: "https://mocomk.ru/",
+  sourceUrl: "https://mocomk.ru/sveden/common/",
+  sourceSection:
+    "Об организации, головной корпус на улице Щепкина, дом 61/2 и раздел «Филиалы»",
+  sourceSha256Prefix: "4800b502ed7cf510",
+  checkedAt: "2026-12-29T04:47:31.745561Z",
+};
+
 export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   // Повторная проверка не ответивших 9 декабря адресов. Хеши первых
   // 400 000 байт ответа или всего ответа, если он меньше.
@@ -82,6 +93,319 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
     observed: "Онлайн-казино On-X Casino в заголовке главной страницы",
     bodySha256Prefix: "d409f98bce7f8a5f",
     checkedAt: "2026-12-29T04:16:58.489197Z",
+  },
+  "college-100466": {
+    website: "http://catt21.ru",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "6e9255748bae9c66",
+    checkedAt: "2026-12-29T04:26:36.000735Z",
+  },
+  "college-101446": {
+    website: "http://киркоми.рф",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "162f32d41c8d30aa",
+    checkedAt: "2026-12-29T04:22:53.398833Z",
+  },
+  "college-101770": {
+    website: "http://www.npk-koroleva.ru",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "675dc63801308e03",
+    checkedAt: "2026-12-29T04:23:40.792130Z",
+  },
+  "college-102111": {
+    website: "http://pu8-chernogorsk.ru",
+    reason: "hijacked_domain",
+    observed:
+      "В заголовке главной страницы указано онлайн-казино с переадресацией на bur-bar.ru",
+    bodySha256Prefix: "2530d0962cb7884f",
+    checkedAt: "2026-12-29T04:23:50.001442Z",
+  },
+  "college-102430": {
+    website: "http://катт.рф",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "6ee3e237d7e234fb",
+    checkedAt: "2026-12-29T04:19:51.659540Z",
+  },
+  "college-102434": {
+    website: "http://www.novkrp.ru",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "ba9461654bcc3fd4",
+    checkedAt: "2026-12-29T04:19:41.913171Z",
+  },
+  "college-102446": {
+    website: "http://anapa-college.info",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "3a056961d9ecc085",
+    checkedAt: "2026-12-29T04:19:29.437534Z",
+  },
+  "college-102795": {
+    website: "http://dvtk.info",
+    reason: "parked_domain",
+    observed:
+      "Страница регистратора сообщает об истечении срока регистрации домена",
+    bodySha256Prefix: "84295d8f21abaf23",
+    checkedAt: "2026-12-29T04:22:10.772961Z",
+  },
+  "college-104384": {
+    website: "http://ovshk.ru",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "bc917e22454dcec1",
+    checkedAt: "2026-12-29T04:19:16.204711Z",
+  },
+  "college-104699": {
+    website: "http://задонскийтехникум.рф",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "dc64a9e17a7973c2",
+    checkedAt: "2026-12-29T04:20:40.425369Z",
+  },
+  "college-105275": {
+    website: "http://sapteh.ru",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "0088a6bbf10dad8b",
+    checkedAt: "2026-12-29T04:21:10.026449Z",
+  },
+  "college-106539": {
+    website: "http://balmk.ru",
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открыт обзор азартных игр с переадресацией на www-formula.ru",
+    bodySha256Prefix: "1a8facf80237e30d",
+    checkedAt: "2026-12-29T04:24:42.453967Z",
+  },
+  "college-107198": {
+    website: "https://ktprt.ru",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "79677b15e6a0a531",
+    checkedAt: "2026-12-29T04:25:53.743155Z",
+  },
+  "college-107426": {
+    website: "http://ulsc.ru",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "9f76d0c0e5ac6f04",
+    checkedAt: "2026-12-29T04:26:08.518598Z",
+  },
+  "college-107783": {
+    website: "http://www.vatyar.ru",
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открывается зеркало букмекерской конторы 1xBet с переадресацией на xn--80ae9b7b.xn--p1ai",
+    bodySha256Prefix: "4950c6c2c8c1c29d",
+    checkedAt: "2026-12-29T04:27:12.898993Z",
+  },
+  "college-110482": {
+    website: "https://sar-kki.ru",
+    reason: "hijacked_domain",
+    observed:
+      "В заголовке главной страницы указано онлайн-казино с переадресацией на rovniezubi.ru",
+    bodySha256Prefix: "cdbce33a16790573",
+    checkedAt: "2026-12-29T04:24:55.918265Z",
+  },
+  "college-110526": {
+    website: "http://www.мгст.рф",
+    reason: "hijacked_domain",
+    observed: "Вместо сайта колледжа открыт обзор азартных игр",
+    bodySha256Prefix: "846cf70071707d17",
+    checkedAt: "2026-12-29T04:18:56.361414Z",
+  },
+  "college-110561": {
+    website: "https://lkpt.ru",
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открывается зеркало букмекерской конторы Mostbet",
+    bodySha256Prefix: "102b3953859484fd",
+    checkedAt: "2026-12-29T04:18:55.357253Z",
+  },
+  "college-110691": {
+    website: "http://паланскийколледж.рф",
+    reason: "parked_domain",
+    observed:
+      "Страница регистратора сообщает об истечении срока регистрации домена",
+    bodySha256Prefix: "8d096960f73e0a89",
+    checkedAt: "2026-12-29T04:18:45.243463Z",
+  },
+  "college-110779": {
+    website: "https://ютаис.рф",
+    reason: "hijacked_domain",
+    observed:
+      "В заголовке главной страницы указано онлайн-казино с переадресацией на treid-78.ru",
+    bodySha256Prefix: "c0a671bce7fdbc47",
+    checkedAt: "2026-12-29T04:19:07.800471Z",
+  },
+  "college-110820": {
+    website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открывается зеркало букмекерской конторы Melbet",
+    bodySha256Prefix: "2b400b1f3d044752",
+    checkedAt: "2026-12-29T04:27:19.483636Z",
+  },
+  "college-110864": {
+    website: "https://мпт-ко.рф",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "6a37d7f2945fb7bf",
+    checkedAt: "2026-12-29T04:19:26.895259Z",
+  },
+  "college-111025": {
+    website: "http://vga-pt.ru",
+    reason: "hijacked_domain",
+    observed: "Вместо сайта колледжа открыт обзор азартных игр",
+    bodySha256Prefix: "c79d56b08d7ccb61",
+    checkedAt: "2026-12-29T04:19:19.910225Z",
+  },
+  "college-111067": {
+    website: "http://иртк.рф",
+    reason: "parked_domain",
+    observed: "Заглушка регистратора ru-tld.ru вместо сайта колледжа",
+    bodySha256Prefix: "dc29085c000d63d5",
+    checkedAt: "2026-12-29T04:18:17.538107Z",
+  },
+  "college-111070": {
+    website: "http://www.тнх43.рф",
+    reason: "hijacked_domain",
+    observed:
+      "В заголовке главной страницы указано онлайн-казино с переадресацией на 54doma.ru",
+    bodySha256Prefix: "caaf7270c1ee6df0",
+    checkedAt: "2026-12-29T04:19:15.247385Z",
+  },
+  "college-111253": {
+    website: "https://ntghipnn.ru",
+    reason: "hijacked_domain",
+    observed: "Вместо сайта колледжа открыт обзор азартных игр",
+    bodySha256Prefix: "aab9795df99fe3b0",
+    checkedAt: "2026-12-29T04:21:03.220215Z",
+  },
+  "college-111267": {
+    website: "https://kspk-kolpashevo.ru",
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открывается зеркало букмекерской конторы Mostbet",
+    bodySha256Prefix: "dce3f0e83c3fb357",
+    checkedAt: "2026-12-29T04:25:38.258672Z",
+  },
+  "college-111706": {
+    website: "http://spo23tag.ru",
+    reason: "hijacked_domain",
+    observed:
+      "В заголовке главной страницы указано онлайн-казино с переадресацией на snowschoolsochi.ru",
+    bodySha256Prefix: "4c7b513ebebb9cd3",
+    checkedAt: "2026-12-29T04:24:02.989568Z",
+  },
+  "college-112116": {
+    website: "https://www.гбпоукккат.рф",
+    reason: "hijacked_domain",
+    observed:
+      "В заголовке главной страницы указано онлайн-казино с переадресацией на lyskovo-dk.ru",
+    bodySha256Prefix: "1aa9e3d981c39ed3",
+    checkedAt: "2026-12-29T04:20:02.990051Z",
+  },
+  "college-112767": {
+    website: "https://пугачевскийлицей.рф",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "a38d12c07eadf427",
+    checkedAt: "2026-12-29T04:24:54.900088Z",
+  },
+  "college-14013892": {
+    website: "http://ulsc.ru",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "9f76d0c0e5ac6f04",
+    checkedAt: "2026-12-29T04:26:08.518598Z",
+  },
+  "college-14014008": {
+    website: "http://smt58-3dn.ru",
+    reason: "hijacked_domain",
+    observed: "По общему адресу двух филиалов открывается онлайн-казино Riobet",
+    bodySha256Prefix: "b44d75ff6755e740",
+    checkedAt: "2026-12-09T14:50:31.843627Z",
+  },
+  "college-14014155": {
+    website: "http://kamselteh.ru",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "1343c8dd2701fabb",
+    checkedAt: "2026-12-29T04:18:46.131343Z",
+  },
+  "college-14014361": {
+    website: "http://tst17.ru",
+    reason: "unrelated_content",
+    observed:
+      "Переадресация на flowtrafficpipeline.org без названия или сайта филиала",
+    bodySha256Prefix: "8809c3fe926f9767",
+    checkedAt: "2026-12-29T04:23:49.203743Z",
+  },
+  "college-140143748": {
+    website: "http://pu8-chernogorsk.ru",
+    reason: "hijacked_domain",
+    observed:
+      "В заголовке главной страницы указано онлайн-казино с переадресацией на bur-bar.ru",
+    bodySha256Prefix: "6589711a6c855e7f",
+    checkedAt: "2026-12-29T04:23:51.419621Z",
+  },
+  "college-140143885": {
+    website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открывается зеркало букмекерской конторы Melbet",
+    bodySha256Prefix: "2b400b1f3d044752",
+    checkedAt: "2026-12-29T04:20:53.504873Z",
+  },
+  "college-140143888": {
+    website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открывается зеркало букмекерской конторы Melbet",
+    bodySha256Prefix: "2b400b1f3d044752",
+    checkedAt: "2026-12-29T04:21:01.592761Z",
+  },
+  "college-140143895": {
+    website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открывается зеркало букмекерской конторы Melbet",
+    bodySha256Prefix: "2b400b1f3d044752",
+    checkedAt: "2026-12-29T04:21:00.830644Z",
+  },
+  "college-140143896": {
+    website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открывается зеркало букмекерской конторы Melbet",
+    bodySha256Prefix: "2b400b1f3d044752",
+    checkedAt: "2026-12-29T04:21:00.830644Z",
+  },
+  "college-140143897": {
+    website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
+    reason: "hijacked_domain",
+    observed:
+      "Вместо сайта колледжа открывается зеркало букмекерской конторы Melbet",
+    bodySha256Prefix: "2b400b1f3d044752",
+    checkedAt: "2026-12-29T04:21:01.431428Z",
+  },
+  "college-666669168": {
+    website: "https://склт.рф",
+    reason: "hijacked_domain",
+    observed: "В заголовке главной страницы указано онлайн-казино",
+    bodySha256Prefix: "a16554a070181ffe",
+    checkedAt: "2026-12-29T04:23:22.739273Z",
   },
   "college-102716": {
     website: "http://www.pedcolledge.ru",
@@ -445,6 +769,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-14014027": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -453,6 +778,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-14014028": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -461,6 +787,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-14014029": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -469,6 +796,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-14014030": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -477,6 +805,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-140143884": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -485,6 +814,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-140143886": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -493,6 +823,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-140143887": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -501,6 +832,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-140143889": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -509,6 +841,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-140143890": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -517,6 +850,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-140143891": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -525,6 +859,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-140143892": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -533,6 +868,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-140143893": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",
@@ -541,6 +877,7 @@ export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
   },
   "college-140143894": {
     website: "http://momk.ru",
+    replacement: moscowMedicalCollegeWebsite,
     reason: "hijacked_domain",
     observed:
       "Сайт азартных игр: «Зеркало Melbet на сегодня | Мелбет вход и регистрация»",

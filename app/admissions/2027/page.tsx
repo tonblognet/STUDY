@@ -12,6 +12,7 @@ import {
 import { publishedExams } from "@/lib/admissions/next-intake";
 import { getCatalog } from "@/lib/catalog/server";
 import { budgetTotal, collegePlansForYear } from "@/lib/colleges/admissions";
+import { vocationalPlansForYear } from "@/lib/colleges/vocational-training";
 
 export const metadata: Metadata = {
   title: "Приём 2027",
@@ -33,6 +34,7 @@ export default async function AdmissionYear({
 }) {
   const period = calendarPeriod((await searchParams).period);
   const colleges = collegePlansForYear(ege2027.year);
+  const vocational = vocationalPlansForYear(ege2027.year);
   const { programs, directoryDetails, universities } = await getCatalog();
   const groups = programs.flatMap((program) =>
     program.nextIntake?.year === 2027
@@ -273,6 +275,49 @@ export default async function AdmissionYear({
                     href={plan.source.url}
                   >
                     План приёма 2027
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {vocational.length > 0 && (
+        <section
+          className="section"
+          id="vocational"
+          aria-labelledby="vocational-heading"
+        >
+          <div className="section__head">
+            <h2 id="vocational-heading">
+              Адаптированные программы профессионального обучения
+            </h2>
+          </div>
+          <ul className="ledger">
+            {vocational.map(({ college, plan }) => (
+              <li className="ledger__row" key={college.slug}>
+                <h3 className="ledger__title">
+                  <Link
+                    prefetch={false}
+                    href={
+                      "/colleges/" +
+                      college.slug +
+                      "?year=" +
+                      plan.year +
+                      "#vocational"
+                    }
+                  >
+                    {college.name}
+                  </Link>
+                </h3>
+                <div className="ledger__side">
+                  <a
+                    className="src"
+                    href={plan.source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    План приёма {plan.year}
                   </a>
                 </div>
               </li>

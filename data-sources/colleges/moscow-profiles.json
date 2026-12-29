@@ -2548,6 +2548,246 @@
           "sourceSha256": "cb6cecb80be86cd52d6de3a12a2996fa6b09552ccc5698183767fb83bc2f9d72"
         }
       ]
+    },
+    {
+      "slug": "college-110820",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (495) 688-92-54",
+          "sourceUrl": "https://mocomk.ru/sveden/common/",
+          "sourceSha256": "4800b502ed7cf5106a801bedfc9c1ae2988c4dda5e213322dd8ee81694f97b9d",
+          "checkedAt": "2026-12-29T04:47:31.745561Z",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "mz_momk1_medcol@mosreg.ru",
+          "sourceUrl": "https://mocomk.ru/sveden/common/",
+          "sourceSha256": "4800b502ed7cf5106a801bedfc9c1ae2988c4dda5e213322dd8ee81694f97b9d",
+          "checkedAt": "2026-12-29T04:47:31.745561Z",
+          "sourceYear": null
+        }
+      },
+      "programs": [
+        {
+          "code": "34.02.01",
+          "title": "Сестринское дело",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 9 класса, строка 1 — 34.02.01",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        },
+        {
+          "code": "31.02.01",
+          "title": "Лечебное дело",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 9 класса, строка 2 — 31.02.01",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        },
+        {
+          "code": "31.02.03",
+          "title": "Лабораторная диагностика",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 9 класса, строка 3 — 31.02.03",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        },
+        {
+          "code": "33.02.01",
+          "title": "Фармация",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 9 класса, строка 4 — 33.02.01",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        },
+        {
+          "code": "31.02.01",
+          "title": "Лечебное дело",
+          "forms": "Очно-заочная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 11 класса, строка 2 — 31.02.01",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        },
+        {
+          "code": "31.02.05",
+          "title": "Стоматология ортопедическая",
+          "forms": "Очно-заочная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 11 класса, строка 3 — 31.02.05",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        },
+        {
+          "code": "31.02.05",
+          "title": "Стоматология ортопедическая",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 11 класса, строка 4 — 31.02.05",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        },
+        {
+          "code": "31.02.06",
+          "title": "Стоматология профилактическая",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 11 класса, строка 5 — 31.02.06",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        },
+        {
+          "code": "34.02.01",
+          "title": "Сестринское дело",
+          "forms": "Очно-заочная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 11 класса, строка 7 — 34.02.01",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        },
+        {
+          "code": "31.02.07",
+          "title": "Стоматологическое дело",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Специальности на базе 11 класса, строка 8 — 31.02.07",
+          "sourceYear": 2026,
+          "sourceUrl": "https://mocomk.ru/abituriyentu/spetsialnosti/",
+          "checkedAt": "2026-12-29T04:48:20.643889Z",
+          "sourceSha256": "cbfb3f282d3ae13e8577985824fe951d75081b0e33538ab53cdad96617b895bf"
+        }
+      ]
+    },
+    {
+      "slug": "college-666666767",
+      "contacts": {
+        "telephone": {
+          "value": "8 (499) 953-11-71",
+          "sourceUrl": "https://univerkollege.ru/app/webroot/sveden/common/",
+          "checkedAt": "2026-12-29T04:52:45.772274Z",
+          "sourceSha256": "ded7e79d2af91d7ff6fe5066d653accc8f2ec00f7249213a8af7491c96ef175f",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "ucollegeadm@mail.ru",
+          "sourceUrl": "https://univerkollege.ru/app/webroot/sveden/common/",
+          "checkedAt": "2026-12-29T04:52:45.772274Z",
+          "sourceSha256": "ded7e79d2af91d7ff6fe5066d653accc8f2ec00f7249213a8af7491c96ef175f",
+          "sourceYear": null
+        }
+      },
+      "programs": [
+        {
+          "code": "09.01.03",
+          "title": "Оператор информационных систем и ресурсов",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Количество мест по каждой специальности, строка 09.01.03",
+          "sourceUrl": "https://univerkollege.ru/page/plan-priema-po-spetsialnostyam-spo",
+          "sourceSha256": "4a541b6b23d8c8c8f2b05de85cf31deed7e9dd111ef548e94d4cdbd576eb2674",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-29T04:52:52.098381Z"
+        },
+        {
+          "code": "38.01.02",
+          "title": "Продавец",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Количество мест по каждой специальности, строка 38.01.02",
+          "sourceUrl": "https://univerkollege.ru/page/plan-priema-po-spetsialnostyam-spo",
+          "sourceSha256": "4a541b6b23d8c8c8f2b05de85cf31deed7e9dd111ef548e94d4cdbd576eb2674",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-29T04:52:52.098381Z"
+        },
+        {
+          "code": "09.02.06",
+          "title": "Сетевое и системное администрирование",
+          "forms": "Очная, Заочная",
+          "profile": null,
+          "sourceSection": "Количество мест по каждой специальности, строка 09.02.06",
+          "sourceUrl": "https://univerkollege.ru/page/plan-priema-po-spetsialnostyam-spo",
+          "sourceSha256": "4a541b6b23d8c8c8f2b05de85cf31deed7e9dd111ef548e94d4cdbd576eb2674",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-29T04:52:52.098381Z"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "forms": "Очная, Заочная",
+          "profile": null,
+          "sourceSection": "Количество мест по каждой специальности, строка 09.02.11",
+          "sourceUrl": "https://univerkollege.ru/page/plan-priema-po-spetsialnostyam-spo",
+          "sourceSha256": "4a541b6b23d8c8c8f2b05de85cf31deed7e9dd111ef548e94d4cdbd576eb2674",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-29T04:52:52.098381Z"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "forms": "Очная, Заочная",
+          "profile": null,
+          "sourceSection": "Количество мест по каждой специальности, строка 38.02.01",
+          "sourceUrl": "https://univerkollege.ru/page/plan-priema-po-spetsialnostyam-spo",
+          "sourceSha256": "4a541b6b23d8c8c8f2b05de85cf31deed7e9dd111ef548e94d4cdbd576eb2674",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-29T04:52:52.098381Z"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "forms": "Очная, Заочная",
+          "profile": null,
+          "sourceSection": "Количество мест по каждой специальности, строка 38.02.03",
+          "sourceUrl": "https://univerkollege.ru/page/plan-priema-po-spetsialnostyam-spo",
+          "sourceSha256": "4a541b6b23d8c8c8f2b05de85cf31deed7e9dd111ef548e94d4cdbd576eb2674",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-29T04:52:52.098381Z"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "forms": "Очная, Заочная",
+          "profile": null,
+          "sourceSection": "Количество мест по каждой специальности, строка 38.02.07",
+          "sourceUrl": "https://univerkollege.ru/page/plan-priema-po-spetsialnostyam-spo",
+          "sourceSha256": "4a541b6b23d8c8c8f2b05de85cf31deed7e9dd111ef548e94d4cdbd576eb2674",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-29T04:52:52.098381Z"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "forms": "Очная, Заочная",
+          "profile": null,
+          "sourceSection": "Количество мест по каждой специальности, строка 40.02.04",
+          "sourceUrl": "https://univerkollege.ru/page/plan-priema-po-spetsialnostyam-spo",
+          "sourceSha256": "4a541b6b23d8c8c8f2b05de85cf31deed7e9dd111ef548e94d4cdbd576eb2674",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-29T04:52:52.098381Z"
+        }
+      ]
     }
   ]
 }

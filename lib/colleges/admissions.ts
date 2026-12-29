@@ -6,7 +6,7 @@ import { getCollege, safeWebsite } from "./registry";
 
 const text = z.string().trim().min(1).max(500);
 const year = z.int().min(2000).max(2100);
-const source = z.strictObject({
+export const collegePlanSourceSchema = z.strictObject({
   kind: z.enum(["html", "pdf"]),
   status: z.literal("verified"),
   url: z.url({ protocol: /^https$/ }),
@@ -26,6 +26,7 @@ const planGroup = z
     ...specialty,
     form: z.enum(["Очная", "Очно-заочная", "Заочная"]),
     campus: text.nullable(),
+    profile: text.optional(),
     qualification: text.nullable(),
     durationMonths: z.int().positive().nullable(),
     selection: text.nullable(),
@@ -66,7 +67,8 @@ const college = z
     slug: z.string().regex(/^college-\d+$/),
     plan: z.strictObject({
       year,
-      source,
+      source: collegePlanSourceSchema,
+      additionalSources: z.array(collegePlanSourceSchema).min(1).optional(),
       note: text.optional(),
       tuitionPeriod: z.enum(["first_year", "year"]).nullable(),
       nonBudgetKind: z.enum(["contract", "nonbudget"]),
@@ -75,7 +77,7 @@ const college = z
     history: z
       .strictObject({
         funding: z.literal("budget"),
-        source,
+        source: collegePlanSourceSchema,
         groups: z.array(historicalGroup).min(1),
       })
       .nullable(),
@@ -108,13 +110,25 @@ const college = z
         "f29316bd58e53b5ec8019bf0d0810be32d04298b4f9137776c664c6fb7946c92";
     return (
       (matches(plan.source.url) || linkedOrder) &&
+      (plan.additionalSources ?? []).every((entry) => matches(entry.url)) &&
+      unique([plan.source, ...(plan.additionalSources ?? [])], (entry) => {
+        const url = new URL(entry.url);
+        url.hash = "";
+        return url.href;
+      }) &&
       (!history || matches(history.source.url))
     );
   }, "Нужна ссылка на официальный сайт колледжа")
   .refine(
     ({ plan }) =>
-      unique(plan.groups, ({ code, form, afterGrade, campus }) =>
-        JSON.stringify([code, form, afterGrade, campus]),
+      unique(plan.groups, ({ code, form, afterGrade, campus, profile }) =>
+        JSON.stringify([
+          code,
+          form,
+          afterGrade,
+          campus,
+          profile?.toLocaleLowerCase("ru"),
+        ]),
       ),
     "Повтор группы приёма",
   )

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "plans": [
+    {
+      "slug": "college-106742",
+      "year": 2027,
+      "source": {
+        "kind": "html",
+        "status": "verified",
+        "url": "https://vmtnt.ru/applicants/receiving-control-digits.php",
+        "section": "Контрольные цифры приёма по адаптированным программам профессионального обучения на 2027/2028 учебный год. Нижний Тагил, строки 1–4. Филиал в с. Петрокаменском, строка 1.",
+        "checkedAt": "2026-12-29T04:31:35.260374Z",
+        "sha256": "9e6e989d0a59c846859eb3728fd6142b767354274811c1d00320cbf3995ed780"
+      },
+      "groups": [
+        {
+          "code": "19601",
+          "title": "Швея",
+          "campus": "Нижний Тагил",
+          "branchSlug": null,
+          "budgetPlaces": 12,
+          "durationMonths": 22
+        },
+        {
+          "code": "13450",
+          "title": "Маляр",
+          "campus": "Нижний Тагил",
+          "branchSlug": null,
+          "budgetPlaces": 12,
+          "durationMonths": 22
+        },
+        {
+          "code": "13249",
+          "title": "Кухонный рабочий",
+          "campus": "Нижний Тагил",
+          "branchSlug": null,
+          "budgetPlaces": 12,
+          "durationMonths": 22
+        },
+        {
+          "code": "17544",
+          "title": "Рабочий по комплексному обслуживанию и ремонту зданий",
+          "campus": "Нижний Тагил",
+          "branchSlug": null,
+          "budgetPlaces": 12,
+          "durationMonths": 22
+        },
+        {
+          "code": "13249",
+          "title": "Кухонный рабочий",
+          "campus": "с. Петрокаменское",
+          "branchSlug": "college-14014093",
+          "budgetPlaces": 8,
+          "durationMonths": 22
+        }
+      ]
+    },
+    {
+      "slug": "college-111069",
+      "year": 2026,
+      "source": {
+        "kind": "html",
+        "status": "verified",
+        "url": "https://poly.profiedu.ru/?section_id=13",
+        "section": "Очная форма для выпускников школ с адаптированными программами, строка 1 «Столяр строительный».",
+        "checkedAt": "2026-12-29T04:31:18.010025Z",
+        "sha256": "b92826e6ddacbb97e0a739f25c85cb7ef73d9730b74fcc202fbe17df61d1926a"
+      },
+      "groups": [
+        {
+          "code": "18880",
+          "title": "Столяр строительный",
+          "form": "Очная",
+          "requirement": "Для выпускников школ, реализующих адаптированные образовательные программы",
+          "campus": "Лесной",
+          "branchSlug": null,
+          "durationMonths": 22,
+          "budgetPlaces": 10
+        }
+      ]
+    },
+    {
+      "slug": "college-110738",
+      "year": 2026,
+      "source": {
+        "kind": "html",
+        "status": "verified",
+        "url": "https://ntk.moy.su/index/priemnaja_komissija/0-48",
+        "section": "Набор за счёт бюджета субъекта РФ. Раздел адаптированной профессиональной подготовки, строки 1 и 2.",
+        "checkedAt": "2026-12-29T04:32:14.167145Z",
+        "sha256": "9346df8ebe2ddaca599f361c50f98cfc082a67fcb6f7a564570da2d2d4321b67"
+      },
+      "groups": [
+        {
+          "code": "13249",
+          "title": "Кухонный рабочий",
+          "form": "Очная",
+          "requirement": "После 9 класса",
+          "campus": "Новоуральск",
+          "branchSlug": null,
+          "durationMonths": 22,
+          "budgetPlaces": 10
+        },
+        {
+          "code": "16671",
+          "title": "Плотник",
+          "form": "Очная",
+          "requirement": "После 9 класса",
+          "campus": "Новоуральск",
+          "branchSlug": null,
+          "durationMonths": 22,
+          "budgetPlaces": 10
+        }
+      ]
+    }
+  ]
+}

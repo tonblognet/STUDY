@@ -12,6 +12,39 @@ describe("withdrawn organisation websites", () => {
     ...collegeDirectoryEntries,
   ];
 
+  it("withdraws a hijacked college address for every branch listing that exact URL", () => {
+    const dangerous = new Set(
+      entries
+        .filter(
+          ([slug, entry]) =>
+            slug.startsWith("college-") && entry.reason === "hijacked_domain",
+        )
+        .map(([, entry]) => entry.website),
+    );
+    for (const college of collegeDirectoryEntries) {
+      if (college.website && dangerous.has(college.website)) {
+        expect(officialWebsite(college), college.slug).not.toBe(
+          college.website,
+        );
+      }
+    }
+    const head = collegeDirectoryEntries.find(
+      (row) => row.slug === "college-110820",
+    )!;
+    const sameCollege = collegeDirectoryEntries.filter(
+      (row) => row.website === head.website,
+    );
+    expect(sameCollege).toHaveLength(19);
+    for (const entry of sameCollege) {
+      expect(officialWebsite(entry)).toBe("https://mocomk.ru/");
+    }
+    expect(
+      collegeDirectoryEntries.some(
+        (row) => row.kind === "branch" && row.website === head.website,
+      ),
+    ).toBe(true);
+  });
+
   it("hides expired and gambling domains discovered when retrying college links", () => {
     for (const id of ["103497", "103621", "111073", "111112", "111781"]) {
       const college = collegeDirectoryEntries.find(
@@ -80,11 +113,18 @@ describe("withdrawn organisation websites", () => {
 
   it("replaces a withdrawn address only with one confirmed by an official page", () => {
     const replaced = entries.filter(([, entry]) => entry.replacement);
-    expect(replaced.map(([slug]) => slug).sort()).toEqual([
-      "college-10006805",
-      "college-102716",
-      "russia-10006805",
-    ]);
+    const medicalCollege = replaced.filter(
+      ([, entry]) => entry.replacement?.website === "https://mocomk.ru/",
+    );
+    expect(medicalCollege).toHaveLength(19);
+    expect(
+      replaced
+        .filter(
+          ([, entry]) => entry.replacement?.website !== "https://mocomk.ru/",
+        )
+        .map(([slug]) => slug)
+        .sort(),
+    ).toEqual(["college-10006805", "college-102716", "russia-10006805"]);
     for (const [slug, entry] of replaced) {
       const replacement = entry.replacement!;
       expect(replacement.website, slug).toMatch(/^https:\/\//);

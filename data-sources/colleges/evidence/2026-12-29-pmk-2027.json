@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "slug": "college-106796",
+  "year": 2027,
+  "status": "pending_review",
+  "reason": "Презентация от 15 октября 2026 года предшествует приказу № 1382-Д от 26 ноября. Перед публикацией сверить группы с приложением к приказу. Для сварщика отдельно проверить код. На страницах 17–19 проходной балл 2026 года указан без разделения по финансированию.",
+  "source": {
+    "kind": "pdf",
+    "url": "https://pmk-online.ru/documents/priyomnaya-kampaniya/ulRQMjK32.pdf",
+    "section": "Страницы PDF 2 и 3 — набор после 9 классов, 5–19 — форма, срок, бюджет и история. Страница 25 — год приёма документов.",
+    "sha256": "d4737120c2ec356dfc54be6a6bf1ddeb3353a54f769ec6b47cd5c6a8e6324add",
+    "hashScope": "Байты файла PDF",
+    "checkedAt": "2026-12-29T04:34:43.285544Z"
+  },
+  "codeSource": {
+    "kind": "html",
+    "url": "https://pmk-online.ru/abiturients/",
+    "checkedAt": "2026-12-29T04:32:21.227986Z",
+    "sha256": "be7cc83dbef54eeee90cd6ac9eecf978e8ae64964d87c5d38d09200378e9c446",
+    "hashScope": "Байты HTML до декодирования текста",
+    "section": "Ссылка «Презентация приёмной кампании 2027 года». Только для сверки кодов по названию взяты таблицы 1 и 2 набора 2026 года. Числа мест из этих таблиц не используются."
+  },
+  "groups": [
+    {
+      "code": "22.02.11",
+      "title": "Обработка металлов в металлургическом производстве",
+      "codeLocator": "Таблица 1, строка 8 с учётом шапки",
+      "profilePage": 5,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 34,
+      "announcedBudgetPlaces": 50,
+      "announcedNonBudgetPlaces": null,
+      "history": {
+        "year": 2026,
+        "minimumPassingScore": 3.52,
+        "funding": "budget",
+        "status": "verified"
+      }
+    },
+    {
+      "code": "13.02.13",
+      "title": "Эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+      "codeLocator": "Таблица 1, строка 3 с учётом шапки",
+      "profilePage": 7,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 34,
+      "announcedBudgetPlaces": 50,
+      "announcedNonBudgetPlaces": null,
+      "history": {
+        "year": 2026,
+        "minimumPassingScore": 3.75,
+        "funding": "budget",
+        "status": "verified"
+      }
+    },
+    {
+      "code": "15.02.17",
+      "title": "Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)",
+      "codeLocator": "Таблица 1, строка 5 с учётом шапки",
+      "profilePage": 9,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 34,
+      "announcedBudgetPlaces": 50,
+      "announcedNonBudgetPlaces": null,
+      "history": {
+        "year": 2026,
+        "minimumPassingScore": 3.52,
+        "funding": "budget",
+        "status": "verified"
+      }
+    },
+    {
+      "code": "15.02.16",
+      "title": "Технология машиностроения",
+      "codeLocator": "Таблица 1, строка 4 с учётом шапки",
+      "profilePage": 11,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 34,
+      "announcedBudgetPlaces": 75,
+      "announcedNonBudgetPlaces": null,
+      "history": {
+        "year": 2026,
+        "minimumPassingScore": 3.82,
+        "funding": "budget",
+        "status": "verified"
+      }
+    },
+    {
+      "code": "22.02.09",
+      "title": "Металлургия чёрных металлов",
+      "codeLocator": "Таблица 1, строка 7 с учётом шапки",
+      "profilePage": 13,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 34,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": null,
+      "history": {
+        "year": 2026,
+        "minimumPassingScore": 3.37,
+        "funding": "budget",
+        "status": "verified"
+      }
+    },
+    {
+      "code": "22.01.11",
+      "title": "Оператор металлургического производства",
+      "codeLocator": "Таблица 1, строка 6 с учётом шапки",
+      "profilePage": 15,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 22,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": null,
+      "history": {
+        "year": 2026,
+        "minimumPassingScore": 3.36,
+        "funding": "budget",
+        "status": "verified"
+      }
+    },
+    {
+      "code": null,
+      "title": "Сварщик (ручной и частично механизированной сварки (наплавки))",
+      "codeLocator": null,
+      "profilePage": 16,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 22,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": null,
+      "history": null
+    },
+    {
+      "code": "09.02.11",
+      "title": "Разработка и управление программным обеспечением",
+      "codeLocator": "Таблица 1, строка 2 с учётом шапки",
+      "profilePage": 17,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 46,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": 25,
+      "history": {
+        "year": 2026,
+        "minimumPassingScore": 3.88,
+        "funding": null,
+        "status": "pending_review"
+      }
+    },
+    {
+      "code": "38.02.03",
+      "title": "Операционная деятельность в логистике",
+      "codeLocator": "Таблица 2, строка 4 с учётом шапки",
+      "profilePage": 18,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 34,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": 25,
+      "history": {
+        "year": 2026,
+        "minimumPassingScore": 3.95,
+        "funding": null,
+        "status": "pending_review"
+      }
+    },
+    {
+      "code": "40.02.04",
+      "title": "Юриспруденция",
+      "codeLocator": "Таблица 1, строка 9 с учётом шапки",
+      "profilePage": 19,
+      "afterGrade": 9,
+      "form": "Очная",
+      "durationMonths": 34,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": 25,
+      "history": {
+        "year": 2026,
+        "minimumPassingScore": 4.0,
+        "funding": null,
+        "status": "pending_review"
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import {
   type CollegeAdmissions,
 } from "@/lib/colleges/admissions";
 import { getCollegeProfile } from "@/lib/colleges/profiles";
+import { getCollegeVocationalTraining } from "@/lib/colleges/vocational-training";
 import { officialWebsite } from "@/lib/website-health";
 import {
   formatDate,
@@ -76,6 +77,15 @@ function Admissions({ data }: { data: CollegeAdmissions }) {
             </h2>
             {plan.note && <Hint label="О плане приёма">{plan.note}</Hint>}
           </div>
+          {plan.additionalSources?.map((source) => (
+            <SourceLine
+              key={source.url}
+              year={plan.year}
+              url={source.url}
+              label={source.section}
+              checkedAt={source.checkedAt}
+            />
+          ))}
         </div>
       </div>
       {history && (
@@ -125,11 +135,13 @@ function Admissions({ data }: { data: CollegeAdmissions }) {
               group.form,
               group.afterGrade,
               group.campus,
+              group.profile,
             ])}
           >
             <div className="stack stack--tight">
               <h3 className="ledger__title">
                 {group.title}
+                {group.profile && ` · ${group.profile}`}
                 {group.campus && ` · ${group.campus}`}
               </h3>
               <p className="ledger__meta">
@@ -212,6 +224,14 @@ export default async function CollegePage({ params, searchParams }: Props) {
   const programs = profile?.programs ?? [];
   const { year, grade } = await searchParams;
   const after = grade === "9" ? 9 : grade === "11" ? 11 : undefined;
+  const vocational =
+    after ||
+    (year !== undefined && (typeof year !== "string" || !/^20\d\d$/.test(year)))
+      ? undefined
+      : getCollegeVocationalTraining(
+          college.slug,
+          year === undefined ? undefined : Number(year),
+        );
   const years = getCollegeAdmissionYears(college.slug).filter((y) =>
     hasCollegeIntake(college.slug, y, after),
   );
@@ -477,6 +497,64 @@ export default async function CollegePage({ params, searchParams }: Props) {
             <Admissions data={admissions} />
             {programList}
           </>
+        )}
+
+        {vocational && (
+          <section
+            className="section"
+            id="vocational"
+            aria-labelledby="vocational-title"
+          >
+            <div className="section__head">
+              <h2 id="vocational-title">
+                Адаптированные программы профессионального обучения ·{" "}
+                {vocational.year}
+              </h2>
+            </div>
+            <ul className="ledger">
+              {vocational.groups.map((group) => (
+                <li
+                  className="ledger__row"
+                  key={JSON.stringify([
+                    group.code,
+                    group.campus,
+                    group.branchSlug,
+                  ])}
+                >
+                  <div className="stack stack--tight">
+                    <h3 className="ledger__title">{group.title}</h3>
+                    <p className="ledger__meta">
+                      <b>{group.code}</b>
+                      <span>{group.campus}</span>
+                      {group.form && <span>{group.form}</span>}
+                      <span>{durationLabel(group.durationMonths)}</span>
+                    </p>
+                    {group.requirement && (
+                      <p className="ledger__sub">{group.requirement}</p>
+                    )}
+                  </div>
+                  <div className="stack stack--tight">
+                    <p className="ledger__nums">
+                      <span className="ledger__num">
+                        <b className="mark">
+                          {formatNumber(group.budgetPlaces)}
+                        </b>{" "}
+                        {placesLabel(group.budgetPlaces, "budget")}
+                      </span>
+                    </p>
+                    <div className="ledger__side">
+                      <SourceLine
+                        year={vocational.year}
+                        label="план приёма"
+                        url={vocational.source.url}
+                        checkedAt={vocational.source.checkedAt}
+                      />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {branches.length > 0 && (

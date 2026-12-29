@@ -65,11 +65,16 @@ assert.equal(
 assert.deepEqual(JSON.parse(await readBody(readiness, 1024)), {
   status: "ready",
 });
-for (const path of ["/", "/support", "/pricing"]) {
+const vocational = "/colleges/college-106742?year=2027";
+for (const path of ["/", "/support", "/pricing", vocational]) {
   const response = await request(path);
   assert.equal(response.status, 200, `container route ${path}`);
   const html = await readBody(response, 2 * 1024 * 1024);
   assert.match(html, /<main(?:\s|>)/);
+  if (path === vocational) {
+    assert.match(html, /id="vocational"/);
+    assert.match(html, /Петрокаменск/);
+  }
   if (path === "/") {
     const asset = html.match(
       /(?:src|href)="([^"<>]*\/_next\/static\/[^"<>]+\.(?:js|css))"/,

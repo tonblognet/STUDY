@@ -111,6 +111,25 @@ describe("college directory", () => {
 });
 
 describe("college profiles from official sites", () => {
+  it("keeps the Parus announcement separate from confirmed admission plans", () => {
+    const profile = getCollegeProfile("college-105020")!;
+    expect(profile.programs.map(({ code }) => code)).toEqual([
+      "54.02.01",
+      "38.02.01",
+      "09.02.11",
+      "38.02.08",
+      "40.02.04",
+    ]);
+    expect(
+      profile.programs.every(
+        ({ sourceYear, forms }) => sourceYear === 2027 && forms === null,
+      ),
+    ).toBe(true);
+    expect(
+      searchColleges({ q: "Подольский колледж Парус", year: "2027" }).total,
+    ).toBe(0);
+  });
+
   it("keeps the first Altai college's actual link and skips a conflicting medical code", () => {
     expect(
       getCollegeProfile("college-102284")?.contacts.telephone?.sourceUrl,

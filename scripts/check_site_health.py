@@ -60,8 +60,8 @@ SIGNS = {
         r"domain (?:is )?for sale|this domain (?:is|may be) for sale|buy this domain|"
         r"parked (?:free|domain)|reg\.ru.{0,40}парковк|сайт не опубликован|"
         r"срок регистрации домена(?: \S+)? ист[её]к|account (?:has been )?suspended|"
-        r"домен зарегистрирован через|домен не привязан к хостингу|не добавлен на хостинг|"
-        r"expireddomains|afternic",
+        r"домен зарегистрирован (?:через|[—–-] ru-tld\.ru)|домен не привязан к хостингу|не добавлен на хостинг|"
+        r"expireddomains|afternic|namebright [—–-] domain expired",
         re.I,
     ),
     # The hosting switched the site off. The address may still belong to the
@@ -81,7 +81,7 @@ def visible_head(raw: bytes) -> tuple[str, str]:
     if text.count("�") > 20:
         text = raw.decode("cp1251", "replace")
     title_match = re.search(r"<title[^>]*>(.*?)</title>", text, re.S | re.I)
-    title = html.unescape(re.sub(r"\s+", " ", title_match.group(1))).strip() if title_match else ""
+    title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else ""
     body = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", text, flags=re.S | re.I)
     body = html.unescape(re.sub(r"<[^>]+>", " ", body))
     return title, re.sub(r"\s+", " ", body).strip()[:3000]
