@@ -5,6 +5,8 @@ const filters = new Set([
   "city",
   "region",
   "ownership",
+  "grade",
+  "year",
   "sort",
   "has",
   "page",
@@ -27,6 +29,10 @@ export function isCatalogSearch(href: string) {
   for (const [key, value] of params) {
     if (
       !filters.has(key) ||
+      (key === "grade" &&
+        (!href.startsWith("/colleges?") || !["9", "11"].includes(value))) ||
+      (key === "year" &&
+        (!/^\/(programs|colleges)\?/.test(href) || !/^20\d\d$/.test(value))) ||
       !value.trim() ||
       value.length > 160 ||
       params.getAll(key).length !== 1
@@ -156,6 +162,9 @@ export function searchTitle(href: string) {
         break;
       case "detailed":
         parts.push("С условиями приёма");
+        break;
+      case "grade":
+        parts.push(`После ${value} класса`);
         break;
       case "group":
         parts.push(`Группа ${value}`);

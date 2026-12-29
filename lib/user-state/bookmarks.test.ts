@@ -105,6 +105,10 @@ describe("закладки каталога", () => {
     }
     expect(isCatalogSearch("/universities?region=test&sort=name")).toBe(true);
     expect(isCatalogSearch("/colleges?city=city&ownership=public")).toBe(true);
+    expect(isCatalogSearch("/colleges?year=2027&grade=9")).toBe(true);
+    expect(isCatalogSearch("/programs?year=2027&funding=paid")).toBe(true);
+    expect(isCatalogSearch("/programs?grade=11")).toBe(false);
+    expect(isCatalogSearch("/colleges?year=2027&grade=10")).toBe(false);
     expect(
       userStateSchema.safeParse({
         ...state,

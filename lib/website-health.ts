@@ -45,6 +45,44 @@ const vguyuFarEastWebsite: ConfirmedWebsite = {
 };
 
 export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
+  // Повторная проверка не ответивших 9 декабря адресов. Хеши первых
+  // 400 000 байт ответа или всего ответа, если он меньше.
+  "college-103497": {
+    website: "http://вкуинт.рф",
+    reason: "hijacked_domain",
+    observed: "Переадресация на oss-it.ru с заголовком казино Dragon Money",
+    bodySha256Prefix: "8ff1aef683d48a8c",
+    checkedAt: "2026-12-29T04:16:54.375767Z",
+  },
+  "college-103621": {
+    website: "https://votkkir.ru",
+    reason: "hijacked_domain",
+    observed: "Переадресация на wsesam.ru с рейтингом онлайн-казино",
+    bodySha256Prefix: "912bc382edcc1f2c",
+    checkedAt: "2026-12-29T04:17:21.315206Z",
+  },
+  "college-111073": {
+    website: "http://бстт.рф",
+    reason: "hijacked_domain",
+    observed: "Онлайн-казино Yard Casino в заголовке главной страницы",
+    bodySha256Prefix: "214f6130d75dac5f",
+    checkedAt: "2026-12-29T04:16:50.294179Z",
+  },
+  "college-111112": {
+    website: "http://www.втжтик.рф",
+    reason: "parked_domain",
+    observed:
+      "Страница регистратора сообщает об истечении срока регистрации домена",
+    bodySha256Prefix: "61a20de22d7608b1",
+    checkedAt: "2026-12-29T04:16:58.606976Z",
+  },
+  "college-111781": {
+    website: "http://пу28речное.рф",
+    reason: "hijacked_domain",
+    observed: "Онлайн-казино On-X Casino в заголовке главной страницы",
+    bodySha256Prefix: "d409f98bce7f8a5f",
+    checkedAt: "2026-12-29T04:16:58.489197Z",
+  },
   "college-102716": {
     website: "http://www.pedcolledge.ru",
     reason: "unrelated_content",

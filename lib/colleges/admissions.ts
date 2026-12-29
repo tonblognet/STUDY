@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { officialWebsite } from "@/lib/website-health";
-import { getCollege, safeWebsite } from "./directory";
+import { getCollege, safeWebsite } from "./registry";
 
 const text = z.string().trim().min(1).max(500);
 const year = z.int().min(2000).max(2100);
@@ -146,8 +146,9 @@ export const collegeAdmissionsSchema = z
     colleges: z.array(college),
   })
   .refine(
-    ({ colleges }) => unique(colleges, (item) => item.slug),
-    "Повтор колледжа",
+    ({ colleges }) =>
+      unique(colleges, ({ slug, plan }) => `${slug}:${plan.year}`),
+    "Повтор плана колледжа за один год",
   );
 
 export type CollegeAdmissions = z.infer<typeof college>;
@@ -160,10 +161,37 @@ const { colleges } = collegeAdmissionsSchema.parse(
     ),
   ),
 );
-const bySlug = new Map(colleges.map((entry) => [entry.slug, entry]));
+const bySlug = Map.groupBy(colleges, (entry) => entry.slug);
+for (const plans of bySlug.values()) {
+  plans.sort((a, b) => b.plan.year - a.plan.year);
+}
 
-export function getCollegeAdmissions(slug: string) {
-  return bySlug.get(slug);
+export const collegeAdmissionYears = [
+  ...new Set(colleges.map(({ plan }) => plan.year)),
+].sort((a, b) => b - a);
+
+export function getCollegeAdmissionYears(slug: string) {
+  return bySlug.get(slug)?.map(({ plan }) => plan.year) ?? [];
+}
+
+export function getCollegeAdmissions(slug: string, year?: number) {
+  const plans = bySlug.get(slug);
+  return year === undefined
+    ? plans?.[0]
+    : plans?.find(({ plan }) => plan.year === year);
+}
+
+export function hasCollegeIntake(slug: string, year?: number, grade?: 9 | 11) {
+  return (
+    bySlug
+      .get(slug)
+      ?.some(
+        ({ plan }) =>
+          (year === undefined || plan.year === year) &&
+          (grade === undefined ||
+            plan.groups.some((group) => group.afterGrade === grade)),
+      ) ?? false
+  );
 }
 
 export function collegePlansForYear(year: number) {

@@ -12,6 +12,18 @@ describe("withdrawn organisation websites", () => {
     ...collegeDirectoryEntries,
   ];
 
+  it("hides expired and gambling domains discovered when retrying college links", () => {
+    for (const id of ["103497", "103621", "111073", "111112", "111781"]) {
+      const college = collegeDirectoryEntries.find(
+        (row) => row.slug === `college-${id}`,
+      )!;
+      expect(officialWebsite(college), id).toBeNull();
+      expect(withdrawnWebsites[college.slug].reason).toBe(
+        id === "111112" ? "parked_domain" : "hijacked_domain",
+      );
+    }
+  });
+
   it("names real catalog universities and colleges by the exact listed address", () => {
     expect(entries.length).toBeGreaterThan(0);
     for (const [slug, entry] of entries) {

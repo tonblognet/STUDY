@@ -3,6 +3,7 @@ import {
   budgetTotal,
   collegeAdmissionsSchema,
   collegePlansForYear,
+  getCollegeAdmissionYears,
   getCollegeAdmissions,
 } from "./admissions";
 
@@ -11,6 +12,73 @@ const kotlas = getCollegeAdmissions("college-103176")!;
 const spask = getCollegeAdmissions("college-109725")!;
 
 describe("college admission plans", () => {
+  it("uses only the unambiguous budget rows at the shipbuilding college in 2027", () => {
+    const { groups } = getCollegeAdmissions("college-112727", 2027)!.plan;
+    expect(groups).toHaveLength(23);
+    expect(budgetTotal(groups.filter((g) => g.afterGrade === 9))).toBe(975);
+    expect(budgetTotal(groups.filter((g) => g.afterGrade === 11))).toBe(25);
+    expect(groups.every((g) => g.nonBudgetPlaces === null)).toBe(true);
+    expect(groups.some((g) => g.code === "09.02.17")).toBe(false);
+    expect(groups.filter((g) => g.code === "15.01.05")).toMatchObject([
+      { afterGrade: 9, durationMonths: 22, budgetPlaces: 75 },
+      { afterGrade: 11, durationMonths: 10, budgetPlaces: 25 },
+    ]);
+  });
+
+  it("separates personal and company funding from application counts", () => {
+    const { groups } = getCollegeAdmissions("college-103126", 2026)!.plan;
+    expect(budgetTotal(groups)).toBeNull();
+    expect(groups.find((g) => g.code === "13.02.13")).toMatchObject({
+      nonBudgetPlaces: 20,
+      note: expect.stringContaining("5 за счёт физических лиц"),
+    });
+    expect(groups.filter((g) => g.code === "18.01.34")).toHaveLength(2);
+  });
+
+  it("preserves selection, tuition and correspondence study in the regional plans", () => {
+    const rubtsovsk = getCollegeAdmissions("college-102303", 2026)!.plan;
+    expect(
+      rubtsovsk.groups.find((g) => g.code === "49.02.01")?.selection,
+    ).toContain("нормативы");
+    const murom = getCollegeAdmissions("college-103424", 2026)!.plan;
+    expect(murom.tuitionPeriod).toBe("year");
+    expect(murom.groups.every((g) => g.tuitionRoubles === 106700)).toBe(true);
+    const astrakhan = getCollegeAdmissions("college-103248", 2026)!.plan;
+    expect(astrakhan.groups.filter((g) => g.code === "44.02.02")).toMatchObject(
+      [
+        { afterGrade: 9, form: "Очная", budgetPlaces: 75, nonBudgetPlaces: 50 },
+        {
+          afterGrade: 11,
+          form: "Заочная",
+          budgetPlaces: 0,
+          nonBudgetPlaces: 25,
+        },
+      ],
+    );
+  });
+
+  it("keeps the previous intake separate and never falls back for an explicit year", () => {
+    expect(getCollegeAdmissions(spask.slug, 2025)).toBeUndefined();
+    expect(getCollegeAdmissions(kotlas.slug, 2027)).toBeUndefined();
+    expect(getCollegeAdmissionYears("college-0")).toEqual([]);
+    expect(getCollegeAdmissionYears(spask.slug)).toEqual([2027, 2026]);
+    expect(getCollegeAdmissions(spask.slug, 2027)).toBe(spask);
+    const previous = getCollegeAdmissions(spask.slug, 2026)!.plan;
+    expect(previous.groups).toHaveLength(11);
+    expect(previous.groups.find((row) => row.form === "Заочная")).toMatchObject(
+      {
+        code: "08.02.01",
+        afterGrade: 11,
+        tuitionRoubles: 80000,
+        nonBudgetPlaces: 50,
+      },
+    );
+    expect(previous.groups.filter((row) => row.selection)).toHaveLength(3);
+    expect(spask.plan.groups.every((row) => row.tuitionRoubles === null)).toBe(
+      true,
+    );
+  });
+
   it("does not turn a missing group count into zero", () => {
     const [group] = spask.plan.groups;
     expect(budgetTotal([])).toBeNull();
@@ -74,6 +142,19 @@ describe("college admission plans", () => {
       { afterGrade: 11, form: "Очная", budgetPlaces: 25 },
       { afterGrade: 11, form: "Заочная", budgetPlaces: 75 },
     ]);
+  });
+
+  it("counts targeted seats within the 2026 total and only in that year", () => {
+    const seats = (year: number) =>
+      getCollegeAdmissions("college-109952", year)!.plan.groups.find(
+        (group) => group.code === "38.02.01" && group.form === "Заочная",
+      );
+    expect(seats(2026)).toMatchObject({
+      afterGrade: 11,
+      budgetPlaces: 50,
+      note: expect.stringContaining("25 мест на целевое обучение"),
+    });
+    expect(seats(2027)?.note).toBeUndefined();
   });
 
   it("uses only the 2027 budget columns from the St Petersburg order", () => {
@@ -311,6 +392,13 @@ describe("college admission plans", () => {
 describe("validation of college admissions", () => {
   const valid = (...colleges: unknown[]) =>
     collegeAdmissionsSchema.safeParse({ schemaVersion: 1, colleges }).success;
+
+  it("allows another year for the same college but rejects two plans in the same year", () => {
+    const next = structuredClone(vladimir);
+    next.plan.year++;
+    expect(valid(next, vladimir)).toBe(true);
+    expect(valid(next, vladimir, next)).toBe(false);
+  });
 
   it("pins the external PDF to one reviewed file, college and plan year", () => {
     expect(valid(spask)).toBe(true);

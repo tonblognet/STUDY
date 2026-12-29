@@ -10,6 +10,8 @@ import {
 } from "@/lib/colleges/directory";
 import {
   getCollegeAdmissions,
+  getCollegeAdmissionYears,
+  hasCollegeIntake,
   type CollegeAdmissions,
 } from "@/lib/colleges/admissions";
 import { getCollegeProfile } from "@/lib/colleges/profiles";
@@ -24,7 +26,10 @@ import {
 import { SourceLine } from "@/components/source-line";
 import { Hint } from "@/components/hint";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 function durationLabel(months: number) {
   const years = Math.floor(months / 12);
@@ -192,7 +197,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return college ? { title: college.name, description: college.legalName } : {};
 }
 
-export default async function CollegePage({ params }: Props) {
+export default async function CollegePage({ params, searchParams }: Props) {
   const college = getCollege((await params).slug);
   if (!college) notFound();
 
@@ -205,7 +210,35 @@ export default async function CollegePage({ params }: Props) {
     { label: "Электронная почта", fact: profile?.contacts.email },
   ].filter((item) => item.fact);
   const programs = profile?.programs ?? [];
-  const admissions = getCollegeAdmissions(college.slug);
+  const { year, grade } = await searchParams;
+  const after = grade === "9" ? 9 : grade === "11" ? 11 : undefined;
+  const years = getCollegeAdmissionYears(college.slug).filter((y) =>
+    hasCollegeIntake(college.slug, y, after),
+  );
+  const selected =
+    year === undefined ? years[0] : years.find((y) => String(y) === year);
+  const entry =
+    selected === undefined
+      ? undefined
+      : getCollegeAdmissions(college.slug, selected);
+  const admissions =
+    entry && after
+      ? {
+          ...entry,
+          plan: {
+            ...entry.plan,
+            groups: entry.plan.groups.filter((g) => g.afterGrade === after),
+          },
+          history: entry.history?.groups.some((g) => g.afterGrade === after)
+            ? {
+                ...entry.history,
+                groups: entry.history.groups.filter(
+                  (g) => g.afterGrade === after,
+                ),
+              }
+            : null,
+        }
+      : entry;
   const programList = programs.length > 0 && (
     <section
       id="programs"
@@ -411,6 +444,34 @@ export default async function CollegePage({ params }: Props) {
           </dl>
         </section>
 
+        {(years.length > 1 ||
+          (years.length > 0 && !admissions) ||
+          (after && getCollegeAdmissionYears(college.slug).length > 0)) && (
+          <nav className="chips" aria-label="Год приёма">
+            {years.map((y) => (
+              <Link
+                className={selected === y ? "chip chip--on" : "chip"}
+                aria-current={selected === y ? "page" : undefined}
+                key={y}
+                href={`?year=${y}${after ? "&grade=" + after : ""}#admissions`}
+              >
+                {y}
+              </Link>
+            ))}
+            {after && (
+              <Link
+                className="chip"
+                href={
+                  selected
+                    ? `?year=${selected}#admissions`
+                    : `/colleges/${college.slug}#admissions`
+                }
+              >
+                Все классы
+              </Link>
+            )}
+          </nav>
+        )}
         {admissions && (
           <>
             <Admissions data={admissions} />

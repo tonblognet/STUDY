@@ -51653,6 +51653,1314 @@
           "sourceSha256": "8b01be497a816d36010265c774e0b9591eec74f7948e100676644dc31b76fd59"
         }
       ]
+    },
+    {
+      "slug": "college-102274",
+      "contacts": {
+        "telephone": {
+          "value": "(3852) 50-78-50",
+          "sourceUrl": "https://www.musart22.ru/index.php/svedeniya-ob-organizatsii/osnovnye-svedeniya",
+          "checkedAt": "2026-12-29T04:08:05.441822Z",
+          "sourceSha256": "55152b55d4f81df5e6442b3d5fe09db80daaa96437f6da32fb3e2e02c0b6e61d",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "altgmk22@mail.ru",
+          "sourceUrl": "https://www.musart22.ru/index.php/svedeniya-ob-organizatsii/osnovnye-svedeniya",
+          "checkedAt": "2026-12-29T04:08:05.441822Z",
+          "sourceSha256": "55152b55d4f81df5e6442b3d5fe09db80daaa96437f6da32fb3e2e02c0b6e61d",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102278",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (3852) 36-44-55",
+          "sourceUrl": "https://www.kult22.ru/sveden/common",
+          "checkedAt": "2026-12-29T04:01:36.366412Z",
+          "sourceSha256": "3f9c594ccd4059ff5999e5dda1433a17c3b186b4671fc90794b17d7db803a807",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "info@kult22.ru",
+          "sourceUrl": "https://www.kult22.ru/sveden/common",
+          "checkedAt": "2026-12-29T04:01:36.366412Z",
+          "sourceSha256": "3f9c594ccd4059ff5999e5dda1433a17c3b186b4671fc90794b17d7db803a807",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102281",
+      "contacts": {
+        "telephone": {
+          "value": "8(385-64)31-2-07",
+          "sourceUrl": "https://blgcts.ru/info/sveden",
+          "checkedAt": "2026-12-29T04:07:46.502505Z",
+          "sourceSha256": "507be73e2c8cfd138743dbb7c5291d56e63a286185f23abbe821553230321bf9",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "bst@22edu.ru",
+          "sourceUrl": "https://blgcts.ru/info/sveden",
+          "checkedAt": "2026-12-29T04:07:46.502505Z",
+          "sourceSha256": "507be73e2c8cfd138743dbb7c5291d56e63a286185f23abbe821553230321bf9",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102284",
+      "contacts": {
+        "telephone": {
+          "value": "8-(385-2)-56-72-40",
+          "sourceUrl": "https://altask.ru/index.php/sveden-common",
+          "checkedAt": "2026-12-29T04:07:50.023816Z",
+          "sourceSha256": "b74fab193eb41301463cc428c163db1f2370a1d0105399ea9b5d0768bbf5b9b8",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102291",
+      "contacts": {
+        "telephone": {
+          "value": "8(3854)36-86-76",
+          "sourceUrl": "https://bpk22edu.ru/sveden/common/",
+          "checkedAt": "2026-12-29T04:07:49.396462Z",
+          "sourceSha256": "74ab3354295a9eed35411c736343d34cd9523abe74e246e5992d9dc02d8bee88",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "bpk@22edu.ru",
+          "sourceUrl": "https://bpk22edu.ru/sveden/common/",
+          "checkedAt": "2026-12-29T04:07:49.396462Z",
+          "sourceSha256": "74ab3354295a9eed35411c736343d34cd9523abe74e246e5992d9dc02d8bee88",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102295",
+      "contacts": {
+        "email": {
+          "value": "kam-pedkol@22edu.ru",
+          "sourceUrl": "https://kam-pedkol.ucoz.ru/index/0-2",
+          "checkedAt": "2026-12-29T04:07:57.263210Z",
+          "sourceSha256": "c1c04e429abbf41f10c911ca3ce2dd4d889aebc3577de45b35c867851b81cc51",
+          "sourceYear": null
+        }
+      },
+      "programs": [
+        {
+          "code": "44.02.01",
+          "title": "Дошкольное образование",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 14 — 44.02.01 Дошкольное образование",
+          "sourceUrl": "https://kam-pedkol.ucoz.ru/index/obrazovanie/0-166",
+          "checkedAt": "2026-12-29T04:07:59.992031Z",
+          "sourceSha256": "5c04180375ebaf1636e61a442464d67a8de53b45789db1d8167c77a1d9ed5131",
+          "sourceYear": 2025
+        },
+        {
+          "code": "44.02.02",
+          "title": "Преподавание в начальных классах",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 15 — 44.02.02 Преподавание в начальных классах",
+          "sourceUrl": "https://kam-pedkol.ucoz.ru/index/obrazovanie/0-166",
+          "checkedAt": "2026-12-29T04:07:59.992031Z",
+          "sourceSha256": "5c04180375ebaf1636e61a442464d67a8de53b45789db1d8167c77a1d9ed5131",
+          "sourceYear": 2025
+        },
+        {
+          "code": "44.02.02",
+          "title": "Преподавание в начальных классах",
+          "forms": "заочная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 16 — 44.02.02 Преподавание в начальных классах",
+          "sourceUrl": "https://kam-pedkol.ucoz.ru/index/obrazovanie/0-166",
+          "checkedAt": "2026-12-29T04:07:59.992031Z",
+          "sourceSha256": "5c04180375ebaf1636e61a442464d67a8de53b45789db1d8167c77a1d9ed5131",
+          "sourceYear": 2025
+        },
+        {
+          "code": "49.02.01",
+          "title": "Физическая культура",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 17 — 49.02.01 Физическая культура",
+          "sourceUrl": "https://kam-pedkol.ucoz.ru/index/obrazovanie/0-166",
+          "checkedAt": "2026-12-29T04:07:59.992031Z",
+          "sourceSha256": "5c04180375ebaf1636e61a442464d67a8de53b45789db1d8167c77a1d9ed5131",
+          "sourceYear": 2025
+        }
+      ]
+    },
+    {
+      "slug": "college-102301",
+      "contacts": {
+        "telephone": {
+          "value": "8(38557)96-301",
+          "sourceUrl": "https://rubteh.ru/sveden/common/",
+          "checkedAt": "2026-12-29T04:02:00.776696Z",
+          "sourceSha256": "b5b8cf9f0d9d5110bc35fb7d76728a743ea291875ee1c5d4e58647696bc6a6ef",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "rubteh@22edu.ru",
+          "sourceUrl": "https://rubteh.ru/sveden/common/",
+          "checkedAt": "2026-12-29T04:02:00.776696Z",
+          "sourceSha256": "b5b8cf9f0d9d5110bc35fb7d76728a743ea291875ee1c5d4e58647696bc6a6ef",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102303",
+      "contacts": {
+        "telephone": {
+          "value": "(38557) 70080",
+          "sourceUrl": "https://rub-rpc.ru/svedeniya-ob-obrazovatelnoj-organizatsii/osnovnye-svedeniya",
+          "checkedAt": "2026-12-29T04:07:58.218685Z",
+          "sourceSha256": "65c387817b60aef7d8e8ec79ab1bbe3f9773fb26e45210ce15eb5710ffc36ed3",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "rubrpc@22edu.ru",
+          "sourceUrl": "https://rub-rpc.ru/svedeniya-ob-obrazovatelnoj-organizatsii/osnovnye-svedeniya",
+          "checkedAt": "2026-12-29T04:07:58.218685Z",
+          "sourceSha256": "65c387817b60aef7d8e8ec79ab1bbe3f9773fb26e45210ce15eb5710ffc36ed3",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103100",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (4162) 66-11-89",
+          "sourceUrl": "https://aokik.ru/svedeniya/osnovnye-svedeniya/",
+          "checkedAt": "2026-12-29T04:08:17.735957Z",
+          "sourceSha256": "924da698e5f4bd27225fffab6359e88e31d1c4d7c8815c21e50526f63ed56df4",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "aouk28@mail.ru",
+          "sourceUrl": "https://aokik.ru/svedeniya/osnovnye-svedeniya/",
+          "checkedAt": "2026-12-29T04:08:17.735957Z",
+          "sourceSha256": "924da698e5f4bd27225fffab6359e88e31d1c4d7c8815c21e50526f63ed56df4",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103114",
+      "contacts": {
+        "telephone": {
+          "value": "8 (4162) 52-63-43",
+          "sourceUrl": "https://amurkst.ru/svedeniya/osnovnye-svedeniya/",
+          "checkedAt": "2026-12-29T04:08:27.649963Z",
+          "sourceSha256": "f597886b1bee2211b37c6c2149d61effad22c9a42927080d6dd85c3276d6bd95",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "blg_prof_akst@obramur.ru",
+          "sourceUrl": "https://amurkst.ru/svedeniya/osnovnye-svedeniya/",
+          "checkedAt": "2026-12-29T04:08:27.649963Z",
+          "sourceSha256": "f597886b1bee2211b37c6c2149d61effad22c9a42927080d6dd85c3276d6bd95",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103116",
+      "contacts": {
+        "email": {
+          "value": "raich_prof_rit@obramur.ru",
+          "sourceUrl": "https://www.rayrit.ru/index/osnovnye_svedenija/0-41",
+          "checkedAt": "2026-12-29T04:08:49.885883Z",
+          "sourceSha256": "84b1c952b6f38445adce4afdedad31f1c521a24171dff9c7bb738a7082aa4eb9",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103149",
+      "contacts": {
+        "telephone": {
+          "value": "8 (81838) 6-40-26",
+          "sourceUrl": "https://ngk29.ru/Svedeniya-ob-obrazovatelnoy-organizacii/Osnovnie-svedeniya",
+          "checkedAt": "2026-12-29T04:09:09.540224Z",
+          "sourceSha256": "7bfa8f9ccc787d134820090522c8fb882212cc8129da7cf3cc7a05e49366cfed",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "ngtpriem@mail.ru",
+          "sourceUrl": "https://ngk29.ru/Svedeniya-ob-obrazovatelnoy-organizacii/Osnovnie-svedeniya",
+          "checkedAt": "2026-12-29T04:09:09.540224Z",
+          "sourceSha256": "7bfa8f9ccc787d134820090522c8fb882212cc8129da7cf3cc7a05e49366cfed",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103233",
+      "contacts": {
+        "telephone": {
+          "value": "(8512)54-08-35",
+          "sourceUrl": "https://www.akvt.ru/osnovnye-svedeniya-2-2/osnovnye-svedeniya-ob-obrazovatelnoj-organizaczii/",
+          "checkedAt": "2026-12-29T04:09:27.122500Z",
+          "sourceSha256": "0134706a15b24727de09b3ebbef80bcf9badffe33ab031517c2947479ea6face",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "office@akvt.astrobl.ru",
+          "sourceUrl": "https://www.akvt.ru/osnovnye-svedeniya-2-2/osnovnye-svedeniya-ob-obrazovatelnoj-organizaczii/",
+          "checkedAt": "2026-12-29T04:09:27.122500Z",
+          "sourceSha256": "0134706a15b24727de09b3ebbef80bcf9badffe33ab031517c2947479ea6face",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103248",
+      "contacts": {
+        "telephone": {
+          "value": "(8512) 51-10-52",
+          "sourceUrl": "https://aspk.org/information-about-the-educational-organization/osnovnye-svedeniya/",
+          "checkedAt": "2026-12-29T04:09:16.341218Z",
+          "sourceSha256": "7f409f78480bf70ad0a55ba56a3553c62c75145ed664a34fc77f1d189ebce998",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "info@aspk.astrobl.ru",
+          "sourceUrl": "https://aspk.org/information-about-the-educational-organization/osnovnye-svedeniya/",
+          "checkedAt": "2026-12-29T04:09:16.341218Z",
+          "sourceSha256": "7f409f78480bf70ad0a55ba56a3553c62c75145ed664a34fc77f1d189ebce998",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103272",
+      "contacts": {
+        "email": {
+          "value": "apl119@belgov.ru",
+          "sourceUrl": "https://alexaat.ru/?page_id=9681",
+          "checkedAt": "2026-12-29T04:09:24.588901Z",
+          "sourceSha256": "57d3cad8a19d2968989c399b2f8dfa2843e800b3b57b53300efa7261ec9ea9ca",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103273",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (4722) 26-02-82",
+          "sourceUrl": "https://bmt31.ru/sveden/common/",
+          "checkedAt": "2026-12-29T04:04:49.948123Z",
+          "sourceSha256": "172cba26f2f8dd719ad7772bb526e869bf2c30680bb20ebc69464e21cbb161bc",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "belpu4@yandex.ru",
+          "sourceUrl": "https://bmt31.ru/sveden/common/",
+          "checkedAt": "2026-12-29T04:04:49.948123Z",
+          "sourceSha256": "172cba26f2f8dd719ad7772bb526e869bf2c30680bb20ebc69464e21cbb161bc",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103275",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (4722) 35-96-57",
+          "sourceUrl": "https://beltop.ru/sveden/common/29-svedenija-o-tehnikume.html",
+          "checkedAt": "2026-12-29T04:09:42.568178Z",
+          "sourceSha256": "7f03f2c17d984932d0abd421e3910b2f36f17547b033cd5fcfe4154aa165de65",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103317",
+      "contacts": {
+        "telephone": {
+          "value": "8 (4832) 74-06-74",
+          "sourceUrl": "https://amosov32.ru/o-tehnikume/osnovnye-svedenia/",
+          "checkedAt": "2026-12-29T04:09:52.471746Z",
+          "sourceSha256": "722dbbe6d8310e3ed9407d4e2ca40c3b83305e31c502b8f669405b4ee393a508",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "medu2@mail.ru",
+          "sourceUrl": "https://amosov32.ru/o-tehnikume/osnovnye-svedenia/",
+          "checkedAt": "2026-12-29T04:09:52.471746Z",
+          "sourceSha256": "722dbbe6d8310e3ed9407d4e2ca40c3b83305e31c502b8f669405b4ee393a508",
+          "sourceYear": null
+        }
+      },
+      "programs": [
+        {
+          "code": "31.02.01",
+          "title": "Лечебное дело",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 2 — 31.02.01 Лечебное дело",
+          "sourceUrl": "https://amosov32.ru/o-tehnikume/obrazovanie/",
+          "checkedAt": "2026-12-29T04:09:55.069706Z",
+          "sourceSha256": "5b69de7347d4b7b54c16d7878a9806ed61067ae1e3cc7e8e5ec5a63fe5e64e0b",
+          "sourceYear": null
+        },
+        {
+          "code": "31.02.01",
+          "title": "Лечебное дело",
+          "forms": "очно-заочная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 4 — 31.02.01 Лечебное дело",
+          "sourceUrl": "https://amosov32.ru/o-tehnikume/obrazovanie/",
+          "checkedAt": "2026-12-29T04:09:55.069706Z",
+          "sourceSha256": "5b69de7347d4b7b54c16d7878a9806ed61067ae1e3cc7e8e5ec5a63fe5e64e0b",
+          "sourceYear": null
+        },
+        {
+          "code": "31.02.02",
+          "title": "Акушерское дело",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 5 — 31.02.02 Акушерское дело",
+          "sourceUrl": "https://amosov32.ru/o-tehnikume/obrazovanie/",
+          "checkedAt": "2026-12-29T04:09:55.069706Z",
+          "sourceSha256": "5b69de7347d4b7b54c16d7878a9806ed61067ae1e3cc7e8e5ec5a63fe5e64e0b",
+          "sourceYear": null
+        },
+        {
+          "code": "33.02.01",
+          "title": "Фармация",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 6 — 33.02.01 Фармация",
+          "sourceUrl": "https://amosov32.ru/o-tehnikume/obrazovanie/",
+          "checkedAt": "2026-12-29T04:09:55.069706Z",
+          "sourceSha256": "5b69de7347d4b7b54c16d7878a9806ed61067ae1e3cc7e8e5ec5a63fe5e64e0b",
+          "sourceYear": null
+        },
+        {
+          "code": "33.02.01",
+          "title": "Фармация",
+          "forms": "очно-заочная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 8 — 33.02.01 Фармация",
+          "sourceUrl": "https://amosov32.ru/o-tehnikume/obrazovanie/",
+          "checkedAt": "2026-12-29T04:09:55.069706Z",
+          "sourceSha256": "5b69de7347d4b7b54c16d7878a9806ed61067ae1e3cc7e8e5ec5a63fe5e64e0b",
+          "sourceYear": null
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технологии индустрии красоты",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 12 — 43.02.17 Технологии индустрии красоты",
+          "sourceUrl": "https://amosov32.ru/o-tehnikume/obrazovanie/",
+          "checkedAt": "2026-12-29T04:09:55.069706Z",
+          "sourceSha256": "5b69de7347d4b7b54c16d7878a9806ed61067ae1e3cc7e8e5ec5a63fe5e64e0b",
+          "sourceYear": null
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технологии индустрии красоты",
+          "forms": "заочная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 14 — 43.02.17 Технологии индустрии красоты",
+          "sourceUrl": "https://amosov32.ru/o-tehnikume/obrazovanie/",
+          "checkedAt": "2026-12-29T04:09:55.069706Z",
+          "sourceSha256": "5b69de7347d4b7b54c16d7878a9806ed61067ae1e3cc7e8e5ec5a63fe5e64e0b",
+          "sourceYear": null
+        }
+      ]
+    },
+    {
+      "slug": "college-103336",
+      "contacts": {
+        "telephone": {
+          "value": "8 (4832) 74-35-69",
+          "sourceUrl": "https://bstex.ru/page9281939.html",
+          "checkedAt": "2026-12-29T04:09:50.205166Z",
+          "sourceSha256": "3cf9e19f91e4578e19ec1012b86274358d698861b1f374219cf9122e81859401",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "bstex@bstex.ru",
+          "sourceUrl": "https://bstex.ru/page9281939.html",
+          "checkedAt": "2026-12-29T04:09:50.205166Z",
+          "sourceSha256": "3cf9e19f91e4578e19ec1012b86274358d698861b1f374219cf9122e81859401",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103353",
+      "contacts": {
+        "email": {
+          "value": "tppk@tppk32.ru",
+          "sourceUrl": "https://tppk32.ru/%d0%be%d1%81%d0%bd%d0%be%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f/",
+          "checkedAt": "2026-12-29T04:09:56.061550Z",
+          "sourceSha256": "7588642de1ab7b8aab1dc56e222ffec91f45f075f63df329a00ec17c5cd36207",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-103699",
+      "contacts": {
+        "email": {
+          "value": "mail@butmk.zdrav36.ru",
+          "sourceUrl": "https://butmed.nubex.ru/sveden/common/",
+          "checkedAt": "2026-12-29T04:10:41.357281Z",
+          "sourceSha256": "06c44b0e3492dfdad44006dab0b28c857c5ee9aeaad89186d13ff28968ec94ea",
+          "sourceYear": null
+        }
+      },
+      "programs": [
+        {
+          "code": "31.02.01",
+          "title": "Лечебное дело",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 2 — 31.02.01 Лечебное дело",
+          "sourceUrl": "https://butmed.nubex.ru/sveden/education/",
+          "checkedAt": "2026-12-29T04:10:43.820690Z",
+          "sourceSha256": "b1dbd4f4c01f7be5bde18fe96e0c9690cab417c329de894a607aae972f03cf06",
+          "sourceYear": null
+        },
+        {
+          "code": "34.02.01",
+          "title": "Сестринское дело",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 3 — 34.02.01 Сестринское дело",
+          "sourceUrl": "https://butmed.nubex.ru/sveden/education/",
+          "checkedAt": "2026-12-29T04:10:43.820690Z",
+          "sourceSha256": "b1dbd4f4c01f7be5bde18fe96e0c9690cab417c329de894a607aae972f03cf06",
+          "sourceYear": null
+        },
+        {
+          "code": "31.02.03",
+          "title": "Лабораторная диагностика",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 4 — 31.02.03 Лабораторная диагностика",
+          "sourceUrl": "https://butmed.nubex.ru/sveden/education/",
+          "checkedAt": "2026-12-29T04:10:43.820690Z",
+          "sourceSha256": "b1dbd4f4c01f7be5bde18fe96e0c9690cab417c329de894a607aae972f03cf06",
+          "sourceYear": null
+        }
+      ]
+    },
+    {
+      "slug": "college-109952",
+      "contacts": {
+        "telephone": {
+          "value": "8 (812) 766-24-52",
+          "sourceUrl": "https://атт.спб.рф/o-kolledzhe/osnovnye-svedeniya",
+          "checkedAt": "2026-12-29T04:10:51.503340Z",
+          "sourceSha256": "f9cfe1d12459d5e4499ac97859bd199c6e8d1f72a92ece6caad164a0182e8edf",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "att@nvsh.gugov.spb.ru",
+          "sourceUrl": "https://атт.спб.рф/o-kolledzhe/osnovnye-svedeniya",
+          "checkedAt": "2026-12-29T04:10:51.503340Z",
+          "sourceSha256": "f9cfe1d12459d5e4499ac97859bd199c6e8d1f72a92ece6caad164a0182e8edf",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-109955",
+      "contacts": {
+        "email": {
+          "value": "agp@nvsh.gugov.spb.ru",
+          "sourceUrl": "https://a5academy.ru/basicinfo/osnovnye-svedeniya.html",
+          "checkedAt": "2026-12-29T04:10:49.946900Z",
+          "sourceSha256": "b3d098266ab06c28d50e3b3ee53178726960fb41634babf784f2758a2c395a9c",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-109962",
+      "contacts": {
+        "telephone": {
+          "value": "8 (812) 362-32-15",
+          "sourceUrl": "https://academykotin.ru/common.html",
+          "checkedAt": "2026-12-29T04:10:41.533473Z",
+          "sourceSha256": "88b7f165e7f5e2496824fc2411dcaf839fe027af1f85d9c03b84090809b319ab",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "amk@nvsh.gugov.spb.ru",
+          "sourceUrl": "https://academykotin.ru/common.html",
+          "checkedAt": "2026-12-29T04:10:41.533473Z",
+          "sourceSha256": "88b7f165e7f5e2496824fc2411dcaf839fe027af1f85d9c03b84090809b319ab",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-110530",
+      "contacts": {
+        "email": {
+          "value": "info@agt.astrobl.ru",
+          "sourceUrl": "https://astgt.ru/osn_sved",
+          "checkedAt": "2026-12-29T04:09:06.233601Z",
+          "sourceSha256": "312ce9ccb36db5a3750a1928c697970e37190ec8eed46e80b40308963f1cbe52",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-111120",
+      "contacts": {
+        "telephone": {
+          "value": "(385-2) 36-41-17",
+          "sourceUrl": "https://mks-alt.ru/osnsved",
+          "checkedAt": "2026-12-29T04:08:17.428341Z",
+          "sourceSha256": "3db84172b904a0de5c646277ab9930b7237f38d16054e91c251418608689ccaa",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "info@mks22.ru",
+          "sourceUrl": "https://mks-alt.ru/osnsved",
+          "checkedAt": "2026-12-29T04:08:17.428341Z",
+          "sourceSha256": "3db84172b904a0de5c646277ab9930b7237f38d16054e91c251418608689ccaa",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-111171",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (81837) 3-50-74",
+          "sourceUrl": "https://shat29.ru/about_college/common/",
+          "checkedAt": "2026-12-29T04:04:07.587889Z",
+          "sourceSha256": "fd28449deca00b45481b237c780305c2bf8460bc99425fdda073d2f6475aa148",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "shat@shat29.ru",
+          "sourceUrl": "https://shat29.ru/about_college/common/",
+          "checkedAt": "2026-12-29T04:04:07.587889Z",
+          "sourceSha256": "fd28449deca00b45481b237c780305c2bf8460bc99425fdda073d2f6475aa148",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-111509",
+      "contacts": {
+        "telephone": {
+          "value": "8 (81839) 7-19-91",
+          "sourceUrl": "https://oit.r29.ru/sveden/common/",
+          "checkedAt": "2026-12-29T04:03:42.759154Z",
+          "sourceSha256": "5a791e9f81669581a65771fcc05b363234173a2ab97a2ef9fe357c8a58e3f808",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "oit.onega@mail.ru",
+          "sourceUrl": "https://oit.r29.ru/sveden/common/",
+          "checkedAt": "2026-12-29T04:03:42.759154Z",
+          "sourceSha256": "5a791e9f81669581a65771fcc05b363234173a2ab97a2ef9fe357c8a58e3f808",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-112115",
+      "contacts": {
+        "telephone": {
+          "value": "8(38560) 28-6-98",
+          "sourceUrl": "https://elpo22.ru/osnovnye-svedeniya/",
+          "checkedAt": "2026-12-29T04:08:15.329157Z",
+          "sourceSha256": "0fba60f3c6281b11bcdd6b383b697295d5a5ce31b33991127899e59ebdb31f76",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "kgoupu53@rambler.ru",
+          "sourceUrl": "https://elpo22.ru/osnovnye-svedeniya/",
+          "checkedAt": "2026-12-29T04:08:15.329157Z",
+          "sourceSha256": "0fba60f3c6281b11bcdd6b383b697295d5a5ce31b33991127899e59ebdb31f76",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-112298",
+      "contacts": {
+        "telephone": {
+          "value": "8(38586) 24-3-30",
+          "sourceUrl": "https://loktteh.ru/%d0%be%d1%81%d0%bd%d0%be%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f/",
+          "checkedAt": "2026-12-29T04:08:14.407790Z",
+          "sourceSha256": "5a99ca1efba912a3f7e5202452fb40cb3bc234b2932f3b83322ac213c70ab286",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "ltt@22edu.ru",
+          "sourceUrl": "https://loktteh.ru/%d0%be%d1%81%d0%bd%d0%be%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f/",
+          "checkedAt": "2026-12-29T04:08:14.407790Z",
+          "sourceSha256": "5a99ca1efba912a3f7e5202452fb40cb3bc234b2932f3b83322ac213c70ab286",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-666666820",
+      "contacts": {
+        "telephone": {
+          "value": "8-8442-32-77-32",
+          "sourceUrl": "https://vkmui.ru/osnovnye-svedeniya",
+          "checkedAt": "2026-12-29T04:10:40.555076Z",
+          "sourceSha256": "4c8862132d455800ccd2522b4454973bb4393af20414ebf221bd15c001808970",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-666669068",
+      "contacts": {
+        "email": {
+          "value": "study@tutoriya.ru",
+          "sourceUrl": "https://tutoriya.ru/publikacii/svedeniya-ob-obrazovatelnoj-organizacii/osnovnye-svedeniya-ob-obrazovatelnoj-organizacii.html",
+          "checkedAt": "2026-12-29T04:08:07.736683Z",
+          "sourceSha256": "fdc6af86a6fa2d1691aff87521468e8fd6b0d185a47c1f1a2213d1663a98c6e2",
+          "sourceYear": null
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102287",
+      "contacts": {},
+      "programs": [
+        {
+          "code": "15.02.19",
+          "title": "Сварочное производство",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 2 — 15.02.19 Сварочное производство",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "15.01.36",
+          "title": "Дефектоскопист",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 3 — 15.01.36 Дефектоскопист",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "18.01.34",
+          "title": "Лаборант по контролю качества сырья, реактивов, промежуточных продуктов, готовой продукции, отходов производства (по отраслям)",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 4 — 18.01.34 Лаборант по контролю качества сырья, реактивов, промежуточных продуктов, готовой продукции, отходов производства (по отраслям)",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "08.02.15",
+          "title": "Информационное моделирование в строительстве",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 5 — 08.02.15 Информационное моделирование в строительстве",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "08.02.01",
+          "title": "Строительство и эксплуатация зданий и сооружений",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 3 — 08.02.01 Строительство и эксплуатация зданий и сооружений",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "08.02.13",
+          "title": "Монтаж и эксплуатация внутренних сантехнических устройств, кондиционирования воздуха и вентиляции",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 4 — 08.02.13 Монтаж и эксплуатация внутренних сантехнических устройств, кондиционирования воздуха и вентиляции",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "08.02.08",
+          "title": "Монтаж и эксплуатация оборудования и систем газоснабжения",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 5 — 08.02.08 Монтаж и эксплуатация оборудования и систем газоснабжения",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 6 — 09.02.07 Информационные системы и программирование",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 7 — 09.02.11 Разработка и управление программным обеспечением",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "11.02.17",
+          "title": "Разработка электронных устройств и систем",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 8 — 11.02.17 Разработка электронных устройств и систем",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "13.02.11",
+          "title": "Техническая эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 9 — 13.02.11 Техническая эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "13.02.13",
+          "title": "Эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 10 — 13.02.13 Эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "15.02.12",
+          "title": "Монтаж, техническое обслуживание и ремонт промышленного оборудования (по отраслям)",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 11 — 15.02.12 Монтаж, техническое обслуживание и ремонт промышленного оборудования (по отраслям)",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "15.02.16",
+          "title": "Технология машиностроения",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 12 — 15.02.16 Технология машиностроения",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "15.02.17",
+          "title": "Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 13 — 15.02.17 Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "18.01.35",
+          "title": "Аппаратчик-оператор производства химических соединений",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 14 — 18.01.35 Аппаратчик-оператор производства химических соединений",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "18.02.07",
+          "title": "Технология производства и переработки пластических масс и эластомеров",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 15 — 18.02.07 Технология производства и переработки пластических масс и эластомеров",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "18.02.14",
+          "title": "Химическая технология производства химических соединений",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 16 — 18.02.14 Химическая технология производства химических соединений",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "19.02.11",
+          "title": "Технология продуктов питания из растительного сырья",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 17 — 19.02.11 Технология продуктов питания из растительного сырья",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "23.02.07",
+          "title": "Техническое обслуживание и ремонт двигателей, систем и агрегатов автомобилей",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 18 — 23.02.07 Техническое обслуживание и ремонт двигателей, систем и агрегатов автомобилей",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "35.02.03",
+          "title": "Технология деревообработки",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 19 — 35.02.03 Технология деревообработки",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "35.02.18",
+          "title": "Технология переработки древесины",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 20 — 35.02.18 Технология переработки древесины",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет(по отраслям)",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 21 — 38.02.01 Экономика и бухгалтерский учет(по отраслям)",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "35.02.08",
+          "title": "Электротехнические системы в агропромышленном комплексе (АПК)",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 22 — 35.02.08 Электротехнические системы в агропромышленном комплексе (АПК)",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "35.02.16",
+          "title": "Эксплуатация и ремонт сельскохозяйственной техники и оборудования",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 23 — 35.02.16 Эксплуатация и ремонт сельскохозяйственной техники и оборудования",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "38.02.08",
+          "title": "Торговое дело",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 24 — 38.02.08 Торговое дело",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 25 — 40.02.04 Юриспруденция",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 26 — 54.02.01 Дизайн (по отраслям)",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "08.01.29",
+          "title": "Мастер по ремонту и обслуживанию инженерных систем жилищно-коммунального хозяйства",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 33 — 08.01.29 Мастер по ремонту и обслуживанию инженерных систем жилищно-коммунального хозяйства",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "15.01.37",
+          "title": "Слесарь-наладчик контрольно-измерительных приборов и автоматики",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 35 — 15.01.37 Слесарь-наладчик контрольно-измерительных приборов и автоматики",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "23.01.17",
+          "title": "Мастер по ремонту и обслуживанию автомобилей",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 36 — 23.01.17 Мастер по ремонту и обслуживанию автомобилей",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "35.01.28",
+          "title": "Мастер столярного и мебельного производства",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 37 — 35.01.28 Мастер столярного и мебельного производства",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        },
+        {
+          "code": "08.01.28",
+          "title": "Мастер отделочных строительных и декоративных работ",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 2, строка 38 — 08.01.28 Мастер отделочных строительных и декоративных работ",
+          "sourceUrl": "https://www.bgtc.su/obrazovanie/",
+          "checkedAt": "2026-12-29T04:08:00.584021Z",
+          "sourceSha256": "d6d505ed38ec660ba98473fae0892fd31bf7bc2ce6b83c64db39f9e4bf303245",
+          "sourceYear": null
+        }
+      ]
+    },
+    {
+      "slug": "college-103455",
+      "contacts": {},
+      "programs": [
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 2 — 09.02.07 Информационные системы и программирование",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 3 — 09.02.11 Разработка и управление программным обеспечением",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "40.02.01",
+          "title": "Право и организация социального обеспечения",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 4 — 40.02.01 Право и организация социального обеспечения",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "42.02.01",
+          "title": "Реклама",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 6 — 42.02.01 Реклама",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "44.02.01",
+          "title": "Дошкольное образование",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 7 — 44.02.01 Дошкольное образование",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "44.02.02",
+          "title": "Преподавание в начальных классах",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 9 — 44.02.02 Преподавание в начальных классах",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "44.02.03",
+          "title": "Педагогика дополнительного образования (в области хореографии)",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 11 — 44.02.03 Педагогика дополнительного образования (в области хореографии)",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "44.02.04",
+          "title": "Специальное дошкольное образование",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 12 — 44.02.04 Специальное дошкольное образование",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "44.02.07",
+          "title": "Преподавание в основном общем образовании",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 14 — 44.02.07 Преподавание в основном общем образовании",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "49.02.01",
+          "title": "Физическая культура",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 15 — 49.02.01 Физическая культура",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "53.02.01",
+          "title": "Музыкальное образование",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 17 — 53.02.01 Музыкальное образование",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "39.02.01",
+          "title": "Социальная работа",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 18 — 39.02.01 Социальная работа",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "forms": "Очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 19 — 40.02.04 Юриспруденция",
+          "sourceUrl": "https://vspc34.ru/index.php?option=com_content&view=article&id=2008:2016-02-10-10-24-07&catid=104:2016-02-10-10-15-39&Itemid=152",
+          "checkedAt": "2026-12-29T04:10:39.790679Z",
+          "sourceSha256": "bd3965889296f7006d41d4979f497e8c9281e50f6f20102c26337c07d1ff7cf4",
+          "sourceYear": null
+        }
+      ]
+    },
+    {
+      "slug": "college-103494",
+      "contacts": {},
+      "programs": [
+        {
+          "code": "35.02.05",
+          "title": "Агрономия",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 2 — 35.02.05 Агрономия",
+          "sourceUrl": "https://bikovo-tehn.narod.ru/index/0-97",
+          "checkedAt": "2026-12-29T04:10:41.587179Z",
+          "sourceSha256": "ca1976de25f3c030f3ba749912aedd1b0c6d0217be094f46010536e3c41a4354",
+          "sourceYear": null
+        },
+        {
+          "code": "36.02.03",
+          "title": "Зоотехния",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 3 — 36.02.03 Зоотехния",
+          "sourceUrl": "https://bikovo-tehn.narod.ru/index/0-97",
+          "checkedAt": "2026-12-29T04:10:41.587179Z",
+          "sourceSha256": "ca1976de25f3c030f3ba749912aedd1b0c6d0217be094f46010536e3c41a4354",
+          "sourceYear": null
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 4 — 40.02.04 Юриспруденция",
+          "sourceUrl": "https://bikovo-tehn.narod.ru/index/0-97",
+          "checkedAt": "2026-12-29T04:10:41.587179Z",
+          "sourceSha256": "ca1976de25f3c030f3ba749912aedd1b0c6d0217be094f46010536e3c41a4354",
+          "sourceYear": null
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "forms": "очная",
+          "profile": null,
+          "sourceSection": "Образование, таблица 1, строка 5 — 38.02.01 Экономика и бухгалтерский учет (по отраслям)",
+          "sourceUrl": "https://bikovo-tehn.narod.ru/index/0-97",
+          "checkedAt": "2026-12-29T04:10:41.587179Z",
+          "sourceSha256": "ca1976de25f3c030f3ba749912aedd1b0c6d0217be094f46010536e3c41a4354",
+          "sourceYear": null
+        }
+      ]
+    },
+    {
+      "slug": "college-112727",
+      "contacts": {
+        "telephone": {
+          "value": "(812) 246-77-99",
+          "sourceUrl": "https://xn--h1adqgh.xn--p1ai/%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D1%86%D0%B8%D1%84%D1%80%D1%8B-%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0/",
+          "checkedAt": "2026-12-29T04:10:38.446891Z",
+          "sourceSha256": "03f41d63b8618920ea6da6dc185a225b35e43aa2d32e682f129d9218e06c7ba5",
+          "sourceYear": null
+        },
+        "email": {
+          "value": "ksipt@obr.gov.spb.ru",
+          "sourceUrl": "https://xn--h1adqgh.xn--p1ai/%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D1%86%D0%B8%D1%84%D1%80%D1%8B-%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0/",
+          "checkedAt": "2026-12-29T04:10:38.446891Z",
+          "sourceSha256": "03f41d63b8618920ea6da6dc185a225b35e43aa2d32e682f129d9218e06c7ba5",
+          "sourceYear": null
+        }
+      },
+      "programs": []
     }
   ]
 }

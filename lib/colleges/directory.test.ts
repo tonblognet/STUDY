@@ -54,11 +54,43 @@ describe("college directory", () => {
       region: ["г.Москва"],
       city: "неизвестно",
       page: "7777",
+      year: ["2027", "2026"],
+      grade: "09",
     });
     expect(result.region).toBe("");
     expect(result.city).toBe("");
+    expect(result.year).toBe("");
+    expect(result.grade).toBe("");
     expect(result.page).toBe(result.pages);
     expect(result.entries).not.toEqual(searchColleges({ page: "1" }).entries);
+  });
+
+  it("filters by year and entry grade without assuming a route for unknown grades", () => {
+    const east = { q: "Уссурийский агропромышленный", grade: "9" };
+    const found = searchColleges({ ...east, year: "2026" });
+    expect(found.years).toEqual(expect.arrayContaining([2027, 2026]));
+    expect(found.entries.map((entry) => entry.slug)).toEqual([
+      "college-102802",
+    ]);
+    expect(searchColleges({ ...east, grade: "11" }).total).toBe(0);
+    expect(searchColleges({ ...east, year: "2027" }).total).toBe(0);
+    expect(searchColleges({ year: "2099" }).total).toBe(0);
+    const unknown = { q: "Красноярский медицинский техникум", year: "2026" };
+    expect(searchColleges(unknown).total).toBe(1);
+    expect(searchColleges({ ...unknown, grade: "9" }).total).toBe(0);
+    expect(searchColleges({ ...unknown, grade: "11" }).total).toBe(0);
+  });
+
+  it("lists a college with two matching plans only once", () => {
+    const params = {
+      grade: "11",
+      q: "Петербургский архитектурно строительный",
+    };
+    for (const year of ["", "2026", "2027"]) {
+      expect(
+        searchColleges({ ...params, year }).entries.map((entry) => entry.slug),
+      ).toEqual(["college-109725"]);
+    }
   });
 
   it("keeps historical records and sourced college facts distinct", () => {
@@ -79,6 +111,15 @@ describe("college directory", () => {
 });
 
 describe("college profiles from official sites", () => {
+  it("keeps the first Altai college's actual link and skips a conflicting medical code", () => {
+    expect(
+      getCollegeProfile("college-102284")?.contacts.telephone?.sourceUrl,
+    ).toBe("https://altask.ru/index.php/sveden-common");
+    const medical = getCollegeProfile("college-103317")!.programs;
+    expect(medical.some((row) => row.title === "Сестринское дело")).toBe(false);
+    expect(medical.some((row) => row.title === "Лечебное дело")).toBe(true);
+  });
+
   it("keeps the regional and Moscow queue in sync with published profiles", () => {
     const queue = readFileSync("docs/catalog-fill/COLLEGES-QUEUE.md", "utf8");
     const labels = new Map(

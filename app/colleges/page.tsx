@@ -38,14 +38,20 @@ export default async function CollegesPage({
       if (result.region) query.set("region", result.region);
       if (result.city) query.set("city", result.city);
       if (result.ownership) query.set("ownership", result.ownership);
+      if (result.year) query.set("year", result.year);
+      if (result.grade) query.set("grade", result.grade);
       if (page > 1) query.set("page", String(page));
     }
     const suffix = query.toString();
     return suffix ? `/colleges?${suffix}` : "/colleges";
   }
-  const active = [result.region, result.city, result.ownership].filter(
-    Boolean,
-  ).length;
+  const active = [
+    result.region,
+    result.city,
+    result.ownership,
+    result.year,
+    result.grade,
+  ].filter(Boolean).length;
 
   return (
     <div className="shell">
@@ -100,12 +106,15 @@ export default async function CollegesPage({
               <ul className="ledger">
                 {result.entries.map((entry) => {
                   const profile = getCollegeProfile(entry.slug);
+                  const plan = new URLSearchParams();
+                  if (result.year) plan.set("year", result.year);
+                  if (result.grade) plan.set("grade", result.grade);
                   return (
                     <li key={entry.slug} className="ledger__row">
                       <div className="stack stack--tight">
                         <h2 className="ledger__title">
                           <Link
-                            href={`/colleges/${entry.slug}`}
+                            href={`/colleges/${entry.slug}${plan.size ? "?" + plan + "#admissions" : ""}`}
                             prefetch={false}
                           >
                             {entry.name}
@@ -157,6 +166,39 @@ export default async function CollegesPage({
           </section>
         }
       >
+        <div className="field">
+          <label className="field__label" htmlFor="college-year">
+            Год приёма
+          </label>
+          <select
+            className="select"
+            name="year"
+            id="college-year"
+            key={"year:" + result.year}
+            defaultValue={result.year}
+          >
+            <option value="">Любой</option>
+            {result.years.map((year) => (
+              <option key={year}>{year}</option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label className="field__label" htmlFor="college-grade">
+            После какого класса
+          </label>
+          <select
+            className="select"
+            name="grade"
+            id="college-grade"
+            key={"grade:" + result.grade}
+            defaultValue={result.grade}
+          >
+            <option value="">Любого</option>
+            <option value="9">После 9 класса</option>
+            <option value="11">После 11 класса</option>
+          </select>
+        </div>
         <div className="field">
           <label className="field__label" htmlFor="college-ownership">
             Форма собственности
