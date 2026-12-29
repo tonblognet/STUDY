@@ -72,9 +72,12 @@ async function main() {
   const { readPublishedCatalog, reviewCatalog, stageCatalog } = await import(
     "../lib/catalog/service"
   );
-  const { searchIndex, parseSearchQuery, filterSearchIndex } = await import(
-    "../lib/catalog/search"
-  );
+  const {
+    searchIndex,
+    parseSearchQuery,
+    filterSearchIndex,
+    warmPublishedSearch,
+  } = await import("../lib/catalog/search");
   try {
     phase = "deploying test migrations";
     execFileSync(
@@ -125,6 +128,13 @@ async function main() {
         reviewCatalog(db, draft.result.id, "publish", { actor, reason }),
       );
       expectedRevisionId = draft.result.id;
+      phase = `${scenario} search warm-up`;
+      const warmupStart = performance.now();
+      assert.equal(
+        await warmPublishedSearch(draft.result.id, published.client),
+        true,
+      );
+      const warmupMs = elapsed(warmupStart);
       phase = `${scenario} first search`;
       // The timer wraps Prisma in a Proxy. Use the same identity as the
       // publisher for both searches, then bypass it for the cold read below.
@@ -160,6 +170,7 @@ async function main() {
           searchRows: cold.result.total,
           draft: draft.timings,
           publication: published.timings,
+          warmupMs,
           firstSearch: cold.timings,
           repeatedSearch: warm.timings,
           uncachedReadMs,
