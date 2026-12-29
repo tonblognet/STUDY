@@ -24,6 +24,9 @@ import stankin from "@/data-sources/release/2026-12/evidence/2026-12-29-stankin-
 import bmstu from "@/data-sources/release/2026-12/evidence/2026-12-29-bmstu-admissions.json";
 import bmstuMytishchi from "@/data-sources/release/2026-12/evidence/2026-12-29-russia-14014199-admissions.json";
 import bmstuKaluga from "@/data-sources/release/2026-12/evidence/2026-12-29-russia-10000479-admissions.json";
+import mgeu from "@/data-sources/release/2026-12/evidence/2026-12-29-mgeu-admissions.json";
+import ostankino from "@/data-sources/release/2026-12/evidence/2026-12-29-moscow-666669570-admissions.json";
+import mabiu from "@/data-sources/release/2026-12/evidence/2026-12-29-moscow-110295-admissions.json";
 
 /**
  * Program cards built from admissions evidence packages of one common layout
@@ -146,6 +149,9 @@ export const programPackages: ProgramsPackage[] = [
   bmstu,
   bmstuMytishchi,
   bmstuKaluga,
+  mgeu,
+  ostankino,
+  mabiu,
 ];
 
 /** Earlier cards that a package card replaces; they are not published. */

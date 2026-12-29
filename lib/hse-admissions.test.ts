@@ -4,6 +4,8 @@ import { hseMasterTuition } from "./hse-admissions";
 import { matchProgram } from "./admissions/matching";
 import { isReviewed } from "./admissions/completeness";
 import review from "@/data-sources/universities/hse/review-2026-12-09.json";
+import followup from "@/data-sources/universities/hse/review-2026-12-29.json";
+import snapshot from "@/data-sources/release/2026-12/evidence/2026-11-16-hse-full-admissions.json";
 
 const hse = programs.filter((row) => row.universitySlug === "hse");
 
@@ -112,16 +114,38 @@ describe("HSE published 2026 admission groups", () => {
       );
     }
   });
-  it("marks as reviewed only the Moscow cards re-checked against the official pages", () => {
+  it("keeps both reviews separate and checks source coverage for every new card", () => {
     const verified = new Set(review.verified);
     expect(verified.size).toBe(42);
     expect(Object.keys(review.pending)).toHaveLength(31);
-    for (const source of review.sources) {
+    const additional = new Set(Object.keys(followup.verified));
+    expect(additional.size).toBe(67);
+    expect(Object.keys(followup.pending)).toHaveLength(12);
+    for (const source of [
+      ...review.sources,
+      ...Object.values(followup.sources),
+    ]) {
       expect(new URL(source.url).hostname).toMatch(/(^|\.)hse\.ru$/);
       expect(source.sha256).toMatch(/^[a-f0-9]{64}$/);
     }
     for (const row of hse) {
-      expect(isReviewed(row), row.slug).toBe(verified.has(row.slug));
+      expect(isReviewed(row), row.slug).toBe(
+        verified.has(row.slug) || additional.has(row.slug),
+      );
+      expect(Object.hasOwn(followup.pending, row.slug)).toBe(!isReviewed(row));
+      if (additional.has(row.slug)) {
+        expect(verified.has(row.slug)).toBe(false);
+        expect(row.trust.checkedAt).toBe(followup.checkedAt);
+        const seed = snapshot.programs.find((p) => p.slug === row.slug)!;
+        for (const key of [
+          seed.examsSource,
+          seed.placesSource,
+          seed.tuitionSource,
+          ...seed.history.filter((h) => h.year >= 2025).map((h) => h.source),
+        ]) {
+          expect(followup.sources).toHaveProperty(key);
+        }
+      }
       if (!verified.has(row.slug)) continue;
       expect(row.campus, row.slug).toBe("Москва");
       expect(row.trust.checkedAt, row.slug).toBe(review.checkedAt);
@@ -133,5 +157,50 @@ describe("HSE published 2026 admission groups", () => {
         hse.some((row) => row.slug === slug && row.campus === "Москва"),
         slug,
       ).toBe(true);
+  });
+
+  it("uses the common 2026 minimum for each paid alternative but does not infer a 2025 scale", () => {
+    expect(followup.rules.source).toBe(snapshot.rulesSource);
+    expect(followup.year).toBe(snapshot.year);
+    const math = hse.find((row) => row.slug === "hse-math")!;
+    const calculate = (informatics: number) =>
+      matchProgram(
+        math,
+        {
+          id: "paid-math",
+          name: "Тест",
+          scores: {
+            Математика: 75,
+            "Русский язык": 65,
+            Информатика: informatics,
+          },
+          individualAchievements: 0,
+          updatedAt: "2026-12-29T04:00:00Z",
+        },
+        "paid",
+      );
+    expect(calculate(69).eligibility).toBe("ineligible");
+    expect(calculate(70).consideredScore).toBe(210);
+    expect(calculate(70).margin).toBeNull();
+    expect(
+      math.paidPassingHistory?.find((p) => p.year === 2026)?.examScale,
+    ).toBe(300);
+    const actor = hse.find((row) => row.code === "52.05.01")!;
+    expect(
+      actor.paidPassingHistory?.find((p) => p.year === 2026)?.examScale,
+    ).toBe(400);
+    for (const row of hse) {
+      for (const point of [
+        ...row.passingHistory,
+        ...(row.paidPassingHistory ?? []),
+      ]) {
+        if (point.year !== 2026 || point.value === null || !isReviewed(row))
+          expect(point.examScale).toBeUndefined();
+      }
+      if (!row.paidPlaces)
+        expect(row.examRequirements.every((e) => !e.paidSubjectMinimums)).toBe(
+          true,
+        );
+    }
   });
 });

@@ -1482,6 +1482,10 @@ const COMMON_PACKAGES: [string, string][] = [
   ["bmstu", "2026-12-29-bmstu-admissions.json"],
   ["russia-14014199", "2026-12-29-russia-14014199-admissions.json"],
   ["russia-10000479", "2026-12-29-russia-10000479-admissions.json"],
+  ["mgeu", "2026-12-29-mgeu-admissions.json"],
+  ["moscow-666669570", "2026-12-29-moscow-666669570-admissions.json"],
+  ["moscow-110295", "2026-12-29-moscow-110295-admissions.json"],
+  ["fa", "2026-12-29-fa-admissions.json"],
 ];
 
 async function main() {

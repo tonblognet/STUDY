@@ -1,5 +1,6 @@
 import snapshot from "@/data-sources/release/2026-12/evidence/2026-11-16-hse-full-admissions.json";
 import review from "@/data-sources/universities/hse/review-2026-12-09.json";
+import followup from "@/data-sources/universities/hse/review-2026-12-29.json";
 import type { Program } from "@/lib/data";
 import type {
   DataStatus,
@@ -16,9 +17,12 @@ type Source = {
 };
 const sources: Record<string, Source> = snapshot.sources;
 
-// Cards whose every compared value matched the official pages again on the
-// review date (data-sources/universities/hse/review-2026-12-09.json).
-const reviewed: ReadonlySet<string> = new Set(review.verified);
+const reviewed = new Map([
+  ...review.verified.map((slug) => [slug, review.checkedAt] as const),
+  ...Object.keys(followup.verified).map(
+    (slug) => [slug, followup.checkedAt] as const,
+  ),
+]);
 
 function fact<T>(
   value: T | null,
@@ -48,14 +52,30 @@ type ProgramInput = Omit<
 >;
 
 export const hseProgramInputs: ProgramInput[] = snapshot.programs.map((row) => {
+  const checkedAt = reviewed.get(row.slug);
+  const examScale =
+    (row.exams.length + row.additionalExams.length) *
+    followup.rules.maximumPerExam;
   const history = (funding: "budget" | "paid"): HistoricalPoint[] =>
     row.history.map((point) => {
       const result = point[funding];
-      return fact(result.value, point.source, result.locator, {
+      const historical = fact(result.value, point.source, result.locator, {
         year: point.year,
         status: result.status as DataStatus,
         note: result.note,
       });
+      if (
+        !checkedAt ||
+        point.year !== followup.year ||
+        historical.status !== "verified" ||
+        historical.value === null
+      )
+        return historical;
+      return {
+        ...historical,
+        examScale,
+        note: `${result.note} Шкала испытаний рассчитана по их составу и п. 2.29 правил приёма 2026 года.`,
+      };
     });
   const passingHistory = history("budget");
   const paidPassingHistory = history("paid");
@@ -134,6 +154,18 @@ export const hseProgramInputs: ProgramInput[] = snapshot.programs.map((row) => {
       label: `Испытание ${index + 1}`,
       subjects: exam.subjects,
       minimum: fact(exam.minima[0], row.examsSource, exam.locator),
+      ...(row.paid !== null && row.paid > 0 && snapshot.year === followup.year
+        ? {
+            paidSubjectMinimums: Object.fromEntries(
+              exam.subjects.map((subject, subjectIndex) => [
+                subject,
+                fact(exam.minima[subjectIndex], row.examsSource, exam.locator, {
+                  note: `${followup.rules.minimums} ${followup.rules.locator}. ${sources[followup.rules.source].url}`,
+                }),
+              ]),
+            ),
+          }
+        : {}),
       ...(new Set(exam.minima).size > 1
         ? {
             subjectMinimums: Object.fromEntries(
@@ -201,13 +233,13 @@ export const hseProgramInputs: ProgramInput[] = snapshot.programs.map((row) => {
       dataYear: snapshot.year,
       status: reviewed.has(row.slug) ? "verified" : "pending_review",
       completeness: 0,
-      checkedAt: reviewed.has(row.slug) ? review.checkedAt : snapshot.checkedAt,
+      checkedAt: checkedAt ?? snapshot.checkedAt,
       checkedBy: "Редакция Поступай",
       sourceName: "НИУ ВШЭ",
       sourceDocumentTitle: "План мест и вступительные испытания 2026",
       sourceSection: `${row.campusName}, ${row.codes.join(" / ")}, ${row.title}`,
-      note: reviewed.has(row.slug)
-        ? "Места, квоты, испытания, минимальные баллы, стоимость и проходные баллы сверены с сайтом приёмной комиссии 9 декабря 2026 года. Число мест общего конкурса, условия заселения и доступность ВУЦ вуз отдельно не указывает."
+      note: checkedAt
+        ? "Места, квоты, испытания и минимальные баллы сверены с документами приёмной комиссии. Стоимость и результаты приёма проверены при наличии."
         : "Данные приёма сверены по отдельным источникам. Общий конкурс, условия заселения и доступность ВУЦ требуют проверки.",
     },
     tags: [row.campusName, ...(row.online ? ["Онлайн"] : [])],

@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-29T03:18:41.357Z",
+  "generatedAt": "2026-12-29T04:15:52.680Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
     "universitiesWithFields": 871,
-    "sourcedFields": 5522,
-    "universitiesWithFaculties": 503,
-    "faculties": 3559,
-    "universitiesWithEducationalListings": 656,
-    "educationalListings": 76090,
+    "sourcedFields": 5531,
+    "universitiesWithFaculties": 506,
+    "faculties": 3576,
+    "universitiesWithEducationalListings": 658,
+    "educationalListings": 76242,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 729,
-    "verifiedAdmissionPrograms": 515,
-    "universitiesWithoutFaculties": 722,
-    "universitiesWithoutAdmissionPrograms": 1186
+    "admissionPrograms": 800,
+    "verifiedAdmissionPrograms": 653,
+    "universitiesWithoutFaculties": 719,
+    "universitiesWithoutAdmissionPrograms": 1183
   },
   "cities": [
     {
@@ -957,8 +957,8 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 98,
-      "admissionPrograms": 578
+      "universitiesWithFaculties": 101,
+      "admissionPrograms": 649
     },
     {
       "city": "Мурманск",
@@ -2384,21 +2384,6 @@
       "officialWebsite": "https://imes.su/"
     },
     {
-      "slug": "mgeu",
-      "name": "Московский гуманитарно-экономический университет",
-      "city": "Москва",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "https://mgei.ru/"
-    },
-    {
       "slug": "synergy",
       "name": "Московский университет «Синергия",
       "city": "Москва",
@@ -2457,34 +2442,6 @@
       "officialWebsite": "http://www.icone.ru"
     },
     {
-      "slug": "moscow-666669570",
-      "name": "МЕДИА ИНСТИТУТ ТЕЛЕВИДЕНИЯ И РАДИОВЕЩАНИЯ \"ОСТАНКИНО",
-      "city": "Москва",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "https://vuz-tv.ru/"
-    },
-    {
-      "slug": "moscow-110295",
-      "name": "Международная академия бизнеса и управления",
-      "city": "Москва",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "http://www.mabiu.ru"
-    },
-    {
       "slug": "moscow-1818",
       "name": "Международная академия управления и права",
       "city": "Москва",
@@ -2497,6 +2454,48 @@
         "admissionPrograms"
       ],
       "officialWebsite": "https://мауп.рф/"
+    },
+    {
+      "slug": "balletacademy",
+      "name": "Московская государственная академия хореографии",
+      "city": "Москва",
+      "missing": [
+        "admissionsUrl",
+        "admissionsPhone",
+        "admissionsEmail",
+        "hostelInfo",
+        "overview",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "https://balletacademy.ru/"
+    },
+    {
+      "slug": "mma",
+      "name": "Московская международная академия",
+      "city": "Москва",
+      "missing": [
+        "admissionsPhone",
+        "admissionsEmail",
+        "overview",
+        "faculties",
+        "educationalListings",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "https://mmamos.ru:443/"
+    },
+    {
+      "slug": "schnittke",
+      "name": "Московский государственный институт музыки имени А.Г. Шнитке",
+      "city": "Москва",
+      "missing": [
+        "admissionsPhone",
+        "admissionsEmail",
+        "overview",
+        "faculties",
+        "educationalListings",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "https://www.schnittke-mgim.ru/"
     }
   ],
   "universities": [
@@ -2515,7 +2514,7 @@
       "educationalListings": 1490,
       "historicalEducationAreas": 26,
       "admissionPrograms": 121,
-      "verifiedAdmissionPrograms": 42,
+      "verifiedAdmissionPrograms": 109,
       "currentLicenseStatus": "not_checked",
       "missing": []
     },
@@ -3202,21 +3201,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=666669570",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://vuz-tv.ru/",
-      "sourcedFields": 8,
-      "faculties": 0,
+      "sourcedFields": 10,
+      "faculties": 10,
       "educationalListings": 0,
       "historicalEducationAreas": 3,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 9,
+      "verifiedAdmissionPrograms": 9,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": ["admissionsEmail", "educationalListings"]
     },
     {
       "slug": "moscow-1818",
@@ -3636,21 +3628,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=110295",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "http://www.mabiu.ru",
-      "sourcedFields": 8,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 3,
+      "educationalListings": 55,
       "historicalEducationAreas": 6,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 18,
+      "verifiedAdmissionPrograms": 18,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "rosnou",
@@ -3736,22 +3721,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=110318",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://mgei.ru/",
-      "sourcedFields": 7,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 4,
+      "educationalListings": 97,
       "historicalEducationAreas": 7,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 44,
+      "verifiedAdmissionPrograms": 44,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "mfua",
