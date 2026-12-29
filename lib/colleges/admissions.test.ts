@@ -1,10 +1,197 @@
 import { describe, expect, it } from "vitest";
-import { collegeAdmissionsSchema, getCollegeAdmissions } from "./admissions";
+import {
+  budgetTotal,
+  collegeAdmissionsSchema,
+  collegePlansForYear,
+  getCollegeAdmissions,
+} from "./admissions";
 
 const vladimir = getCollegeAdmissions("college-103410")!;
 const kotlas = getCollegeAdmissions("college-103176")!;
+const spask = getCollegeAdmissions("college-109725")!;
 
 describe("college admission plans", () => {
+  it("does not turn a missing group count into zero", () => {
+    const [group] = spask.plan.groups;
+    expect(budgetTotal([])).toBeNull();
+    expect(budgetTotal([group, { ...group, budgetPlaces: null }])).toBeNull();
+    expect(budgetTotal([{ ...group, budgetPlaces: 0 }])).toBe(0);
+    expect(budgetTotal(spask.plan.groups)).toBe(350);
+  });
+
+  it("counts the 2027 St Petersburg plans by entry grade without losing part-time seats", () => {
+    const orders = collegePlansForYear(2027).filter(({ college }) =>
+      ["college-109725", "college-109952", "college-109962"].includes(
+        college.slug,
+      ),
+    );
+    expect(orders).toHaveLength(3);
+    const groups = orders.flatMap(({ plan }) => plan.groups);
+    expect(groups).toHaveLength(52);
+    expect(budgetTotal(groups)).toBe(2185);
+    expect(budgetTotal(groups.filter((g) => g.afterGrade === 9))).toBe(1600);
+    expect(budgetTotal(groups.filter((g) => g.afterGrade === 11))).toBe(585);
+  });
+
+  it("keeps the Kotin Academy evening places apart from correspondence study", () => {
+    const { plan } = getCollegeAdmissions("college-109962")!;
+    expect(plan.year).toBe(2027);
+    expect(plan.source.section).toContain("Приложение № 1");
+    expect(plan.groups).toHaveLength(26);
+    expect(budgetTotal(plan.groups)).toBe(1060);
+    expect(plan.groups.filter((g) => g.form !== "Очная")).toMatchObject([
+      {
+        code: "15.02.09",
+        afterGrade: 11,
+        form: "Очно-заочная",
+        budgetPlaces: 15,
+      },
+      {
+        code: "15.02.16",
+        afterGrade: 11,
+        form: "Очно-заочная",
+        budgetPlaces: 30,
+      },
+      {
+        code: "27.02.07",
+        afterGrade: 11,
+        form: "Очно-заочная",
+        budgetPlaces: 15,
+      },
+    ]);
+  });
+
+  it("keeps the Transport Academy correspondence places separate", () => {
+    const { plan } = getCollegeAdmissions("college-109952")!;
+    expect(plan.source.section).toContain("Приложение № 5");
+    expect(plan.groups).toHaveLength(18);
+    expect(budgetTotal(plan.groups)).toBe(775);
+    expect(budgetTotal(plan.groups.filter((g) => g.form === "Заочная"))).toBe(
+      200,
+    );
+    expect(plan.groups.filter((g) => g.code === "23.02.01")).toMatchObject([
+      { afterGrade: 9, form: "Очная", budgetPlaces: 75 },
+      { afterGrade: 11, form: "Очная", budgetPlaces: 25 },
+      { afterGrade: 11, form: "Заочная", budgetPlaces: 75 },
+    ]);
+  });
+
+  it("uses only the 2027 budget columns from the St Petersburg order", () => {
+    const { plan } = spask;
+    expect(plan.year).toBe(2027);
+    expect(plan.source.section).toContain("№ 232");
+    expect(plan.groups).toHaveLength(8);
+    expect(
+      plan.groups.map(({ code, afterGrade, budgetPlaces }) => [
+        code,
+        afterGrade,
+        budgetPlaces,
+      ]),
+    ).toEqual([
+      ["07.02.01", 11, 25],
+      ["08.02.01", 9, 150],
+      ["08.02.01", 11, 25],
+      ["08.02.13", 9, 50],
+      ["08.02.14", 9, 25],
+      ["08.02.15", 9, 25],
+      ["08.02.15", 11, 25],
+      ["21.02.20", 9, 25],
+    ]);
+    for (const group of plan.groups) {
+      expect(group).toMatchObject({
+        form: "Очная",
+        tuitionRoubles: null,
+        nonBudgetPlaces: null,
+        selection: null,
+        durationMonths: null,
+      });
+    }
+  });
+
+  it("does not mistake the Perm announcement for a published 2027 intake", () => {
+    const { plan } = getCollegeAdmissions("college-105929")!;
+    expect(plan.year).toBe(2026);
+    expect(plan.groups.filter(({ code }) => code === "31.02.01")).toMatchObject(
+      [
+        { afterGrade: 11, form: "Очная", budgetPlaces: 100 },
+        { afterGrade: 11, form: "Очно-заочная", budgetPlaces: 25 },
+        { afterGrade: 9, form: "Очная", budgetPlaces: 200 },
+      ],
+    );
+  });
+
+  it("keeps Perm study modes and grades apart and preserves explicit zeroes", () => {
+    const plan = getCollegeAdmissions("college-105908")!.plan;
+    expect(plan.year).toBe(2026);
+    expect(plan.groups.filter(({ code }) => code === "13.02.13")).toMatchObject(
+      [
+        { afterGrade: 9, form: "Очная", budgetPlaces: 50, nonBudgetPlaces: 14 },
+        {
+          afterGrade: 9,
+          form: "Заочная",
+          durationMonths: 49,
+          budgetPlaces: 0,
+          nonBudgetPlaces: 20,
+        },
+        {
+          afterGrade: 11,
+          form: "Заочная",
+          durationMonths: 37,
+          budgetPlaces: 0,
+          nonBudgetPlaces: 20,
+        },
+      ],
+    );
+    expect(plan.groups.filter(({ code }) => code === "15.02.18")).toMatchObject(
+      [
+        { afterGrade: 9, form: "Очная", budgetPlaces: 25 },
+        { afterGrade: 11, form: "Очная", budgetPlaces: 0 },
+      ],
+    );
+  });
+
+  it("keeps campuses distinct and excludes Ozery from the head college", () => {
+    const sites = getCollegeAdmissions("college-111121")!.plan.groups.filter(
+      ({ code }) => code === "09.02.06",
+    );
+    expect(sites).toMatchObject([
+      { campus: expect.stringContaining("Долгое Ледово"), budgetPlaces: 26 },
+      { campus: expect.stringContaining("Малопролетарской"), budgetPlaces: 26 },
+    ]);
+    const egorievsk = getCollegeAdmissions("college-104897")!.plan.groups;
+    expect(egorievsk).toHaveLength(9);
+    expect(egorievsk.every(({ campus }) => campus?.includes("Егорьевск"))).toBe(
+      true,
+    );
+  });
+
+  it("distinguishes monthly and semester fees from first-year prices", () => {
+    const kotovo = getCollegeAdmissions("college-103516")!.plan;
+    expect(kotovo.tuitionPeriod).toBeNull();
+    expect(
+      kotovo.groups.filter(({ code }) => code === "21.02.01"),
+    ).toMatchObject([
+      {
+        afterGrade: 9,
+        tuitionRoubles: null,
+        note: expect.stringContaining("в месяц"),
+      },
+      {
+        afterGrade: 11,
+        tuitionRoubles: null,
+        note: expect.stringContaining("семестр"),
+      },
+    ]);
+    const nazarovo = getCollegeAdmissions("college-102726")!.plan;
+    expect(nazarovo.tuitionPeriod).toBe("first_year");
+    expect(
+      nazarovo.groups.filter(({ code }) => code === "13.02.01"),
+    ).toMatchObject([
+      { form: "Очная", tuitionRoubles: 94900 },
+      { form: "Заочная", tuitionRoubles: 55000, budgetPlaces: null },
+    ]);
+  });
+
   it("keeps the two entry grades and the shared medical entrance test", () => {
     expect(vladimir.plan.year).toBe(2026);
     expect(vladimir.plan.groups).toHaveLength(12);
@@ -124,6 +311,22 @@ describe("college admission plans", () => {
 describe("validation of college admissions", () => {
   const valid = (...colleges: unknown[]) =>
     collegeAdmissionsSchema.safeParse({ schemaVersion: 1, colleges }).success;
+
+  it("pins the external PDF to one reviewed file, college and plan year", () => {
+    expect(valid(spask)).toBe(true);
+    expect(valid({ ...spask, slug: kotlas.slug })).toBe(false);
+    expect(valid({ ...spask, plan: { ...spask.plan, year: 2026 } })).toBe(
+      false,
+    );
+    for (const change of [
+      { kind: "html" },
+      { url: spask.plan.source.url + "/other" },
+      { sha256: "0".repeat(64) },
+    ]) {
+      const source = { ...spask.plan.source, ...change };
+      expect(valid({ ...spask, plan: { ...spask.plan, source } })).toBe(false);
+    }
+  });
 
   it("requires a period exactly when prices are available", () => {
     const withFees = structuredClone(vladimir);

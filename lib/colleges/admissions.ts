@@ -96,8 +96,19 @@ const college = z
       const { hostname, port } = new URL(url);
       return !port && (hostname === domain || hostname.endsWith(`.${domain}`));
     };
+    // https://spask.ru/ru/priem/priem-god links to this specific scan.
+    // Pin the reviewed document, without trusting the file host in general.
+    const linkedOrder =
+      slug === "college-109725" &&
+      domain === "spask.ru" &&
+      plan.year === 2027 &&
+      plan.source.kind === "pdf" &&
+      plan.source.url === "https://cloud.mail.ru/public/CbGN/3Y7KwPedh" &&
+      plan.source.sha256 ===
+        "f29316bd58e53b5ec8019bf0d0810be32d04298b4f9137776c664c6fb7946c92";
     return (
-      matches(plan.source.url) && (!history || matches(history.source.url))
+      (matches(plan.source.url) || linkedOrder) &&
+      (!history || matches(history.source.url))
     );
   }, "Нужна ссылка на официальный сайт колледжа")
   .refine(
@@ -153,4 +164,23 @@ const bySlug = new Map(colleges.map((entry) => [entry.slug, entry]));
 
 export function getCollegeAdmissions(slug: string) {
   return bySlug.get(slug);
+}
+
+export function collegePlansForYear(year: number) {
+  return colleges.flatMap(({ slug, plan }) => {
+    if (plan.year !== year) return [];
+    const college = getCollege(slug);
+    if (!college) return [];
+    return [{ college, plan }];
+  });
+}
+
+// Only report totals for groups with an explicit seat count in the source.
+export function budgetTotal(groups: CollegeAdmissions["plan"]["groups"]) {
+  let total = 0;
+  for (const { budgetPlaces } of groups) {
+    if (budgetPlaces === null) return null;
+    total += budgetPlaces;
+  }
+  return groups.length ? total : null;
 }

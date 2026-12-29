@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   branchesByHead,
@@ -78,6 +79,33 @@ describe("college directory", () => {
 });
 
 describe("college profiles from official sites", () => {
+  it("keeps the regional and Moscow queue in sync with published profiles", () => {
+    const queue = readFileSync("docs/catalog-fill/COLLEGES-QUEUE.md", "utf8");
+    const labels = new Map(
+      Array.from(
+        queue.matchAll(/^- `(college-\d+)` .* · (.+)$/gm),
+        ([, id, label]) => [id, label],
+      ),
+    );
+    for (const { slug, contacts, programs } of collegeProfiles) {
+      const expected = [
+        Object.keys(contacts).length && "контакты",
+        programs.length && "перечень",
+      ].filter(Boolean);
+      expect(labels.get(slug), slug).toBe(expected.join(" и "));
+    }
+  });
+
+  it("excludes the Agryz branch and regional ministry contacts", () => {
+    const head = getCollegeProfile("college-100421")!;
+    expect(head.programs.some(({ code }) => code === "23.01.09")).toBe(false);
+    expect(head.programs.some(({ code }) => code === "23.02.07")).toBe(true);
+    expect(head.contacts.telephone).toBeUndefined();
+    const polytechnic = getCollegeProfile("college-100645")!;
+    expect(polytechnic.contacts.email?.value).toBe("tum_tpc@63edu.ru");
+    expect(polytechnic.contacts.telephone?.value).toBe("(8482) 29-00-96");
+  });
+
   it("uses the reviewed Krasnoyarsk address and hides the unrelated Lipetsk site", () => {
     const entry = getCollege("college-102716")!;
     expect(entry.website).toBe("http://www.pedcolledge.ru");

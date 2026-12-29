@@ -5,6 +5,7 @@ import {
   outsideCatalog,
   unresolved,
 } from "../lib/colleges/directory";
+import { collegeProfiles } from "../lib/colleges/profiles";
 
 const { regions } = JSON.parse(
   readFileSync("data-sources/colleges/collection-report-2025.json", "utf8"),
@@ -30,13 +31,21 @@ const statusLabels: Record<string, string> = {
 const checked = new Map(
   reports.map(({ slug, status }) => [slug, statusLabels[status] ?? status]),
 );
+// Later regional reviews can also fill gaps left by the Moscow pilot.
+for (const { slug, contacts, programs } of collegeProfiles) {
+  const sections = [];
+  if (contacts.telephone || contacts.email) sections.push("контакты");
+  if (programs.length) sections.push("перечень");
+  if (sections.length) checked.set(slug, sections.join(" и "));
+}
 const lines = [
   "# Очередь наполнения колледжей СПО",
   "",
   "Регионы идут в порядке мониторинга 2025. В каждом регионе сначала идут",
   "колледжи без найденных филиалов, затем головные колледжи и их филиалы.",
   "Связь с головной организацией берётся из карточки мониторинга.",
-  "Статусы Москвы соответствуют [отчёту пилота](../../data-sources/colleges/moscow-pilot-report.json).",
+  "Статусы отражают опубликованные профили. Для остальных московских колледжей",
+  "сохранены результаты [пилота](../../data-sources/colleges/moscow-pilot-report.json).",
   "Следующая партия — первый регион со статусом «ждёт».",
   "",
 ];
