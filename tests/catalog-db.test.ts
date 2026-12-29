@@ -159,10 +159,20 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
       reviewCatalog(db, first, "publish", options(null)),
       reviewCatalog(db, first, "publish", options(null)),
     ]);
-    const current = await readPublishedCatalog(db);
+    const [current, parallel] = await Promise.all([
+      readPublishedCatalog(db),
+      readPublishedCatalog(db),
+    ]);
+    assert.ok(parallel === current, "concurrent readers share one snapshot");
     published = current.revisionId;
     assert.equal(current.snapshot.programs[0].title, initial.programs[0].title);
-    assert.equal(await db.educationProgram.count(), initial.programs.length);
+    const stored = await db.educationProgram.findMany({
+      select: { slug: true, university: { select: { slug: true } } },
+    });
+    assert.deepEqual(
+      new Map(stored.map((row) => [row.slug, row.university.slug])),
+      new Map(initial.programs.map((row) => [row.slug, row.universitySlug])),
+    );
     assert.equal(
       await db.auditLog.count({ where: { action: "CATALOG_PUBLISHED" } }),
       1,
@@ -273,6 +283,18 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
     }
   });
   it("publishes a source-only change and rejects a competing stale draft", async () => {
+    const projectionTimestamps = () =>
+      Promise.all([
+        db.university.findMany({
+          orderBy: { id: "asc" },
+          select: { id: true, updatedAt: true },
+        }),
+        db.educationProgram.findMany({
+          orderBy: { id: "asc" },
+          select: { id: true, updatedAt: true },
+        }),
+      ]);
+    const timestamps = await projectionTimestamps();
     const a = structuredClone(initial),
       b = structuredClone(initial);
     a.programs[0].tuitionValue.note =
@@ -281,6 +303,7 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
     const draftA = await stageCatalog(db, a, options(published));
     const draftB = await stageCatalog(db, b, options(published));
     await reviewCatalog(db, draftA.id, "publish", options(published));
+    assert.deepEqual(await projectionTimestamps(), timestamps);
     await assert.rejects(
       reviewCatalog(db, draftB.id, "publish", options(published)),
       /старой версии/,
@@ -302,7 +325,11 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
       candidate = structuredClone(before.snapshot);
     candidate.programs[0].title += " — transaction test";
     const draft = await stageCatalog(db, candidate, options(published));
-    const originalRow = await db.educationProgram.findFirstOrThrow();
+    const row = () =>
+      db.educationProgram.findUniqueOrThrow({
+        where: { slug: candidate.programs[0].slug },
+      });
+    const originalRow = await row();
     await assert.rejects(
       reviewCatalog(db, draft.id, "publish", {
         actor: { id: "nonexistent-actor", role: "ADMIN" },
@@ -310,10 +337,7 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
       }),
     );
     assert.equal((await readPublishedCatalog(db)).revisionId, published);
-    assert.equal(
-      (await db.educationProgram.findFirstOrThrow()).name,
-      originalRow.name,
-    );
+    assert.deepEqual(await row(), originalRow);
     assert.equal(
       (await db.catalogRevision.findUniqueOrThrow({ where: { id: draft.id } }))
         .status,
@@ -440,14 +464,12 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
     const restore = await stageCatalog(db, before.snapshot, options(published));
     await reviewCatalog(db, restore.id, "publish", options(published));
     published = restore.id;
-    assert.equal(
-      (
-        await db.educationProgram.findUniqueOrThrow({
-          where: { slug: program.slug },
-        })
-      ).id,
-      row.id,
-    );
+    const restored = await db.educationProgram.findUniqueOrThrow({
+      where: { slug: program.slug },
+    });
+    assert.equal(restored.id, row.id);
+    assert.equal(restored.status, "PUBLISHED");
+    assert.deepEqual(restored.publishedAt, row.publishedAt);
     assert.equal(
       (await db.favorite.findUniqueOrThrow({ where: { id: favorite.id } }))
         .programId,

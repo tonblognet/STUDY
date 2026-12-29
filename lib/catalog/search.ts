@@ -13,7 +13,7 @@ import {
 import { catalogStorage, getCatalogPublication } from "./server";
 import { directionGroupOf } from "./direction-groups";
 import { locationKey, universityRegion } from "./locations";
-import type { CatalogSnapshot } from "./types";
+import { CatalogError, type CatalogSnapshot } from "./types";
 
 /**
  * Server-side search over programs and directory listings. The whole index
@@ -196,38 +196,36 @@ async function databaseIndex(
   if (cached) return cached;
   const building = (async () => {
     const external = catalog.directoryDetails.filter((row) => row.offeringSet);
-    const slugByDigest = new Map(
-      external.map((row) => [row.offeringSet!.digest, row.universitySlug]),
-    );
+    const digests = external.map((row) => row.offeringSet!.digest);
     const stored = external.length
       ? await prisma.catalogOffering.findMany({
-          where: { setDigest: { in: [...slugByDigest.keys()] } },
+          where: { setDigest: { in: digests } },
           orderBy: [{ setDigest: "asc" }, { position: "asc" }],
           select: { setDigest: true, data: true },
         })
       : [];
-    const sets = new Map<string, UniversityOffering[]>();
+    const byDigest = new Map<string, UniversityOffering[]>();
     for (const row of stored) {
-      const slug = slugByDigest.get(row.setDigest)!;
-      const list = sets.get(slug) ?? [];
+      const list = byDigest.get(row.setDigest) ?? [];
       list.push(row.data as UniversityOffering);
-      sets.set(slug, list);
+      byDigest.set(row.setDigest, list);
     }
-    return prepare(
-      buildSearchRows(
-        catalog,
-        [...sets].map(([universitySlug, offerings]) => ({
-          universitySlug,
-          offerings,
-        })),
-      ),
-      catalog,
-    );
+    // Never cache a partial index. Match repository order even when two
+    // universities reference identical content.
+    const sets = external.map(({ offeringSet, universitySlug }) => {
+      const offerings = byDigest.get(offeringSet!.digest);
+      if (!offerings || offerings.length !== offeringSet!.count)
+        throw new CatalogError("Нарушена целостность перечня вуза", 503);
+      return { universitySlug, offerings };
+    });
+    return prepare(buildSearchRows(catalog, sets), catalog);
   })();
   databaseIndexes.set(key, building);
   while (databaseIndexes.size > 2)
     databaseIndexes.delete(databaseIndexes.keys().next().value!);
-  building.catch(() => databaseIndexes.delete(key));
+  building.catch(() => {
+    if (databaseIndexes.get(key) === building) databaseIndexes.delete(key);
+  });
   return building;
 }
 

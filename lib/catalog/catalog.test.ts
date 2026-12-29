@@ -4,7 +4,11 @@ import { baselineCatalog } from "./baseline";
 import { parseCatalog } from "./schema";
 import { catalogChecksum, catalogDiff } from "./diff";
 import { applyProgramEdit } from "./program-edit";
-import { assertCatalogEditor, stageCatalog } from "./service";
+import {
+  assertCatalogEditor,
+  readPublishedCatalog,
+  stageCatalog,
+} from "./service";
 import { mergeUniversity, parseImportEnvelope } from "@/scripts/catalog";
 import { programs, universities } from "@/lib/data";
 import type { CatalogSnapshot } from "./types";
@@ -35,6 +39,37 @@ function scopedCatalog(...slugs: string[]): CatalogSnapshot {
 }
 
 describe("catalog publication boundaries", () => {
+  it("retries a failed shared read and scopes the snapshot to its database client", async () => {
+    const snapshot = scopedCatalog("mgu");
+    const revision = { checksum: catalogChecksum(snapshot), payload: snapshot };
+    const findUniqueOrThrow = vi
+      .fn()
+      .mockResolvedValueOnce({ ...revision, checksum: "invalid" })
+      .mockResolvedValue(revision);
+    const client = () =>
+      ({
+        catalogHead: {
+          findUnique: async () => ({
+            revision: {
+              id: "shared-id",
+              status: "PUBLISHED",
+              reviewedAt: new Date(),
+            },
+          }),
+        },
+        catalogRevision: { findUniqueOrThrow },
+      }) as unknown as PrismaClient;
+    const db = client();
+    await Promise.all([
+      expect(readPublishedCatalog(db)).rejects.toMatchObject({ status: 503 }),
+      expect(readPublishedCatalog(db)).rejects.toMatchObject({ status: 503 }),
+    ]);
+    expect(findUniqueOrThrow).toHaveBeenCalledTimes(1);
+    const first = await readPublishedCatalog(db);
+    expect(await readPublishedCatalog(db)).toBe(first);
+    expect(await readPublishedCatalog(client())).not.toBe(first);
+    expect(findUniqueOrThrow).toHaveBeenCalledTimes(3);
+  });
   it("preserves reviewed partner course links without accepting arbitrary destinations", () => {
     const snapshot = scopedCatalog("hse");
     const details = snapshot.directoryDetails[0];

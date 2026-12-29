@@ -1,0 +1,159 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import type { PrismaClient } from "@prisma/client";
+
+const elapsed = (start: number) => Math.round(performance.now() - start);
+
+// Measure the interactive transaction including connection acquisition and
+// commit, without logging SQL or large JSON parameters. The small array
+// transactions that store listing sets count only towards the total time.
+async function timedWrite<T>(
+  db: PrismaClient,
+  run: (client: PrismaClient) => Promise<T>,
+) {
+  let started = 0;
+  let timeoutMs = 0;
+  const client = new Proxy(db, {
+    get(target, key) {
+      if (key !== "$transaction") return Reflect.get(target, key);
+      return (...args: Parameters<PrismaClient["$transaction"]>) => {
+        if (typeof args[0] === "function") {
+          started = performance.now();
+          timeoutMs = args[1]?.timeout ?? 0;
+        }
+        return target.$transaction(...args);
+      };
+    },
+  });
+  const start = performance.now();
+  const result = await run(client);
+  assert.ok(started && timeoutMs, "Expected a timed interactive transaction");
+  const transactionMs = elapsed(started);
+  return {
+    result,
+    timings: {
+      totalMs: elapsed(start),
+      transactionMs,
+      timeoutMs,
+      remainingMs: timeoutMs - transactionMs,
+    },
+  };
+}
+
+let phase =
+  "TEST_DATABASE_URL must point to a dedicated PostgreSQL database ending in _test";
+
+async function main() {
+  const url = new URL(process.env.TEST_DATABASE_URL ?? "");
+  if (
+    !["postgresql:", "postgres:"].includes(url.protocol) ||
+    !/^\/[A-Za-z0-9_]+_test$/.test(url.pathname)
+  )
+    throw new Error();
+  const schema = `catalog_measure_${randomUUID().replaceAll("-", "")}`;
+  url.searchParams.set("schema", schema);
+  // The actual search implementation imports the application Prisma singleton.
+  // Set its datasource before loading either module.
+  process.env.DATABASE_URL = url.href;
+  process.env.CATALOG_STORAGE = "database";
+  phase = "loading database client";
+  const { prisma } = await import("../db/index");
+  await import("../lib/catalog/repository-sources");
+  const { baselineCatalog } = await import("../lib/catalog/baseline");
+  const { catalogOfferingCount } = await import("../lib/catalog/offering-sets");
+  const { buildSearchRows } = await import("../lib/catalog/search-index");
+  const { readPublishedCatalog, reviewCatalog, stageCatalog } = await import(
+    "../lib/catalog/service"
+  );
+  const { searchIndex, parseSearchQuery, filterSearchIndex } = await import(
+    "../lib/catalog/search"
+  );
+  try {
+    phase = "deploying test migrations";
+    execFileSync(
+      process.execPath,
+      ["node_modules/prisma/build/index.js", "migrate", "deploy"],
+      { windowsHide: true, stdio: "pipe" },
+    );
+    const actor = await prisma.user.create({
+      data: { email: "editor@example.invalid", role: "ADMIN" },
+      select: { id: true, role: true },
+    });
+    const reason = "Замер публикации полного каталога";
+    const input = baselineCatalog();
+    const query = parseSearchQuery({});
+    const search = async () => {
+      const start = performance.now();
+      const publication = await readPublishedCatalog(prisma);
+      const readMs = elapsed(start);
+      const index = await searchIndex(publication);
+      const indexMs = elapsed(start) - readMs;
+      const result = filterSearchIndex(index, query);
+      return {
+        result,
+        index,
+        publication,
+        timings: { totalMs: elapsed(start), readMs, indexMs },
+      };
+    };
+    let expectedRevisionId: string | null = null;
+    for (const scenario of ["initial", "update"]) {
+      if (scenario === "update")
+        input.programs[0].tuitionValue.note =
+          "Изменение только в тестовой схеме";
+      phase = `${scenario} draft`;
+      const draft = await timedWrite(prisma, (db) =>
+        stageCatalog(db, input, { actor, reason, expectedRevisionId }),
+      );
+      assert.equal(draft.result.status, "REVIEW");
+      phase = `${scenario} publication`;
+      const published = await timedWrite(prisma, (db) =>
+        reviewCatalog(db, draft.result.id, "publish", { actor, reason }),
+      );
+      expectedRevisionId = draft.result.id;
+      phase = `${scenario} first search`;
+      const cold = await search();
+      assert.equal(cold.publication.revisionId, expectedRevisionId);
+      phase = `${scenario} repeated search`;
+      const warm = await search();
+      assert.equal(cold.index, warm.index);
+      assert.deepEqual(cold.result, warm.result);
+      phase = `${scenario} verification`;
+      const snapshot = cold.publication.snapshot;
+      const reference = buildSearchRows(input, []);
+      assert.deepEqual(
+        cold.index.rows.map((row) => row.id).sort(),
+        reference.map((row) => row.id).sort(),
+      );
+      console.log(
+        JSON.stringify({
+          scenario,
+          universities: snapshot.universities.length,
+          programs: snapshot.programs.length,
+          offerings: catalogOfferingCount(snapshot),
+          snapshotBytes: Buffer.byteLength(JSON.stringify(snapshot)),
+          searchRows: cold.result.total,
+          draft: draft.timings,
+          publication: published.timings,
+          firstSearch: cold.timings,
+          repeatedSearch: warm.timings,
+        }),
+      );
+    }
+  } finally {
+    try {
+      await prisma.$executeRawUnsafe(
+        `DROP SCHEMA IF EXISTS "${schema}" CASCADE`,
+      );
+    } finally {
+      await prisma.$disconnect();
+    }
+  }
+}
+
+main().catch(() => {
+  // Prisma errors and invalid URLs may contain credentials or catalog data.
+  console.error(`Catalog measurement failed: ${phase}`);
+  process.exitCode = 1;
+});

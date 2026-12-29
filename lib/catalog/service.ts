@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { Prisma, type PrismaClient, type Role } from "@prisma/client";
 import { catalogChecksum, catalogDiff, referenceAdditions } from "./diff";
 import { parseCatalog } from "./schema";
@@ -59,7 +60,10 @@ type PublishedCatalog = {
   publishedAt: string;
   snapshot: CatalogSnapshot;
 };
-let publishedCache: PublishedCatalog | null = null;
+const publishedCache = new WeakMap<
+  PrismaClient,
+  { revisionId: string; loading: Promise<PublishedCatalog> }
+>();
 
 function deepFreeze<T>(value: T): T {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
@@ -86,20 +90,60 @@ export async function readPublishedCatalog(
   });
   if (!head?.revision || head.revision.status !== "PUBLISHED")
     throw new CatalogError("Каталог ещё не опубликован", 503);
-  if (!refresh && publishedCache?.revisionId === head.revision.id)
-    return publishedCache;
-  const revision = await db.catalogRevision.findUniqueOrThrow({
-    where: { id: head.revision.id },
-    select: { checksum: true, payload: true },
+  const { id: revisionId, reviewedAt } = head.revision;
+  const cached = publishedCache.get(db);
+  if (!refresh && cached?.revisionId === revisionId) return cached.loading;
+  // Share the first read too. Concurrent requests must not each download,
+  // hash and parse a multi-megabyte snapshot before any one of them finishes.
+  const loading = (async () => {
+    const revision = await db.catalogRevision.findUniqueOrThrow({
+      where: { id: revisionId },
+      select: { checksum: true, payload: true },
+    });
+    if (catalogChecksum(revision.payload) !== revision.checksum)
+      throw new CatalogError("Нарушена целостность публикации каталога", 503);
+    return deepFreeze({
+      revisionId,
+      publishedAt: reviewedAt!.toISOString(),
+      snapshot: parseCatalog(revision.payload),
+    });
+  })();
+  publishedCache.set(db, { revisionId, loading });
+  loading.catch(() => {
+    if (publishedCache.get(db)?.loading === loading) publishedCache.delete(db);
   });
-  if (catalogChecksum(revision.payload) !== revision.checksum)
-    throw new CatalogError("Нарушена целостность публикации каталога", 503);
-  publishedCache = deepFreeze({
-    revisionId: head.revision.id,
-    publishedAt: head.revision.reviewedAt!.toISOString(),
-    snapshot: parseCatalog(revision.payload),
-  });
-  return publishedCache;
+  return loading;
+}
+
+async function validateOfferingSets(
+  db: Pick<Prisma.TransactionClient, "catalogOfferingSet">,
+  snapshot: CatalogSnapshot,
+  sets: OfferingSet[] = [],
+) {
+  const fresh = new Map(sets.map((set) => [set.digest, set.offerings.length]));
+  const referenced = snapshot.directoryDetails.flatMap((row) =>
+    row.offeringSet ? [row.offeringSet] : [],
+  );
+  if (!referenced.length) return new Map<string, number>();
+  const existing = new Map(
+    (
+      await db.catalogOfferingSet.findMany({
+        where: { digest: { in: referenced.map((row) => row.digest) } },
+        select: { digest: true, count: true },
+      })
+    ).map((row) => [row.digest, row.count]),
+  );
+  for (const { digest, count } of referenced) {
+    const storedCount = existing.get(digest) ?? fresh.get(digest);
+    if (storedCount === undefined)
+      throw new CatalogError(
+        `Нет сохранённого перечня ${digest}: импортируйте каталог с перечнями`,
+        409,
+      );
+    if (storedCount !== count)
+      throw new CatalogError(`Не совпадает размер перечня ${digest}`, 409);
+  }
+  return existing;
 }
 
 /** Write each new listing set atomically; existing digests are reused as is. */
@@ -108,27 +152,7 @@ export async function storeOfferingSets(
   snapshot: CatalogSnapshot,
   sets: OfferingSet[],
 ) {
-  const fresh = new Set(sets.map((set) => set.digest));
-  const referenced = snapshot.directoryDetails
-    .map((row) => row.offeringSet?.digest)
-    .filter((digest): digest is string => Boolean(digest));
-  if (!referenced.length) return;
-  const existing = new Set(
-    (
-      await db.catalogOfferingSet.findMany({
-        where: { digest: { in: referenced } },
-        select: { digest: true },
-      })
-    ).map((row) => row.digest),
-  );
-  const missing = referenced.filter(
-    (digest) => !fresh.has(digest) && !existing.has(digest),
-  );
-  if (missing.length)
-    throw new CatalogError(
-      `Нет сохранённого перечня ${missing[0]}: импортируйте каталог с перечнями`,
-      409,
-    );
+  const existing = await validateOfferingSets(db, snapshot, sets);
   for (const set of sets) {
     if (existing.has(set.digest)) continue;
     try {
@@ -201,8 +225,8 @@ export async function stageCatalog(
         );
   const prepared = changes
     ? {
-        payload: json(snapshot),
-        changes: json(referenceAdditions(changes)),
+        payload: JSON.stringify(snapshot),
+        changes: JSON.stringify(referenceAdditions(changes)),
         changeCount: changes.length,
       }
     : null;
@@ -238,28 +262,26 @@ export async function stageCatalog(
         return { id: existing.id, status: existing.status, unchanged: true };
       if (!prepared)
         throw new CatalogError("Нарушена целостность публикации каталога", 503);
-      const revision = await tx.catalogRevision.create({
-        data: {
-          fingerprint,
-          checksum,
-          baseRevisionId: head.revisionId,
-          payload: prepared.payload,
-          changes: prepared.changes,
-          reason,
-          createdBy: options.actor.id,
-        },
-        select: { id: true, status: true },
-      });
+      // Bind JSON as text and let PostgreSQL decode it once. Passing a full
+      // object through the Prisma serializer walks every property under lock.
+      const id = randomUUID();
+      await tx.$executeRaw`
+        INSERT INTO "CatalogRevision"
+          ("id", "fingerprint", "checksum", "baseRevisionId", "payload", "changes", "reason", "createdBy")
+        VALUES
+          (${id}, ${fingerprint}, ${checksum}, ${head.revisionId},
+           ${prepared.payload}::jsonb, ${prepared.changes}::jsonb, ${reason}, ${options.actor.id})
+      `;
       await tx.auditLog.create({
         data: {
           actorId: options.actor.id,
           action: "CATALOG_REVIEW_CREATED",
           entityType: "CatalogRevision",
-          entityId: revision.id,
+          entityId: id,
           after: { checksum, changes: prepared.changeCount },
         },
       });
-      return { id: revision.id, status: revision.status, unchanged: false };
+      return { id, status: "REVIEW" as const, unchanged: false };
     },
     { timeout: 30_000 },
   );
@@ -311,6 +333,7 @@ export async function reviewCatalog(
           throw new CatalogError("Контрольная сумма не совпадает", 409);
         // Also protect drafts created before this validation was introduced.
         await assertProgramIdentities(tx, snapshot);
+        await validateOfferingSets(tx, snapshot);
         await syncCatalogEntities(tx, snapshot);
       }
       const status = decision === "publish" ? "PUBLISHED" : "REJECTED";
@@ -351,11 +374,35 @@ async function syncCatalogEntities(
   tx: Prisma.TransactionClient,
   snapshot: CatalogSnapshot,
 ) {
+  // CatalogHead is locked for the whole publication. Compare the projections
+  // once so an editorial note doesn't rewrite every university and program.
+  const universities = new Map(
+    (
+      await tx.university.findMany({
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          shortName: true,
+          description: true,
+          city: true,
+          websiteUrl: true,
+          logoUrl: true,
+          address: true,
+          hasMilitaryCenter: true,
+          dormitoryCount: true,
+          status: true,
+        },
+      })
+    ).map((row) => [row.slug, row]),
+  );
+  const factsBySlug = new Map(
+    snapshot.universityFacts.map((row) => [row.universitySlug, row.facts]),
+  );
   const ids = new Map<string, string>();
+  const newUniversities: Prisma.UniversityCreateManyInput[] = [];
   for (const university of snapshot.universities) {
-    const facts = snapshot.universityFacts.find(
-      (item) => item.universitySlug === university.slug,
-    )!.facts;
+    const facts = factsBySlug.get(university.slug)!;
     const data = {
       name: university.name,
       shortName: university.shortName,
@@ -374,16 +421,43 @@ async function syncCatalogEntities(
           : null,
       status: "PUBLISHED" as const,
     };
-    const row = await tx.university.upsert({
-      where: { slug: university.slug },
-      create: { slug: university.slug, ...data },
-      update: data,
+    const current = universities.get(university.slug);
+    if (!current) {
+      newUniversities.push({ slug: university.slug, ...data });
+      continue;
+    }
+    ids.set(university.slug, current.id);
+    if (projectionChanged(current, data))
+      await tx.university.update({ where: { id: current.id }, data });
+  }
+  if (newUniversities.length) {
+    const created = await tx.university.createManyAndReturn({
+      data: newUniversities,
+      select: { id: true, slug: true },
     });
-    ids.set(university.slug, row.id);
+    for (const row of created) ids.set(row.slug, row.id);
   }
   const { programDurationMonths } = await import(
     "@/data-sources/core/duration"
   );
+  const programs = new Map(
+    (
+      await tx.educationProgram.findMany({
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          code: true,
+          universityId: true,
+          level: true,
+          form: true,
+          durationMonths: true,
+          status: true,
+        },
+      })
+    ).map((row) => [row.slug, row]),
+  );
+  const newPrograms: Prisma.EducationProgramCreateManyInput[] = [];
   for (const program of snapshot.programs) {
     const data = {
       name: program.title,
@@ -402,12 +476,18 @@ async function syncCatalogEntities(
       durationMonths: programDurationMonths(program),
       status: "PUBLISHED" as const,
     };
-    await tx.educationProgram.upsert({
-      where: { slug: program.slug },
-      create: { slug: program.slug, ...data, publishedAt: new Date() },
-      update: data,
-    });
+    const current = programs.get(program.slug);
+    if (!current)
+      newPrograms.push({
+        slug: program.slug,
+        ...data,
+        publishedAt: new Date(),
+      });
+    else if (projectionChanged(current, data))
+      await tx.educationProgram.update({ where: { id: current.id }, data });
   }
+  if (newPrograms.length)
+    await tx.educationProgram.createMany({ data: newPrograms });
   await tx.educationProgram.updateMany({
     where: {
       slug: { notIn: snapshot.programs.map((row) => row.slug) },
@@ -422,4 +502,10 @@ async function syncCatalogEntities(
     },
     data: { status: "DRAFT" },
   });
+}
+
+function projectionChanged<T extends object>(current: T, next: Partial<T>) {
+  return (Object.keys(next) as (keyof T)[]).some(
+    (key) => next[key] !== current[key],
+  );
 }

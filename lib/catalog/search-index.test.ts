@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { AdmissionFact } from "@/lib/admissions/facts";
 import type {
   DirectoryDetails,
@@ -7,7 +7,7 @@ import type {
 import { baselineCatalog } from "./baseline";
 import { directionGroupOf, directionGroups } from "./direction-groups";
 import { externalizeOfferings } from "./offering-sets";
-import { parseSearchQuery, searchHref } from "./search";
+import { parseSearchQuery, searchHref, searchIndex } from "./search";
 import {
   buildSearchRows,
   listingFormKeys,
@@ -15,6 +15,9 @@ import {
   packSearchRows,
   unpackSearchRows,
 } from "./search-index";
+
+const read = vi.hoisted(() => vi.fn());
+vi.mock("@/db", () => ({ prisma: { catalogOffering: { findMany: read } } }));
 
 const offering = (
   patch: Partial<UniversityOffering> & Pick<UniversityOffering, "id">,
@@ -177,6 +180,45 @@ describe("search rows", () => {
     expect(other.budget).toBeNull();
     expect(other.paid).toBeNull();
     expect(other.sourceYear).toBeNull();
+  });
+
+  it("refuses incomplete PostgreSQL sets and rebuilds on the next request", async () => {
+    const listings = [
+      offering({ id: "a" }),
+      offering({ id: "b", forms: "Заочная" }),
+    ];
+    const { snapshot, sets } = externalizeOfferings({
+      ...catalog,
+      programs: [],
+      universities: [{ ...university, slug: "sample" }],
+      directoryDetails: [{ ...details, offerings: listings }],
+    });
+    const source = {
+      snapshot,
+      revisionId: "query-test",
+      publishedAt: new Date().toISOString(),
+    };
+    const stored = listings.map((data) => ({
+      setDigest: sets[0].digest,
+      data,
+    }));
+    read
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce(stored.slice(0, 1))
+      .mockResolvedValueOnce(stored);
+    vi.stubEnv("CATALOG_STORAGE", "database");
+    try {
+      await expect(searchIndex(source)).rejects.toMatchObject({ status: 503 });
+      await expect(searchIndex(source)).rejects.toMatchObject({ status: 503 });
+      const index = await searchIndex(source);
+      expect(index.rows).toMatchObject([
+        { id: "l:sample:a", forms: ["full", "distance"] },
+      ]);
+      expect(await searchIndex(source)).toBe(index);
+      expect(read).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("survives the stored form unchanged", () => {

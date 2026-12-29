@@ -95,7 +95,9 @@ describe("listing sets outside the catalog payload (ADR 0006)", () => {
     const operations: unknown[][] = [];
     const db = {
       catalogOfferingSet: {
-        findMany: vi.fn(async () => [{ digest: known.digest }]),
+        findMany: vi.fn(async () => [
+          { digest: known.digest, count: known.offerings.length },
+        ]),
         create: vi.fn((args: unknown) => ({ kind: "set", args })),
       },
       catalogOffering: {
@@ -134,6 +136,23 @@ describe("listing sets outside the catalog payload (ADR 0006)", () => {
     const db = {
       catalogOfferingSet: { findMany: vi.fn(async () => []) },
     };
+    await expect(
+      storeOfferingSets(db as unknown as PrismaClient, snapshot, []),
+    ).rejects.toMatchObject({ status: 409 });
+  });
+
+  it("rejects a wrong listing count before it can break a published search", async () => {
+    const { snapshot, sets } = externalizeOfferings(
+      scopedCatalog("academy-gps"),
+    );
+    const db = {
+      catalogOfferingSet: {
+        findMany: async () => [
+          { digest: sets[0].digest, count: sets[0].offerings.length },
+        ],
+      },
+    };
+    snapshot.directoryDetails[0].offeringSet!.count++;
     await expect(
       storeOfferingSets(db as unknown as PrismaClient, snapshot, []),
     ).rejects.toMatchObject({ status: 409 });
