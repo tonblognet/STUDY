@@ -3,6 +3,20 @@
   "universitySlug": "mdab",
   "checkedAt": "2026-12-16T01:27:09.754359Z",
   "scope": "Минимальные баллы по каждому из двух собственных испытаний академии. У каждой кампании свои правила приёма.",
+  "intake2027": {
+    "sourceId": "rules2027",
+    "section": "Раздел VIII, с. 9",
+    "status": "verified",
+    "checkedAt": "2026-12-29",
+    "year": 2027,
+    "program": "Бакалавр богословия",
+    "form": "Заочная",
+    "open": "2027-06-16",
+    "close": "2027-08-30",
+    "examsFrom": "2027-09-01",
+    "examsTo": "2027-09-03",
+    "reserve": "2027-09-07"
+  },
   "sources": {
     "rules2026": {
       "url": "http://mdab.ru/sveden/files/eiy/Pravila_priema_na_2026-2027_god(1).pdf",

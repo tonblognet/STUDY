@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-17T00:31:46.563Z",
+  "generatedAt": "2026-12-29T03:18:41.357Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
     "universitiesWithFields": 871,
-    "sourcedFields": 5519,
-    "universitiesWithFaculties": 502,
-    "faculties": 3553,
-    "universitiesWithEducationalListings": 655,
-    "educationalListings": 76006,
+    "sourcedFields": 5522,
+    "universitiesWithFaculties": 503,
+    "faculties": 3559,
+    "universitiesWithEducationalListings": 656,
+    "educationalListings": 76090,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 690,
-    "verifiedAdmissionPrograms": 476,
-    "universitiesWithoutFaculties": 723,
-    "universitiesWithoutAdmissionPrograms": 1190
+    "admissionPrograms": 729,
+    "verifiedAdmissionPrograms": 515,
+    "universitiesWithoutFaculties": 722,
+    "universitiesWithoutAdmissionPrograms": 1186
   },
   "cities": [
     {
@@ -640,7 +640,7 @@
       "city": "Калуга",
       "universities": 9,
       "universitiesWithFaculties": 2,
-      "admissionPrograms": 0
+      "admissionPrograms": 5
     },
     {
       "city": "Каменск-Уральский",
@@ -957,8 +957,8 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 97,
-      "admissionPrograms": 545
+      "universitiesWithFaculties": 98,
+      "admissionPrograms": 578
     },
     {
       "city": "Мурманск",
@@ -982,7 +982,7 @@
       "city": "Мытищи",
       "universities": 3,
       "universitiesWithFaculties": 2,
-      "admissionPrograms": 0
+      "admissionPrograms": 1
     },
     {
       "city": "Набережные Челны",
@@ -2704,8 +2704,8 @@
       "faculties": 17,
       "educationalListings": 197,
       "historicalEducationAreas": 24,
-      "admissionPrograms": 8,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 14,
+      "verifiedAdmissionPrograms": 6,
       "currentLicenseStatus": "not_checked",
       "missing": []
     },
@@ -4609,20 +4609,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=148",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://www.stankin.ru",
-      "sourcedFields": 9,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 6,
+      "educationalListings": 84,
       "historicalEducationAreas": 7,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 21,
+      "verifiedAdmissionPrograms": 21,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "miet",
@@ -5396,14 +5390,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1806",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://surikov-vuz.com/",
-      "sourcedFields": 10,
+      "sourcedFields": 11,
       "faculties": 5,
       "educationalListings": 18,
       "historicalEducationAreas": 3,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 6,
+      "verifiedAdmissionPrograms": 6,
       "currentLicenseStatus": "not_checked",
-      "missing": ["overview", "admissionPrograms"]
+      "missing": []
     },
     {
       "slug": "mstuca",
@@ -15522,8 +15516,8 @@
       "faculties": 0,
       "educationalListings": 32,
       "historicalEducationAreas": 9,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 5,
+      "verifiedAdmissionPrograms": 5,
       "currentLicenseStatus": "not_checked",
       "missing": [
         "admissionsUrl",
@@ -15531,8 +15525,7 @@
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "faculties",
-        "admissionPrograms"
+        "faculties"
       ]
     },
     {
@@ -19825,16 +19818,15 @@
       "faculties": 2,
       "educationalListings": 0,
       "historicalEducationAreas": 13,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 1,
+      "verifiedAdmissionPrograms": 1,
       "currentLicenseStatus": "not_checked",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
         "overview",
-        "educationalListings",
-        "admissionPrograms"
+        "educationalListings"
       ]
     },
     {

@@ -38,6 +38,108 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("keeps Bauman campus plans distinct and imports merged rows only once", () => {
+    const moscow = programs.find((p) => p.slug === "bmstu-09-03-02")!;
+    const kaluga = programs.find((p) => p.slug === "russia-10000479-09-03-02")!;
+    expect(moscow.budgetPlaces).toBe(54);
+    expect(moscow.subjects[0]).toBe("Физика");
+    expect(moscow.tuition).toBe(529000);
+    expect(moscow.passingHistory.find((p) => p.year === 2026)?.value).toBe(292);
+    expect(moscow.paidPassingHistory?.find((p) => p.year === 2026)?.value).toBe(
+      218,
+    );
+    expect(kaluga.budgetPlaces).toBe(22);
+    expect(kaluga.subjects[0]).toBe("Физика / Информатика");
+    expect(kaluga.tuition).toBeNull();
+    const mytishchi = programs.find(
+      (p) => p.slug === "russia-14014199-18-03-01",
+    )!;
+    expect(mytishchi.subjects[1]).toBe("Математика / Физика / Информатика");
+    expect(mytishchi.budgetPlaces).toBe(10);
+    const facts = getDirectoryDetails("bmstu")!.admissionFacts!;
+    expect(
+      facts
+        .filter(
+          (f) =>
+            f.code === "12.03.04" &&
+            f.year === 2026 &&
+            f.kind === "places" &&
+            f.funding === "budget" &&
+            !f.competition,
+        )
+        .map((f) => f.value),
+    ).toEqual([80]);
+    expect(
+      facts.some(
+        (f) =>
+          f.code === "11.04.04" && f.kind === "places" && f.funding === "paid",
+      ),
+    ).toBe(false);
+  });
+
+  it("keeps Stankin profiles, alternative exams and graduate places separate", () => {
+    const profile = getDirectoryDetails("stankin")!;
+    const groups = programs.filter((p) => p.universitySlug === "stankin");
+    expect(groups).toHaveLength(21);
+    expect(profile.offerings?.some((s) => s.code === "1.2.2")).toBe(true);
+    expect(profile.faculties).toHaveLength(6);
+    const it = groups.filter((p) => p.code === "09.03.01");
+    expect(
+      it.map((p) => [
+        p.budgetPlaces,
+        p.paidPlaces,
+        p.passingHistory.find((point) => point.year === 2026)?.value,
+      ]),
+    ).toEqual(
+      expect.arrayContaining([
+        [70, 23, 251],
+        [25, 3, 264],
+      ]),
+    );
+    expect(
+      it.find((p) => p.budgetPlaces === 25)?.quotas.target.value,
+    ).toBeNull();
+    const devices = groups.find((p) => p.code === "12.03.01")!;
+    expect(devices.subjects).toEqual([
+      "Русский язык",
+      "Физика",
+      "Математика / Информатика",
+    ]);
+    expect(devices.tuition).toBe(394000);
+    expect(profile.admissionFacts).toContainEqual(
+      expect.objectContaining({
+        kind: "tuition",
+        code: "38.04.03",
+        form: "Очно-заочная",
+        year: 2026,
+        period: "year",
+        value: 95600,
+      }),
+    );
+  });
+
+  it("keeps Surikov entrance minima distinct from passing scores and preserves explicit zero quotas", () => {
+    const groups = programs.filter((p) => p.universitySlug === "surikov");
+    expect(groups).toHaveLength(6);
+    const painting = groups.find((p) => p.code === "54.05.02")!;
+    expect(painting.additionalExams?.map((e) => e.minimum.value)).toEqual([
+      51, 51, 51,
+    ]);
+    expect(painting.passingScore).toBeNull();
+    expect(painting.quotas.target.value).toBe(0);
+    expect(groups.find((p) => p.code === "07.03.01")?.budgetPlaces).toBeNull();
+    expect(groups.find((p) => p.form === "Заочная")?.tuition).toBe(170000);
+    expect(getDirectoryDetails("surikov")?.admissionFacts).toContainEqual(
+      expect.objectContaining({
+        code: "5.10.3",
+        kind: "places",
+        funding: "budget",
+        year: 2026,
+        value: 3,
+      }),
+    );
+  });
+
   it("keeps MADI admission scores, places and fees attached to their own level, year and form", () => {
     const profile = getDirectoryDetails("madi")!;
     const groups = programs.filter((p) => p.universitySlug === "madi");

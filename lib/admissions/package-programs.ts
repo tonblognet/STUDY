@@ -19,6 +19,11 @@ import humanities from "@/data-sources/release/2026-12/evidence/2026-12-16-mosco
 import iotgn from "@/data-sources/release/2026-12/evidence/2026-12-17-moscow-120266-admissions.json";
 import orun from "@/data-sources/release/2026-12/evidence/2026-12-17-moscow-1882-admissions.json";
 import madi from "@/data-sources/release/2026-12/evidence/2026-12-17-madi-admissions.json";
+import surikov from "@/data-sources/release/2026-12/evidence/2026-12-29-surikov-admissions.json";
+import stankin from "@/data-sources/release/2026-12/evidence/2026-12-29-stankin-admissions.json";
+import bmstu from "@/data-sources/release/2026-12/evidence/2026-12-29-bmstu-admissions.json";
+import bmstuMytishchi from "@/data-sources/release/2026-12/evidence/2026-12-29-russia-14014199-admissions.json";
+import bmstuKaluga from "@/data-sources/release/2026-12/evidence/2026-12-29-russia-10000479-admissions.json";
 
 /**
  * Program cards built from admissions evidence packages of one common layout
@@ -136,6 +141,11 @@ export const programPackages: ProgramsPackage[] = [
   iotgn,
   orun,
   madi,
+  surikov,
+  stankin,
+  bmstu,
+  bmstuMytishchi,
+  bmstuKaluga,
 ];
 
 /** Earlier cards that a package card replaces; they are not published. */

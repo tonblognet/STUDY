@@ -1,5 +1,6 @@
 import "../lib/catalog/repository-sources";
 import { mkdir, writeFile } from "node:fs/promises";
+import { format } from "prettier";
 import { universities, programs } from "../lib/data";
 import { getDirectoryDetails } from "../lib/university-directory-details";
 import { universityCoverageGaps } from "../lib/university-coverage";
@@ -100,6 +101,6 @@ const output = {
 await mkdir("data-sources/russia", { recursive: true });
 await writeFile(
   "data-sources/russia/coverage.json",
-  JSON.stringify(output, null, 2) + "\n",
+  await format(JSON.stringify(output), { parser: "json" }),
 );
 console.log(JSON.stringify(output.totals));

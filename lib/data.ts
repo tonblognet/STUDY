@@ -7,6 +7,8 @@ import type {
   SourcedValue,
 } from "@/lib/admissions/types";
 import { calculateCompleteness } from "@/lib/admissions/completeness";
+import type { NextIntake } from "@/lib/admissions/next-intake";
+import { gpsPaidIntake } from "@/data-sources/universities/academy-gps/intake-2027";
 import mephiAdmissionEvidence from "@/data-sources/release/2026-12/evidence/2026-11-21-mephi-admissions.json";
 import mguReview from "@/data-sources/universities/msu/review-2026-12-09.json";
 import { hseProgramInputs } from "@/lib/hse-admissions";
@@ -102,6 +104,7 @@ export type Program = {
   subjects: string[];
   examRequirements: ExamRequirement[];
   admissionConditions?: SourcedValue<string>[];
+  nextIntake?: NextIntake;
   passingScore: number | null;
   passingScoreValue: SourcedValue<number>;
   passingScoreExamScale?: number | null;
@@ -2508,6 +2511,7 @@ for (const [code, title, form, duration, examsRow] of gpsPaidContests) {
       id,
       slug: id,
       universitySlug: "academy-gps",
+      nextIntake: gpsPaidIntake(code, form),
       code,
       title,
       level: code.includes(".05.") ? "Специалитет" : "Бакалавриат",

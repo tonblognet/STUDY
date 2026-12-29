@@ -52,7 +52,10 @@ import catalogFillNovember25A08 from "@/data-sources/russia/fill-2026-11-25-a08.
 import catalogFillDecember08A09 from "@/data-sources/russia/fill-2026-12-08-a09.json";
 import catalogFillDecember16 from "@/data-sources/russia/fill-2026-12-16.json";
 import catalogFillDecember17 from "@/data-sources/russia/fill-2026-12-17.json";
+import catalogFillDecember29 from "@/data-sources/russia/fill-2026-12-29.json";
 import admissionFactsData from "@/data-sources/admissions/facts.json";
+import mdab from "@/data-sources/release/2026-12/evidence/2026-12-16-mdab-admissions.json";
+import { intakeDatesSchema } from "@/lib/admissions/next-intake";
 import type { AdmissionFact } from "@/lib/admissions/facts";
 import { hsePostgraduateOfferings } from "@/lib/hse-postgraduate-admissions";
 import { hseMasterTuition } from "@/lib/hse-admissions";
@@ -127,6 +130,7 @@ export const directoryDetails = mergeDirectoryEnrichment(
     ...catalogFillDecember08A09.profiles,
     ...catalogFillDecember16.profiles,
     ...catalogFillDecember17.profiles,
+    ...catalogFillDecember29.profiles,
   ] as DirectoryEnrichment[],
 )
   .map((profile) =>
@@ -157,6 +161,21 @@ export const directoryDetails = mergeDirectoryEnrichment(
   .map((profile) => {
     // Published admission results and prices (TASK-2026-11-25, step 4).
     const facts = admissionFactsBySlug.get(profile.universitySlug);
+    if (profile.universitySlug === mdab.universitySlug) {
+      const { sourceId, ...dates } = mdab.intake2027;
+      if (sourceId !== "rules2027")
+        throw new Error("Проверь источник сроков академии");
+      const source = mdab.sources[sourceId];
+      return {
+        ...profile,
+        admissionFacts: facts,
+        intakeDates: intakeDatesSchema.parse({
+          ...dates,
+          sourceUrl: source.url,
+          sha256: source.sourceSha256,
+        }),
+      };
+    }
     return facts ? { ...profile, admissionFacts: facts } : profile;
   });
 const bySlug = new Map(

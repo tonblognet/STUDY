@@ -4,6 +4,24 @@ import { universityAdapters } from "../universities";
 import { programs, universities } from "../../lib/data";
 
 describe("адаптеры официальных источников", () => {
+  it("принимает общие документы Бауманки только для её площадок", () => {
+    const url = "https://api.www.bmstu.ru/file/123748/download";
+    for (const slug of ["russia-14014199", "russia-10000479"]) {
+      const branch = universityAdapters.find((row) => row.slug === slug)!;
+      const source = { ...branch.sources[0], url };
+      expect(() => assertOfficialSource(branch, source)).not.toThrow();
+      expect(() =>
+        assertOfficialSource(branch, { ...source, url: url + "/other" }),
+      ).toThrow();
+      expect(() =>
+        assertOfficialSource(
+          universityAdapters.find((row) => row.slug === "stankin")!,
+          source,
+        ),
+      ).toThrow();
+    }
+  });
+
   it("принимает только проверенные файлы Гуманитарного института на общем хостинге", () => {
     const adapter = universityAdapters.find(
       (row) => row.slug === "moscow-110188",

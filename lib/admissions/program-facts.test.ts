@@ -47,6 +47,23 @@ describe("reviewed contest groups", () => {
     expect(fullTime.budgetPlaces).toBeNull();
     expect(fullTime.passingHistory).toEqual([]);
     expect(fullTime.paidPassingHistory).toEqual([]);
+    expect(fullTime.nextIntake).toMatchObject({
+      year: 2027,
+      funding: "paid",
+      applicationsClose: "2027-08-20",
+    });
+    expect(partTime.nextIntake?.source.section).toContain("Таблица 8");
+    expect(
+      catalog.programs.filter((p) => p.nextIntake?.year === 2027),
+    ).toHaveLength(6);
+    expect(
+      catalog.directoryDetails.find((d) => d.universitySlug === "mdab")
+        ?.intakeDates,
+    ).toMatchObject({
+      open: "2027-06-16",
+      close: "2027-08-30",
+      reserve: "2027-09-07",
+    });
   });
   it("shows a shared academy group with separate budget and contract histories", () => {
     const architecture = get("glazunov-architecture");

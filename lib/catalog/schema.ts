@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  nextIntakeSchema,
+  intakeDatesSchema,
+} from "@/lib/admissions/next-intake";
 import { getUniversityAdapter } from "@/data-sources/universities";
 import { assertOfficialSource } from "@/data-sources/core/adapter";
 import { validateUniversityFactProfile } from "@/data-sources/core/university-fact-validation";
@@ -115,6 +119,7 @@ const program = z
     duration: text,
     durationValue: stringFact.optional(),
     admissionConditions: z.array(stringFact).optional(),
+    nextIntake: nextIntakeSchema.optional(),
     admissionsContact: z
       .object({
         address: stringFact,
@@ -385,6 +390,7 @@ const details = z
     ),
     offerings: z.array(offering),
     admissionFacts: z.array(admissionFactSchema).optional(),
+    intakeDates: intakeDatesSchema.optional(),
     offeringSet: z
       .object({
         digest: text.regex(/^[a-f0-9]{64}$/),
@@ -544,6 +550,11 @@ export function parseCatalog(input: unknown): CatalogSnapshot {
     if (!universitySlugs.has(row.universitySlug))
       errors.push(`Вуз программы не найден: ${row.slug}`);
     visitSources(row, row.universitySlug);
+    if (row.nextIntake) {
+      if (row.nextIntake.year <= row.trust.dataYear)
+        errors.push(`Неверный год следующего приёма: ${row.slug}`);
+      official(row.universitySlug, row.nextIntake.source.url);
+    }
     for (const [value, fact] of [
       [row.budgetPlaces, row.budgetPlacesValue],
       [row.paidPlaces, row.paidPlacesValue],

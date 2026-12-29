@@ -50,6 +50,7 @@ export type UniversityOffering = {
 };
 
 export type DirectoryDetails = {
+  intakeDates?: import("@/lib/admissions/next-intake").IntakeDates;
   universitySlug: string;
   admissionResources?: HseAdmissionResources;
   faculties?: DirectoryFaculty[];

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { expandedPrograms } from "./catalog-expansion";
 import { programs, universities } from "./data";
 import moscowDirectory from "@/data-sources/moscow/universities.json";
 
@@ -74,21 +75,18 @@ describe("официальное наполнение каталога", () => {
       programs.length,
     );
 
-    const expandedSlugs = [
-      "bmstu",
-      "mgimo",
-      "pirogov",
-      "sechenov",
-      "gubkin",
-      "msal",
-      "muctr",
-      "rsuh",
-      "fa",
-      "mospolytech",
-    ];
-    const expanded = programs.filter((program) =>
-      expandedSlugs.includes(program.universitySlug),
+    // Only the original directory seeds lack figures. An independently
+    // sourced admission group can belong to the same university.
+    const seedIds = new Set(expandedPrograms.map((seed) => seed.id));
+    const expanded = programs.filter((program) => seedIds.has(program.id));
+    expect(expanded).toHaveLength(seedIds.size);
+    const reviewed = programs.filter(
+      (program) =>
+        program.universitySlug === "bmstu" &&
+        program.trust.status === "verified",
     );
+    expect(reviewed).toHaveLength(6);
+    expect(reviewed.every((program) => !seedIds.has(program.id))).toBe(true);
     expect(expanded.length).toBeGreaterThanOrEqual(75);
     expect(
       expanded.every((program) => program.sourceUrl.startsWith("https://")),

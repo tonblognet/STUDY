@@ -35,6 +35,14 @@ function reviewedProfileDomains(slug: string): string[] {
   return reviewedFieldDomains(slug);
 }
 
+// The parent university publishes a single set of documents for both branches.
+const baumanBranchDocuments = [
+  "https://api.www.bmstu.ru/file/124642/download",
+  "https://api.www.bmstu.ru/file/123748/download",
+  "https://api.www.bmstu.ru/file/125049/download",
+  "https://api.www.bmstu.ru/file/125395/download",
+];
+
 // A withdrawn address replaced by a confirmed one: the current site and the
 // official page that names it are sources of the record.
 function confirmedWebsiteUrls(slug: string): string[] {
@@ -110,7 +118,10 @@ export const universityAdapters = [
                 humanities.sources.limits.url,
                 humanities.sources.duration.url,
               ]
-            : undefined,
+            : entry.slug === "russia-14014199" ||
+                entry.slug === "russia-10000479"
+              ? baumanBranchDocuments
+              : undefined,
         officialDomains: [
           ...new Set(
             [
