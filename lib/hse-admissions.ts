@@ -1,6 +1,7 @@
 import snapshot from "@/data-sources/release/2026-12/evidence/2026-11-16-hse-full-admissions.json";
 import review from "@/data-sources/universities/hse/review-2026-12-09.json";
 import followup from "@/data-sources/universities/hse/review-2026-12-29.json";
+import scales from "@/data-sources/universities/hse/exam-scales-2025.json";
 import type { Program } from "@/lib/data";
 import type {
   DataStatus,
@@ -23,6 +24,33 @@ const reviewed = new Map([
     (slug) => [slug, followup.checkedAt] as const,
   ),
 ]);
+
+const scaleReviews = new Map(Object.entries(scales.verified));
+
+function priorScale(row: (typeof snapshot.programs)[number]) {
+  const prior = scaleReviews.get(row.slug);
+  if (
+    !prior ||
+    scales.year !== snapshot.year - 1 ||
+    prior.campus !== row.campus ||
+    prior.title !== row.title ||
+    prior.form !== row.form ||
+    prior.codes.join("/") !== row.codes.join("/")
+  )
+    return null;
+  const current = [
+    ...row.exams.map((exam) => exam.subjects.join(" / ")),
+    ...row.additionalExams.map((exam) => exam.title),
+  ];
+  // Keep the alternatives together. A revised choice invalidates the comparison
+  // even when the annual totals happen to have the same maximum.
+  if (current.sort().join("|") !== [...prior.exams].sort().join("|"))
+    return null;
+  return {
+    examScale: prior.exams.length * scales.maximumPerExam,
+    note: `Состав испытаний за 2025 год проверен по приложению к правилам приёма, с. ${prior.pages.join("–")}, программа № ${prior.row}. Шкала по п. 41 приказа Минобрнауки России № 821.`,
+  };
+}
 
 function fact<T>(
   value: T | null,
@@ -53,6 +81,7 @@ type ProgramInput = Omit<
 
 export const hseProgramInputs: ProgramInput[] = snapshot.programs.map((row) => {
   const checkedAt = reviewed.get(row.slug);
+  const prior = priorScale(row);
   const examScale =
     (row.exams.length + row.additionalExams.length) *
     followup.rules.maximumPerExam;
@@ -66,11 +95,17 @@ export const hseProgramInputs: ProgramInput[] = snapshot.programs.map((row) => {
       });
       if (
         !checkedAt ||
-        point.year !== followup.year ||
         historical.status !== "verified" ||
         historical.value === null
       )
         return historical;
+      if (point.year === scales.year && prior)
+        return {
+          ...historical,
+          examScale: prior.examScale,
+          note: `${result.note} ${prior.note}`,
+        };
+      if (point.year !== followup.year) return historical;
       return {
         ...historical,
         examScale,
@@ -79,11 +114,8 @@ export const hseProgramInputs: ProgramInput[] = snapshot.programs.map((row) => {
     });
   const passingHistory = history("budget");
   const paidPassingHistory = history("paid");
-  const previous =
-    passingHistory.find(
-      (point) => point.year === snapshot.year - 1 && point.value !== null,
-    ) ??
-    passingHistory.findLast((point) => point.value !== null) ??
+  const previous: HistoricalPoint =
+    passingHistory.find((point) => point.year === snapshot.year - 1) ??
     fact<number>(null, row.placesSource, row.placesLocator, {
       year: snapshot.year - 1,
       status: "not_published",
@@ -181,7 +213,7 @@ export const hseProgramInputs: ProgramInput[] = snapshot.programs.map((row) => {
     admissionConditions: conditions,
     passingScore: previous.value,
     passingScoreValue: previous,
-    passingScoreExamScale: null,
+    passingScoreExamScale: previous.examScale ?? null,
     passingHistory,
     paidPassingHistory,
     placesHistory: [budget],

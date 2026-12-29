@@ -40,6 +40,7 @@ export type FactValue<T> = Pick<SourcedValue<T>, "value" | "year" | "status">;
 export type ExamRequirement = {
   id: string;
   subjects: string[];
+  foreignLanguages?: string[];
   minimum: SourcedValue<number>;
   subjectMinimums?: Record<string, SourcedValue<number>>;
   paidSubjectMinimums?: Record<string, SourcedValue<number>>;
@@ -54,6 +55,7 @@ export type AdditionalExam = {
   id: string;
   title: SourcedValue<string>;
   minimum: SourcedValue<number>;
+  paidMinimum?: SourcedValue<number>;
   maximum: SourcedValue<number>;
 };
 
@@ -75,6 +77,7 @@ export type ScoreSet = {
   id: string;
   name: string;
   scores: Record<string, number>;
+  foreignLanguage?: string;
   individualAchievements: number;
   dviScore?: number;
   /** Legacy single score is usable only when explicitly scoped to a program. */

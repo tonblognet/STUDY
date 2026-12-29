@@ -480,10 +480,13 @@ async function syncCatalogEntities(
       name: program.title,
       code: program.code,
       universityId: ids.get(program.universitySlug)!,
-      level:
-        program.level === "Бакалавриат"
-          ? ("BACHELOR" as const)
-          : ("SPECIALIST" as const),
+      level: (
+        {
+          Бакалавриат: "BACHELOR",
+          Специалитет: "SPECIALIST",
+          "Базовое высшее образование": "BASIC_HIGHER",
+        } as const
+      )[program.level],
       form:
         program.form === "Очная"
           ? ("FULL_TIME" as const)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getAdditionalExams } from "../admissions/exams";
-import { groupMatches } from "../admissions/matching";
+import { groupMatches, matchProgram } from "../admissions/matching";
 import type { ScoreSet } from "../admissions/types";
 import { programs } from "../data";
 import { programListItem } from "./program-list";
@@ -45,6 +45,30 @@ describe("program list projection", () => {
       );
     expect(examLinks(list)).toEqual(examLinks(programs));
     expect(examLinks(list).length).toBeGreaterThan(0);
+    for (const [i, program] of programs.entries()) {
+      expect(list[i].campus).toBe(program.campus);
+      if (program.nextIntake) {
+        const applicant = {
+          ...profile,
+          individualAchievements: 0,
+          scores: {
+            ...profile.scores,
+            Обществознание: 85,
+            История: 85,
+            Физика: 85,
+          },
+        };
+        const { funding, year } = program.nextIntake;
+        const full = matchProgram(program, applicant, funding, year);
+        expect(full.consideredScore).not.toBeNull();
+        expect(matchProgram(list[i], applicant, funding, year)).toEqual(full);
+        const unconfirmed = matchProgram(list[i], profile, funding, year);
+        expect(unconfirmed).toEqual(
+          matchProgram(program, profile, funding, year),
+        );
+        expect(unconfirmed.consideredScore).toBeNull();
+      }
+    }
     expect(list[0]).not.toHaveProperty("passingHistory");
     expect(list[0].passingScoreValue).not.toHaveProperty("sourceUrl");
   });

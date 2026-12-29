@@ -97,7 +97,8 @@ describe("детерминированный подбор", () => {
     expect(result.eligibility).toBe("eligible");
     expect(result.consideredScore).toBe(210);
     expect(result.passingScore).toBe(282);
-    expect(result.margin).toBeNull();
+    expect(result.margin).toBe(-72);
+    expect(result.referenceYear).toBe(2025);
   });
   it("выбирает лучший допустимый альтернативный предмет", () => {
     const result = matchProgram(

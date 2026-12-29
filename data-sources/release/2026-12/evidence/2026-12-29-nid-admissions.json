@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 2,
+  "universitySlug": "nid",
+  "year": 2026,
+  "checkedAt": "2026-12-29T04:31:14.839358Z",
+  "sourceName": "Национальный институт дизайна",
+  "admissionsUrl": "https://nid-design.org/abiturientu.html",
+  "documentTitle": "Приём в НИД в 2026/27 учебном году",
+  "scope": "Москва. Подтверждённые места, минимумы и годовые цены по уровням образования. Из-за расхождения в составе испытаний конкурсы 54.03.01 не участвуют в расчёте.",
+  "sources": {
+    "nidad": {
+      "url": "https://nid-design.org/abiturientu.html",
+      "retrievedAt": "2026-12-29T04:17:59.561982Z",
+      "sha256": "9c1a75f8cd4b1889fe8b26cbb1e633a615b06b5716844a7b5e95a577c95ad3dd",
+      "kind": "html",
+      "title": "НИД. Поступление на внебюджетные места в 2026 году",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad70": {
+      "url": "https://nid-design.org/doc/information/documents_robn/2026/Prikaz%2009%20O%20stoimosti%20obucheniya%2026_27.pdf",
+      "retrievedAt": "2026-12-29T04:20:38.786638Z",
+      "sha256": "cc0936f672e8d43daaf984cd882d601b2b458f420b24ec92e3682a062bcdc7a1",
+      "kind": "pdf",
+      "title": "НИД. Стоимость платных образовательных услуг на 2026/27 учебный год",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad103": {
+      "url": "https://nid-design.org/doc/enrollee/rules/bakalavriat%20_magistratura_26-27/2_pravila%20priema%20na%20obuchenie,%20utverzhdennie%20organizatsiei.pdf",
+      "retrievedAt": "2026-12-29T04:20:38.732068Z",
+      "sha256": "3d95fe9a8f67577fe973d42c5488078ff511a44775462bf1a79c0d38ec317e1c",
+      "kind": "pdf",
+      "title": "НИД. Правила приёма в бакалавриат и магистратуру",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad104": {
+      "url": "https://nid-design.org/doc/enrollee/rules/bakalavriat%20_magistratura_26-27/3_sroki%20provedeniya%20priema%20na%20obuchenie.pdf",
+      "retrievedAt": "2026-12-29T04:20:40.962157Z",
+      "sha256": "c2b8a3582f5d99f61db366823c752157268f4778bbeec4a5ff44cf57bb82c337",
+      "kind": "pdf",
+      "title": "НИД. Сроки приёма",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad105": {
+      "url": "https://nid-design.org/doc/enrollee/rules/bakalavriat%20_magistratura_26-27/4_perechen%20vstupitelnikh%20ispitanii.pdf",
+      "retrievedAt": "2026-12-29T04:20:42.856301Z",
+      "sha256": "5e7a0602b2916957021c75fc1582bb27d3fc4a935f30b526fe91769b2da52b33",
+      "kind": "pdf",
+      "title": "НИД. Вступительные испытания в бакалавриат и магистратуру",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad106": {
+      "url": "https://nid-design.org/doc/enrollee/rules/bakalavriat%20_magistratura_26-27/5_poryadok%20ucheta%20individualnikh%20dostizhenii.pdf",
+      "retrievedAt": "2026-12-29T04:20:45.390852Z",
+      "sha256": "06f2fc117690482b9c970e795a4da46b00094952305961827f4351d8c329d3e2",
+      "kind": "pdf",
+      "title": "НИД. Индивидуальные достижения",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad111": {
+      "url": "https://nid-design.org/doc/enrollee/rules/bakalavriat%20_magistratura_26-27/10_informatsiya_o_nalichii_obshchezhitiyaii_dlya_obuchayushchikhsya.pdf",
+      "retrievedAt": "2026-12-29T04:20:46.245572Z",
+      "sha256": "f02a663bec4908ddae1cfb7cbea093d24a070b5ca157d6623b11c13bc144a40e",
+      "kind": "pdf",
+      "title": "НИД. Общежитие",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad113": {
+      "url": "https://nid-design.org/doc/enrollee/rules/bakalavriat%20_magistratura_26-27/12.%20mesta%20kcp%20kvota.pdf",
+      "retrievedAt": "2026-12-29T04:20:46.668853Z",
+      "sha256": "bfaee14a607c25e0c650bd7862fdfdf0f18a1f53cde22ae9d9306b89b2089e00",
+      "kind": "pdf",
+      "title": "НИД. Контрольные цифры приёма в бакалавриат и магистратуру",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad114": {
+      "url": "https://nid-design.org/doc/enrollee/rules/bakalavriat%20_magistratura_26-27/13.%20Kolichestvo%20platnih%20mest_VO.pdf",
+      "retrievedAt": "2026-12-29T04:20:46.801013Z",
+      "sha256": "d62596887898be24ca9c48720cf7320d1968f4d4a7c381394189c37c71e2a243",
+      "kind": "pdf",
+      "title": "НИД. План платного приёма в бакалавриат и магистратуру",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad117": {
+      "url": "https://nid-design.org/doc/enrollee/rules/bakalavriat%20_magistratura_26-27/26_RASPISANIE_VSTUPITEL_NYKh_VO_podpis.pdf",
+      "retrievedAt": "2026-12-29T04:28:36.523762Z",
+      "sha256": "b1ea162cb6a314e0141ddbddbcc87b65f4845af02cdce4bbd41aaea0389f5094",
+      "kind": "pdf",
+      "title": "НИД. Расписание испытаний в бакалавриат и магистратуру",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad118": {
+      "url": "https://nid-design.org/doc/enrollee/rules/spo_26-27/1.%20Pravila%20priema%20v%20kolledg_26_27.pdf",
+      "retrievedAt": "2026-12-29T04:27:37.917157Z",
+      "sha256": "9049a2dcc0fd1a477e5663ff759098733013f57e529bfca305c0d599aadc5fa6",
+      "kind": "pdf",
+      "title": "НИД. Правила приёма в колледж",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad122": {
+      "url": "https://nid-design.org/doc/enrollee/rules/spo_26-27/1.5.%20Perechen%20vstupitelnih%20ispitaniy_spo.pdf",
+      "retrievedAt": "2026-12-29T04:20:47.639260Z",
+      "sha256": "5a2b06bb8c082191f0649ea4bcef56665c6be0d103e03715ff4a7b55e0d69f81",
+      "kind": "pdf",
+      "title": "НИД. Вступительные испытания в колледж",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad126": {
+      "url": "https://nid-design.org/doc/enrollee/rules/spo_26-27/2.%20Obshee%20kolichestvo%20mest%20dlya%20priema.pdf",
+      "retrievedAt": "2026-12-29T04:20:47.530796Z",
+      "sha256": "76abb8d41bd474896123b2f30c6ba25f2271864c1f22c68fc79e6767e39ada78",
+      "kind": "pdf",
+      "title": "НИД. Колледж. Общий план приёма",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad127": {
+      "url": "https://nid-design.org/doc/enrollee/rules/spo_26-27/2.1.%20Obshee%20kolichestvo%20mest%20dlya%20priema%20BUDGET.pdf",
+      "retrievedAt": "2026-12-29T04:20:47.566900Z",
+      "sha256": "727c35dd7c610900055b2ec8930f4eba9ce5be00866436320e789d3a9073837e",
+      "kind": "pdf",
+      "title": "НИД. Колледж. Бюджетные места",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad128": {
+      "url": "https://nid-design.org/doc/enrollee/rules/spo_26-27/2.2.%20Obshee%20kolichestvo%20mest%20dlya%20priema%20po%20dogovoram.pdf",
+      "retrievedAt": "2026-12-29T04:20:49.077097Z",
+      "sha256": "99c3ff935c387108d85450feb5bc3ece1bf583c3318ddd981cfebacccc8d27e9",
+      "kind": "pdf",
+      "title": "НИД. Колледж. Платные места",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad132": {
+      "url": "https://nid-design.org/doc/enrollee/rules/spo_26-27/26_RASPISANIE_VSTUPITEL_NYKh_ISPYTANIJ_SPO_podpis.pdf",
+      "retrievedAt": "2026-12-29T04:28:36.595455Z",
+      "sha256": "2759233ea6aa61b8bb7f1b8edc1832eb99ef72871340ece19dd56ede5ad1774d",
+      "kind": "pdf",
+      "title": "НИД. Колледж. Расписание испытаний",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad136": {
+      "url": "https://nid-design.org/doc/enrollee/rules/aspirantura_26-27/4_asp_perechen_vstupitelnikh_ispitanii.pdf",
+      "retrievedAt": "2026-12-29T04:20:48.694719Z",
+      "sha256": "29f983cda1bfb22b338c34cd93c3db26d7a06dd6dfedb34f1669ef5f00ed3b2e",
+      "kind": "pdf",
+      "title": "НИД. Аспирантура. Вступительные испытания",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad142": {
+      "url": "https://nid-design.org/doc/enrollee/rules/aspirantura_26-27/10_asp_kolichestvo_mest_dlya_priema_na_obuchenie.pdf",
+      "retrievedAt": "2026-12-29T04:20:49.430767Z",
+      "sha256": "0beea0a20f91a32a507306235ebef9a97efc4998eecbac4e63fee5470c70be6a",
+      "kind": "pdf",
+      "title": "НИД. Аспирантура. Условия приёма",
+      "sha256Basis": "response-bytes"
+    },
+    "nidad143": {
+      "url": "https://nid-design.org/doc/enrollee/rules/aspirantura_26-27/11.%20Kolichestvo%20mest%20dlya%20priema%20v%20ramkah%20KCP%20KVOTA_.pdf",
+      "retrievedAt": "2026-12-29T04:20:49.489060Z",
+      "sha256": "462b4145bdd896df59db8b16dbc45c514d9376f36651633a2d732175b5c77fcd",
+      "kind": "pdf",
+      "title": "НИД. Аспирантура. Контрольные цифры приёма",
+      "sha256Basis": "response-bytes"
+    }
+  },
+  "programs": [],
+  "additionalRows": [
+    {
+      "code": "54.03.01",
+      "label": "Дизайн",
+      "sourceId": "nidad114",
+      "section": "С. 1. План набора по направлениям, 54.03.01, очная форма",
+      "kind": "places",
+      "value": 100,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн",
+      "sourceId": "nidad113",
+      "section": "С. 1. Общий итог КЦП, 54.03.01, очная форма",
+      "kind": "places",
+      "value": 0,
+      "form": "Очная",
+      "funding": "budget",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн",
+      "sourceId": "nidad114",
+      "section": "С. 1. План набора по направлениям, 54.03.01, очно-заочная форма",
+      "kind": "places",
+      "value": 75,
+      "form": "Очно-заочная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн",
+      "sourceId": "nidad113",
+      "section": "С. 1. Общий итог КЦП, 54.03.01, очно-заочная форма",
+      "kind": "places",
+      "value": 0,
+      "form": "Очно-заочная",
+      "funding": "budget",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.04.01",
+      "label": "Дизайн",
+      "sourceId": "nidad114",
+      "section": "С. 1. План набора по направлениям, 54.04.01, очная форма",
+      "kind": "places",
+      "value": 30,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.04.01",
+      "label": "Дизайн",
+      "sourceId": "nidad113",
+      "section": "С. 1. Общий итог КЦП, 54.04.01, очная форма",
+      "kind": "places",
+      "value": 0,
+      "form": "Очная",
+      "funding": "budget",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.03.01",
+      "label": "Графический дизайн",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 4. Первый курс, очная форма, Графический дизайн",
+      "kind": "tuition",
+      "value": 630000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн среды и интерьера",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 4. Первый курс, очная форма, Дизайн среды и интерьера",
+      "kind": "tuition",
+      "value": 565000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн костюма",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 4. Первый курс, очная форма, Дизайн костюма",
+      "kind": "tuition",
+      "value": 565000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "54.03.01",
+      "label": "Предметный дизайн",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 4. Первый курс, очная форма, Предметный дизайн",
+      "kind": "tuition",
+      "value": 520000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "54.03.01",
+      "label": "Графический дизайн",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 4. Первый курс, очно-заочная форма, Графический дизайн",
+      "kind": "tuition",
+      "value": 425000,
+      "form": "Очно-заочная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн среды и интерьера",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 4. Первый курс, очно-заочная форма, Дизайн среды и интерьера",
+      "kind": "tuition",
+      "value": 370000,
+      "form": "Очно-заочная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн костюма",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 4. Первый курс, очно-заочная форма, Дизайн костюма",
+      "kind": "tuition",
+      "value": 370000,
+      "form": "Очно-заочная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн виртуальной среды",
+      "sourceId": "nidad",
+      "section": "Стоимость за год обучения 2026/27, бакалавриат, очная форма, дизайн виртуальной среды",
+      "kind": "tuition",
+      "value": 565000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн. Русский язык",
+      "sourceId": "nidad105",
+      "section": "С. 6. Баллы ЕГЭ для бакалавриата, Русский язык",
+      "kind": "minimum_to_apply",
+      "value": 42,
+      "form": null,
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.03.01",
+      "label": "Дизайн. Литература",
+      "sourceId": "nidad105",
+      "section": "С. 6. Баллы ЕГЭ для бакалавриата, Литература",
+      "kind": "minimum_to_apply",
+      "value": 40,
+      "form": null,
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.04.01",
+      "label": "Дизайн. Собеседование с просмотром портфолио",
+      "sourceId": "nidad105",
+      "section": "С. 7. Магистратура, Собеседование с просмотром портфолио",
+      "kind": "minimum_to_apply",
+      "value": 80,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.04.01",
+      "label": "Дизайн. Эссе",
+      "sourceId": "nidad105",
+      "section": "С. 7. Магистратура, Эссе",
+      "kind": "minimum_to_apply",
+      "value": 80,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "54.04.01",
+      "label": "Дизайн",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 5. Первый курс магистратуры",
+      "kind": "tuition",
+      "value": 350000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "54.02.01",
+      "label": "Дизайн (по отраслям) после 9 классов",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 3. Первый курс СПО на базе 9 классов",
+      "kind": "tuition",
+      "value": 335000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year",
+      "note": "Срок обучения — 3 года 10 месяцев."
+    },
+    {
+      "code": "54.02.01",
+      "label": "Дизайн (по отраслям) после 11 классов",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 3. Первый курс СПО на базе 11 классов",
+      "kind": "tuition",
+      "value": 335000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year",
+      "note": "Срок обучения — 2 года 10 месяцев."
+    },
+    {
+      "code": "54.02.01",
+      "label": "Дизайн (по отраслям)",
+      "sourceId": "nidad127",
+      "section": "С. 1. 54.02.01, очная форма. Раздел «Информация о приеме 2026-2027», СПО, п. 2.1",
+      "kind": "places",
+      "value": 0,
+      "form": "Очная",
+      "funding": "budget",
+      "campus": "Москва",
+      "year": 2026,
+      "note": "Общий план колледжа по этой форме финансирования, без деления по классам."
+    },
+    {
+      "code": "54.02.01",
+      "label": "Дизайн (по отраслям)",
+      "sourceId": "nidad128",
+      "section": "С. 1. 54.02.01, очная форма. Раздел «Информация о приеме 2026-2027», СПО, п. 2.2",
+      "kind": "places",
+      "value": 55,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "note": "Общий план колледжа по этой форме финансирования, без деления по классам."
+    },
+    {
+      "code": "5.10.3",
+      "label": "Виды искусства (техническая эстетика и дизайн)",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 6. Аспирантура, первый год, 5.10.3",
+      "kind": "tuition",
+      "value": 300000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "5.10.3",
+      "label": "Виды искусства (техническая эстетика и дизайн)",
+      "sourceId": "nidad143",
+      "section": "С. 1. Контрольные цифры приёма, 5.10.3",
+      "kind": "places",
+      "value": 0,
+      "form": "Очная",
+      "funding": "budget",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "5.10.3",
+      "label": "Виды искусства (техническая эстетика и дизайн)",
+      "sourceId": "nidad",
+      "section": "Поступление на внебюджетные места, аспирантура. Виды искусства (техническая эстетика и дизайн)",
+      "kind": "places",
+      "value": 5,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "5.10.3",
+      "label": "Основы теории дизайна",
+      "sourceId": "nidad136",
+      "section": "С. 1. Минимальный балл, Основы теории дизайна",
+      "kind": "minimum_to_apply",
+      "value": 80,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "5.8.7",
+      "label": "Методология и технология профессионального образования",
+      "sourceId": "nidad70",
+      "section": "Приложение 1, с. 6. Аспирантура, первый год, 5.8.7",
+      "kind": "tuition",
+      "value": 300000,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026,
+      "period": "year"
+    },
+    {
+      "code": "5.8.7",
+      "label": "Методология и технология профессионального образования",
+      "sourceId": "nidad143",
+      "section": "С. 1. Контрольные цифры приёма, 5.8.7",
+      "kind": "places",
+      "value": 0,
+      "form": "Очная",
+      "funding": "budget",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "5.8.7",
+      "label": "Методология и технология профессионального образования",
+      "sourceId": "nidad",
+      "section": "Поступление на внебюджетные места, аспирантура. Методология и технология профессионального образования",
+      "kind": "places",
+      "value": 5,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    },
+    {
+      "code": "5.8.7",
+      "label": "Методология и технология профессионального образования",
+      "sourceId": "nidad136",
+      "section": "С. 1. Минимальный балл, Методология и технология профессионального образования",
+      "kind": "minimum_to_apply",
+      "value": 80,
+      "form": "Очная",
+      "funding": "paid",
+      "campus": "Москва",
+      "year": 2026
+    }
+  ],
+  "issues": [
+    "По п. 10 правил, с. 5, конкурс 54.03.01 проводится по направлению и форме. Кафедральные итоги второй таблицы плана с детализацией не согласуются. Использована сводная таблица, без переноса общих мест на профили.",
+    "В перечне, с. 6, и в правилах (п. 29) три дополнительных испытания по 80 из 100. В разделе платного бакалавриата на сайте указано собеседование с портфолио, в расписании творческий экзамен отнесён к грантам. До уточнения не связывать с расчётом.",
+    "Сроки в расписании и п. 75 правил различаются, в расписании встречается 2025 год. Гранты института не считались бюджетными местами.",
+    "Для 54.02.01 в приложениях к разделу «Информация о приеме 2026-2027» даны 60 мест всего, 55 по договору, 0 за счёт бюджета. Оставшиеся 5 не распределены. Страница называет разное число грантов. Приём по классам в отдельных строках не показан.",
+    "По СПО программа и расписание называют рисунок, живопись и собеседование, тогда как на странице для мест по договорам указаны ОГЭ и собеседование. Применимость минимумов к платному обучению требует проверки.",
+    "Проходные, ВУЦ, актуальные лицензия и аккредитация, приём 2027 требуют отдельной проверки."
+  ],
+  "pendingReview": [
+    {
+      "code": "54.03.01",
+      "source": "nidad105",
+      "locator": "С. 6, таблица по бакалавриату",
+      "exams": ["Портфолио", "Академический рисунок", "Творческий рисунок"],
+      "minimum": 80,
+      "maximum": 100,
+      "conflictingSources": ["nidad", "nidad117"]
+    },
+    {
+      "code": "54.02.01",
+      "source": "nidad122",
+      "locator": "С. 1, п. 27–28",
+      "exams": ["Рисунок", "Живопись", "Собеседование"],
+      "minimum": 80,
+      "maximum": 100,
+      "conflictingSources": ["nidad", "nidad132"]
+    },
+    {
+      "code": "54.02.01",
+      "source": "nidad126",
+      "locator": "С. 1, очная форма, всего",
+      "total": 60,
+      "conflictingSources": ["nidad", "nidad127", "nidad128"]
+    }
+  ]
+}

@@ -115,6 +115,7 @@ const captions = new Map(
   Object.entries({
     bachelor: "Бакалавриат",
     specialist: "Специалитет",
+    basic: "Базовое высшее образование",
     master: "Магистратура",
     postgraduate: "Аспирантура",
     residency: "Ординатура",

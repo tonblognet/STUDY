@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import followup from "@/data-sources/universities/msu/review-2026-12-29.json";
 import { describe, expect, it } from "vitest";
 import { programs } from "./data";
 import { matchProgram } from "./admissions/matching";
@@ -105,6 +107,11 @@ describe("МГУ: идентичность конкурсных групп и а
     const mgu = programs.filter((row) => row.universitySlug === "mgu");
     expect(mgu).toHaveLength(85);
     expect(verified.size + Object.keys(review.pending).length).toBe(85);
+    for (const row of followup.verified) {
+      expect(review.pending).toHaveProperty(row.slug);
+      verified.add(row.slug);
+    }
+    expect(verified.size).toBe(80);
     for (const row of mgu) {
       expect(isReviewed(row), row.slug).toBe(verified.has(row.slug));
       if (verified.has(row.slug))
@@ -129,5 +136,31 @@ describe("МГУ: идентичность конкурсных групп и а
       mgu.filter((row) => row.passingHistory.some((p) => p.year === 2026))
         .length,
     ).toBe(60);
+  });
+  it("подтверждает годовую стоимость семи групп по повторной сверке факультетов", () => {
+    expect(followup.verified).toHaveLength(7);
+    for (const row of followup.verified) {
+      const program = programs.find((p) => p.slug === row.slug)!;
+      const { extract } = row;
+      expect(
+        createHash("sha256").update(JSON.stringify(extract)).digest("hex"),
+      ).toBe(row.sourceSha256);
+      expect(program.code).toBe(extract.code);
+      expect(program.faculty).toBe(extract.faculty);
+      expect(program.tuitionValue).toMatchObject({
+        year: 2026,
+        status: "verified",
+        sourceUrl: row.sourceUrl,
+        checkedAt: followup.checkedAt,
+        value: Math.round(
+          Number(extract.amount.replace(" ", "").replace(",", ".")) *
+            extract.multiplier,
+        ),
+      });
+    }
+    expect(
+      programs.find((p) => p.slug === "mgu-01-03-02-85")?.tuitionValue
+        .sourceUrl,
+    ).toBe("https://ai.msu.ru/admission/bachelors");
   });
 });

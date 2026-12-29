@@ -1,5 +1,6 @@
 "use client";
 import { FundingSelect } from "./funding-select";
+import { ForeignLanguageSelect } from "./foreign-language-select";
 import { Hint } from "@/components/hint";
 
 import Link from "next/link";
@@ -10,6 +11,7 @@ import { useSavedFilters } from "./use-saved-filters";
 import { useUserState } from "@/components/user-state-provider";
 import {
   EXAM_SUBJECTS,
+  PROGRAM_LEVELS,
   MATCH_LABELS,
   ELIGIBILITY_LABELS,
   DATA_STATUS_LABELS,
@@ -201,6 +203,9 @@ function Workspace({
     setProfile((item) => ({
       ...item,
       scores: selectScoreSubjects(item.scores, next),
+      foreignLanguage: next.includes("Иностранный язык")
+        ? item.foreignLanguage
+        : undefined,
       updatedAt: new Date().toISOString(),
     }));
   }
@@ -313,6 +318,14 @@ function Workspace({
                 ))}
               </div>
             </fieldset>
+            {selected.includes("Иностранный язык") && (
+              <ForeignLanguageSelect
+                value={profile.foreignLanguage}
+                onChange={(foreignLanguage) =>
+                  setProfile((current) => ({ ...current, foreignLanguage }))
+                }
+              />
+            )}
             <div className="score-grid score-grid--rail">
               {selected.map((subject) => (
                 <div className="field" key={subject}>
@@ -365,6 +378,7 @@ function Workspace({
             </div>
             {!upcoming && (
               <AdditionalExamInputs
+                funding={referenceFunding}
                 programs={filteredPrograms}
                 profile={profile}
                 onChange={setProfile}
@@ -526,8 +540,9 @@ function Workspace({
                   onChange={(e) => filter("level", e.target.value)}
                 >
                   <option value="all">Любой</option>
-                  <option>Бакалавриат</option>
-                  <option>Специалитет</option>
+                  {PROGRAM_LEVELS.map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
                 </select>
               </div>
               <div className="field">

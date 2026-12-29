@@ -9,6 +9,7 @@ import {
 import { ELIGIBILITY_LABELS, MATCH_LABELS } from "@/lib/admissions/constants";
 import { matchProgram } from "@/lib/admissions/matching";
 import { scoreHistory } from "@/lib/admissions/score-history";
+import { noIntake } from "@/lib/admissions/exams";
 import { updateScoreInput } from "@/lib/admissions/score-input";
 import type {
   Funding,
@@ -21,6 +22,7 @@ import { AdditionalExamInputs } from "./additional-exam-inputs";
 import { UpcomingIntake } from "./upcoming-intake";
 import { DataSourceLink, hasSourcedValue, SourcedMetric } from "./data-status";
 import { FundingSelect } from "./funding-select";
+import { ForeignLanguageSelect } from "./foreign-language-select";
 import { HistoryChart } from "./history-chart";
 import { MatchExplanation } from "./match-explanation";
 import { ProgramContacts } from "./program-contacts";
@@ -76,7 +78,13 @@ export function ProgramDecisionPage({
   program: Program;
   occupancy?: ReactNode;
 }) {
-  const [funding, setFunding] = useState<Funding>("budget");
+  const [funding, setFunding] = useState<Funding>(
+    noIntake(program.budgetPlacesValue, program.trust.dataYear) &&
+      program.paidPlaces
+      ? "paid"
+      : "budget",
+  );
+  const [foreignLanguage, setLanguage] = useState<string>();
   const [scores, setScores] = useState<Record<string, number>>({});
   const [achievements, setAchievements] = useState(0);
   const [additionalExamScores, setAdditionalExamScores] = useState<
@@ -86,6 +94,7 @@ export function ProgramDecisionPage({
     id: "program-check",
     name: "Проверка программы",
     scores,
+    foreignLanguage,
     individualAchievements: achievements,
     additionalExamScores,
     updatedAt: new Date().toISOString(),
@@ -326,7 +335,16 @@ export function ProgramDecisionPage({
                       />
                     </div>
                   </div>
+                  {program.examRequirements.some(
+                    (exam) => exam.foreignLanguages?.length,
+                  ) && (
+                    <ForeignLanguageSelect
+                      value={foreignLanguage}
+                      onChange={setLanguage}
+                    />
+                  )}
                   <AdditionalExamInputs
+                    funding={funding}
                     programs={[program]}
                     profile={profile}
                     onChange={(next) =>
@@ -420,6 +438,10 @@ export function ProgramDecisionPage({
                     <ProgramRequirement
                       key={requirement.id}
                       requirement={requirement}
+                      paidOnly={noIntake(
+                        program.budgetPlacesValue,
+                        program.trust.dataYear,
+                      )}
                     />
                   ))}
                 </div>
@@ -429,9 +451,19 @@ export function ProgramDecisionPage({
                   <h3>{exam.title.value}</h3>
                   <dl className="facts">
                     <SourcedMetric
-                      label="Минимум испытания"
+                      label={
+                        exam.paidMinimum
+                          ? "Минимум на бюджет"
+                          : "Минимум испытания"
+                      }
                       field={exam.minimum}
                     />
+                    {exam.paidMinimum && (
+                      <SourcedMetric
+                        label="Минимум на платное обучение"
+                        field={exam.paidMinimum}
+                      />
+                    )}
                     <SourcedMetric
                       label="Максимум испытания"
                       field={exam.maximum}

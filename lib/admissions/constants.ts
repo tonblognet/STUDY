@@ -1,5 +1,12 @@
 import type { DataStatus, MatchCategory } from "./types";
 
+export const PROGRAM_LEVELS = [
+  "Бакалавриат",
+  "Специалитет",
+  "Базовое высшее образование",
+] as const;
+export type ProgramLevel = (typeof PROGRAM_LEVELS)[number];
+
 export const DATA_STATUS_LABELS: Record<DataStatus, string> = {
   verified: "Проверено",
   not_published: "Не опубликовано",
@@ -28,6 +35,14 @@ export const ELIGIBILITY_LABELS = {
   ineligible: "Минимумы не выполнены",
   unknown: "Нужно уточнить",
 } as const;
+
+export const FOREIGN_LANGUAGES = [
+  "Английский",
+  "Немецкий",
+  "Французский",
+  "Испанский",
+  "Китайский",
+] as const;
 
 export const EXAM_SUBJECTS = [
   "Русский язык",

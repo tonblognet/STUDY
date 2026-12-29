@@ -1,7 +1,7 @@
 import type { PrismaClient } from "@prisma/client";
 
 type Environment = Readonly<Record<string, string | undefined>>;
-export const requiredMigration = "20261208090000_postgraduate_track";
+export const requiredMigration = "20261229000000_basic_higher_education";
 
 function origin(value: string | undefined, staging: boolean) {
   try {

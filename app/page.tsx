@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 const levelIcons: Record<ListingLevel, IconName> = {
   bachelor: "bachelor",
   specialist: "specialist",
+  basic: "bachelor",
   master: "master",
   postgraduate: "postgraduate",
   residency: "residency",

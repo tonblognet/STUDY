@@ -5,6 +5,7 @@ import { matchProgram } from "./admissions/matching";
 import { isReviewed } from "./admissions/completeness";
 import review from "@/data-sources/universities/hse/review-2026-12-09.json";
 import followup from "@/data-sources/universities/hse/review-2026-12-29.json";
+import scales from "@/data-sources/universities/hse/exam-scales-2025.json";
 import snapshot from "@/data-sources/release/2026-12/evidence/2026-11-16-hse-full-admissions.json";
 
 const hse = programs.filter((row) => row.universitySlug === "hse");
@@ -119,8 +120,8 @@ describe("HSE published 2026 admission groups", () => {
     expect(verified.size).toBe(42);
     expect(Object.keys(review.pending)).toHaveLength(31);
     const additional = new Set(Object.keys(followup.verified));
-    expect(additional.size).toBe(67);
-    expect(Object.keys(followup.pending)).toHaveLength(12);
+    expect(additional.size).toBe(72);
+    expect(Object.keys(followup.pending)).toHaveLength(7);
     for (const source of [
       ...review.sources,
       ...Object.values(followup.sources),
@@ -159,7 +160,7 @@ describe("HSE published 2026 admission groups", () => {
       ).toBe(true);
   });
 
-  it("uses the common 2026 minimum for each paid alternative but does not infer a 2025 scale", () => {
+  it("checks each paid alternative against the 2026 minima before comparing with the verified 2025 group", () => {
     expect(followup.rules.source).toBe(snapshot.rulesSource);
     expect(followup.year).toBe(snapshot.year);
     const math = hse.find((row) => row.slug === "hse-math")!;
@@ -181,7 +182,7 @@ describe("HSE published 2026 admission groups", () => {
       );
     expect(calculate(69).eligibility).toBe("ineligible");
     expect(calculate(70).consideredScore).toBe(210);
-    expect(calculate(70).margin).toBeNull();
+    expect(calculate(70).margin).toBe(-40);
     expect(
       math.paidPassingHistory?.find((p) => p.year === 2026)?.examScale,
     ).toBe(300);
@@ -189,18 +190,89 @@ describe("HSE published 2026 admission groups", () => {
     expect(
       actor.paidPassingHistory?.find((p) => p.year === 2026)?.examScale,
     ).toBe(400);
+    expect(
+      actor.paidPassingHistory?.find((p) => p.year === 2025)?.examScale,
+    ).toBe(400);
     for (const row of hse) {
       for (const point of [
         ...row.passingHistory,
         ...(row.paidPassingHistory ?? []),
       ]) {
-        if (point.year !== 2026 || point.value === null || !isReviewed(row))
+        if (
+          (point.year !== 2026 &&
+            (point.year !== scales.year ||
+              !Object.hasOwn(scales.verified, row.slug))) ||
+          point.value === null ||
+          !isReviewed(row)
+        )
           expect(point.examScale).toBeUndefined();
       }
       if (!row.paidPlaces)
         expect(row.examRequirements.every((e) => !e.paidSubjectMinimums)).toBe(
           true,
         );
+    }
+  });
+
+  it("requires the same campus, codes, subject alternatives and exams in the archived competition", () => {
+    expect(Object.keys(scales.verified)).toHaveLength(85);
+    for (const source of Object.values(scales.sources)) {
+      expect(new URL(source.url).hostname).toMatch(/(^|\.)hse\.ru$/);
+      expect(source.sha256).toMatch(/^[a-f0-9]{64}$/);
+    }
+    for (const [slug, group] of Object.entries(scales.verified)) {
+      const card = hse.find((row) => row.slug === slug)!;
+      expect(scales.sources).toHaveProperty(group.source);
+      expect(group.pages.length).toBeGreaterThan(0);
+      const history = [
+        ...card.passingHistory,
+        ...(card.paidPassingHistory ?? []),
+      ];
+      const points = history.filter(
+        (point) => point.year === 2025 && point.value !== null,
+      );
+      expect(points.length, slug).toBeGreaterThan(0);
+      for (const point of points) {
+        if (point.status === "conflicting_sources") {
+          expect([
+            "hse-moscow-compds-010302",
+            "hse-moscow-drip-090304",
+          ]).toContain(slug);
+          expect(point.examScale, slug).toBeUndefined();
+        } else {
+          expect(point.status, slug).toBe("verified");
+          expect(point.examScale, slug).toBe(group.exams.length * 100);
+        }
+      }
+    }
+    expect(hse.filter((row) => row.passingScoreExamScale)).toHaveLength(60);
+    expect(
+      hse.filter((row) =>
+        row.paidPassingHistory?.some(
+          (point) => point.year === 2025 && point.examScale,
+        ),
+      ),
+    ).toHaveLength(63);
+    expect(hse.every((row) => row.passingScoreValue.year === 2025)).toBe(true);
+    const changed = hse.find((row) => row.slug === "hse-spb-bi-380305")!;
+    expect(changed.passingScoreValue.value).toBe(277);
+    expect(changed.passingScoreExamScale).toBeNull();
+  });
+
+  it("keeps the combined 2025 Perm competition separate from the two 2026 programmes", () => {
+    const perm = hse.filter((row) => row.campus === "Пермь");
+    const rows = perm.filter(
+      (row) => row.title === "Разработка информационных систем для бизнеса",
+    );
+    expect(rows.map((row) => [row.code, row.passingScoreValue.value])).toEqual([
+      ["09.03.04", 244],
+      ["38.03.05", 229],
+    ]);
+    for (const row of perm.filter((row) => row.slug.includes("interbac"))) {
+      expect(row.passingScore).toBeNull();
+      expect(
+        row.passingHistory.some((p) => p.year === 2026 && p.value !== null),
+      ).toBe(true);
     }
   });
 });

@@ -1,0 +1,24 @@
+{
+  "sourceUrl": "https://academygps.ru/upload/files/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%8E%20%D0%93%D0%9F%D0%A1%20%D0%9C%D0%A7%D0%A1%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%20%D0%B2%202026%20%D0%B3%D0%BE%D0%B4%D1%83%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82.pdf",
+  "sourceYear": 2026,
+  "checkedAt": "2026-12-29T05:05:22.219Z",
+  "locator": "Таблица 7, с. 33, строка 40.05.03. ЕГЭ после школы, очное обучение по договору. Минимумы по п. 6.21, с. 43–44.",
+  "sourceSha256Basis": "extract-only (UTF-8, JSON.stringify(extract))",
+  "sourceSha256": "045619999c58ad5e829fb1fdf497c76bcb05f94c266f5d3d4d974a9cf0d2afd9",
+  "extract": {
+    "year": 2026,
+    "code": "40.05.03",
+    "form": "Очная",
+    "funding": "paid",
+    "path": "ЕГЭ",
+    "groups": [
+      [
+        ["История", 32],
+        ["Информатика", 40]
+      ],
+      [["Обществознание", 42]],
+      [["Русский язык", 36]]
+    ]
+  },
+  "documentTitle": "Правила приёма в Академию ГПС МЧС России на 2026 год, приказ от 12.11.2025 № 974"
+}

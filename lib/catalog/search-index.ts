@@ -1,4 +1,5 @@
 import { isReviewed } from "@/lib/admissions/completeness";
+import { noIntake } from "@/lib/admissions/exams";
 import type { AdmissionFact } from "@/lib/admissions/facts";
 import { scoreHistory } from "@/lib/admissions/score-history";
 import type { UniversityOffering } from "@/lib/directory/model";
@@ -15,6 +16,7 @@ import type { CatalogSnapshot } from "./types";
 export const listingLevels = [
   { key: "bachelor", label: "Бакалавриат" },
   { key: "specialist", label: "Специалитет" },
+  { key: "basic", label: "Базовое высшее образование" },
   { key: "master", label: "Магистратура" },
   { key: "postgraduate", label: "Аспирантура" },
   { key: "residency", label: "Ординатура" },
@@ -123,10 +125,12 @@ export function listingLevel(
   if (track === "master") return "master";
   if (track === "aspirantura" || track === "doctorate") return "postgraduate";
   if (track === "college") return "college";
-  const bachelor = /бакалавр|базовое высшее/.test(text);
+  const basic = /базовое высшее/.test(text);
+  const bachelor = /бакалавр/.test(text);
   const specialist = /специалитет|специалист(?!ов среднего)/.test(text);
   const master = /магистр|специализированное высшее/.test(text);
-  const named = [bachelor, specialist, master].filter(Boolean).length;
+  const named = [bachelor, specialist, master, basic].filter(Boolean).length;
+  if (basic && named === 1) return "basic";
   if (named === 1)
     return bachelor ? "bachelor" : specialist ? "specialist" : "master";
   switch (byCode) {
@@ -219,14 +223,16 @@ export function buildSearchRows(
 ): SearchRow[] {
   const universities = new Set(catalog.universities.map((row) => row.slug));
   const rows: SearchRow[] = [];
-  /** Directions that already have a full program page at this university. */
-  const covered = new Set<string>();
+  const covered = new Map<string, Set<ListingForm>>();
 
   for (const program of catalog.programs) {
     if (!universities.has(program.universitySlug)) continue;
-    const level: ListingLevel =
-      program.level === "Специалитет" ? "specialist" : "bachelor";
-    covered.add(`${program.universitySlug}|${program.code}|${level}`);
+    const level = listingLevel(program.level, program.code);
+    const identity = `${program.universitySlug}|${program.code}|${level}`;
+    const coveredForms = covered.get(identity) ?? new Set<ListingForm>();
+    const forms = listingFormKeys(program.form);
+    for (const form of forms) coveredForms.add(form);
+    covered.set(identity, coveredForms);
     const budget: FundingSummary = {};
     const paid: FundingSummary = {};
     // The latest published result, the same one the program page shows.
@@ -266,10 +272,18 @@ export function buildSearchRows(
       title: program.title,
       profile: program.faculty,
       level,
-      forms: listingFormKeys(program.form),
+      forms,
       duration: program.duration || null,
-      budget: Object.keys(budget).length ? budget : null,
-      paid: Object.keys(paid).length ? paid : null,
+      budget:
+        !noIntake(program.budgetPlacesValue, program.trust.dataYear) &&
+        Object.keys(budget).length
+          ? budget
+          : null,
+      paid:
+        !noIntake(program.paidPlacesValue, program.trust.dataYear) &&
+        Object.keys(paid).length
+          ? paid
+          : null,
       sourceUrl: program.sourceUrl,
       sourceYear: program.trust.dataYear,
       checkedAt: program.trust.checkedAt.slice(0, 10),
@@ -409,8 +423,14 @@ export function buildSearchRows(
     const merged = new Map<string, SearchRow>();
     for (const offering of set.offerings) {
       const level = listingLevel(offering.level, offering.code);
-      if (covered.has(`${set.universitySlug}|${offering.code}|${level}`))
-        continue;
+      const overlap = covered.get(
+        `${set.universitySlug}|${offering.code}|${level}`,
+      );
+      const listed = listingFormKeys(offering.forms);
+      const forms = overlap
+        ? listed.filter((form) => !overlap.has(form))
+        : listed;
+      if (overlap && !forms.length) continue;
       const profile =
         offering.profile &&
         normalizeSearchText(offering.profile) !==
@@ -424,7 +444,6 @@ export function buildSearchRows(
         normalizeSearchText(profile ?? ""),
         offering.campus ?? "",
       ]);
-      const forms = listingFormKeys(offering.forms);
       const existing = merged.get(key);
       if (existing) {
         existing.forms = listingForms
@@ -439,10 +458,13 @@ export function buildSearchRows(
         }
         continue;
       }
-      const related = facts?.get(offering.code) ?? [];
+      // The confirmed competition may have a different form. Never assign
+      // its places or fees to the remaining forms of a directory listing.
+      const related = overlap ? [] : (facts?.get(offering.code) ?? []);
       const budget: FundingSummary = summarizeFacts(related, "budget") ?? {};
       const paid: FundingSummary = summarizeFacts(related, "paid") ?? {};
-      const details = offering.admissionDetails;
+      const details =
+        forms.length === listed.length ? offering.admissionDetails : undefined;
       const budgetPlaces = known(details?.budgetPlaces);
       if (budgetPlaces !== null && budgetPlaces > 0)
         budget.places = {
@@ -470,7 +492,11 @@ export function buildSearchRows(
         forms,
         duration: offering.duration,
         budget: Object.keys(budget).length ? budget : null,
-        paid: Object.keys(paid).length || offering.publishedPrice ? paid : null,
+        paid:
+          Object.keys(paid).length ||
+          (forms.length === listed.length && offering.publishedPrice)
+            ? paid
+            : null,
         sourceUrl: offering.sourceUrl,
         sourceYear: offering.sourceYear,
         checkedAt: offering.checkedAt.slice(0, 10),

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FOREIGN_LANGUAGES } from "../admissions/constants";
 import {
   bookmarkSchema,
   fitsBookmarks,
@@ -20,6 +21,7 @@ export const scoreSetSchema = z.object({
     z.number().int().min(0).max(100),
   ),
   individualAchievements: z.number().int().min(0).max(10),
+  foreignLanguage: z.enum(FOREIGN_LANGUAGES).optional(),
   dviScore: z.number().int().min(0).max(100).optional(),
   dviProgramSlug: z.string().min(1).max(100).optional(),
   additionalExamScores: z

@@ -4,6 +4,32 @@ import { universityAdapters } from "../universities";
 import { programs, universities } from "../../lib/data";
 
 describe("адаптеры официальных источников", () => {
+  it("доверяет документам головного вуза только у проверенных филиалов", () => {
+    for (const [slug, host] of [
+      ["russia-10006954", "www.fa.ru"],
+      ["russia-10000769", "rgsu.net"],
+    ]) {
+      const branch = universityAdapters.find((row) => row.slug === slug)!;
+      const url = branch.reviewedDocumentUrls!.find(
+        (s) => s.startsWith("https://" + host + "/") && s.endsWith(".pdf"),
+      )!;
+      const source = { ...branch.sources[0], url };
+      expect(() => assertOfficialSource(branch, source)).not.toThrow();
+      // Some branches already use the parent as their main website.
+      // Test the document exception independently of that domain record.
+      const documentsOnly = { ...branch, officialDomains: [] };
+      expect(() => assertOfficialSource(documentsOnly, source)).not.toThrow();
+      expect(() =>
+        assertOfficialSource(documentsOnly, { ...source, url: url + "?other" }),
+      ).toThrow();
+      expect(() =>
+        assertOfficialSource(
+          universityAdapters.find((r) => r.slug === "stankin")!,
+          source,
+        ),
+      ).toThrow();
+    }
+  });
   it("принимает общие документы Бауманки только для её площадок", () => {
     const url = "https://api.www.bmstu.ru/file/123748/download";
     for (const slug of ["russia-14014199", "russia-10000479"]) {

@@ -27,6 +27,13 @@ import bmstuKaluga from "@/data-sources/release/2026-12/evidence/2026-12-29-russ
 import mgeu from "@/data-sources/release/2026-12/evidence/2026-12-29-mgeu-admissions.json";
 import ostankino from "@/data-sources/release/2026-12/evidence/2026-12-29-moscow-666669570-admissions.json";
 import mabiu from "@/data-sources/release/2026-12/evidence/2026-12-29-moscow-110295-admissions.json";
+import fa from "@/data-sources/release/2026-12/evidence/2026-12-29-fa-admissions.json";
+import { faBranchPackages } from "@/data-sources/universities/fa/branch-packages";
+import { rgsuBranchPackages } from "@/data-sources/universities/rgsu/branch-packages";
+import mma from "@/data-sources/release/2026-12/evidence/2026-12-29-mma-admissions.json";
+import rgsu from "@/data-sources/release/2026-12/evidence/2026-12-29-rgsu-admissions.json";
+import stroganov from "@/data-sources/release/2026-12/evidence/2026-12-29-stroganov-admissions.json";
+import miit from "@/data-sources/release/2026-12/evidence/2026-12-29-miit-admissions.json";
 
 /**
  * Program cards built from admissions evidence packages of one common layout
@@ -52,6 +59,7 @@ export type PackageValue<T> = {
 
 export type PackageExam = {
   subjects: string[];
+  foreignLanguages?: string[];
   /** One minimum per subject, in the same order; null when not published. */
   minima: (number | null)[];
   /** Minimums for paid places, when the university sets them separately. */
@@ -93,12 +101,14 @@ export type PackageProgram = {
   additionalExams?: {
     title: string;
     minimum: number | null;
+    paidMinimum?: number | null;
+    paidLocator?: string;
     maximum: number | null;
     source: string;
     locator: string;
   }[];
-  budgetPlaces: PackageValue<number>;
-  paidPlaces: PackageValue<number>;
+  budgetPlaces: PackageValue<number> & { notApplicable?: boolean };
+  paidPlaces: PackageValue<number> & { notApplicable?: boolean };
   quotas?: Partial<
     Record<"special" | "separate" | "target" | "general", PackageValue<number>>
   >;
@@ -152,6 +162,13 @@ export const programPackages: ProgramsPackage[] = [
   mgeu,
   ostankino,
   mabiu,
+  fa,
+  ...faBranchPackages,
+  mma,
+  rgsu,
+  ...rgsuBranchPackages,
+  stroganov,
+  miit,
 ];
 
 /** Earlier cards that a package card replaces; they are not published. */
@@ -251,6 +268,9 @@ export function packagePrograms(pkg: ProgramsPackage): ProgramInput[] {
         // The page adds «один предмет по выбору» to a group of several subjects.
         label: `Испытание ${index + 1}`,
         subjects: exam.subjects,
+        ...(exam.foreignLanguages
+          ? { foreignLanguages: exam.foreignLanguages }
+          : {}),
         minimum: minimum(
           known.length === exam.minima.length ? Math.min(...known) : null,
         ),
@@ -281,6 +301,15 @@ export function packagePrograms(pkg: ProgramsPackage): ProgramInput[] {
       id: `${row.slug}-additional-${index + 1}`,
       title: fact(exam.title, exam.source, exam.locator),
       minimum: fact(exam.minimum, exam.source, exam.locator),
+      ...(exam.paidMinimum !== undefined
+        ? {
+            paidMinimum: fact(
+              exam.paidMinimum,
+              exam.source,
+              exam.paidLocator ?? exam.locator,
+            ),
+          }
+        : {}),
       maximum: fact(exam.maximum, exam.source, exam.locator),
     }));
     const hasAdditional = additionalExams.length > 0;
@@ -292,8 +321,18 @@ export function packagePrograms(pkg: ProgramsPackage): ProgramInput[] {
     const notApplicable = hasAdditional
       ? {}
       : { status: "not_applicable" as const };
-    const budget = published(row.budgetPlaces);
-    const paid = published(row.paidPlaces);
+    const places = (entry: PackageProgram["budgetPlaces"]) => {
+      if (entry.notApplicable && entry.value !== null)
+        throw new Error(
+          `У группы ${row.slug} одновременно указаны места и отсутствие набора`,
+        );
+      return published(
+        entry,
+        entry.notApplicable ? { status: "not_applicable" } : {},
+      );
+    };
+    const budget = places(row.budgetPlaces);
+    const paid = places(row.paidPlaces);
     const tuition = published(row.tuition);
     const quota = (key: "special" | "separate" | "target" | "general") =>
       row.quotas?.[key]

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FOREIGN_LANGUAGES, PROGRAM_LEVELS } from "@/lib/admissions/constants";
 import {
   nextIntakeSchema,
   intakeDatesSchema,
@@ -114,7 +115,7 @@ const program = z
     universityShort: text,
     code: text,
     title: text,
-    level: z.enum(["Бакалавриат", "Специалитет"]),
+    level: z.enum(PROGRAM_LEVELS),
     form: z.enum(["Очная", "Очно-заочная", "Заочная"]),
     duration: text,
     durationValue: stringFact.optional(),
@@ -138,13 +139,24 @@ const program = z
         .object({
           id: text,
           subjects: z.array(text).min(1),
+          foreignLanguages: z
+            .array(z.enum(FOREIGN_LANGUAGES))
+            .min(1)
+            .optional(),
           minimum: numberFact,
           subjectMinimums: z.record(z.string(), numberFact).optional(),
           paidSubjectMinimums: z.record(z.string(), numberFact).optional(),
           required: z.boolean(),
           label: text,
         })
-        .strict(),
+        .strict()
+        .refine(
+          (exam) =>
+            !exam.foreignLanguages ||
+            (exam.subjects.includes("Иностранный язык") &&
+              new Set(exam.foreignLanguages).size ===
+                exam.foreignLanguages.length),
+        ),
     ),
     passingScore: z.number().nullable(),
     passingScoreValue: numberFact,
@@ -177,6 +189,9 @@ const program = z
             id: slug,
             title: sourcedSchema(text),
             minimum: sourcedSchema(z.number().int().min(0).max(100)),
+            paidMinimum: sourcedSchema(
+              z.number().int().min(0).max(100),
+            ).optional(),
             maximum: sourcedSchema(z.number().int().min(1).max(100)),
           })
           .strict(),
@@ -541,9 +556,11 @@ export function parseCatalog(input: unknown): CatalogSnapshot {
     );
     for (const exam of row.additionalExams ?? []) {
       if (
-        exam.minimum.value !== null &&
         exam.maximum.value !== null &&
-        exam.minimum.value > exam.maximum.value
+        ((exam.minimum.value !== null &&
+          exam.minimum.value > exam.maximum.value) ||
+          (exam.paidMinimum?.value != null &&
+            exam.paidMinimum.value > exam.maximum.value))
       )
         errors.push(`Минимум ДВИ выше максимума: ${row.slug}`);
     }

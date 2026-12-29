@@ -166,6 +166,7 @@ export function parseIntent(
     if (/ординатур/.test(text)) level = "residency";
     else if (/аспира[нт]/.test(text)) level = "postgraduate";
     else if (/магистр/.test(text)) level = "master";
+    else if (/базов[а-я]* высш|(?:^| )бво(?: |$)/.test(text)) level = "basic";
     else if (/бакалав/.test(text)) level = "bachelor";
     else if (/специалитет/.test(text)) level = "specialist";
     else if (/колледж|техникум|(?:^| )спо(?: |$)/.test(text)) level = "college";

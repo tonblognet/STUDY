@@ -29,6 +29,7 @@ for (const year of [...years].sort()) {
       const profile: ScoreSet = {
         id: "synthetic",
         name: "Тест",
+        foreignLanguage: "Английский",
         updatedAt: "2026-01-01T00:00:00Z",
         scores: Object.fromEntries(
           EXAM_SUBJECTS.map((subject) => [subject, 100]),

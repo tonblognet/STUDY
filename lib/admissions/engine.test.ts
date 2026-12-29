@@ -196,6 +196,31 @@ describe("layer 02 admission engine boundaries", () => {
       matchProgram(program, { ...profile, dviScore: 100 }).eligibility,
     ).toBe("unknown");
   });
+  it("проверяет минимум ДВИ отдельно по основе оплаты", () => {
+    const extra = { ...exam("drawing"), paidMinimum: fact(20) };
+    const program = { ...hse, additionalExams: [extra] };
+    const candidate = {
+      ...profile,
+      additionalExamScores: { [additionalExamKey(program, extra)]: 30 },
+    };
+    expect(matchProgram(program, candidate, "budget").eligibility).toBe(
+      "ineligible",
+    );
+    expect(matchProgram(program, candidate, "paid").eligibility).toBe(
+      "eligible",
+    );
+    const pending = {
+      ...extra,
+      paidMinimum: { ...fact(20), status: "pending_review" as const },
+    };
+    expect(
+      matchProgram(
+        { ...program, additionalExams: [pending] },
+        candidate,
+        "paid",
+      ).eligibility,
+    ).toBe("unknown");
+  });
   it("does not use unverified DVI limits", () => {
     const extra = exam("creative");
     const program = {

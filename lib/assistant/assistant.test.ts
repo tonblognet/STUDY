@@ -84,6 +84,20 @@ const answer = (question: string, previous: string[] = []) =>
   );
 
 describe("Подбор со Скаутом", () => {
+  it("выбирает базовое высшее образование отдельно от бакалавриата", () => {
+    const basic = { ...row, level: "basic" as const };
+    for (const question of ["БВО", "базовое высшее образование"]) {
+      expect(parseIntent(ask(question), index).level).toBe("basic");
+    }
+    const filtered = { ...index, rows: [basic] };
+    expect(
+      recommend(ask("09.03.04 на БВО"), filtered, [program], false).results,
+    ).toHaveLength(1);
+    expect(
+      recommend(ask("09.03.04 бакалавриат"), filtered, [program], false)
+        .results,
+    ).toHaveLength(0);
+  });
   it("не переносит год и предмет из вопроса о расписании в новый поиск", () => {
     const previous = ["Когда ЕГЭ по физике в 2027 году?"];
     expect(answer("09.03.04 на бюджет", previous)).toEqual(
@@ -263,6 +277,37 @@ describe("Подбор со Скаутом", () => {
     const reply = answer("ЕГЭ 250. Русский 78, математика 90, информатика 85");
     expect(reply.paragraphs.join(" ")).not.toMatch(/250|напиши баллы/);
     expect(reply.results[0].facts.at(-1)?.label).toContain("у тебя 253");
+  });
+  it("учитывает платные ДВИ СПбГУ и не сравнивает сумму ЕГЭ с двумя ЕГЭ и ДВИ", async () => {
+    const { programs } = await import("@/lib/data");
+    const find = (slug: string, question: string) => {
+      const card = programs.find((p) => p.slug === slug)!;
+      const candidate: IndexedRow = {
+        ...row,
+        id: "p:" + slug,
+        code: card.code,
+        group: card.code.slice(0, 2),
+        universitySlug: card.universitySlug,
+        paid: { places: { value: card.paidPlaces!, year: 2026 } },
+        href: "/programs/" + slug,
+        budget: null,
+      };
+      return recommend(
+        ask(question),
+        { ...index, rows: [candidate] },
+        [card],
+        false,
+      );
+    };
+    const theatre = find(
+      "spbu-52-05-01-5280",
+      "52.05.01 на платное, русский 65, литература 62, обществознание 75",
+    );
+    expect(theatre.results).toHaveLength(1);
+    expect(theatre.paragraphs.join(" ")).toContain("ДВИ");
+    expect(
+      find("spbu-49-03-02-5354", "49.03.02 на платное, ЕГЭ 166").results,
+    ).toEqual([]);
   });
   it("дополнительный ЕГЭ оставляет программы с ДВИ без сравнения, если выполнены минимумы", () => {
     const art: Program = {

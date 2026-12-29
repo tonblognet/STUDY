@@ -2,6 +2,8 @@ import aup from "./moscow-110186/adapter";
 import andriaka from "./andriaka/adapter";
 import glazunov from "./glazunov/adapter";
 import academyGps from "./academy-gps/adapter";
+import { faBranchPackages } from "./fa/branch-packages";
+import { rgsuBranchPackages } from "./rgsu/branch-packages";
 import hse from "./hse/adapter";
 import mai from "./mai/adapter";
 import mipt from "./mipt/adapter";
@@ -42,6 +44,25 @@ const baumanBranchDocuments = [
   "https://api.www.bmstu.ru/file/125049/download",
   "https://api.www.bmstu.ru/file/125395/download",
 ];
+
+// Only exact documents of the parent institution reviewed for that branch.
+// Neither the parent's whole domain nor other branches inherit this exception.
+const branchDocuments = new Map<string, string[]>();
+for (const [host, packages] of [
+  ["www.fa.ru", faBranchPackages],
+  ["rgsu.net", rgsuBranchPackages],
+] as const) {
+  for (const pkg of packages) {
+    const urls = [
+      pkg.admissionsUrl,
+      ...Object.values(pkg.sources).map((source) => source.url),
+    ];
+    branchDocuments.set(
+      pkg.universitySlug,
+      urls.filter((url) => new URL(url).origin === "https://" + host),
+    );
+  }
+}
 
 // A withdrawn address replaced by a confirmed one: the current site and the
 // official page that names it are sources of the record.
@@ -121,7 +142,7 @@ export const universityAdapters = [
             : entry.slug === "russia-14014199" ||
                 entry.slug === "russia-10000479"
               ? baumanBranchDocuments
-              : undefined,
+              : branchDocuments.get(entry.slug),
         officialDomains: [
           ...new Set(
             [

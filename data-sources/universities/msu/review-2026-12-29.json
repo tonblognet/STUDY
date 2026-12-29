@@ -1,0 +1,118 @@
+{
+  "checkedAt": "2026-12-29T05:07:00Z",
+  "method": "Проверены цены на 2026/27 по индексированным текстам официальных страниц факультетов. Остальные условия сверены 9 декабря. SHA-256 рассчитан только по JSON.stringify(extract) в UTF-8. Тысячи рублей переведены в рубли.",
+  "verified": [
+    {
+      "slug": "mgu-06-05-02-11",
+      "sourceUrl": "https://bio.msu.ru/incoming/specialty/",
+      "sourceSection": "Стоимость обучения в 2026/2027 учебном году. Фундаментальная и прикладная биология",
+      "sourceSha256Basis": "extract-only",
+      "sourceSha256": "29d363422f7ad03a8dfd64e45905bc1ecb48c71794d1dbdeb07e6ffa59f4e6a3",
+      "extract": {
+        "year": 2026,
+        "faculty": "Биологический факультет",
+        "code": "06.05.02",
+        "label": "Фундаментальная и прикладная биология",
+        "amount": "593,53",
+        "multiplier": 1000,
+        "value": 593530
+      }
+    },
+    {
+      "slug": "mgu-06-05-02-12",
+      "sourceUrl": "https://bio.msu.ru/incoming/specialty/",
+      "sourceSection": "Стоимость обучения в 2026/2027 учебном году. Фундаментальная и прикладная биология",
+      "sourceSha256Basis": "extract-only",
+      "sourceSha256": "29d363422f7ad03a8dfd64e45905bc1ecb48c71794d1dbdeb07e6ffa59f4e6a3",
+      "extract": {
+        "year": 2026,
+        "faculty": "Биологический факультет",
+        "code": "06.05.02",
+        "label": "Фундаментальная и прикладная биология",
+        "amount": "593,53",
+        "multiplier": 1000,
+        "value": 593530
+      }
+    },
+    {
+      "slug": "mgu-05-03-06-13",
+      "sourceUrl": "https://bio.msu.ru/incoming/bachelor_course/",
+      "sourceSection": "Стоимость обучения в 2026/2027 учебном году. Экология и природопользование",
+      "sourceSha256Basis": "extract-only",
+      "sourceSha256": "81d366e4afc238c4e31db3ce024520a1b02c4996f916732f664a3903bc1dae1b",
+      "extract": {
+        "year": 2026,
+        "faculty": "Биологический факультет",
+        "code": "05.03.06",
+        "label": "Экология и природопользование",
+        "amount": "593,53",
+        "multiplier": 1000,
+        "value": 593530
+      }
+    },
+    {
+      "slug": "mgu-05-03-01-16",
+      "sourceUrl": "https://geol.msu.ru/priemnaja-komissija/poleznaja-informacija/",
+      "sourceSection": "Стоимость обучения в 2026/2027 учебном году. Геология, бакалавриат",
+      "sourceSha256Basis": "extract-only",
+      "sourceSha256": "6b0ad7f2ec8734ce2340378831804cfdf93efa7a388b45858d138ca43870a050",
+      "extract": {
+        "year": 2026,
+        "faculty": "Геологический факультет",
+        "code": "05.03.01",
+        "label": "Геология, бакалавриат",
+        "amount": "593.53",
+        "multiplier": 1000,
+        "value": 593530
+      }
+    },
+    {
+      "slug": "mgu-05-03-00-17",
+      "sourceUrl": "https://www.geogr.msu.ru/admission/struktura-plan-priema/",
+      "sourceSection": "Стоимость обучения в 2026/2027 учебном году. Бакалавриат, укрупнённая группа наук о Земле",
+      "sourceSha256Basis": "extract-only",
+      "sourceSha256": "ee654f13cfd1de74b18efb1a14c090226d53644f29773e990b87ffe95d363db2",
+      "extract": {
+        "year": 2026,
+        "faculty": "Географический факультет",
+        "code": "05.03.00",
+        "label": "Бакалавриат, укрупнённая группа наук о Земле",
+        "amount": "593,53",
+        "multiplier": 1000,
+        "value": 593530
+      }
+    },
+    {
+      "slug": "mgu-43-03-02-18",
+      "sourceUrl": "https://www.geogr.msu.ru/admission/struktura-plan-priema/",
+      "sourceSection": "Стоимость обучения в 2026/2027 учебном году. Бакалавриат, туризм",
+      "sourceSha256Basis": "extract-only",
+      "sourceSha256": "ed94d1591e87d1219da3d2d15798481ef0b8663ce481f90479d8c987a2380e7d",
+      "extract": {
+        "year": 2026,
+        "faculty": "Географический факультет",
+        "code": "43.03.02",
+        "label": "Бакалавриат, туризм",
+        "amount": "557,58",
+        "multiplier": 1000,
+        "value": 557580
+      }
+    },
+    {
+      "slug": "mgu-01-03-02-85",
+      "sourceUrl": "https://ai.msu.ru/admission/bachelors",
+      "sourceSection": "Стоимость обучения в 2026/2027 учебном году. Бакалавриат, стоимость за один учебный год",
+      "sourceSha256Basis": "extract-only",
+      "sourceSha256": "b22257859bfad13e3dc0cda7ca8e073e292aeb3ae2b6aa3e5d899ef6ae6f5e82",
+      "extract": {
+        "year": 2026,
+        "faculty": "Факультет искусственного интеллекта",
+        "code": "01.03.02",
+        "label": "Бакалавриат, стоимость за один учебный год",
+        "amount": "557 580",
+        "multiplier": 1,
+        "value": 557580
+      }
+    }
+  ]
+}

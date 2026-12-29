@@ -165,6 +165,14 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
     ]);
     assert.ok(parallel === current, "concurrent readers share one snapshot");
     published = current.revisionId;
+    const basic = initial.programs.filter(
+      (p) => p.level === "Базовое высшее образование",
+    );
+    assert.ok(basic.length);
+    assert.equal(
+      await db.educationProgram.count({ where: { level: "BASIC_HIGHER" } }),
+      basic.length,
+    );
     assert.equal(current.snapshot.programs[0].title, initial.programs[0].title);
     const stored = await db.educationProgram.findMany({
       select: { slug: true, university: { select: { slug: true } } },

@@ -1,0 +1,1 @@
+ALTER TYPE "EducationLevel" ADD VALUE 'BASIC_HIGHER';

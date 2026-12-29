@@ -57,6 +57,7 @@ enum EducationLevel {
   BACHELOR
   SPECIALIST
   MASTER
+  BASIC_HIGHER
 }
 
 enum StudyForm {

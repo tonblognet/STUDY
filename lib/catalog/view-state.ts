@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PROGRAM_LEVELS } from "@/lib/admissions/constants";
 
 const text = z.string().max(200);
 export const programViewSchema = z.object({
@@ -12,7 +13,7 @@ export const programViewSchema = z.object({
   hostel: z.enum(["Любое", "Есть", "Нет"]).catch("Любое"),
   militaryCenter: z.enum(["Любое", "Есть", "Нет"]).catch("Любое"),
   university: text.catch("Все вузы"),
-  level: z.enum(["Любой", "Бакалавриат", "Специалитет"]).catch("Любой"),
+  level: z.enum(["Любой", ...PROGRAM_LEVELS]).catch("Любой"),
   dataStatus: z
     .enum(["Любой", "verified", "pending_review", "not_published"])
     .catch("Любой"),
@@ -39,7 +40,7 @@ export const matchViewSchema = z.object({
     .catch("all"),
   query: text.catch(""),
   university: text.catch("all"),
-  level: z.enum(["all", "Бакалавриат", "Специалитет"]).catch("all"),
+  level: z.enum(["all", ...PROGRAM_LEVELS]).catch("all"),
   form: z.enum(["all", "Очная", "Очно-заочная", "Заочная"]).catch("all"),
   funding: z.enum(["all", "budget", "paid"]).catch("all"),
   referenceFunding: z.enum(["budget", "paid"]).catch("budget"),

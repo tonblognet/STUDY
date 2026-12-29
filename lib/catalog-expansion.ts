@@ -1,3 +1,6 @@
+import { packageProgramInputs } from "@/lib/admissions/package-programs";
+import type { ProgramLevel } from "@/lib/admissions/constants";
+
 export type ExpandedUniversitySeed = {
   id: string;
   slug: string;
@@ -27,7 +30,7 @@ export type ExpandedProgramSeed = {
   universitySlug: string;
   code: string;
   title: string;
-  level?: "Бакалавриат" | "Специалитет";
+  level?: ProgramLevel;
   duration?: string;
   form?: "Очная" | "Очно-заочная" | "Заочная";
   faculty?: string;
@@ -439,20 +442,24 @@ const specialistCodes = new Set([
   "04.05.01",
 ]);
 
-export const expandedPrograms: ExpandedProgramSeed[] = Object.entries(
-  titles,
-).flatMap(([universitySlug, items]) =>
-  items.map(([code, title, tags], index) => ({
-    id: `${universitySlug}-${code.replaceAll(".", "-")}-${index + 1}`,
-    universitySlug,
-    code,
-    title,
-    level: specialistCodes.has(code) ? "Специалитет" : "Бакалавриат",
-    duration: specialistCodes.has(code) ? "5–6 лет" : "4 года",
-    sourceUrl: source[universitySlug as keyof typeof source],
-    sourceName:
-      expandedUniversities.find((item) => item.slug === universitySlug)
-        ?.shortName ?? universitySlug,
-    tags: [...tags, "Официальный перечень"],
-  })),
-);
+// Preserve positional URLs when an evidence package takes over a seed ID.
+// The same code can represent several distinct groups, so only explicit IDs count.
+const packageIds = new Set(packageProgramInputs.map((row) => row.id));
+
+export const expandedPrograms: ExpandedProgramSeed[] = Object.entries(titles)
+  .flatMap(([universitySlug, items]) =>
+    items.map<ExpandedProgramSeed>(([code, title, tags], index) => ({
+      id: `${universitySlug}-${code.replaceAll(".", "-")}-${index + 1}`,
+      universitySlug,
+      code,
+      title,
+      level: specialistCodes.has(code) ? "Специалитет" : "Бакалавриат",
+      duration: specialistCodes.has(code) ? "5–6 лет" : "4 года",
+      sourceUrl: source[universitySlug as keyof typeof source],
+      sourceName:
+        expandedUniversities.find((item) => item.slug === universitySlug)
+          ?.shortName ?? universitySlug,
+      tags: [...tags, "Официальный перечень"],
+    })),
+  )
+  .filter((seed) => !packageIds.has(seed.id));

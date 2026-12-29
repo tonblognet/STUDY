@@ -117,6 +117,18 @@
     top: 0;
     right: 0;
   }
+  @media (max-width: 36rem) {
+    .compare__table:has(.compare__program:nth-child(2):last-child) {
+      min-width: 0;
+      table-layout: fixed;
+      overflow-wrap: anywhere;
+    }
+    .compare__table:has(.compare__program:nth-child(2):last-child)
+      th:first-child {
+      width: 36%;
+      min-width: 0;
+    }
+  }
 }
 
 @layer pages {

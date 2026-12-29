@@ -45,6 +45,8 @@ export function programListItem(program: Program): ProgramListItem {
     id: program.id,
     slug: program.slug,
     universitySlug: program.universitySlug,
+    campus: program.campus,
+    nextIntake: program.nextIntake,
     university: program.university,
     universityShort: program.universityShort,
     title: program.title,
@@ -56,12 +58,25 @@ export function programListItem(program: Program): ProgramListItem {
     passingScore: program.passingScore,
     passingScoreValue: fact(program.passingScoreValue),
     passingScoreExamScale: program.passingScoreExamScale,
+    ...(program.nextIntake?.comparableWith
+      ? {
+          passingHistory: program.passingHistory
+            .filter((point) => point.year === program.nextIntake!.year - 1)
+            .map((point) => ({ ...fact(point), examScale: point.examScale })),
+        }
+      : {}),
     paidPassingHistory: program.paidPassingHistory
-      ?.filter((p) => p.year === program.trust.dataYear - 1)
+      ?.filter(
+        (p) =>
+          p.year === program.trust.dataYear - 1 ||
+          (program.nextIntake?.comparableWith &&
+            p.year === program.nextIntake.year - 1),
+      )
       .map((p) => ({ ...fact(p), examScale: p.examScale })),
     budgetPlaces: program.budgetPlaces,
     budgetPlacesValue: fact(program.budgetPlacesValue),
     paidPlacesValue: fact(program.paidPlacesValue),
+    quotas: { general: fact(program.quotas.general) },
     tuition: program.tuition,
     tuitionValue: fact(program.tuitionValue),
     hostel: fact(program.hostel),
@@ -74,10 +89,12 @@ export function programListItem(program: Program): ProgramListItem {
       id: exam.id,
       title: examFact(exam.title),
       minimum: examFact(exam.minimum),
+      paidMinimum: exam.paidMinimum && examFact(exam.paidMinimum),
       maximum: examFact(exam.maximum),
     })),
     examRequirements: program.examRequirements.map((requirement) => ({
       subjects: requirement.subjects,
+      foreignLanguages: requirement.foreignLanguages,
       required: requirement.required,
       minimum: fact(requirement.minimum),
       paidSubjectMinimums:

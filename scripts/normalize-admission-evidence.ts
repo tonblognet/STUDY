@@ -6,6 +6,8 @@ import {
   admissionFactSchema,
 } from "../lib/admissions/facts-schema";
 import type { AdmissionFact } from "../lib/admissions/facts";
+import { faBranchPackages } from "../data-sources/universities/fa/branch-packages";
+import { rgsuBranchPackages } from "../data-sources/universities/rgsu/branch-packages";
 
 /**
  * Normalizes the reviewed admissions evidence packages into admission facts
@@ -1486,6 +1488,19 @@ const COMMON_PACKAGES: [string, string][] = [
   ["moscow-666669570", "2026-12-29-moscow-666669570-admissions.json"],
   ["moscow-110295", "2026-12-29-moscow-110295-admissions.json"],
   ["fa", "2026-12-29-fa-admissions.json"],
+  ...faBranchPackages.map<[string, string]>(({ universitySlug }) => [
+    universitySlug,
+    `2026-12-29-${universitySlug}-admissions.json`,
+  ]),
+  ["mma", "2026-12-29-mma-admissions.json"],
+  ["rgsu", "2026-12-29-rgsu-admissions.json"],
+  ["nid", "2026-12-29-nid-admissions.json"],
+  ...rgsuBranchPackages.map<[string, string]>(({ universitySlug }) => [
+    universitySlug,
+    `2026-12-29-${universitySlug}-admissions.json`,
+  ]),
+  ["stroganov", "2026-12-29-stroganov-admissions.json"],
+  ["miit", "2026-12-29-miit-admissions.json"],
 ];
 
 async function main() {

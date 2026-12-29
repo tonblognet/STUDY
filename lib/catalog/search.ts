@@ -12,6 +12,7 @@ import {
   type SearchRow,
 } from "./search-index";
 import { catalogStorage, getCatalogPublication } from "./server";
+import { readPublishedCatalog } from "./service";
 import { directionGroupOf } from "./direction-groups";
 import { locationKey, universityRegion } from "./locations";
 import { CatalogError, type CatalogSnapshot } from "./types";
@@ -290,6 +291,15 @@ export async function searchIndex(
     publication.revisionId ?? "unpublished",
     publication.snapshot,
   );
+}
+
+/** Prime only the committed head. Simultaneous readers share the same build.
+ * A failed attempt is evicted by databaseIndex and can be retried. */
+export async function warmPublishedSearch(revisionId: string, client = prisma) {
+  const head = await readPublishedCatalog(client);
+  if (head.revisionId !== revisionId) return false;
+  await databaseIndex(revisionId, head.snapshot);
+  return true;
 }
 
 export type SearchResult = {

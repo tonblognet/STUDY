@@ -4,6 +4,7 @@ import {
   additionalExamKey,
   getAdditionalExams,
   isCurrentFact,
+  noIntake,
   type AdditionalExamProgram,
 } from "./exams";
 import type { FactValue, Funding, MatchResult, ScoreSet } from "./types";
@@ -19,9 +20,11 @@ export type MatchProgramInput = AdditionalExamProgram &
     code?: string;
     budgetPlacesValue?: FactValue<number>;
     paidPlacesValue?: FactValue<number>;
+    quotas?: { general: FactValue<number> };
     passingHistory?: (FactValue<number> & { examScale?: number })[];
     examRequirements: {
       subjects: string[];
+      foreignLanguages?: string[];
       required: boolean;
       minimum: FactValue<number>;
       subjectMinimums?: Record<string, FactValue<number>>;
@@ -168,9 +171,11 @@ function evaluate(
   const reasons: string[] = [];
   const places =
     funding === "budget" ? program.budgetPlacesValue : program.paidPlacesValue;
-  if (isCurrentFact(places, year) && places.value === 0)
+  if (noIntake(places, year))
     blockers.push(
-      `для выбранной формы оплаты в ${year} году предусмотрено 0 мест`,
+      places?.status === "not_applicable"
+        ? `для выбранной формы оплаты в ${year} году нет набора`
+        : `для выбранной формы оплаты в ${year} году предусмотрено 0 мест`,
     );
   const required = program.examRequirements.filter((item) => item.required);
   if (!required.length)
@@ -192,7 +197,20 @@ function evaluate(
     const eligible: Candidate[] = [];
     const unknown: string[] = [];
     const failed: string[] = [];
+    let needsLanguage = false;
     for (const subject of entered) {
+      if (subject === "Иностранный язык" && requirement.foreignLanguages) {
+        if (!scoreSet.foreignLanguage) {
+          needsLanguage = true;
+          continue;
+        }
+        if (!requirement.foreignLanguages.includes(scoreSet.foreignLanguage)) {
+          failed.push(
+            `принимаются языки: ${requirement.foreignLanguages.join(", ")}`,
+          );
+          continue;
+        }
+      }
       const score = scoreSet.scores[subject];
       const minimum =
         funding === "paid"
@@ -213,6 +231,7 @@ function evaluate(
         `не введён предмет: ${requirement.subjects.join(" или ")}`,
       );
     else if (!eligible.length) {
+      if (needsLanguage) unknown.push("выбери иностранный язык ЕГЭ");
       if (unknown.length) requirementsMissing.push(...unknown);
       else blockers.push(...failed);
     } else if (unknown.length) scoreMissing.push(...unknown);
@@ -258,7 +277,7 @@ function evaluate(
   if (program.examRequirements.some((item) => !item.required))
     reasons.push("необязательные группы не добавляются к конкурсной сумме");
 
-  const exams = getAdditionalExams(program);
+  const exams = getAdditionalExams(program, funding);
   let examScale = required.length * 100;
   if (
     !exams.length &&
@@ -367,6 +386,22 @@ function evaluate(
   if (scale == null || scale !== examScale)
     comparisonMissing.push(
       `шкала проходного балла не сопоставима с набором испытаний ${year} года или не проверена`,
+    );
+  if (
+    funding === "budget" &&
+    isCurrentFact(program.quotas?.general, year) &&
+    program.quotas.general.value === 0
+  )
+    comparisonMissing.push(
+      `в плане ${year} года нет основных конкурсных мест на бюджете`,
+    );
+  if (
+    places?.year === year &&
+    places.status === "not_published" &&
+    passingScore !== null
+  )
+    comparisonMissing.push(
+      `для выбранной формы оплаты набор ${year} года не подтверждён`,
     );
   const margin =
     consideredScore !== null &&

@@ -14,6 +14,7 @@ import {
   parseSearchQuery,
   searchHref,
   searchIndex,
+  warmPublishedSearch,
 } from "./search";
 import {
   buildSearchRows,
@@ -24,6 +25,8 @@ import {
 } from "./search-index";
 
 const read = vi.hoisted(() => vi.fn());
+const published = vi.hoisted(() => vi.fn());
+vi.mock("./service", () => ({ readPublishedCatalog: published }));
 vi.mock("@/db", () => ({ prisma: { $queryRaw: read } }));
 
 const offering = (
@@ -72,6 +75,9 @@ describe("listing level and forms", () => {
   it("reads a single named level from the published label", () => {
     expect(listingLevel("Высшее образование — бакалавриат")).toBe("bachelor");
     expect(listingLevel("Специалитет")).toBe("specialist");
+    for (const code of ["09.03.01", "38.05.02"]) {
+      expect(listingLevel("Базовое высшее образование", code)).toBe("basic");
+    }
     expect(listingLevel("высшее образование – магистратура")).toBe("master");
     expect(listingLevel("Среднее профессиональное образование")).toBe(
       "college",
@@ -108,6 +114,16 @@ describe("listing level and forms", () => {
 
 describe("search rows", () => {
   const catalog = baselineCatalog();
+  it("не предлагает договор по архивному проходному при нуле мест в новом плане", () => {
+    const p = catalog.programs.find((p) => p.slug === "spbu-45-03-02-5195")!;
+    expect(p.paidPassingHistory?.length).toBeGreaterThan(0);
+    const [row] = buildSearchRows(
+      { ...catalog, programs: [p], directoryDetails: [] },
+      [],
+    );
+    expect(row.paid).toBeNull();
+    expect(row.budget?.places?.value).toBe(5);
+  });
   it("выбирает кампус программы, даже когда головной вуз в другом городе", () => {
     const programs = catalog.programs.filter((p) => p.universitySlug === "hse");
     const rows = buildSearchRows(
@@ -238,13 +254,20 @@ describe("search rows", () => {
       .mockResolvedValueOnce(stored(listings));
     vi.stubEnv("CATALOG_STORAGE", "database");
     try {
+      published.mockResolvedValue(source);
+      expect(await warmPublishedSearch("older-revision")).toBe(false);
+      expect(read).not.toHaveBeenCalled();
+      await expect(
+        warmPublishedSearch(source.revisionId),
+      ).rejects.toMatchObject({ status: 503 });
       await expect(searchIndex(source)).rejects.toMatchObject({ status: 503 });
       await expect(searchIndex(source)).rejects.toMatchObject({ status: 503 });
-      await expect(searchIndex(source)).rejects.toMatchObject({ status: 503 });
-      const [index, parallel] = await Promise.all([
+      const [warmed, index, parallel] = await Promise.all([
+        warmPublishedSearch(source.revisionId),
         searchIndex(source),
         searchIndex(source),
       ]);
+      expect(warmed).toBe(true);
       expect(parallel).toBe(index);
       expect(index.rows).toMatchObject([
         { id: "l:sample:a", forms: ["full", "distance"] },
@@ -295,6 +318,39 @@ describe("search rows", () => {
     ).toBe("/programs?year=2027&funding=paid");
   });
 
+  it("сохраняет заочную форму перечня при наличии конкурса только на очную", () => {
+    const row = {
+      ...catalog.programs[0],
+      universitySlug: "sample",
+      code: "45.03.02",
+      level: "Бакалавриат" as const,
+      form: "Очная" as const,
+    };
+    const results = buildSearchRows(
+      {
+        programs: [row],
+        universities: [{ ...university, slug: "sample" }],
+        directoryDetails: [details],
+      },
+      [
+        {
+          universitySlug: "sample",
+          offerings: [
+            offering({ id: "same" }),
+            offering({ id: "other", forms: "Очная, заочная" }),
+          ],
+        },
+      ],
+    );
+    expect(results).toHaveLength(2);
+    expect(results[1]).toMatchObject({
+      kind: "listing",
+      forms: ["distance"],
+      budget: null,
+      paid: null,
+    });
+  });
+
   it("covers the whole repository catalog once, programs first by reference", () => {
     const { snapshot, sets } = externalizeOfferings(catalog);
     const all = buildSearchRows(snapshot, sets);
@@ -321,13 +377,21 @@ describe("search rows", () => {
     const programKeys = new Set(
       all
         .filter((row) => row.kind === "program")
-        .map((row) => `${row.universitySlug}|${row.code}|${row.level}`),
+        .flatMap((row) =>
+          row.forms.map(
+            (form) => `${row.universitySlug}|${row.code}|${row.level}|${form}`,
+          ),
+        ),
     );
     expect(
       all.some(
         (row) =>
           row.kind === "listing" &&
-          programKeys.has(`${row.universitySlug}|${row.code}|${row.level}`),
+          row.forms.some((form) =>
+            programKeys.has(
+              `${row.universitySlug}|${row.code}|${row.level}|${form}`,
+            ),
+          ),
       ),
     ).toBe(false);
   }, 60_000);

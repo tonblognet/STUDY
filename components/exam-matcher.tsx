@@ -1,5 +1,6 @@
 "use client";
 import { FundingSelect } from "./funding-select";
+import { ForeignLanguageSelect } from "./foreign-language-select";
 import type { Funding } from "@/lib/admissions/types";
 
 import { AdditionalExamInputs } from "./additional-exam-inputs";
@@ -65,6 +66,9 @@ export function ExamMatcher({
     setProfile((current) => ({
       ...current,
       scores: selectScoreSubjects(current.scores, next),
+      foreignLanguage: next.includes("Иностранный язык")
+        ? current.foreignLanguage
+        : undefined,
     }));
   }
 
@@ -169,6 +173,14 @@ export function ExamMatcher({
           ))}
         </div>
       </fieldset>
+      {selected.includes("Иностранный язык") && (
+        <ForeignLanguageSelect
+          value={profile.foreignLanguage}
+          onChange={(foreignLanguage) =>
+            setProfile((current) => ({ ...current, foreignLanguage }))
+          }
+        />
+      )}
       <div className="score-grid">
         {selected.map((subject) => (
           <div className="field" key={subject}>
@@ -213,6 +225,7 @@ export function ExamMatcher({
         </div>
       </div>
       <AdditionalExamInputs
+        funding={funding}
         programs={programs}
         profile={profile}
         onChange={setProfile}

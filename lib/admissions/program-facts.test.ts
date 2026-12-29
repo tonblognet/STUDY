@@ -2,10 +2,152 @@ import { describe, expect, it } from "vitest";
 import { baselineCatalog } from "@/lib/catalog/baseline";
 import { programListItem } from "@/lib/catalog/program-list";
 import { matchProgram } from "./matching";
+import { EXAM_SUBJECTS } from "./constants";
 
 const catalog = baselineCatalog();
 const get = (slug: string) => catalog.programs.find((p) => p.slug === slug)!;
 describe("reviewed contest groups", () => {
+  const allExams = {
+    id: "synthetic",
+    name: "Проверка",
+    updatedAt: "2026-12-29T00:00:00Z",
+    individualAchievements: 0,
+    scores: Object.fromEntries(EXAM_SUBJECTS.map((subject) => [subject, 100])),
+    foreignLanguage: "Английский",
+  };
+  it("оставляет проходной в истории, когда для этой формы нет строки в текущем плане", () => {
+    const p = get("madi-09-03-01-zaochnaya");
+    expect(p.budgetPlacesValue).toMatchObject({
+      value: null,
+      status: "not_published",
+      year: 2026,
+    });
+    expect(p.passingScoreValue.value).not.toBeNull();
+    for (const card of [p, programListItem(p)]) {
+      expect(matchProgram(card, allExams, "budget", 2026)).toMatchObject({
+        consideredScore: 300,
+        margin: null,
+        comparisonMissing: expect.arrayContaining([
+          expect.stringContaining("не подтверждён"),
+        ]),
+      });
+    }
+  });
+  it("сверяет основу оплаты с итогом группы МИИТ без преобразования пропусков в нули", () => {
+    for (const [slug, funding] of [
+      ["miit-1000014", "budget"],
+      ["miit-1000023", "paid"],
+    ] as const) {
+      const p = get(slug);
+      expect(
+        p[funding === "paid" ? "paidPlacesValue" : "budgetPlacesValue"],
+      ).toMatchObject({ status: "not_applicable", value: null });
+      expect(
+        matchProgram(p, allExams, funding, 2026).consideredScore,
+      ).toBeNull();
+    }
+  });
+  it("сохраняет сумму, но не сравнивает с общим конкурсом, когда все места по квотам", () => {
+    const p = get("rea-01-03-05-vshkmis");
+    expect(p.quotas.general).toMatchObject({
+      value: 0,
+      year: 2026,
+      status: "verified",
+    });
+    for (const card of [p, programListItem(p)]) {
+      expect(matchProgram(card, allExams, "budget", 2026)).toMatchObject({
+        consideredScore: 300,
+        margin: null,
+        comparisonMissing: expect.arrayContaining([
+          expect.stringContaining("основных конкурсных мест"),
+        ]),
+      });
+    }
+    const prior = {
+      ...p,
+      quotas: { ...p.quotas, general: { ...p.quotas.general, year: 2025 } },
+    };
+    expect(matchProgram(prior, allExams, "budget", 2026).margin).toBe(22);
+  });
+  it("различает допустимые языки ЕГЭ и сохраняет их в краткой карточке", () => {
+    const program = get("spbu-45-03-01-5241");
+    for (const card of [program, programListItem(program)]) {
+      expect(matchProgram(card, allExams).eligibility).toBe("eligible");
+      const missing = matchProgram(card, {
+        ...allExams,
+        foreignLanguage: undefined,
+      });
+      expect(missing.consideredScore).toBeNull();
+      expect(missing.missing.join(" ")).toContain("выбери иностранный язык");
+      expect(
+        matchProgram(card, { ...allExams, foreignLanguage: "Китайский" })
+          .eligibility,
+      ).toBe("ineligible");
+    }
+  });
+  it("не применяет минимумы договорного конкурса к бюджету, когда мест в плане нет", () => {
+    const paidOnly = catalog.programs.filter(
+      (program) =>
+        ["ranepa", "rea", "russia-1771"].includes(program.universitySlug) &&
+        program.paidPlaces &&
+        (program.budgetPlaces === null || program.budgetPlaces === 0) &&
+        program.examRequirements.length > 0 &&
+        /приём только на платные|бюджетных мест по (?:программе|группе) нет/i.test(
+          program.budgetPlacesValue.note ?? "",
+        ),
+    );
+    expect(paidOnly).toHaveLength(27);
+    for (const program of paidOnly) {
+      expect(
+        matchProgram(program, allExams, "budget").consideredScore,
+        program.slug,
+      ).toBeNull();
+      expect(
+        matchProgram(program, allExams, "paid").consideredScore,
+        program.slug,
+      ).not.toBeNull();
+    }
+  });
+  it("не сравнивает с прошлогодним договором СПбГУ при отсутствии платного набора", () => {
+    for (const id of [
+      "spbu-02-03-01-5356",
+      "spbu-45-03-02-5250",
+      "spbu-45-03-02-5195",
+    ]) {
+      const program = get(id);
+      for (const card of [program, programListItem(program)]) {
+        expect(matchProgram(card, allExams, "paid", 2026), id).toMatchObject({
+          eligibility: "ineligible",
+          consideredScore: null,
+          margin: null,
+        });
+        expect(
+          matchProgram(card, allExams, "budget", 2026).consideredScore,
+        ).not.toBeNull();
+      }
+      expect(program.paidPlacesValue).toMatchObject({
+        value: 0,
+        status: "verified",
+      });
+    }
+  });
+  it("применяет п. 3.15 правил МФТИ ко всем основаниям поступления", () => {
+    const programs = catalog.programs.filter(
+      (p) => p.universitySlug === "mipt" && p.paidPlaces,
+    );
+    expect(programs).toHaveLength(17);
+    const comparable = programs.filter(
+      (program) => matchProgram(program, allExams, "paid").margin !== null,
+    );
+    expect(comparable).toHaveLength(12);
+    const fpmi = get("mipt-01-03-02-fpmi");
+    const below = {
+      ...allExams,
+      scores: { ...allExams.scores, "Русский язык": 69 },
+    };
+    expect(matchProgram(fpmi, below, "paid").eligibility).not.toBe("eligible");
+    expect(matchProgram(fpmi, allExams, "paid").referenceYear).toBe(2025);
+  });
   it("keeps the Moscow full-time medicine profile and domestic tuition", () => {
     const p = get("sechenov-31-05-01-1");
     expect(p.tuitionValue).toMatchObject({ value: 1100000, year: 2026 });

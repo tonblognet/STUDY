@@ -14,6 +14,18 @@ type Intent = ReturnType<typeof parseIntent>;
 type Result = Answer["results"][number];
 
 function scoreFor(program: Program, paid: boolean) {
+  const places = paid ? program.paidPlacesValue : program.budgetPlacesValue;
+  if (
+    places?.year === program.trust.dataYear &&
+    places.status === "not_published"
+  )
+    return null;
+  if (
+    !paid &&
+    isCurrentFact(program.quotas?.general, program.trust.dataYear) &&
+    program.quotas.general.value === 0
+  )
+    return null;
   const score = paid
     ? program.paidPassingHistory?.find(
         (p) => p.year === program.trust.dataYear - 1,
@@ -72,8 +84,8 @@ function result(
   };
 }
 
-function hasConfirmedExams(program: Program) {
-  const exams = getAdditionalExams(program);
+function hasConfirmedExams(program: Program, funding: "paid" | "budget") {
+  const exams = getAdditionalExams(program, funding);
   const year = program.trust.dataYear;
   return (
     exams.length > 0 &&
@@ -134,8 +146,9 @@ function byExam(
     // The chat never supplies ДВИ marks. Each verified extra exam accounts
     // for one missing result. A further gap means ЕГЭ eligibility is unknown.
     if (
-      !hasConfirmedExams(program) ||
-      match.requirementsMissing.length !== getAdditionalExams(program).length
+      !hasConfirmedExams(program, intent.funding || "budget") ||
+      match.requirementsMissing.length !==
+        getAdditionalExams(program, intent.funding || "budget").length
     )
       return false;
   }
@@ -157,6 +170,10 @@ function shortlist(intent: Intent, index: Index, programs: Program[]) {
   }[] = [];
   const paid = intent.funding === "paid";
   for (const row of index.rows) {
+    const afterSchool =
+      row.level === "bachelor" ||
+      row.level === "specialist" ||
+      row.level === "basic";
     if (
       (intent.city && row.city !== intent.city) ||
       (intent.region && row.region !== intent.region) ||
@@ -166,9 +183,7 @@ function shortlist(intent: Intent, index: Index, programs: Program[]) {
       (terms.length && !terms.every((term) => row.text.includes(term))) ||
       (intent.level
         ? row.level !== intent.level
-        : !intent.code &&
-          row.level !== "bachelor" &&
-          row.level !== "specialist") ||
+        : !intent.code && !afterSchool) ||
       (intent.form && !row.forms.includes(intent.form)) ||
       (intent.funding && !row[intent.funding])
     )
@@ -176,7 +191,7 @@ function shortlist(intent: Intent, index: Index, programs: Program[]) {
     const program = bySlug.get(row.id);
     let rank =
       (row.verified ? 24 : row.kind === "program" ? 4 : 0) +
-      (row.level === "bachelor" || row.level === "specialist" ? 3 : 0) +
+      (afterSchool ? 3 : 0) +
       (row.budget?.places && !paid ? 1 : 0) +
       (intent.titleHints.some((hint) => row.titleText.includes(hint))
         ? 14
@@ -190,6 +205,9 @@ function shortlist(intent: Intent, index: Index, programs: Program[]) {
       comparableScore = match.comparableScore;
       if (comparableScore !== undefined) rank += 4;
       if (intent.total !== undefined) {
+        // A sum of ЕГЭ marks cannot include an institution's own exam.
+        if (getAdditionalExams(program, paid ? "paid" : "budget").length > 0)
+          continue;
         const previous = scoreFor(program, paid);
         const scale = paid
           ? program.paidPassingHistory?.find((p) => p.year === previous?.year)
@@ -224,7 +242,11 @@ function shortlist(intent: Intent, index: Index, programs: Program[]) {
       seen.add(row.href);
       universities.add(row.universitySlug);
       chosen.push(result(row, program, paid, comparableScore));
-      if (program && intent.subjects.length && hasConfirmedExams(program))
+      if (
+        program &&
+        intent.subjects.length &&
+        hasConfirmedExams(program, paid ? "paid" : "budget")
+      )
         needsDvi = true;
       if (chosen.length === 4) return { results: chosen, needsDvi };
     }

@@ -1,3 +1,4 @@
+import type { ProgramLevel } from "@/lib/admissions/constants";
 import type {
   DataStatus,
   AdditionalExam,
@@ -8,8 +9,10 @@ import type {
 } from "@/lib/admissions/types";
 import { calculateCompleteness } from "@/lib/admissions/completeness";
 import type { NextIntake } from "@/lib/admissions/next-intake";
+import gpsExpertise from "@/data-sources/universities/academy-gps/expertise-2026.json";
 import { gpsPaidIntake } from "@/data-sources/universities/academy-gps/intake-2027";
 import mephiAdmissionEvidence from "@/data-sources/release/2026-12/evidence/2026-11-21-mephi-admissions.json";
+import mguFollowup from "@/data-sources/universities/msu/review-2026-12-29.json";
 import mguReview from "@/data-sources/universities/msu/review-2026-12-09.json";
 import { hseProgramInputs } from "@/lib/hse-admissions";
 import {
@@ -89,7 +92,7 @@ export type Program = {
   universityShort: string;
   code: string;
   title: string;
-  level: "Бакалавриат" | "Специалитет";
+  level: ProgramLevel;
   form: "Очная" | "Очно-заочная" | "Заочная";
   duration: string;
   durationValue?: SourcedValue<string>;
@@ -1947,7 +1950,13 @@ programsBase.push(
 
 // Cards re-checked against the MSU documents and pages on the review date
 // (data-sources/universities/msu/review-2026-12-09.json).
-const mguReviewed: ReadonlySet<string> = new Set(mguReview.verified);
+const mguTuitionReviews = new Map(
+  mguFollowup.verified.map((row) => [row.slug, row] as const),
+);
+const mguReviewed: ReadonlySet<string> = new Set([
+  ...mguReview.verified,
+  ...mguTuitionReviews.keys(),
+]);
 const MGU_CHECKED = "2026-08-27T12:00:00.000Z";
 const MGU_NEXT = "2026-09-27T12:00:00.000Z";
 const mguMeta = {
@@ -2034,6 +2043,14 @@ mguCatalogPrograms.forEach((seed, index) => {
     seed.faculty === "Экономический факультет" && title === "Экономика"
       ? "mgu-economics"
       : `mgu-${seed.code.replaceAll(".", "-")}-${index + 1}`;
+  const tuitionReview = mguTuitionReviews.get(mguSlug);
+  if (
+    tuitionReview &&
+    (tuitionReview.extract.value !== details.tuition.value ||
+      tuitionReview.extract.code !== seed.code ||
+      tuitionReview.extract.faculty !== seed.faculty)
+  )
+    throw new Error("Несовпадение цены или программы МГУ " + mguSlug);
   programsBase.push(
     program({
       id:
@@ -2122,7 +2139,16 @@ mguCatalogPrograms.forEach((seed, index) => {
               catalogMeta,
             ),
       tuition: details.tuition.value,
-      tuitionValue: details.tuition,
+      tuitionValue: tuitionReview
+        ? {
+            ...details.tuition,
+            sourceUrl: tuitionReview.sourceUrl,
+            sourceSection: tuitionReview.sourceSection,
+            checkedAt: mguFollowup.checkedAt,
+            retrievedAt: mguFollowup.checkedAt,
+            nextReviewAt: "2027-01-29T05:07:00Z",
+          }
+        : details.tuition,
       dvi,
       dviValue: dvi
         ? sourced(
@@ -2208,21 +2234,27 @@ mguCatalogPrograms.forEach((seed, index) => {
         dataYear: 2026,
         status: mguReviewed.has(mguSlug) ? "verified" : "pending_review",
         completeness: 0, // Calculated by program() from sourced fields.
-        checkedAt: mguReviewed.has(mguSlug)
-          ? mguReview.checkedAt
-          : MGU_REVIEW_DATE,
+        checkedAt: tuitionReview
+          ? mguFollowup.checkedAt
+          : mguReviewed.has(mguSlug)
+            ? mguReview.checkedAt
+            : MGU_REVIEW_DATE,
         checkedBy: "Редакция Поступай",
-        nextReviewAt: mguReviewed.has(mguSlug)
-          ? "2027-01-09T19:15:00Z"
-          : MGU_NEXT,
+        nextReviewAt: tuitionReview
+          ? "2027-01-29T05:07:00Z"
+          : mguReviewed.has(mguSlug)
+            ? "2027-01-09T19:15:00Z"
+            : MGU_NEXT,
         sourceName: "Центральная приёмная комиссия МГУ",
         sourceDocumentTitle:
           "Перечень направлений подготовки и контрольные цифры приёма МГУ в 2026 году",
         sourcePage: seed.page,
         sourceSection: `${seed.faculty} — ${seed.code}`,
-        note: mguReviewed.has(mguSlug)
-          ? "Места, квоты, испытания, стоимость и архив проходных баллов сверены с документами ЦПК и страницами МГУ 9 декабря 2026 года; неизвестные значения остаются открытыми."
-          : "План и минимумы кампании 2026 проверены. Стоимость, срок обучения и история подтверждаются отдельными источниками в каждой карточке; неизвестные значения остаются открытыми.",
+        note: tuitionReview
+          ? "Места, квоты, испытания и архив проходных сверены 9 декабря 2026 года. Годовая стоимость проверена повторно 29 декабря по данным факультета."
+          : mguReviewed.has(mguSlug)
+            ? "Места, квоты, испытания, стоимость и архив проходных баллов сверены с документами ЦПК и страницами МГУ 9 декабря 2026 года; неизвестные значения остаются открытыми."
+            : "План и минимумы кампании 2026 проверены. Стоимость, срок обучения и история подтверждаются отдельными источниками в каждой карточке; неизвестные значения остаются открытыми.",
       },
       tags: getMguProgramTags(seed),
     }),
@@ -2474,23 +2506,25 @@ for (const [code, title, form, duration, examsRow] of gpsPaidContests) {
       note: "Конкурс на места по договору. Условия ведомственного бюджета публикуются отдельно.",
     },
   );
-  const ege: [string, number][][] =
-    code === "40.05.03"
-      ? [[["История", 32]], [["Обществознание", 42]], [["Русский язык", 36]]]
-      : code === "38.03.04"
-        ? [
-            [["Обществознание", 42]],
-            [["Математика", 27]],
-            [["Русский язык", 36]],
-          ]
-        : [
-            [["Математика", 27]],
-            [
-              ["Физика", 36],
-              ["Информатика", 40],
-            ],
-            [["Русский язык", 36]],
-          ];
+  const expertise =
+    code === gpsExpertise.extract.code && form === gpsExpertise.extract.form;
+  const ege: [string, number][][] = expertise
+    ? gpsExpertise.extract.groups.map((group) =>
+        group.map(([subject, minimum]): [string, number] => [
+          String(subject),
+          Number(minimum),
+        ]),
+      )
+    : code === "38.03.04"
+      ? [[["Обществознание", 42]], [["Математика", 27]], [["Русский язык", 36]]]
+      : [
+          [["Математика", 27]],
+          [
+            ["Физика", 36],
+            ["Информатика", 40],
+          ],
+          [["Русский язык", 36]],
+        ];
   const examRequirements: ExamRequirement[] = ege.map((options, index) => ({
     id: `ege-${index + 1}`,
     label:
@@ -2502,7 +2536,24 @@ for (const [code, title, form, duration, examsRow] of gpsPaidContests) {
     paidSubjectMinimums: Object.fromEntries(
       options.map(([subject, minimum]) => [
         subject,
-        sourced(minimum, 2026, "verified", gpsPaidSource, gpsName, meta),
+        sourced(
+          minimum,
+          2026,
+          "verified",
+          expertise ? gpsExpertise.sourceUrl : gpsPaidSource,
+          gpsName,
+          expertise
+            ? {
+                ...meta,
+                sourceKind: "pdf",
+                sourceSection: gpsExpertise.locator,
+                sourceDocumentTitle: gpsExpertise.documentTitle,
+                sourcePage: 33,
+                retrievedAt: gpsExpertise.checkedAt,
+                checkedAt: gpsExpertise.checkedAt,
+              }
+            : meta,
+        ),
       ]),
     ),
   }));

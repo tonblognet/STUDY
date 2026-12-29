@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Program } from "@/lib/data";
-import type { ScoreSet } from "@/lib/admissions/types";
+import type { Funding, ScoreSet } from "@/lib/admissions/types";
 import {
   additionalExamKey,
   getAdditionalExams,
@@ -11,6 +11,7 @@ import {
 
 export function AdditionalExamInputs({
   programs,
+  funding,
   profile,
   onChange,
 }: {
@@ -20,10 +21,11 @@ export function AdditionalExamInputs({
       "slug" | "universityShort" | "title" | "faculty" | "code" | "form"
     >)[];
   profile: ScoreSet;
+  funding?: Funding;
   onChange: (profile: ScoreSet) => void;
 }) {
   const exams = programs.flatMap((program) =>
-    getAdditionalExams(program).map((exam) => ({ program, exam })),
+    getAdditionalExams(program, funding).map((exam) => ({ program, exam })),
   );
   if (!exams.length) return null;
   return (

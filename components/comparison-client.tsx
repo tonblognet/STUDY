@@ -6,6 +6,7 @@ import { DataStatusBadge } from "@/components/data-status";
 import { Icon } from "@/components/icon";
 import { useUserState } from "@/components/user-state-provider";
 import { scoreHistory } from "@/lib/admissions/score-history";
+import { noIntake } from "@/lib/admissions/exams";
 import type { SourcedValue } from "@/lib/admissions/types";
 import type { Program } from "@/lib/data";
 import { formatNumber, formatRoubles, formatDate } from "@/lib/ui/format";
@@ -137,12 +138,7 @@ const rows: Row[] = [
       render: (p) => {
         const places =
           funding === "budget" ? p.budgetPlacesValue : p.paidPlacesValue;
-        if (
-          places.year === p.trust.dataYear &&
-          places.status === "verified" &&
-          places.value === 0
-        )
-          return null;
+        if (noIntake(places, p.trust.dataYear)) return null;
         const items = p.examRequirements.flatMap((group) =>
           group.subjects.flatMap((subject) => {
             const point =
@@ -320,15 +316,20 @@ export function ComparisonClient({
 
   return (
     <>
-      {switcher}
-      <p className="cluster">
-        <Link className="btn btn--quiet btn--small" href={"/programs" + suffix}>
-          Добавить программы
-        </Link>
-        <Link className="btn btn--small" href={"/match" + suffix}>
-          Проверить мои баллы
-        </Link>
-      </p>
+      <div className="stack stack--tight">
+        {switcher}
+        <p className="cluster">
+          <Link
+            className="btn btn--quiet btn--small"
+            href={"/programs" + suffix}
+          >
+            Добавить программы
+          </Link>
+          <Link className="btn btn--small" href={"/match" + suffix}>
+            Проверить мои баллы
+          </Link>
+        </p>
+      </div>
       <div
         role="region"
         className="tbl-wrap compare"
