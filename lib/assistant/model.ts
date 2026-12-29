@@ -59,7 +59,7 @@ export async function inferTopics(
           {
             role: "user",
             content: question.replace(
-              /\S+@\S+|https?:\/\/\S+|\+?(?:\d[\s()\-]*){5,}/giu,
+              /\S+@\S+|https?:\/\/\S+|\+?(?:\p{Nd}[\s()\-]*)+/giu,
               "…",
             ),
           },

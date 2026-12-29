@@ -98,6 +98,19 @@ describe("Доступ к Скауту", () => {
     expect((await post(input)).status).toBe(200);
     expect(fetch).toHaveBeenCalledOnce();
   });
+  it("сохраняет баллы для местного подбора и удаляет числа из вопроса внешней модели", async () => {
+    const response = await post({
+      consult: true,
+      useModel: true,
+      question:
+        "Хочу рисовать. Русский 73, история 85, рисунок 100, test@example.invalid",
+    });
+    expect(response.status).toBe(200);
+    expect(fetch).toHaveBeenCalledOnce();
+    const body = JSON.parse(String(vi.mocked(fetch).mock.calls[0][1]?.body));
+    expect(body.messages[1].content).toContain("рисовать");
+    expect(body.messages[1].content).not.toMatch(/[0-9@]/);
+  });
   it("отклоняет чужой origin, смену аккаунта, подмену доступа и слишком большой запрос до поиска", async () => {
     const payload = { question: "Дизайн" };
     expect((await post(payload, "one", "https://other.example")).status).toBe(
