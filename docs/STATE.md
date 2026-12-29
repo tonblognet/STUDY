@@ -139,6 +139,11 @@ Chat Completions), `ASSISTANT_MODEL` и `ASSISTANT_API_KEY`, подписчик 
 
 ## Как устроено
 
+Проверка документов до публикации описана в [регламенте](CATALOG_FILL_RUNBOOK.md).
+`scripts/review_admission_documents.py` разбирает локальные HTML, DOCX,
+XLSX, PDF и сканы, сверяет хеши и отмечает расхождения. Кандидаты остаются
+вне каталога до проверки.
+
 - Next.js 16 (App Router), React 19, TypeScript, PostgreSQL + Prisma, Zod,
   Vitest. Обзор — [ARCHITECTURE.md](../ARCHITECTURE.md), решения — `docs/adr/`.
 - Данные лежат в репозитории (`data-sources/`, `lib/data.ts`).

@@ -243,6 +243,59 @@ python -X utf8 scripts/sveden_extract.py <slug> [<slug> …]
 `tsx scripts/normalize-admission-evidence.ts`, затем `pnpm catalog:generate`.
 Факты показываются на странице вуза блоком «Результаты приёма».
 
+#### Проверка нескольких документов до переноса
+
+Сохраните под `tmp/` исходные ответы официальных сайтов без преобразования
+кодировки. Используйте только обезличенные таблицы. Рядом положите
+`inputs.json` со списком документов. Пример для локальной копии страницы МАБиУ
+
+```json
+[
+  {
+    "slug": "moscow-110295",
+    "year": 2026,
+    "format": "html",
+    "file": "bachelor.html",
+    "url": "https://mabiu.ru/abitur/bachelor/",
+    "officialHost": "mabiu.ru",
+    "checkedAt": "2026-12-29T04:02:14.044043Z",
+    "sections": ["table 1"],
+    "hiddenCellClass": "hide",
+    "columns": {
+      "code": "Перечень специальностей или направлений подготовки/образовательных программ",
+      "form": "Форма обучения",
+      "group": "Конкурсная группа",
+      "paidPlaces": "С оплатой обучения"
+    }
+  }
+]
+```
+
+Для нового получения запишите своё время проверки и при наличии сверенного
+отпечатка добавьте `sha256`. Хеш берётся от всех байтов файла. Для HTML
+использован lxml 6.2.1, для XLSX — openpyxl 3.1.5, DOCX — python-docx 1.2.0,
+PDF — pypdfium2 5.13.0.
+Пути к файлам относительны к списку. В PowerShell 7
+
+```powershell
+python -X utf8 scripts/review_admission_documents.py tmp/inputs.json > tmp/first.json
+python -X utf8 scripts/review_admission_documents.py tmp/inputs.json --previous tmp/first.json > tmp/current.json
+python -X utf8 -m unittest discover -s scripts -p test_review_admission_documents.py
+```
+
+Без `columns` скрипт ищет коды с привязкой к строкам, листам и страницам.
+Для PDF можно указать `"pages": [5, 6]` и `"ocr": true` для сканов
+(в Windows нужны русский язык распознавания и модули Python WinRT для
+Media.Ocr, Graphics.Imaging и Globalization). Если на скане есть
+текстовый слой только с колонтитулом, добавьте `"forceOcr": true`.
+Числа из PDF сверяйте по оригиналу. В таблицах указывайте точные названия
+столбцов, включая год, площадку и класс при наличии. Повторные версии
+передавайте через `--previous`, разделы одного файла собирайте в одной записи.
+В очередь повторной проверки входят `missingSources`, `issues` (включая
+`source_changed`) и значения со статусом `conflicting_sources`.
+Остальные кандидаты остаются в `pending_review` до сверки с документом.
+Автоматической записи в каталог нет. Исходники и отчёты оставьте в `tmp/`.
+
 ### 5. Записать данные
 
 - Поля, подразделения и перечни — в **один файл на день**:
