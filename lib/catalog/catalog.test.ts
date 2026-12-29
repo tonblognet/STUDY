@@ -41,11 +41,14 @@ function scopedCatalog(...slugs: string[]): CatalogSnapshot {
 describe("catalog publication boundaries", () => {
   it("retries a failed shared read and scopes the snapshot to its database client", async () => {
     const snapshot = scopedCatalog("mgu");
-    const revision = { checksum: catalogChecksum(snapshot), payload: snapshot };
-    const findUniqueOrThrow = vi
+    const revision = {
+      checksum: catalogChecksum(snapshot),
+      payload: JSON.stringify(snapshot),
+    };
+    const readRevision = vi
       .fn()
-      .mockResolvedValueOnce({ ...revision, checksum: "invalid" })
-      .mockResolvedValue(revision);
+      .mockResolvedValueOnce([{ ...revision, checksum: "invalid" }])
+      .mockResolvedValue([revision]);
     const client = () =>
       ({
         catalogHead: {
@@ -57,18 +60,18 @@ describe("catalog publication boundaries", () => {
             },
           }),
         },
-        catalogRevision: { findUniqueOrThrow },
+        $queryRaw: readRevision,
       }) as unknown as PrismaClient;
     const db = client();
     await Promise.all([
       expect(readPublishedCatalog(db)).rejects.toMatchObject({ status: 503 }),
       expect(readPublishedCatalog(db)).rejects.toMatchObject({ status: 503 }),
     ]);
-    expect(findUniqueOrThrow).toHaveBeenCalledTimes(1);
+    expect(readRevision).toHaveBeenCalledTimes(1);
     const first = await readPublishedCatalog(db);
     expect(await readPublishedCatalog(db)).toBe(first);
     expect(await readPublishedCatalog(client())).not.toBe(first);
-    expect(findUniqueOrThrow).toHaveBeenCalledTimes(3);
+    expect(readRevision).toHaveBeenCalledTimes(3);
   });
   it("preserves reviewed partner course links without accepting arbitrary destinations", () => {
     const snapshot = scopedCatalog("hse");

@@ -266,6 +266,25 @@ describe("layer 02 admission engine boundaries", () => {
 });
 
 describe("strict admission filters", () => {
+  it("различает площадки и не подставляет прежнюю цену в новый набор", () => {
+    const gps = programs.find((p) => p.nextIntake?.year === 2027)!;
+    const filters = {
+      ...DEFAULT_ADMISSION_FILTERS,
+      year: 2027,
+      referenceFunding: "paid" as const,
+      campus: gps.campus!,
+    };
+    expect(matchesAdmissionFilters(gps, filters)).toBe(true);
+    expect(matchesAdmissionFilters(gps, { ...filters, campus: "Пермь" })).toBe(
+      false,
+    );
+    expect(
+      matchesAdmissionFilters(gps, { ...filters, maxPrice: "900000" }),
+    ).toBe(false);
+    expect(
+      matchesAdmissionFilters(gps, { ...filters, referenceFunding: "budget" }),
+    ).toBe(false);
+  });
   it("includes unknown values by default but excludes them from positive filters", () => {
     const unknown = {
       ...hse,

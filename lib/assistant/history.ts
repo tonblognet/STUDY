@@ -40,6 +40,7 @@ export function matchHref({ id, answer }: History[number]) {
     fromScout: id,
     filters: JSON.stringify({
       referenceFunding: answer.draft.referenceFunding,
+      year: answer.draft.year,
     }),
   });
   return "/match?" + params;
@@ -59,6 +60,6 @@ export function matchDraft(scope: string | null, fromScout?: string) {
   return {
     subjects: Object.keys(exams),
     scores,
-    programs: new Set(answer.results.map((row) => row.href)),
+    programs: new Set(answer.results.map((row) => row.href.split("#")[0])),
   };
 }

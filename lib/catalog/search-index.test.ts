@@ -7,7 +7,14 @@ import type {
 import { baselineCatalog } from "./baseline";
 import { directionGroupOf, directionGroups } from "./direction-groups";
 import { externalizeOfferings } from "./offering-sets";
-import { parseSearchQuery, searchHref, searchIndex } from "./search";
+import {
+  campaignRow,
+  prepare,
+  filterSearchIndex,
+  parseSearchQuery,
+  searchHref,
+  searchIndex,
+} from "./search";
 import {
   buildSearchRows,
   listingFormKeys,
@@ -17,7 +24,7 @@ import {
 } from "./search-index";
 
 const read = vi.hoisted(() => vi.fn());
-vi.mock("@/db", () => ({ prisma: { catalogOffering: { findMany: read } } }));
+vi.mock("@/db", () => ({ prisma: { $queryRaw: read } }));
 
 const offering = (
   patch: Partial<UniversityOffering> & Pick<UniversityOffering, "id">,
@@ -101,6 +108,26 @@ describe("listing level and forms", () => {
 
 describe("search rows", () => {
   const catalog = baselineCatalog();
+  it("выбирает кампус программы, даже когда головной вуз в другом городе", () => {
+    const programs = catalog.programs.filter((p) => p.universitySlug === "hse");
+    const rows = buildSearchRows(
+      { ...catalog, programs, directoryDetails: [] },
+      [],
+    );
+    const index = prepare(rows, catalog);
+    for (const city of [
+      "Пермь",
+      "Москва",
+      "Санкт-Петербург",
+      "Нижний Новгород",
+    ]) {
+      const actual = filterSearchIndex(index, parseSearchQuery({ city }));
+      const expected = programs.filter((p) => p.campus === city);
+      expect(expected.length).toBeGreaterThan(0);
+      expect(actual.matched).toBe(expected.length);
+      expect(actual.rows.every((row) => row.city === city)).toBe(true);
+    }
+  });
   const university = catalog.universities.find((row) => row.directory)!;
   const details: DirectoryDetails = {
     ...catalog.directoryDetails.find(
@@ -198,24 +225,32 @@ describe("search rows", () => {
       revisionId: "query-test",
       publishedAt: new Date().toISOString(),
     };
-    const stored = listings.map((data) => ({
-      setDigest: sets[0].digest,
-      data,
-    }));
+    const stored = (data: typeof listings) => [
+      {
+        setDigest: sets[0].digest,
+        data: JSON.stringify(data),
+      },
+    ];
     read
       .mockResolvedValueOnce([])
-      .mockResolvedValueOnce(stored.slice(0, 1))
-      .mockResolvedValueOnce(stored);
+      .mockResolvedValueOnce(stored(listings.slice(0, 1)))
+      .mockResolvedValueOnce(stored([...listings].reverse()))
+      .mockResolvedValueOnce(stored(listings));
     vi.stubEnv("CATALOG_STORAGE", "database");
     try {
       await expect(searchIndex(source)).rejects.toMatchObject({ status: 503 });
       await expect(searchIndex(source)).rejects.toMatchObject({ status: 503 });
-      const index = await searchIndex(source);
+      await expect(searchIndex(source)).rejects.toMatchObject({ status: 503 });
+      const [index, parallel] = await Promise.all([
+        searchIndex(source),
+        searchIndex(source),
+      ]);
+      expect(parallel).toBe(index);
       expect(index.rows).toMatchObject([
         { id: "l:sample:a", forms: ["full", "distance"] },
       ]);
       expect(await searchIndex(source)).toBe(index);
-      expect(read).toHaveBeenCalledTimes(3);
+      expect(read).toHaveBeenCalledTimes(4);
     } finally {
       vi.unstubAllEnvs();
     }
@@ -226,6 +261,38 @@ describe("search rows", () => {
     expect(packSearchRows(rows).urls).toEqual([
       "https://example.edu/sveden/education",
     ]);
+  });
+
+  it("отбирает программы по году условий без старых мест, цен и результатов", () => {
+    const program = catalog.programs.find((p) => p.nextIntake?.year === 2027)!;
+    const source = buildSearchRows(
+      { ...catalog, programs: [program], directoryDetails: [] },
+      [],
+    )[0];
+    const row = {
+      ...source,
+      href: "/programs/" + program.slug,
+      city: "",
+      region: "",
+      universityName: "",
+      group: "",
+      titleText: "",
+      text: "",
+    };
+    expect(campaignRow(row, "2026")).toBe(row);
+    expect(campaignRow(row, "2027")).toMatchObject({
+      budget: null,
+      paid: {},
+      sourceYear: 2027,
+      sourceUrl: program.nextIntake!.source.url,
+      href: row.href + "#next-intake",
+    });
+    expect(campaignRow(row, "2027")?.paid).toEqual({});
+    expect(campaignRow(row, "2028")).toBeNull();
+    expect(campaignRow({ ...row, kind: "listing" }, "2026")).toBeNull();
+    expect(
+      searchHref(parseSearchQuery({ year: "2027", funding: "paid" })),
+    ).toBe("/programs?year=2027&funding=paid");
   });
 
   it("covers the whole repository catalog once, programs first by reference", () => {

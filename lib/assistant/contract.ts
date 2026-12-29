@@ -69,6 +69,7 @@ export const answerSchema = z.strictObject({
   draft: z
     .strictObject({
       referenceFunding: z.enum(["budget", "paid"]),
+      year: z.literal(2027).optional(),
       exams: z.partialRecord(
         z.enum(EXAM_SUBJECTS),
         z.number().int().min(0).max(100).nullable(),

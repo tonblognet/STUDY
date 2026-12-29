@@ -9,7 +9,11 @@ export const metadata: Metadata = {
     "Сравнение программ: экзамены, места, стоимость и проходные баллы с годом и источником.",
 };
 
-export default async function ComparePage() {
+export default async function ComparePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ year?: string | string[] }>;
+}) {
   const { programs } = await getCatalog();
   return (
     <div className="shell">
@@ -22,7 +26,10 @@ export default async function ComparePage() {
           </Hint>
         </div>
       </header>
-      <ComparisonClient programs={programs} />
+      <ComparisonClient
+        programs={programs}
+        upcoming={(await searchParams).year === "2027"}
+      />
     </div>
   );
 }

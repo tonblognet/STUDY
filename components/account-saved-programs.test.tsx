@@ -54,6 +54,13 @@ describe("saved programs in the account", () => {
     expect(html).not.toContain("Загрузка…");
   });
 
+  it("открывает условия следующего набора из прежнего избранного", () => {
+    state.favoriteIds = [programs[0].id];
+    const html = renderToStaticMarkup(
+      <AccountSavedPrograms programs={[{ ...programs[0], nextYear: 2027 }]} />,
+    );
+    expect(html).toContain("/programs/" + programs[0].slug + "#next-intake");
+  });
   it("disables removal while a synchronization conflict needs resolution", () => {
     state.favoriteIds = ["removed-favorite"];
     state.error = "Данные изменены в другой вкладке";

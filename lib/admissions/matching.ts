@@ -7,10 +7,19 @@ import {
   type AdditionalExamProgram,
 } from "./exams";
 import type { FactValue, Funding, MatchResult, ScoreSet } from "./types";
+import type { NextIntake } from "./next-intake";
 
 export type MatchProgramInput = AdditionalExamProgram &
   Pick<Program, "slug" | "universityShort" | "passingScoreExamScale"> & {
     trust: Pick<Program["trust"], "dataYear">;
+    nextIntake?: NextIntake;
+    universitySlug?: string;
+    campus?: string | null;
+    form?: string;
+    code?: string;
+    budgetPlacesValue?: FactValue<number>;
+    paidPlacesValue?: FactValue<number>;
+    passingHistory?: (FactValue<number> & { examScale?: number })[];
     examRequirements: {
       subjects: string[];
       required: boolean;
@@ -57,10 +66,99 @@ function bestAssignment(groups: Candidate[][]): Candidate[] | null {
   return visit(0, new Set());
 }
 
+function intakeInput(
+  program: MatchProgramInput,
+  year: number,
+  funding: Funding,
+): MatchProgramInput {
+  const intake = program.nextIntake;
+  const rules =
+    intake?.year === year &&
+    intake.funding === funding &&
+    intake.status === "verified" &&
+    intake.path === "ege"
+      ? intake
+      : undefined;
+  const link = rules?.comparableWith;
+  const comparable =
+    link &&
+    link.year === year - 1 &&
+    link.year === program.trust.dataYear &&
+    link.universitySlug === program.universitySlug &&
+    link.programSlug === program.slug &&
+    link.code === program.code &&
+    link.form === program.form &&
+    link.campus === program.campus &&
+    link.funding === funding &&
+    link.section.trim();
+  const history = comparable
+    ? (funding === "paid"
+        ? program.paidPassingHistory
+        : program.passingHistory
+      )?.filter((h) => h.year === year - 1)
+    : [];
+  const reference = history?.length === 1 ? history[0] : undefined;
+  const unknown = {
+    year,
+    status: "not_published" as const,
+    value: null,
+    sourceUrl: rules?.source.url ?? "",
+  };
+  return {
+    slug: program.slug,
+    universityShort: program.universityShort,
+    trust: { dataYear: year },
+    examRequirements:
+      rules?.requirements.map((options) => {
+        const minimums = Object.fromEntries(
+          options.map(({ subject, minimum }) => [
+            subject,
+            { year, value: minimum, status: "verified" as const },
+          ]),
+        );
+        return {
+          subjects: options.map((o) => o.subject),
+          required: true,
+          minimum: unknown,
+          ...(funding === "paid"
+            ? { paidSubjectMinimums: minimums }
+            : { subjectMinimums: minimums }),
+        };
+      }) ?? [],
+    dviValue: {
+      ...unknown,
+      status: rules ? "not_applicable" : "not_published",
+    },
+    dviMax: unknown,
+    individualAchievementsMax: unknown,
+    passingScoreValue:
+      funding === "budget" && reference
+        ? reference
+        : { ...unknown, year: year - 1 },
+    passingScoreExamScale: reference?.examScale ?? null,
+    paidPassingHistory: funding === "paid" && reference ? [reference] : [],
+  };
+}
+
 export function matchProgram<T extends MatchProgramInput>(
   program: T,
   scoreSet: ScoreSet,
   funding: Funding = "budget",
+  year = program.trust.dataYear,
+): MatchResult {
+  return evaluate(
+    year === program.trust.dataYear
+      ? program
+      : intakeInput(program, year, funding),
+    scoreSet,
+    funding,
+  );
+}
+
+function evaluate(
+  program: MatchProgramInput,
+  scoreSet: ScoreSet,
+  funding: Funding,
 ): MatchResult {
   const year = program.trust.dataYear;
   const blockers: string[] = [];
@@ -68,6 +166,12 @@ export function matchProgram<T extends MatchProgramInput>(
   const comparisonMissing: string[] = [];
   const scoreMissing: string[] = [];
   const reasons: string[] = [];
+  const places =
+    funding === "budget" ? program.budgetPlacesValue : program.paidPlacesValue;
+  if (isCurrentFact(places, year) && places.value === 0)
+    blockers.push(
+      `для выбранной формы оплаты в ${year} году предусмотрено 0 мест`,
+    );
   const required = program.examRequirements.filter((item) => item.required);
   if (!required.length)
     requirementsMissing.push(
@@ -314,12 +418,13 @@ export function groupMatches<T extends MatchProgramInput>(
   programs: T[],
   scoreSet: ScoreSet,
   funding: Funding = "budget",
+  year?: number,
 ) {
   const order = { eligible: 0, unknown: 1, ineligible: 2 };
   return programs
     .map((program) => ({
       program,
-      match: matchProgram(program, scoreSet, funding),
+      match: matchProgram(program, scoreSet, funding, year),
     }))
     .sort(
       (a, b) =>

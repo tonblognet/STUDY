@@ -155,6 +155,11 @@ export function ResultRow({
           </p>
         )}
         <p className="ledger__side">
+          {row.nextIntake && row.nextIntake.year === row.sourceYear && (
+            <span className="tag tag--main">
+              {row.nextIntake.funding === "paid" ? "Платное" : "Бюджет"} · ЕГЭ
+            </span>
+          )}
           {row.verified && (
             <span className="tag tag--ok">
               <Icon name="verified" />

@@ -182,7 +182,12 @@ export function admissionAnswer(
       const count = budgetTotal(selected);
       results.push({
         title: college.name,
-        href: "/colleges/" + college.slug + "#admissions",
+        href:
+          "/colleges/" +
+          college.slug +
+          "?year=2027" +
+          (grade ? "&grade=" + grade : "") +
+          "#admissions",
         university: grade ? "После " + grade + " класса" : "СПО",
         city: college.city ?? college.region,
         facts: [
@@ -190,7 +195,9 @@ export function admissionAnswer(
             label:
               count === null || intent.funding === "paid"
                 ? "План приёма 2027"
-                : "Мест на бюджете · " + count + " · 2027",
+                : "Мест на бюджете по проверенным группам · " +
+                  count +
+                  " · 2027",
             url: plan.source.url,
           },
         ],
@@ -238,6 +245,7 @@ export function admissionAnswer(
       .map((row) => [row.id, row]),
   );
   const results: Answer["results"] = [];
+  const funding = new Set<"budget" | "paid">();
   for (const program of programs) {
     const intake = program.nextIntake;
     if (!intake || intake.year !== 2027) continue;
@@ -277,6 +285,7 @@ export function admissionAnswer(
       return chosen.length ? chosen : group;
     });
     if (intakeResult(selected, intent.scores).below.length) continue;
+    funding.add(intake.funding);
     results.push({
       title: program.title + " · " + program.form,
       href: "/programs/" + program.slug + "#next-intake",
@@ -302,5 +311,24 @@ export function admissionAnswer(
     : [
         "По этому запросу в каталоге пока нет подходящих программ с подтверждёнными условиями 2027 года. Можешь посмотреть расписание ЕГЭ и опубликованные правила вузов.",
       ];
-  return { ...response("universities", paragraphs), results };
+  const [basis] = funding;
+  const draft: Answer["draft"] =
+    funding.size === 1 && intent.subjects.length
+      ? {
+          year: 2027,
+          referenceFunding: basis,
+          exams: Object.fromEntries(
+            intent.subjects.map((subject) => [
+              subject,
+              intent.scores[subject] ?? null,
+            ]),
+          ),
+        }
+      : undefined;
+  return {
+    ...response("universities", paragraphs),
+    results,
+    showMatch: !!draft,
+    draft,
+  };
 }

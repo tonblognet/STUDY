@@ -84,6 +84,13 @@ const answer = (question: string, previous: string[] = []) =>
   );
 
 describe("Подбор со Скаутом", () => {
+  it("не переносит год и предмет из вопроса о расписании в новый поиск", () => {
+    const previous = ["Когда ЕГЭ по физике в 2027 году?"];
+    expect(answer("09.03.04 на бюджет", previous)).toEqual(
+      answer("09.03.04 на бюджет"),
+    );
+    expect(answer("А минимумы по химии?", previous).campaign).toBe("minimums");
+  });
   it("подбирает конкурс 2027 по баллам выбранной альтернативы", () => {
     const code = "40.05.03";
     const programs = [
@@ -104,6 +111,12 @@ describe("Подбор со Скаутом", () => {
       "на платное, сдаю русский 36, обществознание 42, историю 32",
     );
     expect(match.results[0].href).toBe("/programs/code#next-intake");
+    expect(match.showMatch).toBe(true);
+    expect(match.draft).toMatchObject({
+      year: 2027,
+      referenceFunding: "paid",
+      exams: { "Русский язык": 36, История: 32 },
+    });
     expect(match.results[0].facts[0].label).toContain("20 августа 2027");
     expect(
       check("на платное, сдаю русский 36, обществознание 42, историю 31")
@@ -134,7 +147,9 @@ describe("Подбор со Скаутом", () => {
       "150 · 2027",
     );
     const result = answer("СПО 2027 после 11 класса 07.02.01").results[0];
-    expect(result.href).toBe("/colleges/college-109725#admissions");
+    expect(result.href).toBe(
+      "/colleges/college-109725?year=2027&grade=11#admissions",
+    );
     expect(result.facts[0].label).toContain("25 · 2027");
     expect(answer("Колледжи 2027 в Москве").results).toEqual([]);
     expect(answer("Колледжи 2027 платно в Петербурге").results).toEqual([]);

@@ -144,6 +144,12 @@ export default async function AdmissionYear({
         >
           <div className="section__head">
             <h2 id="universities-title">Условия вузов 2027</h2>
+            {groups.length > 0 && (
+              <div className="cluster">
+                <Link href="/programs?year=2027">Программы 2027</Link>
+                <Link href="/match?year=2027">Расчёт по ЕГЭ</Link>
+              </div>
+            )}
           </div>
           <ul className="ledger">
             {groups.map(({ program, intake }) => (
@@ -228,6 +234,7 @@ export default async function AdmissionYear({
         >
           <div className="section__head">
             <h2 id="colleges-title">Колледжи 2027</h2>
+            <Link href="/colleges?year=2027">Подбор по классу</Link>
           </div>
           <ul className="ledger">
             {colleges.map(({ college, plan }) => (
@@ -236,7 +243,9 @@ export default async function AdmissionYear({
                   <h3 className="ledger__title">
                     <Link
                       prefetch={false}
-                      href={"/colleges/" + college.slug + "#admissions"}
+                      href={
+                        "/colleges/" + college.slug + "?year=2027#admissions"
+                      }
                     >
                       {college.name}
                     </Link>
@@ -248,7 +257,8 @@ export default async function AdmissionYear({
                     return (
                       count !== null && (
                         <p className="ledger__sub" key={grade}>
-                          После {grade} класса · мест на бюджете {count}
+                          После {grade} класса · мест на бюджете {count} по
+                          проверенным группам
                         </p>
                       )
                     );

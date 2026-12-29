@@ -8,7 +8,7 @@ import { useUserState } from "@/components/user-state-provider";
 import { scoreHistory } from "@/lib/admissions/score-history";
 import type { SourcedValue } from "@/lib/admissions/types";
 import type { Program } from "@/lib/data";
-import { formatNumber, formatRoubles } from "@/lib/ui/format";
+import { formatNumber, formatRoubles, formatDate } from "@/lib/ui/format";
 import { EmptyState } from "./page-state";
 
 type Row = {
@@ -135,6 +135,14 @@ const rows: Row[] = [
           ? "Минимумы для подачи на бюджет"
           : "Минимумы для подачи на платное",
       render: (p) => {
+        const places =
+          funding === "budget" ? p.budgetPlacesValue : p.paidPlacesValue;
+        if (
+          places.year === p.trust.dataYear &&
+          places.status === "verified" &&
+          places.value === 0
+        )
+          return null;
         const items = p.examRequirements.flatMap((group) =>
           group.subjects.flatMap((subject) => {
             const point =
@@ -195,9 +203,61 @@ const rows: Row[] = [
   },
 ];
 
-export function ComparisonClient({ programs }: { programs: Program[] }) {
+const intakeRows: Row[] = [
+  {
+    label: "Форма и оплата",
+    render: (p) => (
+      <>
+        {p.form}
+        <small>{p.nextIntake!.funding === "paid" ? "Платное" : "Бюджет"}</small>
+      </>
+    ),
+    difference: (p) => p.form + "-" + p.nextIntake!.funding,
+  },
+  {
+    label: "Минимумы ЕГЭ 2027",
+    render: (p) => (
+      <>
+        {p.nextIntake!.requirements.map((group) => (
+          <p key={group[0].subject}>
+            {group
+              .map((exam) => exam.subject + " · " + exam.minimum)
+              .join(" или ")}
+          </p>
+        ))}
+        <a
+          className="src"
+          href={p.nextIntake!.source.url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Правила 2027
+        </a>
+      </>
+    ),
+    difference: (p) => JSON.stringify(p.nextIntake!.requirements),
+  },
+  {
+    label: "Подача документов по ЕГЭ",
+    render: (p) => (
+      <a href={p.nextIntake!.source.url} target="_blank" rel="noreferrer">
+        {formatDate(p.nextIntake!.applicationsOpen)} —{" "}
+        {formatDate(p.nextIntake!.applicationsClose)}
+      </a>
+    ),
+    difference: (p) =>
+      p.nextIntake!.applicationsOpen + p.nextIntake!.applicationsClose,
+  },
+];
+export function ComparisonClient({
+  programs,
+  upcoming = false,
+}: {
+  programs: Program[];
+  upcoming?: boolean;
+}) {
   const { comparisonIds, removeFromComparison, storageMode } = useUserState();
-  const selected = useMemo(
+  const saved = useMemo(
     () =>
       comparisonIds
         .map((id) => programs.find((program) => program.id === id))
@@ -205,6 +265,22 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
     [comparisonIds, programs],
   );
 
+  const next = saved.filter((p) => p.nextIntake?.year === 2027);
+  const selected = upcoming ? next : saved;
+  const switcher = (upcoming || next.length > 0) && (
+    <nav className="chips" aria-label="Год сравнения">
+      <Link className={upcoming ? "chip" : "chip chip--on"} href="/compare">
+        2026
+      </Link>
+      <Link
+        className={upcoming ? "chip chip--on" : "chip"}
+        href="/compare?year=2027"
+      >
+        2027 · {next.length}
+      </Link>
+    </nav>
+  );
+  const suffix = upcoming ? "?year=2027" : "";
   if (storageMode === "loading")
     return (
       <div className="stack" role="status" aria-busy="true">
@@ -220,10 +296,14 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
         title="Добавь программы для сравнения"
         actions={
           <>
-            <Link className="btn btn--small" href="/programs">
+            {switcher}
+            <Link className="btn btn--small" href={"/programs" + suffix}>
               Найти программу
             </Link>
-            <Link className="btn btn--quiet btn--small" href="/match">
+            <Link
+              className="btn btn--quiet btn--small"
+              href={"/match" + suffix}
+            >
               Подобрать по баллам ЕГЭ
             </Link>
           </>
@@ -231,7 +311,7 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
       />
     );
 
-  const shown = rows
+  const shown = (upcoming ? intakeRows : rows)
     .map((row) => ({
       row,
       cells: selected.map((program) => row.render(program)),
@@ -240,11 +320,12 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
 
   return (
     <>
+      {switcher}
       <p className="cluster">
-        <Link className="btn btn--quiet btn--small" href="/programs">
+        <Link className="btn btn--quiet btn--small" href={"/programs" + suffix}>
           Добавить программы
         </Link>
-        <Link className="btn btn--small" href="/match">
+        <Link className="btn btn--small" href={"/match" + suffix}>
           Проверить мои баллы
         </Link>
       </p>
@@ -263,7 +344,9 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
               <th scope="col">Показатель</th>
               {selected.map((program) => (
                 <th scope="col" key={program.id} className="compare__program">
-                  <Link href={`/programs/${program.slug}`}>
+                  <Link
+                    href={`/programs/${program.slug}${upcoming ? "#next-intake" : ""}`}
+                  >
                     {program.title}
                   </Link>
                   <small>
@@ -292,9 +375,7 @@ export function ComparisonClient({ programs }: { programs: Program[] }) {
                 >
                   <th scope="row">{row.label}</th>
                   {cells.map((cell, index) => (
-                    <td key={selected[index].id}>
-                      {cell ?? <small>не опубликовано</small>}
-                    </td>
+                    <td key={selected[index].id}>{cell}</td>
                   ))}
                 </tr>
               );

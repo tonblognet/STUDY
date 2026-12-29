@@ -94,7 +94,34 @@ function Workspace({
     "",
     initialView,
   );
-  const { category, eligibility, referenceFunding } = filters;
+  const { category, eligibility, referenceFunding, year } = filters;
+  const upcoming = year === 2027;
+  const campuses = useMemo(
+    () =>
+      [
+        ...new Set(
+          programs.flatMap((p) =>
+            p.campus &&
+            (p.trust.dataYear === year ||
+              (p.nextIntake?.year === year &&
+                p.nextIntake.funding === referenceFunding))
+              ? [p.campus]
+              : [],
+          ),
+        ),
+      ].sort((a, b) => a.localeCompare(b, "ru")),
+    [programs, year, referenceFunding],
+  );
+  const changeYear = (year: 2026 | 2027) => {
+    setOnlySuggested(false);
+    setExpanded(null);
+    setFilters(
+      matchViewSchema.parse({
+        year,
+        referenceFunding: year === 2027 ? "paid" : "budget",
+      }),
+    );
+  };
   const setCategory = (value: MatchCategory | "all") =>
     setFilters((current) => ({ ...current, category: value }));
   const setEligibility = (value: string) =>
@@ -128,12 +155,25 @@ function Workspace({
   const matches = useMemo(
     () =>
       ready
-        ? groupMatches(filteredPrograms, profile, referenceFunding).filter(
+        ? groupMatches(
+            filteredPrograms,
+            upcoming ? { ...profile, individualAchievements: 0 } : profile,
+            referenceFunding,
+            year,
+          ).filter(
             ({ match }) =>
               eligibility === "all" || match.eligibility === eligibility,
           )
         : [],
-    [filteredPrograms, profile, referenceFunding, eligibility, ready],
+    [
+      filteredPrograms,
+      profile,
+      referenceFunding,
+      eligibility,
+      ready,
+      year,
+      upcoming,
+    ],
   );
   const visible = matches.filter(
     ({ match }) => category === "all" || match.category === category,
@@ -192,6 +232,7 @@ function Workspace({
 
   const activeFilters = [
     filters.query,
+    filters.campus,
     filters.university !== "all",
     filters.level !== "all",
     filters.form !== "all",
@@ -225,12 +266,27 @@ function Workspace({
         <aside className="stack" aria-label="Профиль ЕГЭ">
           <div className="panel stack">
             <h2 className="panel__title">Твои баллы</h2>
+            <label className="field">
+              <span className="field__label">Год приёма</span>
+              <select
+                className="select"
+                value={year}
+                onChange={(event) =>
+                  changeYear(event.target.value === "2027" ? 2027 : 2026)
+                }
+              >
+                <option>2027</option>
+                <option>2026</option>
+              </select>
+            </label>
             <FundingSelect
               value={referenceFunding}
               onChange={(value) =>
                 setFilters((current) => ({
                   ...current,
                   referenceFunding: value,
+                  funding: current.funding === "all" ? "all" : value,
+                  maxPrice: value === "budget" ? "" : current.maxPrice,
                 }))
               }
             />
@@ -284,33 +340,37 @@ function Workspace({
                   />
                 </div>
               ))}
-              <div className="field">
-                <label className="field__label" htmlFor="match-achievements">
-                  Достижения
-                </label>
-                <input
-                  className="input input--num"
-                  id="match-achievements"
-                  type="number"
-                  inputMode="numeric"
-                  min="0"
-                  max="10"
-                  value={profile.individualAchievements}
-                  onChange={(event) =>
-                    setProfile((current) => ({
-                      ...current,
-                      individualAchievements: Number(event.target.value),
-                    }))
-                  }
-                />
-              </div>
+              {!upcoming && (
+                <div className="field">
+                  <label className="field__label" htmlFor="match-achievements">
+                    Достижения
+                  </label>
+                  <input
+                    className="input input--num"
+                    id="match-achievements"
+                    type="number"
+                    inputMode="numeric"
+                    min="0"
+                    max="10"
+                    value={profile.individualAchievements}
+                    onChange={(event) =>
+                      setProfile((current) => ({
+                        ...current,
+                        individualAchievements: Number(event.target.value),
+                      }))
+                    }
+                  />
+                </div>
+              )}
             </div>
-            <AdditionalExamInputs
-              programs={filteredPrograms}
-              profile={profile}
-              onChange={setProfile}
-            />
-            {profile.dviScore !== undefined && (
+            {!upcoming && (
+              <AdditionalExamInputs
+                programs={filteredPrograms}
+                profile={profile}
+                onChange={setProfile}
+              />
+            )}
+            {!upcoming && profile.dviScore !== undefined && (
               <p className="note">
                 Балл ДВИ укажи отдельно для каждой программы.
               </p>
@@ -413,6 +473,31 @@ function Workspace({
                 />
               </div>
               <div className="field">
+                <label className="field__label" htmlFor="match-campus">
+                  Город обучения
+                </label>
+                <select
+                  className="select"
+                  id="match-campus"
+                  value={filters.campus}
+                  onChange={(event) =>
+                    setFilters((current) => ({
+                      ...current,
+                      campus: event.target.value,
+                      university: "all",
+                    }))
+                  }
+                >
+                  <option value="">Любой</option>
+                  {filters.campus && !campuses.includes(filters.campus) && (
+                    <option>{filters.campus}</option>
+                  )}
+                  {campuses.map((campus) => (
+                    <option key={campus}>{campus}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
                 <label className="field__label" htmlFor="match-university">
                   Университет
                 </label>
@@ -461,43 +546,48 @@ function Workspace({
                   <option>Заочная</option>
                 </select>
               </div>
-              <div className="field">
-                <label className="field__label" htmlFor="match-funding">
-                  Места
-                </label>
-                <select
-                  className="select"
-                  id="match-funding"
-                  value={filters.funding}
-                  onChange={(e) =>
-                    setFilters((current) => ({
-                      ...current,
-                      funding: e.target.value as AdmissionFilters["funding"],
-                      referenceFunding:
-                        e.target.value === "paid" ? "paid" : "budget",
-                    }))
-                  }
-                >
-                  <option value="all">Бюджет и платно</option>
-                  <option value="budget">Подтверждённые бюджетные</option>
-                  <option value="paid">Подтверждённые платные</option>
-                </select>
-              </div>
-              <div className="field">
-                <label className="field__label" htmlFor="match-price">
-                  Стоимость платного обучения до, ₽/год
-                </label>
-                <input
-                  className="input input--num"
-                  id="match-price"
-                  type="number"
-                  inputMode="numeric"
-                  min="0"
-                  value={filters.maxPrice}
-                  onChange={(e) => filter("maxPrice", e.target.value)}
-                  placeholder="Без ограничения"
-                />
-              </div>
+              {!upcoming && (
+                <>
+                  <div className="field">
+                    <label className="field__label" htmlFor="match-funding">
+                      Места
+                    </label>
+                    <select
+                      className="select"
+                      id="match-funding"
+                      value={filters.funding}
+                      onChange={(e) =>
+                        setFilters((current) => ({
+                          ...current,
+                          funding: e.target
+                            .value as AdmissionFilters["funding"],
+                          referenceFunding:
+                            e.target.value === "paid" ? "paid" : "budget",
+                        }))
+                      }
+                    >
+                      <option value="all">Бюджет и платно</option>
+                      <option value="budget">Подтверждённые бюджетные</option>
+                      <option value="paid">Подтверждённые платные</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label className="field__label" htmlFor="match-price">
+                      Стоимость платного обучения до, ₽/год
+                    </label>
+                    <input
+                      className="input input--num"
+                      id="match-price"
+                      type="number"
+                      inputMode="numeric"
+                      min="0"
+                      value={filters.maxPrice}
+                      onChange={(e) => filter("maxPrice", e.target.value)}
+                      placeholder="Без ограничения"
+                    />
+                  </div>
+                </>
+              )}
               <div className="field">
                 <label className="field__label" htmlFor="match-eligibility">
                   Проверка испытаний
@@ -516,62 +606,71 @@ function Workspace({
                   ))}
                 </select>
               </div>
-              <div className="field">
-                <label className="field__label" htmlFor="match-accreditation">
-                  Аккредитация программы
-                </label>
-                <select
-                  className="select"
-                  id="match-accreditation"
-                  value={filters.accreditation}
-                  onChange={(e) =>
-                    filter(
-                      "accreditation",
-                      e.target.value as AdmissionFilters["accreditation"],
-                    )
-                  }
-                >
-                  <option value="all">Любой статус</option>
-                  <option value="verified">Подтверждена</option>
-                  <option value="unknown">Не проверена</option>
-                </select>
-              </div>
-              <div className="field">
-                <label className="field__label" htmlFor="match-quality">
-                  Качество данных
-                </label>
-                <select
-                  className="select"
-                  id="match-quality"
-                  value={filters.quality}
-                  onChange={(e) => filter("quality", e.target.value)}
-                >
-                  <option value="all">Любое</option>
-                  {Object.entries(DATA_STATUS_LABELS).map(([value, label]) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="check">
-                  <input
-                    type="checkbox"
-                    checked={filters.hostel}
-                    onChange={(e) => filter("hostel", e.target.checked)}
-                  />
-                  Подтверждено общежитие
-                </label>
-                <label className="check">
-                  <input
-                    type="checkbox"
-                    checked={filters.military}
-                    onChange={(e) => filter("military", e.target.checked)}
-                  />
-                  Подтверждён военный учебный центр
-                </label>
-              </div>
+              {!upcoming && (
+                <>
+                  <div className="field">
+                    <label
+                      className="field__label"
+                      htmlFor="match-accreditation"
+                    >
+                      Аккредитация программы
+                    </label>
+                    <select
+                      className="select"
+                      id="match-accreditation"
+                      value={filters.accreditation}
+                      onChange={(e) =>
+                        filter(
+                          "accreditation",
+                          e.target.value as AdmissionFilters["accreditation"],
+                        )
+                      }
+                    >
+                      <option value="all">Любой статус</option>
+                      <option value="verified">Подтверждена</option>
+                      <option value="unknown">Не проверена</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label className="field__label" htmlFor="match-quality">
+                      Качество данных
+                    </label>
+                    <select
+                      className="select"
+                      id="match-quality"
+                      value={filters.quality}
+                      onChange={(e) => filter("quality", e.target.value)}
+                    >
+                      <option value="all">Любое</option>
+                      {Object.entries(DATA_STATUS_LABELS).map(
+                        ([value, label]) => (
+                          <option key={value} value={value}>
+                            {label}
+                          </option>
+                        ),
+                      )}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={filters.hostel}
+                        onChange={(e) => filter("hostel", e.target.checked)}
+                      />
+                      Подтверждено общежитие
+                    </label>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={filters.military}
+                        onChange={(e) => filter("military", e.target.checked)}
+                      />
+                      Подтверждён военный учебный центр
+                    </label>
+                  </div>
+                </>
+              )}
 
               <p>
                 <button
@@ -579,7 +678,11 @@ function Workspace({
                   className="btn btn--quiet btn--small"
                   onClick={() => {
                     setFilters(
-                      matchViewSchema.parse(DEFAULT_ADMISSION_FILTERS),
+                      matchViewSchema.parse({
+                        ...DEFAULT_ADMISSION_FILTERS,
+                        year,
+                        referenceFunding,
+                      }),
                     );
                   }}
                 >
@@ -620,7 +723,9 @@ function Workspace({
                 <h2 className="result-bar__count" role="status">
                   Найдено: {visible.length}
                 </h2>
-                <Link href="/programs">Все программы</Link>
+                <Link href={upcoming ? "/programs?year=2027" : "/programs"}>
+                  Все программы
+                </Link>
               </div>
               <div
                 className="chips chips--scroll"
@@ -647,6 +752,9 @@ function Workspace({
           {ready && visible.length === 0 && (
             <div className="state" role="status">
               <h3 className="state__title">Нет программ по этим условиям</h3>
+              {upcoming && (
+                <Link href="/admissions/2027#minimums">Минимумы ЕГЭ 2027</Link>
+              )}
             </div>
           )}
           {visible.length > 0 && (
@@ -658,14 +766,18 @@ function Workspace({
                     ? program.paidPassingHistory?.find(
                         (score) => score.year === match.referenceYear,
                       )?.sourceUrl
-                    : program.passingScoreValue.sourceUrl;
+                    : upcoming
+                      ? program.passingHistory.find(
+                          (score) => score.year === match.referenceYear,
+                        )?.sourceUrl
+                      : program.passingScoreValue.sourceUrl;
                 return (
                   <li className="ledger__row" key={program.id}>
                     <div className="stack stack--tight">
                       <h3 className="ledger__title">
                         <Link
                           prefetch={false}
-                          href={`/programs/${program.slug}`}
+                          href={`/programs/${program.slug}${upcoming ? "#next-intake" : ""}`}
                         >
                           {program.title}
                         </Link>
@@ -674,6 +786,20 @@ function Workspace({
                         <b>{program.universityShort}</b>
                         <span>{program.code}</span>
                         <span>{program.level}</span>
+                        <span>{program.form}</span>
+                        {program.campus && <span>{program.campus}</span>}
+                        <a
+                          className="src"
+                          href={
+                            upcoming
+                              ? program.nextIntake?.source.url
+                              : program.admissionsUrl
+                          }
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Условия {year}
+                        </a>
                       </p>
                       <p className="cluster">
                         <span
@@ -699,7 +825,11 @@ function Workspace({
                           <p>
                             <a
                               className="out"
-                              href={program.admissionsUrl}
+                              href={
+                                upcoming
+                                  ? program.nextIntake?.source.url
+                                  : program.admissionsUrl
+                              }
                               target="_blank"
                               rel="noreferrer"
                             >

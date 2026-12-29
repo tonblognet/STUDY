@@ -96,16 +96,19 @@ export async function readPublishedCatalog(
   // Share the first read too. Concurrent requests must not each download,
   // hash and parse a multi-megabyte snapshot before any one of them finishes.
   const loading = (async () => {
-    const revision = await db.catalogRevision.findUniqueOrThrow({
-      where: { id: revisionId },
-      select: { checksum: true, payload: true },
-    });
-    if (catalogChecksum(revision.payload) !== revision.checksum)
+    // Decode the large JSON document once, retaining the checksum and schema
+    // checks before making any part of this revision visible to readers.
+    const [revision] = await db.$queryRaw<
+      { checksum: string; payload: string }[]
+    >`
+      SELECT checksum, payload::text AS payload FROM "CatalogRevision" WHERE id = ${revisionId}`;
+    const payload: unknown = revision ? JSON.parse(revision.payload) : null;
+    if (!revision || catalogChecksum(payload) !== revision.checksum)
       throw new CatalogError("Нарушена целостность публикации каталога", 503);
     return deepFreeze({
       revisionId,
       publishedAt: reviewedAt!.toISOString(),
-      snapshot: parseCatalog(revision.payload),
+      snapshot: parseCatalog(payload),
     });
   })();
   publishedCache.set(db, { revisionId, loading });
@@ -298,7 +301,8 @@ export async function reviewCatalog(
 ) {
   assertCatalogEditor(options.actor);
   const reason = reasonText(options.reason);
-  return db.$transaction(
+  let verified: PublishedCatalog | undefined;
+  const result = await db.$transaction(
     async (tx) => {
       await tx.$queryRaw`SELECT "id" FROM "CatalogHead" WHERE "id" = 'public' FOR UPDATE`;
       const head = await tx.catalogHead.findUniqueOrThrow({
@@ -327,6 +331,7 @@ export async function reviewCatalog(
           "Этот черновик основан на старой версии. Повторите импорт относительно текущей публикации",
           409,
         );
+      const reviewedAt = new Date();
       if (decision === "publish") {
         const snapshot = parseCatalog(revision.payload);
         if (catalogChecksum(snapshot) !== revision.checksum)
@@ -335,6 +340,11 @@ export async function reviewCatalog(
         await assertProgramIdentities(tx, snapshot);
         await validateOfferingSets(tx, snapshot);
         await syncCatalogEntities(tx, snapshot);
+        verified = {
+          revisionId: id,
+          publishedAt: reviewedAt.toISOString(),
+          snapshot,
+        };
       }
       const status = decision === "publish" ? "PUBLISHED" : "REJECTED";
       await tx.catalogRevision.update({
@@ -343,7 +353,7 @@ export async function reviewCatalog(
           status,
           reviewedBy: options.actor.id,
           reviewNote: reason,
-          reviewedAt: new Date(),
+          reviewedAt,
         },
         select: { id: true },
       });
@@ -367,6 +377,13 @@ export async function reviewCatalog(
     },
     { timeout: 60_000 },
   );
+  // Only after COMMIT can the publishing process reuse this exact snapshot.
+  // Every read still checks the head. Other processes verify their own copy.
+  if (verified) {
+    const loading = Promise.resolve(deepFreeze(verified));
+    publishedCache.set(db, { revisionId: id, loading });
+  }
+  return result;
 }
 
 /** Keep FK targets in sync; never delete saved programs or their history. */

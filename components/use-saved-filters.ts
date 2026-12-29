@@ -72,6 +72,10 @@ export function useSavedFilters<T>(
       if (window.location.pathname === route) {
         const url = new URL(window.location.href);
         url.searchParams.delete("q");
+        if (route === "/match") {
+          url.searchParams.delete("year");
+          url.searchParams.delete("funding");
+        }
         url.searchParams.set("filters", serialized);
         window.history.replaceState(
           null,

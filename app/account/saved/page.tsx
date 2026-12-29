@@ -34,7 +34,8 @@ export default async function SavedPage() {
         <AccountBookmarks />
         <AccountSavedPrograms
           programs={programs.map(
-            ({ id, slug, title, universityShort, code }) => ({
+            ({ id, slug, title, universityShort, code, nextIntake }) => ({
+              nextYear: nextIntake?.year,
               id,
               slug,
               title,

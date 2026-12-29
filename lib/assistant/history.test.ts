@@ -26,6 +26,20 @@ const turn: History[number] = {
 };
 
 describe("Переход из ответа Скаута к расчёту", () => {
+  it("сохраняет год проверки, якорь карточки не мешает отбору программы", () => {
+    const item = structuredClone(turn);
+    item.answer.draft!.year = 2027;
+    item.answer.results[0].href += "#next-intake";
+    saveHistory("guest", [item]);
+    const url = new URL(matchHref(item), "https://example.test");
+    expect(JSON.parse(url.searchParams.get("filters")!)).toEqual({
+      year: 2027,
+      referenceFunding: "paid",
+    });
+    expect(matchDraft("guest", item.id)?.programs).toEqual(
+      new Set(["/programs/code"]),
+    );
+  });
   afterEach(() => {
     saveHistory("guest", []);
     vi.unstubAllGlobals();

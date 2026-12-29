@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Program } from "@/lib/data";
+import { gpsPaidIntake } from "@/data-sources/universities/academy-gps/intake-2027";
 import type { TrackerItem } from "@/lib/account/tracker";
 import { AdmissionTracker } from "./admission-tracker";
 
@@ -51,6 +52,16 @@ beforeEach(() => {
 });
 
 describe("tracker stored program links", () => {
+  it("связывает сроки с годом записи, не меняя личный срок", () => {
+    const programs = [
+      { ...program, nextIntake: gpsPaidIntake("40.05.03", "Очная") },
+    ];
+    hooks.values[0] = [item, { ...item, id: "old", admissionYear: 2026 }];
+    const html = renderToStaticMarkup(AdmissionTracker({ programs }));
+    expect(html.match(/#next-intake/g)).toHaveLength(1);
+    expect(html.match(/20\.08\.2027/g)).toHaveLength(1);
+    expect(html).toContain('href="/programs/mai-applied-math"');
+  });
   it("renders the same program for a migrated slug and an earlier public ID", () => {
     hooks.values[0] = [
       item,

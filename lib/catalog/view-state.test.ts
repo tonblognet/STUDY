@@ -9,6 +9,25 @@ import {
 } from "./view-state";
 
 describe("public filter persistence boundaries", () => {
+  it("при переходе по году заменяет сохранённый набор, сохраняет форму оплаты", () => {
+    for (const year of ["2026", "2027"]) {
+      for (const funding of ["budget", "paid"]) {
+        const view = JSON.parse(
+          initialView(matchViewSchema, { year, funding }),
+        );
+        expect(view).toMatchObject({
+          year: Number(year),
+          referenceFunding: funding,
+        });
+        expect(view).toEqual(
+          decodeView(
+            matchViewSchema,
+            viewFromSearch("?year=" + year + "&funding=" + funding),
+          ),
+        );
+      }
+    }
+  });
   it("prepares the same validated state for server rendering and the browser", () => {
     const raw = initialView(programViewSchema, { q: "ВШЭ" });
     expect(decodeView(programViewSchema, raw).query).toBe("ВШЭ");

@@ -3,6 +3,9 @@ import type { SourcedValue } from "./types";
 import { isCurrentFact } from "./exams";
 
 export type AdmissionFilters = {
+  year?: number;
+  campus?: string;
+  referenceFunding?: "budget" | "paid";
   query: string;
   university: string;
   level: string;
@@ -31,7 +34,14 @@ export function matchesAdmissionFilters(
   program: Program,
   filters: AdmissionFilters,
 ): boolean {
-  const year = program.trust.dataYear;
+  const year = filters.year ?? program.trust.dataYear;
+  const future = year !== program.trust.dataYear;
+  if (
+    future &&
+    (program.nextIntake?.year !== year ||
+      program.nextIntake.funding !== filters.referenceFunding)
+  )
+    return false;
   const positive = (fact: SourcedValue<number>) =>
     isCurrentFact(fact, year) && fact.value > 0;
   const confirmed = (fact: SourcedValue<boolean> | undefined) =>
@@ -46,6 +56,7 @@ export function matchesAdmissionFilters(
     (filters.university === "all" ||
       program.universitySlug === filters.university) &&
     (filters.level === "all" || program.level === filters.level) &&
+    (!filters.campus || program.campus === filters.campus) &&
     (filters.form === "all" || program.form === filters.form) &&
     (filters.funding === "all" ||
       positive(
@@ -65,6 +76,7 @@ export function matchesAdmissionFilters(
       (filters.accreditation === "verified"
         ? confirmed(program.accreditation)
         : !isCurrentFact(program.accreditation, year))) &&
-    (filters.quality === "all" || program.trust.status === filters.quality)
+    (filters.quality === "all" ||
+      (!future && program.trust.status === filters.quality))
   );
 }

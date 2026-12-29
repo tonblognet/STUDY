@@ -19,6 +19,20 @@ export const nextIntakeSchema = z
     applicationsOpen: z.iso.date(),
     applicationsClose: z.iso.date(),
     requirements: z.array(examGroup).min(1).max(10),
+    // Only after manual verification that the two competitions are identical.
+    // A code or a shared URL by itself never establishes equivalence.
+    comparableWith: z
+      .strictObject({
+        year: z.int(),
+        universitySlug: z.string().min(1),
+        programSlug: z.string().min(1),
+        campus: z.string().min(1),
+        code: z.string().min(1),
+        form: z.string().min(1),
+        funding: z.enum(["paid", "budget"]),
+        section: z.string().trim().min(1),
+      })
+      .optional(),
     source: z.strictObject({
       url: z.httpUrl(),
       section: z.string().min(1),
@@ -28,6 +42,9 @@ export const nextIntakeSchema = z
   })
   .refine(
     (row) =>
+      (!row.comparableWith ||
+        (row.comparableWith.year === row.year - 1 &&
+          row.comparableWith.funding === row.funding)) &&
       row.applicationsOpen.startsWith(row.year + "-") &&
       row.applicationsClose.startsWith(row.year + "-") &&
       row.applicationsOpen <= row.applicationsClose &&

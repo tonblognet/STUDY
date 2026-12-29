@@ -29,6 +29,8 @@ export const universityViewSchema = z.object({
   limit: z.number().int().min(24).max(10000).catch(24),
 });
 export const matchViewSchema = z.object({
+  campus: text.catch(""),
+  year: z.union([z.literal(2026), z.literal(2027)]).catch(2026),
   category: z
     .enum(["all", "high", "competitive", "ambitious", "insufficient"])
     .catch("all"),
@@ -77,12 +79,27 @@ export function decodeView<T>(schema: z.ZodType<T>, raw: string | null): T {
 export function viewFromSearch(search: string): string | null {
   const params = new URLSearchParams(search);
   if (params.has("filters")) return params.get("filters");
+  if (params.get("year") === "2027" || params.get("year") === "2026")
+    return JSON.stringify({
+      year: Number(params.get("year")),
+      referenceFunding:
+        params.get("funding") === "budget"
+          ? "budget"
+          : params.get("funding") === "paid" || params.get("year") === "2027"
+            ? "paid"
+            : "budget",
+    });
   // An explicit catalog link overrides a previously saved search.
   if (params.has("q")) return JSON.stringify({ query: params.get("q") });
   return null;
 }
 
-export type ViewSearch = { q?: string | string[]; filters?: string | string[] };
+export type ViewSearch = {
+  q?: string | string[];
+  filters?: string | string[];
+  year?: string | string[];
+  funding?: string | string[];
+};
 export function initialView<T>(
   schema: z.ZodType<T>,
   params: ViewSearch,
@@ -90,8 +107,19 @@ export function initialView<T>(
   const raw =
     typeof params.filters === "string"
       ? params.filters
-      : typeof params.q === "string"
-        ? JSON.stringify({ query: params.q })
-        : null;
+      : params.year === "2027" || params.year === "2026"
+        ? viewFromSearch(
+            "?year=" +
+              params.year +
+              "&funding=" +
+              (params.funding === "budget"
+                ? "budget"
+                : params.funding === "paid"
+                  ? "paid"
+                  : ""),
+          )
+        : typeof params.q === "string"
+          ? JSON.stringify({ query: params.q })
+          : null;
   return JSON.stringify(decodeView(schema, raw));
 }

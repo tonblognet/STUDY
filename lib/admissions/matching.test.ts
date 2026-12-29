@@ -18,6 +18,76 @@ const profile = (
 });
 
 describe("детерминированный подбор", () => {
+  it("считает только выбранный набор, основу и подтверждённую шкалу", () => {
+    const gps = programs.find(
+      (p) => p.nextIntake?.year === 2027 && p.code === "40.05.03",
+    )!;
+    const scores = profile({
+      "Русский язык": 73,
+      Обществознание: 75,
+      История: 55,
+      Информатика: 80,
+    });
+    const history = {
+      ...gps.passingScoreValue,
+      year: 2026,
+      value: 210,
+      status: "verified" as const,
+      examScale: 300,
+    };
+    const candidate = { ...gps, paidPassingHistory: [history] };
+    const check = (p: typeof candidate) =>
+      matchProgram(p, scores, "paid", 2027);
+    expect(check(candidate)).toMatchObject({
+      consideredScore: 228,
+      margin: null,
+    });
+    const linked = {
+      ...candidate,
+      nextIntake: {
+        ...gps.nextIntake!,
+        comparableWith: {
+          year: 2026 as const,
+          programSlug: gps.slug,
+          form: gps.form,
+          campus: gps.campus!,
+          universitySlug: gps.universitySlug,
+          code: gps.code,
+          funding: "paid" as const,
+          section: "Сопоставление в тестовом документе",
+        },
+      },
+    };
+    expect(check(linked)).toMatchObject({
+      eligibility: "eligible",
+      consideredScore: 228,
+      margin: 18,
+      referenceYear: 2026,
+    });
+    expect(
+      check({ ...linked, paidPassingHistory: [{ ...history, examScale: 400 }] })
+        .margin,
+    ).toBeNull();
+    expect(check({ ...linked, campus: "Другая площадка" }).margin).toBeNull();
+    expect(
+      matchProgram(linked, scores, "budget", 2027).consideredScore,
+    ).toBeNull();
+    expect(matchProgram(hse, scores, "paid", 2027).consideredScore).toBeNull();
+    expect(
+      matchProgram(
+        {
+          ...gps,
+          budgetPlacesValue: {
+            ...gps.budgetPlacesValue,
+            status: "verified",
+            value: 0,
+          },
+        },
+        scores,
+        "budget",
+      ).consideredScore,
+    ).toBeNull();
+  });
   it("checks HSE alternatives without treating the paid archive as a current minimum", () => {
     const math = programs.find((program) => program.slug === "hse-math")!;
     expect(math.paidPassingHistory?.[0].value).toBe(250);

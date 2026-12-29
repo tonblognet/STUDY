@@ -1,0 +1,61 @@
+import { generatedCatalog } from "../lib/catalog/generated";
+import { EXAM_SUBJECTS } from "../lib/admissions/constants";
+import { getAdditionalExams, additionalExamKey } from "../lib/admissions/exams";
+import { matchProgram } from "../lib/admissions/matching";
+import type { ScoreSet } from "../lib/admissions/types";
+import type { Program } from "../lib/data";
+
+// Isolated, synthetic scores. This measures the ability to compute a sum or
+// compare it to a prior result, never the number of seats or odds of admission.
+const { programs } = generatedCatalog();
+const universities = (rows: Program[]) =>
+  new Set(rows.map((p) => p.universitySlug)).size;
+const years = new Set(
+  programs.flatMap((p) => [
+    p.trust.dataYear,
+    ...(p.nextIntake ? [p.nextIntake.year] : []),
+  ]),
+);
+for (const year of [...years].sort()) {
+  for (const funding of ["budget", "paid"] as const) {
+    const candidates = programs.filter(
+      (p) =>
+        p.trust.dataYear === year ||
+        (p.nextIntake?.year === year && p.nextIntake.funding === funding),
+    );
+    const sums: Program[] = [],
+      comparisons: Program[] = [];
+    for (const program of candidates) {
+      const profile: ScoreSet = {
+        id: "synthetic",
+        name: "Тест",
+        updatedAt: "2026-01-01T00:00:00Z",
+        scores: Object.fromEntries(
+          EXAM_SUBJECTS.map((subject) => [subject, 100]),
+        ),
+        individualAchievements: 0,
+        additionalExamScores: Object.fromEntries(
+          getAdditionalExams(program).flatMap((exam) =>
+            exam.maximum.value === null
+              ? []
+              : [[additionalExamKey(program, exam), exam.maximum.value]],
+          ),
+        ),
+      };
+      const result = matchProgram(program, profile, funding, year);
+      if (result.consideredScore !== null) sums.push(program);
+      if (result.margin !== null) comparisons.push(program);
+    }
+    console.log(
+      JSON.stringify({
+        year,
+        funding,
+        cards: candidates.length,
+        sums: sums.length,
+        sumUniversities: universities(sums),
+        comparisons: comparisons.length,
+        comparisonUniversities: universities(comparisons),
+      }),
+    );
+  }
+}

@@ -4,6 +4,11 @@ import { randomUUID } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 
 const elapsed = (start: number) => Math.round(performance.now() - start);
+const memoryMiB = () => ({
+  rss: Math.round(process.memoryUsage.rss() / 2 ** 20),
+  heap: Math.round(process.memoryUsage().heapUsed / 2 ** 20),
+  peakRss: Math.round(process.resourceUsage().maxRSS / 1024),
+});
 
 // Measure the interactive transaction including connection acquisition and
 // commit, without logging SQL or large JSON parameters. The small array
@@ -31,6 +36,7 @@ async function timedWrite<T>(
   assert.ok(started && timeoutMs, "Expected a timed interactive transaction");
   const transactionMs = elapsed(started);
   return {
+    client,
     result,
     timings: {
       totalMs: elapsed(start),
@@ -83,9 +89,10 @@ async function main() {
     const reason = "Замер публикации полного каталога";
     const input = baselineCatalog();
     const query = parseSearchQuery({});
-    const search = async () => {
+    const search = async (client: PrismaClient) => {
+      const beforeMiB = memoryMiB();
       const start = performance.now();
-      const publication = await readPublishedCatalog(prisma);
+      const publication = await readPublishedCatalog(client);
       const readMs = elapsed(start);
       const index = await searchIndex(publication);
       const indexMs = elapsed(start) - readMs;
@@ -94,7 +101,13 @@ async function main() {
         result,
         index,
         publication,
-        timings: { totalMs: elapsed(start), readMs, indexMs },
+        timings: {
+          totalMs: elapsed(start),
+          readMs,
+          indexMs,
+          beforeMiB,
+          afterMiB: memoryMiB(),
+        },
       };
     };
     let expectedRevisionId: string | null = null;
@@ -113,12 +126,23 @@ async function main() {
       );
       expectedRevisionId = draft.result.id;
       phase = `${scenario} first search`;
-      const cold = await search();
+      // The timer wraps Prisma in a Proxy. Use the same identity as the
+      // publisher for both searches, then bypass it for the cold read below.
+      const cold = await search(published.client);
       assert.equal(cold.publication.revisionId, expectedRevisionId);
       phase = `${scenario} repeated search`;
-      const warm = await search();
+      const warm = await search(published.client);
+      assert.equal(cold.publication, warm.publication);
+      assert.ok(Object.isFrozen(warm.publication.snapshot.programs[0]));
       assert.equal(cold.index, warm.index);
       assert.deepEqual(cold.result, warm.result);
+      phase = `${scenario} uncached snapshot verification`;
+      const freshStart = performance.now();
+      const fresh = await readPublishedCatalog(prisma, { refresh: true });
+      const uncachedReadMs = elapsed(freshStart);
+      assert.equal(fresh.revisionId, expectedRevisionId);
+      assert.notEqual(fresh.snapshot, cold.publication.snapshot);
+      assert.equal(fresh.publishedAt, cold.publication.publishedAt);
       phase = `${scenario} verification`;
       const snapshot = cold.publication.snapshot;
       const reference = buildSearchRows(input, []);
@@ -138,6 +162,7 @@ async function main() {
           publication: published.timings,
           firstSearch: cold.timings,
           repeatedSearch: warm.timings,
+          uncachedReadMs,
         }),
       );
     }

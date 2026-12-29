@@ -70,6 +70,11 @@ export function UpcomingIntake({ intake }: { intake: NextIntake }) {
           {year === 2027 && (
             <div>
               <Link href="/admissions/2027">Расписание ЕГЭ 2027</Link>
+              <p>
+                <Link href={`/match?year=2027&funding=${intake.funding}`}>
+                  Подбор по баллам 2027
+                </Link>
+              </p>
             </div>
           )}
         </div>

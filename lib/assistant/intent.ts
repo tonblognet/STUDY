@@ -118,7 +118,26 @@ export function parseIntent(
   const subjects = new Set<string>();
   let scores: Record<string, number> = {};
   let difficulty: Topics = [];
-  const messages = [...input.previous, input.question];
+  // Calendar questions describe the timetable, not the applicant's exams.
+  // Retain the year for follow-up questions about dates and minimums.
+  const question = normalize(input.question);
+  const calendarFollowUp =
+    /минимум|порог|резерв|пересда|когда|дат[ыау]|расписани|досроч/.test(
+      question,
+    );
+  const messages = [
+    ...input.previous.filter(
+      (message) =>
+        calendarFollowUp ||
+        !(
+          /егэ|экзамен/.test(normalize(message)) &&
+          /когда|дат[ыау]|расписани|пересда|резерв|досроч|минимум|порог/.test(
+            normalize(message),
+          )
+        ),
+    ),
+    input.question,
+  ];
   let year: number | undefined;
   let grade: 9 | 11 | undefined;
   for (const [i, message] of messages.entries()) {

@@ -63,6 +63,12 @@ export type SearchRow = {
    * «Проверено» mark on the program page. Absent on every other row.
    */
   verified?: true;
+  nextIntake?: {
+    year: number;
+    funding: "paid" | "budget";
+    sourceUrl: string;
+    checkedAt: string;
+  };
 };
 
 /** Stored form: source addresses repeat on every row of a university. */
@@ -267,6 +273,16 @@ export function buildSearchRows(
       sourceUrl: program.sourceUrl,
       sourceYear: program.trust.dataYear,
       checkedAt: program.trust.checkedAt.slice(0, 10),
+      ...(program.nextIntake
+        ? {
+            nextIntake: {
+              year: program.nextIntake.year,
+              funding: program.nextIntake.funding,
+              sourceUrl: program.nextIntake.source.url,
+              checkedAt: program.nextIntake.source.checkedAt.slice(0, 10),
+            },
+          }
+        : {}),
       ...(isReviewed(program) ? { verified: true as const } : {}),
     });
   }

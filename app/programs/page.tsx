@@ -47,6 +47,7 @@ export default async function ProgramsPage({
     catalog.universities.map((school) => [school.slug, school]),
   );
   const active = [
+    q.year,
     q.form,
     q.city,
     q.region,
@@ -70,6 +71,7 @@ export default async function ProgramsPage({
       <FilterForm
         active={active}
         resetHref={searchHref(q, {
+          year: "",
           form: "",
           city: "",
           region: "",
@@ -215,7 +217,7 @@ export default async function ProgramsPage({
                           {u.shortName !== u.name && <b>{u.shortName}</b>}
                           <span className="iconed">
                             <Icon name="pin" />
-                            {u.city}
+                            {row.city}
                           </span>
                         </p>
                         <Link href={row.href} prefetch={false}>
@@ -287,6 +289,22 @@ export default async function ProgramsPage({
           </section>
         }
       >
+        <div className="field">
+          <label className="field__label" htmlFor="filter-year">
+            Год приёма
+          </label>
+          <select
+            className="select"
+            name="year"
+            id="filter-year"
+            key={"year:" + q.year}
+            defaultValue={q.year}
+          >
+            <option value="">Весь каталог</option>
+            <option>2027</option>
+            <option>2026</option>
+          </select>
+        </div>
         <div className="field">
           <label className="field__label" htmlFor="filter-form">
             Форма обучения

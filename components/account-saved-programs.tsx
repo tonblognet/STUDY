@@ -7,7 +7,7 @@ import type { Program } from "@/lib/data";
 type SavedProgram = Pick<
   Program,
   "id" | "slug" | "title" | "universityShort" | "code"
->;
+> & { nextYear?: number };
 
 export function AccountSavedPrograms({
   programs,
@@ -105,6 +105,13 @@ export function AccountSavedPrograms({
                           <span className="ledger__meta">
                             <b>{program.universityShort}</b>
                             <span>{program.code}</span>
+                            {program.nextYear && (
+                              <Link
+                                href={`/programs/${program.slug}#next-intake`}
+                              >
+                                Приём {program.nextYear}
+                              </Link>
+                            )}
                           </span>
                         </>
                       ) : (

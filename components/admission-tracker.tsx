@@ -172,7 +172,9 @@ function TrackerRow({
     <article className="panel panel--line stack">
       <h3>
         {program ? (
-          <Link href={`/programs/${program.slug}`}>
+          <Link
+            href={`/programs/${program.slug}${program.nextIntake?.year === item.admissionYear ? "#next-intake" : ""}`}
+          >
             {program.universityShort} · {program.title}
           </Link>
         ) : (
@@ -187,6 +189,23 @@ function TrackerRow({
               .join(" · ")
           : "Программа сейчас отсутствует в публичном каталоге"}
       </p>
+      {program?.nextIntake?.year === item.admissionYear && (
+        <p>
+          <a
+            className="src"
+            href={program.nextIntake.source.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Подача по ЕГЭ ·{" "}
+            {program.nextIntake.funding === "paid" ? "платное" : "бюджет"} · до{" "}
+            {program.nextIntake.applicationsClose
+              .split("-")
+              .reverse()
+              .join(".")}
+          </a>
+        </p>
+      )}
       <form className="form" onSubmit={submit}>
         <label>
           Приоритет

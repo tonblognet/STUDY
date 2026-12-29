@@ -1,4 +1,5 @@
 import { prisma } from "@/db";
+import { offeringSetDigest } from "./offering-sets";
 import type { UniversityOffering } from "@/lib/directory/model";
 import { generatedSearchRows } from "./generated";
 import {
@@ -23,6 +24,7 @@ import { CatalogError, type CatalogSnapshot } from "./types";
 export const SEARCH_PAGE_SIZE = 20;
 
 export type SearchQuery = {
+  year: string;
   q: string;
   level: ListingLevel | "";
   form: ListingForm | "";
@@ -60,6 +62,10 @@ export function parseSearchQuery(search: RawSearch): SearchQuery {
   const page = Number.parseInt(single(search.page, 6), 10);
   const group = single(search.group, 2);
   return {
+    year:
+      typeof search.year === "string" && /^20\d{2}$/.test(search.year)
+        ? search.year
+        : "",
     q: single(search.q),
     level:
       oneOf(
@@ -91,6 +97,7 @@ export function searchHref(
   const next = { ...query, ...overrides };
   const params = new URLSearchParams();
   if (next.q) params.set("q", next.q);
+  if (next.year) params.set("year", next.year);
   if (next.level) params.set("level", next.level);
   if (next.form) params.set("form", next.form);
   if (next.funding) params.set("funding", next.funding);
@@ -123,9 +130,9 @@ type SearchIndex = {
   universities: Map<string, { name: string; shortName: string; city: string }>;
 };
 
-function prepare(
+export function prepare(
   rows: SearchRow[],
-  catalog: Pick<CatalogSnapshot, "universities">,
+  catalog: Pick<CatalogSnapshot, "universities" | "programs">,
 ): SearchIndex {
   const universities = new Map(
     catalog.universities.map((row) => [
@@ -141,9 +148,38 @@ function prepare(
   const cityCounts = new Map<string, number>();
   const regionCounts = new Map<string, number>();
   const indexed: IndexedRow[] = [];
+  const schoolText = new Map<string, string>();
+  const campusById = new Map(
+    catalog.programs.map((p) => ["p:" + p.slug, p.campus]),
+  );
+  const regions = new Map<string, string>();
+  for (const school of universities.values()) {
+    if (!school.region) continue;
+    const known = regions.get(school.city);
+    regions.set(
+      school.city,
+      known === undefined || known === school.region ? school.region : "",
+    );
+  }
   for (const row of rows) {
-    const university = universities.get(row.universitySlug);
-    if (!university) continue;
+    const head = universities.get(row.universitySlug);
+    if (!head) continue;
+    const campus = row.kind === "program" ? campusById.get(row.id) : null;
+    const university =
+      campus && campus !== head.city
+        ? { ...head, city: campus, region: regions.get(campus) ?? "" }
+        : head;
+    const key =
+      university === head
+        ? row.universitySlug
+        : row.universitySlug + "|" + campus;
+    let suffix = schoolText.get(key);
+    if (suffix === undefined) {
+      suffix = normalizeSearchText(
+        `${university.shortName} ${university.name} ${university.city} ${university.region}`,
+      );
+      schoolText.set(key, suffix);
+    }
     cityCounts.set(university.city, (cityCounts.get(university.city) ?? 0) + 1);
     if (university.region)
       regionCounts.set(
@@ -158,9 +194,11 @@ function prepare(
           : row.section === "programs"
             ? `/universities/${row.universitySlug}#programs`
             : `/universities/${row.universitySlug}?code=${encodeURIComponent(row.code)}#directions`,
-      text: normalizeSearchText(
-        `${row.code} ${row.title} ${row.profile ?? ""} ${university.shortName} ${university.name} ${university.city} ${university.region}`,
-      ),
+      text: (
+        normalizeSearchText(`${row.code} ${row.title} ${row.profile ?? ""}`) +
+        " " +
+        suffix
+      ).trim(),
       city: university.city,
       region: university.region,
       universityName: university.shortName,
@@ -171,11 +209,12 @@ function prepare(
   // Default order: records with published conditions first, then by title.
   const weight = (row: IndexedRow) =>
     (row.kind === "program" ? 0 : 2) + (row.budget || row.paid ? 0 : 1);
+  const compare = new Intl.Collator("ru").compare;
   indexed.sort(
     (a, b) =>
       weight(a) - weight(b) ||
-      a.titleText.localeCompare(b.titleText, "ru") ||
-      a.universityName.localeCompare(b.universityName, "ru"),
+      compare(a.titleText, b.titleText) ||
+      compare(a.universityName, b.universityName),
   );
   return {
     rows: indexed,
@@ -197,18 +236,23 @@ async function databaseIndex(
   const building = (async () => {
     const external = catalog.directoryDetails.filter((row) => row.offeringSet);
     const digests = external.map((row) => row.offeringSet!.digest);
+    // One ordered JSON string per immutable set. Avoid converting tens of
+    // thousands of nested objects to the ORM's intermediate representation.
     const stored = external.length
-      ? await prisma.catalogOffering.findMany({
-          where: { setDigest: { in: digests } },
-          orderBy: [{ setDigest: "asc" }, { position: "asc" }],
-          select: { setDigest: true, data: true },
-        })
+      ? await prisma.$queryRaw<{ setDigest: string; data: string }[]>`
+          SELECT "setDigest", json_agg(data ORDER BY position)::text AS data
+          FROM "CatalogOffering" WHERE "setDigest" = ANY(${digests}::text[])
+          GROUP BY "setDigest"`
       : [];
     const byDigest = new Map<string, UniversityOffering[]>();
     for (const row of stored) {
-      const list = byDigest.get(row.setDigest) ?? [];
-      list.push(row.data as UniversityOffering);
-      byDigest.set(row.setDigest, list);
+      const offerings: UniversityOffering[] = JSON.parse(row.data);
+      if (
+        !Array.isArray(offerings) ||
+        offeringSetDigest(offerings) !== row.setDigest
+      )
+        throw new CatalogError("Нарушена целостность перечня вуза", 503);
+      byDigest.set(row.setDigest, offerings);
     }
     // Never cache a partial index. Match repository order even when two
     // universities reference identical content.
@@ -271,6 +315,27 @@ export async function searchCatalog(query: SearchQuery): Promise<SearchResult> {
   return filterSearchIndex(index, query);
 }
 
+/** A campaign is a set of admission rules, not the date of a listing. */
+export function campaignRow(row: IndexedRow, year: string): IndexedRow | null {
+  if (!year) return row;
+  if (row.kind !== "program") return null;
+  if (String(row.sourceYear) === year) return row;
+  const intake = row.nextIntake;
+  if (!intake || String(intake.year) !== year) return null;
+  return {
+    ...row,
+    profile: null,
+    duration: null,
+    sourceYear: intake.year,
+    sourceUrl: intake.sourceUrl,
+    checkedAt: intake.checkedAt,
+    href: row.href + "#next-intake",
+    verified: undefined,
+    budget: intake.funding === "budget" ? {} : null,
+    paid: intake.funding === "paid" ? {} : null,
+  };
+}
+
 export function filterSearchIndex(
   index: SearchIndex,
   query: SearchQuery,
@@ -302,7 +367,9 @@ export function filterSearchIndex(
     ? phrase.replace(/\.$/, "")
     : "";
 
-  for (const row of index.rows) {
+  for (const original of index.rows) {
+    const row = campaignRow(original, query.year);
+    if (!row) continue;
     if (query.university && row.universitySlug !== query.university) continue;
     if (query.form && !row.forms.includes(query.form)) continue;
     if (
