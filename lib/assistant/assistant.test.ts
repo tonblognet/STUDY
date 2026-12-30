@@ -50,6 +50,9 @@ const index: Index = {
     ["Москва", 1],
     ["Санкт-Петербург", 1],
     ["Казань", 1],
+    ["Нижний Новгород", 1],
+    ["Великий Новгород", 1],
+    ["Ростов-на-Дону", 1],
   ],
   regions: [["Московская область", 1]],
   universities: new Map([
@@ -240,6 +243,22 @@ describe("Подбор со Скаутом", () => {
     expect(check("на бюджет").results).toEqual([]);
     expect(answer("09.03.04 на бюджет 2028").results).toEqual([]);
   });
+  it("показывает региональный бюджет без привязки к классу и городу", () => {
+    const query = "СПО в Подмосковье 2027 на бюджет 18.02.14";
+    const college = answer(query).results.find((r) =>
+      r.href.includes("college-104958"),
+    );
+    expect(college?.city).toBe("Московская область");
+    expect(college?.facts[0].label).toContain("25 · 2027");
+    expect(answer("А после 9 класса?", [query]).results).toEqual([]);
+    const sites = answer("СПО в Химках 2027 после 9 класса на бюджет");
+    expect(sites.results[0].facts[0].label).toContain("325 · 2027");
+    expect(decodeURIComponent(sites.results[0].href)).toContain("city=Химки");
+    expect(
+      answer("СПО в Солнечногорске 2027 после 9 класса на бюджет").results,
+    ).toEqual([]);
+    expect(answer("А в Воскресенске?", [query]).results).toEqual([]);
+  });
   it("разделяет бюджет СПО 2027 по классам, городу и коду", () => {
     const first = "Колледжи 2027 в СПб после 9 класса";
     const unsafe = answer(first);
@@ -263,7 +282,7 @@ describe("Подбор со Скаутом", () => {
     );
     const result = answer("СПО 2027 после 11 класса 07.02.01").results[0];
     expect(result.href).toBe(
-      "/colleges/college-109725?year=2027&grade=11#admissions",
+      "/colleges/college-109725?year=2027&grade=11&code=07.02.01#admissions",
     );
     expect(result.facts[0].label).toContain("25 · 2027");
     expect(answer("Колледжи 2027 в Москве").results).toEqual([]);
@@ -300,12 +319,92 @@ describe("Подбор со Скаутом", () => {
       r.href.includes("college-103410"),
     );
     expect(medical?.href).toBe(
-      "/colleges/college-103410?year=2026&grade=9#admissions",
+      "/colleges/college-103410?year=2026&grade=9&code=34.02.01&funding=paid#admissions",
     );
     expect(medical?.facts[0].label).toBe(
       "Платных мест по проверенным группам · 50 · 2026",
     );
     expect(answer("А в 2027?", [query]).results).toEqual([]);
+  });
+  it("разделяет сроки РАНХиГС, условный допнабор и ограничения Москвы", () => {
+    const base = "Когда подать документы в РАНХиГС 2027";
+    const dates = answer(base + " на бюджет");
+    expect(dates.results).toHaveLength(1);
+    expect(dates.results[0].facts[0].label).toMatch(
+      /10 июля.*25 июля.*17:00.*5 августа/,
+    );
+    expect(answer(base + " платно").results[0].facts[0].label).toMatch(
+      /30 июля.*13 августа.*23 августа/,
+    );
+    expect(answer(base + " на допнабор").results[0].title).toContain(
+      "при объявлении",
+    );
+    expect(answer(base + " в Москве заочно на бюджет").results).toEqual([]);
+    expect(
+      answer(base + " в Казани").results.some(
+        (r) => r.href === "/universities/ranepa#admission-2027",
+      ),
+    ).toBe(false);
+    expect(
+      answer(base + " на магистратуру").results.some((r) =>
+        r.href.includes("admission-2027"),
+      ),
+    ).toBe(false);
+  });
+  it.each([
+    ["Нижнем Новгороде", "Нижний Новгород"],
+    ["Великом Новгороде", "Великий Новгород"],
+    ["Ростове-на-Дону", "Ростов-на-Дону"],
+  ])("не применяет московское исключение в %s", (where, city) => {
+    const query = "Сроки РАНХиГС 2027 в " + where + " заочно на бюджет";
+    expect(answer(query).results.map((r) => r.city)).toEqual([city]);
+  });
+  it("сохраняет сроки РАНХиГС при уточнении филиала и финансирования", () => {
+    const base = "Сроки РАНХиГС в Казани 2027 на бюджет";
+    expect(
+      answer("Сроки РАНХиГС в Казани 2027 на договор").results.map(
+        (r) => r.title,
+      ),
+    ).toEqual(["Договор"]);
+    expect(answer("А платно?", [base]).results.map((r) => r.title)).toEqual([
+      "Договор",
+    ]);
+    expect(
+      answer("А в Казани?", [
+        "Сроки РАНХиГС 2027 в Москве на бюджет",
+      ]).results.map((r) => r.city),
+    ).toEqual(["Казань"]);
+    expect(answer("Стоимость обучения?", [base]).results).toEqual([]);
+    expect(
+      answer("А в 2026?", [base]).results.some((r) =>
+        r.href.includes("admission-2027"),
+      ),
+    ).toBe(false);
+    expect(
+      answer("Сроки дополнительного этапа зачисления на бюджет РАНХиГС 2027")
+        .results[0].facts[0].label,
+    ).toMatch(/9 августа.*11 августа/);
+  });
+  it("различает названия институтов управления и педагогических вузов", () => {
+    expect(answer("Сроки БГПУ 2027").paragraphs[0]).toContain("Уточни город");
+    const schools = new Map(index.universities);
+    schools.set("russia-2082", {
+      name: "Институт управления",
+      shortName: "Институт управления",
+      city: "Архангельск",
+    });
+    expect(
+      parseIntent(ask("В Калининградский институт управления в 2027"), {
+        ...index,
+        universities: schools,
+      }).university,
+    ).toBe("russia-2064");
+    expect(
+      parseIntent(ask("Условия БГПУ в Благовещенске 2027"), index).university,
+    ).toBe("russia-21");
+    expect(parseIntent(ask("БГПУ в Уфе 2027"), index).university).not.toBe(
+      "russia-21",
+    );
   });
   it("различает сроки вступительных и периоды ЕГЭ", () => {
     expect(answer("Когда вступительные экзамены в МДАБ 2027?").campaign).toBe(

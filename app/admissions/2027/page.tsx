@@ -1,3 +1,4 @@
+import { ranepaDeadlines, ranepaSources } from "@/lib/admissions/ranepa-2027";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EgeMinimums } from "@/components/ege-minimums";
@@ -10,9 +11,13 @@ import {
   periods,
 } from "@/lib/admissions/ege-2027";
 import { annualTuition, publishedExams } from "@/lib/admissions/next-intake";
-import { formatRoubles } from "@/lib/ui/format";
+import { formatNumber, plural, formatRoubles } from "@/lib/ui/format";
 import { getCatalog } from "@/lib/catalog/server";
-import { budgetTotal, collegePlansForYear } from "@/lib/colleges/admissions";
+import {
+  budgetTotal,
+  collegePlansForYear,
+  isInstitutionTotal,
+} from "@/lib/colleges/admissions";
 import { vocationalPlansForYear } from "@/lib/colleges/vocational-training";
 import { gpsMasters } from "@/data-sources/universities/academy-gps/intake-2027";
 
@@ -36,6 +41,11 @@ export default async function AdmissionYear({
 }) {
   const period = calendarPeriod((await searchParams).period);
   const colleges = collegePlansForYear(ege2027.year);
+  const regions = Map.groupBy(colleges, ({ college }) => college.region);
+  const regional = Array.from(regions).filter(
+    ([, rows]) =>
+      rows.length > 4 && rows.some(({ plan }) => isInstitutionTotal(plan)),
+  );
   const vocational = vocationalPlansForYear(ege2027.year);
   const { programs, directoryDetails, universities } = await getCatalog();
   const masters = gpsMasters(programs);
@@ -50,6 +60,7 @@ export default async function AdmissionYear({
       ? [{ program, intake: program.nextIntake }]
       : [],
   );
+  const applicationDates = ranepaDeadlines();
   const academy = universities.find((row) => row.slug === "mdab");
   const profile = directoryDetails.find(
     (row) => row.universitySlug === academy?.slug,
@@ -64,9 +75,10 @@ export default async function AdmissionYear({
         <nav className="cluster page-head__meta" aria-label="Приём 2027">
           <a href="#calendar">Расписание ЕГЭ</a>
           <a href="#minimums">Минимальные баллы</a>
-          {(groups.length > 0 || !!academyExams.length || rates.length > 0) && (
-            <a href="#universities">Условия вузов</a>
-          )}
+          {(applicationDates.length > 0 ||
+            groups.length > 0 ||
+            !!academyExams.length ||
+            rates.length > 0) && <a href="#universities">Условия вузов</a>}
           {!!colleges.length && <a href="#colleges">Колледжи</a>}
           <Link href="/programs#scout">Спросить Скаута</Link>
         </nav>
@@ -147,7 +159,10 @@ export default async function AdmissionYear({
           year={ege2027.year}
         />
       </div>
-      {(groups.length > 0 || !!academyExams.length || rates.length > 0) && (
+      {(applicationDates.length > 0 ||
+        groups.length > 0 ||
+        !!academyExams.length ||
+        rates.length > 0) && (
         <section
           className="section"
           id="universities"
@@ -177,6 +192,8 @@ export default async function AdmissionYear({
                   <p className="ledger__sub">
                     {program.universityShort} · {program.code} · {program.form}{" "}
                     · {intake.funding === "paid" ? "Платное" : "Бюджет"}
+                    {intake.places !== undefined &&
+                      ` · ${intake.places} ${plural(intake.places, ["место", "места", "мест"])}`}
                   </p>
                 </div>
                 <div className="ledger__side">
@@ -188,6 +205,30 @@ export default async function AdmissionYear({
                     href={intake.source.url}
                   >
                     Правила 2027
+                  </a>
+                </div>
+              </li>
+            ))}
+            {applicationDates.map((row) => (
+              <li key={row.title} className="ledger__row">
+                <div>
+                  <h3 className="ledger__title">
+                    <Link href="/universities/ranepa#admission-2027">
+                      РАНХиГС · {row.title}
+                    </Link>
+                  </h3>
+                  <p className="ledger__sub">
+                    Бакалавриат и специалитет. {row.documents}
+                  </p>
+                </div>
+                <div className="ledger__side">
+                  <a
+                    className="src"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={ranepaSources.dates.sourceUrl}
+                  >
+                    Сроки приёма 2027
                   </a>
                 </div>
               </li>
@@ -307,46 +348,122 @@ export default async function AdmissionYear({
             <Link href="/colleges?year=2027">Подбор по классу</Link>
           </div>
           <ul className="ledger">
-            {colleges.map(({ college, plan }) => (
-              <li className="ledger__row" key={college.slug}>
-                <div>
-                  <h3 className="ledger__title">
-                    <Link
-                      prefetch={false}
-                      href={
-                        "/colleges/" + college.slug + "?year=2027#admissions"
-                      }
+            {regional.map(([region, rows]) => {
+              const plans = rows.flatMap(({ plan }) => plan.groups);
+              const sources = [
+                ...new Set(
+                  rows.map(({ plan }) => plan.source.url.split("#")[0]),
+                ),
+              ];
+              return (
+                <li className="ledger__row" key={region}>
+                  <div>
+                    <h3 className="ledger__title">
+                      <Link
+                        href={
+                          "/colleges?" +
+                          new URLSearchParams({ region, year: "2027" })
+                        }
+                      >
+                        {region} · {rows.length}{" "}
+                        {plural(rows.length, [
+                          "колледж",
+                          "колледжа",
+                          "колледжей",
+                        ])}
+                      </Link>
+                    </h3>
+                    {([9, 11, null] as const).map((grade) => {
+                      const count = budgetTotal(
+                        plans.filter(
+                          (g) =>
+                            g.afterGrade === grade && g.budgetPlaces !== null,
+                        ),
+                      );
+                      return (
+                        count !== null && (
+                          <p key={grade ?? "all"} className="ledger__sub">
+                            {grade
+                              ? "После " + grade + " класса"
+                              : "Без деления по классам и площадкам"}{" "}
+                            · мест на бюджете {formatNumber(count)} по
+                            проверенным группам
+                          </p>
+                        )
+                      );
+                    })}
+                  </div>
+                  <div className="ledger__side">
+                    {sources.map((url) => (
+                      <a
+                        key={url}
+                        className="src"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={url}
+                      >
+                        {new URL(url).hostname} · 2027
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
+            {colleges
+              .filter(
+                ({ college }) =>
+                  !regional.some(([region]) => college.region === region),
+              )
+              .map(({ college, plan }) => (
+                <li className="ledger__row" key={college.slug}>
+                  <div>
+                    <h3 className="ledger__title">
+                      <Link
+                        prefetch={false}
+                        href={
+                          "/colleges/" + college.slug + "?year=2027#admissions"
+                        }
+                      >
+                        {college.name}
+                      </Link>
+                    </h3>
+                    {([9, 11] as const).map((grade) => {
+                      const count = budgetTotal(
+                        plan.groups.filter(
+                          (group) =>
+                            group.afterGrade === grade &&
+                            group.budgetPlaces !== null,
+                        ),
+                      );
+                      return (
+                        count !== null && (
+                          <p className="ledger__sub" key={grade}>
+                            После {grade} класса · мест на бюджете {count} по
+                            проверенным группам
+                          </p>
+                        )
+                      );
+                    })}
+                  </div>
+                  <div className="ledger__side">
+                    <span>
+                      {college.slug === "college-110820"
+                        ? "Москва и Московская область"
+                        : plan.groups.some((g) => g.campus)
+                          ? college.region
+                          : (college.city ?? college.region)}
+                    </span>
+                    <a
+                      className="src"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href={plan.source.url}
                     >
-                      {college.name}
-                    </Link>
-                  </h3>
-                  {([9, 11] as const).map((grade) => {
-                    const count = budgetTotal(
-                      plan.groups.filter((group) => group.afterGrade === grade),
-                    );
-                    return (
-                      count !== null && (
-                        <p className="ledger__sub" key={grade}>
-                          После {grade} класса · мест на бюджете {count} по
-                          проверенным группам
-                        </p>
-                      )
-                    );
-                  })}
-                </div>
-                <div className="ledger__side">
-                  <span>{college.city ?? college.region}</span>
-                  <a
-                    className="src"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={plan.source.url}
-                  >
-                    План приёма 2027
-                  </a>
-                </div>
-              </li>
-            ))}
+                      План приёма 2027
+                    </a>
+                  </div>
+                </li>
+              ))}
           </ul>
         </section>
       )}

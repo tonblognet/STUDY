@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   budgetTotal,
+  collegeFilters,
+  filteredCollegeAdmissions,
+  hasCollegeIntake,
   collegeAdmissionsSchema,
   collegePlansForYear,
   getCollegeAdmissionYears,
@@ -12,6 +15,280 @@ const kotlas = getCollegeAdmissions("college-103176")!;
 const spask = getCollegeAdmissions("college-109725")!;
 
 describe("college admission plans", () => {
+  it("сохраняет город из справочника без плана при открытии чужой карточки", () => {
+    const filters = collegeFilters({ city: "Томск" });
+    expect(filters.city).toBe("Томск");
+    expect(filteredCollegeAdmissions(spask, filters)).toBeUndefined();
+  });
+
+  it("проверяет класс и площадки в годовых планах Подмосковья", () => {
+    const oz = "college-104883";
+    const korolev = "college-104887";
+    for (const slug of [oz, korolev]) {
+      expect(getCollegeAdmissionYears(slug)).toEqual([2027, 2026]);
+      expect(
+        hasCollegeIntake(slug, 2027, {
+          city: slug === oz ? "Куровское" : "Ивантеевка",
+        }),
+      ).toBe(false);
+    }
+    const first = getCollegeAdmissions(oz, 2026)!.plan.groups;
+    expect(first).toHaveLength(16);
+    expect(budgetTotal(first)).toBe(400);
+    expect(
+      first.every((g) => g.afterGrade === 9 && g.code !== "25.02.05"),
+    ).toBe(true);
+    expect(hasCollegeIntake(oz, 2026, { city: "Куровское", grade: 9 })).toBe(
+      true,
+    );
+    const second = getCollegeAdmissions(korolev, 2026)!.plan.groups;
+    expect(second).toHaveLength(33);
+    expect(budgetTotal(second)).toBe(875);
+    expect(hasCollegeIntake(korolev, 2026, { grade: 9 })).toBe(false);
+    for (const city of ["Ивантеевка", "Королев", "Пушкино", "Правдинский"]) {
+      expect(hasCollegeIntake(korolev, 2026, { city })).toBe(true);
+    }
+  });
+
+  it("отделяет план Каменского техникума от заявлений и спорной профессии", () => {
+    const groups = getCollegeAdmissions("college-102293", 2026)!.plan.groups;
+    expect(groups).toHaveLength(8);
+    expect(budgetTotal(groups)).toBe(200);
+    expect(
+      groups.flatMap((g) =>
+        g.nonBudgetPlaces === null ? [] : [g.nonBudgetPlaces],
+      ),
+    ).toEqual([30]);
+    expect(groups.some((g) => g.code === "15.01.05")).toBe(false);
+  });
+
+  it("keeps the Moscow Region sports schools separate and ignores the next page number", () => {
+    const third = getCollegeAdmissions("college-104948", 2027)!;
+    const fourth = getCollegeAdmissions("college-104951", 2027)!;
+    const fifth = getCollegeAdmissions("college-104949", 2027)!;
+    expect(third.plan.groups).toMatchObject([
+      { code: "49.02.01", form: "Очная", afterGrade: null, budgetPlaces: 85 },
+    ]);
+    expect(fourth.plan.groups).toMatchObject([
+      { code: "49.02.01", form: "Очная", afterGrade: null, budgetPlaces: 92 },
+      { code: "49.02.01", form: "Заочная", afterGrade: null, budgetPlaces: 5 },
+    ]);
+    expect(fifth.plan.groups).toMatchObject([
+      { code: "49.02.01", form: "Очная", afterGrade: null, budgetPlaces: 30 },
+    ]);
+    expect(
+      hasCollegeIntake(fourth.slug, 2027, {
+        form: "distance",
+        funding: "budget",
+      }),
+    ).toBe(true);
+    expect(hasCollegeIntake(third.slug, 2027, { form: "distance" })).toBe(
+      false,
+    );
+    const accepts = (row: unknown) =>
+      collegeAdmissionsSchema.safeParse({ schemaVersion: 1, colleges: [row] })
+        .success;
+    expect(accepts({ ...third, slug: fourth.slug })).toBe(false);
+    for (const change of [
+      { sha256: "0".repeat(64) },
+      { url: third.plan.source.url.replace("#page=3", "#page=4") },
+      { url: third.plan.source.url.replace("18533197", "18347761") },
+    ]) {
+      const source = { ...third.plan.source, ...change };
+      expect(accepts({ ...third, plan: { ...third.plan, source } })).toBe(
+        false,
+      );
+    }
+  });
+
+  it("uses only the 2027 regional medical intake by grade and study form", () => {
+    const slug = "college-110820";
+    expect(getCollegeAdmissionYears(slug)).toEqual([2027, 2026]);
+    const entry = getCollegeAdmissions(slug, 2027)!;
+    const { groups } = entry.plan;
+    expect(groups).toHaveLength(7);
+    expect(budgetTotal(groups)).toBe(3250);
+    expect(budgetTotal(groups.filter((g) => g.afterGrade === 9))).toBe(2625);
+    expect(budgetTotal(groups.filter((g) => g.afterGrade === 11))).toBe(625);
+    expect(budgetTotal(groups.filter((g) => g.form === "Очно-заочная"))).toBe(
+      325,
+    );
+    expect(groups.filter((g) => g.code === "31.02.01")).toMatchObject([
+      { form: "Очная", afterGrade: 9, budgetPlaces: 1300 },
+      { form: "Очная", afterGrade: 11, budgetPlaces: 250 },
+      { form: "Очно-заочная", afterGrade: 11, budgetPlaces: 100 },
+    ]);
+    expect(
+      groups.every(
+        (g) =>
+          g.nonBudgetPlaces === null &&
+          g.campus === null &&
+          g.durationMonths === null &&
+          g.tuitionRoubles === null,
+      ),
+    ).toBe(true);
+    expect(
+      hasCollegeIntake(slug, 2027, {
+        grade: 11,
+        form: "part",
+        funding: "budget",
+      }),
+    ).toBe(true);
+    expect(hasCollegeIntake(slug, 2027, { grade: 9, form: "part" })).toBe(
+      false,
+    );
+    expect(hasCollegeIntake(slug, 2027, { city: "Москва" })).toBe(false);
+    expect(hasCollegeIntake(slug, 2027, { city: "Дмитров" })).toBe(false);
+    expect(hasCollegeIntake(slug, 2027, { funding: "paid" })).toBe(false);
+    expect(hasCollegeIntake(slug, 2026, { funding: "paid" })).toBe(true);
+    const changed = structuredClone(entry);
+    changed.plan.groups[0].budgetPlaces = 825;
+    expect(
+      collegeAdmissionsSchema.safeParse({
+        schemaVersion: 1,
+        colleges: [changed],
+      }).success,
+    ).toBe(false);
+  });
+
+  it("uses the five Podmoskovye sites instead of adding the regional totals twice", () => {
+    const { plan } = getCollegeAdmissions("college-111197", 2027)!;
+    expect(plan.source.url).toBe(
+      "https://klincollege.ru/abitur/priemnaya-komissiya/",
+    );
+    expect(plan.additionalSources?.[0].url).toBe(
+      "https://mo.mosreg.ru/download/document/18347761#page=8",
+    );
+    expect(plan.groups).toHaveLength(55);
+    expect(
+      plan.groups.every(
+        (g) => g.form === "Очная" && g.afterGrade === 9 && !!g.durationMonths,
+      ),
+    ).toBe(true);
+    const budget = plan.groups.filter((g) => g.budgetPlaces !== null);
+    expect(budget).toHaveLength(49);
+    expect(new Set(budget.map((g) => g.code)).size).toBe(29);
+    expect(budgetTotal(budget)).toBe(1275);
+    expect(budgetTotal(budget.filter((g) => g.code.includes(".01.")))).toBe(
+      400,
+    );
+    expect(budgetTotal(budget.filter((g) => g.code.includes(".02.")))).toBe(
+      875,
+    );
+    const paid = plan.groups.filter((g) => g.nonBudgetPlaces !== null);
+    expect(paid).toHaveLength(6);
+    expect(
+      paid.every((g) => g.nonBudgetPlaces === 25 && g.budgetPlaces === null),
+    ).toBe(true);
+    for (const [town, seats, feeSeats] of [
+      ["Козино", 150, 25],
+      ["Менделеево", 75, 50],
+      ["Лобня", 275, 25],
+      ["Клин", 450, 25],
+      ["Химки", 325, 25],
+    ] as const) {
+      expect(budgetTotal(budget.filter((g) => g.campus === town))).toBe(seats);
+      expect(
+        paid
+          .filter((g) => g.campus === town)
+          .reduce((sum, g) => sum + g.nonBudgetPlaces!, 0),
+      ).toBe(feeSeats);
+    }
+    expect(hasCollegeIntake("college-111197", 2027, { grade: 11 })).toBe(false);
+  });
+
+  it("counts Moscow Region's two amended 2027 tables once and excludes unresolved totals", () => {
+    const orders = collegePlansForYear(2027).filter(({ plan }) =>
+      plan.source.url.startsWith(
+        "https://mo.mosreg.ru/download/document/18347761#page=",
+      ),
+    );
+    expect(orders).toHaveLength(36);
+    const groups = orders.flatMap(({ plan }) => plan.groups);
+    expect(groups).toHaveLength(622);
+    // Two institutions outside the directory, two universities one conflicting row, and Podmoskovye's separately verified sites.
+    expect(budgetTotal(groups.filter((g) => g.code.includes(".02.")))).toBe(
+      17644 - 125 - 275 - 750 - 225 - 875,
+    );
+    expect(budgetTotal(groups.filter((g) => g.code.includes(".01.")))).toBe(
+      5471 - 75 - 175 - 75 - 78 - 400,
+    );
+    expect(
+      groups.every(
+        (g) =>
+          g.form === "Очная" &&
+          g.afterGrade === null &&
+          g.nonBudgetPlaces === null &&
+          g.tuitionRoubles === null,
+      ),
+    ).toBe(true);
+    const energy = getCollegeAdmissions("college-112831", 2027)!.plan;
+    expect(energy.groups.some((g) => g.code === "15.01.05")).toBe(false);
+    expect(budgetTotal(energy.groups)).toBe(2050);
+    const moscovia = getCollegeAdmissions("college-104890", 2027)!.plan;
+    expect(moscovia.groups.filter((g) => g.code === "40.02.02")).toMatchObject([
+      { form: "Очная", budgetPlaces: 50, afterGrade: null },
+    ]);
+    const polytechnic = getCollegeAdmissions("college-666671182", 2027)!.plan;
+    expect(budgetTotal(polytechnic.groups)).toBe(1221);
+    expect(polytechnic.additionalSources?.[0].url).toBe(
+      "https://politeh-mo.ru/sveden/common/",
+    );
+  });
+
+  it("keeps the previous grade-specific intake separate from the regional totals", () => {
+    const slug = "college-104958";
+    expect(getCollegeAdmissionYears(slug)).toEqual([2027, 2026]);
+    const current = getCollegeAdmissions(slug)!;
+    expect(budgetTotal(current.plan.groups)).toBe(465);
+    expect(
+      current.plan.groups.find((g) => g.code === "18.02.14"),
+    ).toMatchObject({
+      afterGrade: null,
+      form: "Очная",
+      budgetPlaces: 25,
+      nonBudgetPlaces: null,
+    });
+    expect(
+      hasCollegeIntake(slug, 2027, { funding: "budget", code: "18.02.14" }),
+    ).toBe(true);
+    for (const grade of [9, 11] as const) {
+      expect(hasCollegeIntake(slug, 2027, { grade })).toBe(false);
+    }
+    expect(hasCollegeIntake(slug, 2027, { funding: "paid" })).toBe(false);
+    expect(hasCollegeIntake(slug, 2026, { funding: "paid" })).toBe(true);
+  });
+
+  it("pins the Moscow Region order to its edition, institution and pages", () => {
+    const entry = getCollegeAdmissions("college-104958", 2027)!;
+    const { plan } = entry;
+    const accepts = (row: unknown) =>
+      collegeAdmissionsSchema.safeParse({ schemaVersion: 1, colleges: [row] })
+        .success;
+    expect(accepts(entry)).toBe(true);
+    for (const patch of [
+      { afterGrade: 9 },
+      { campus: "Воскресенск" },
+      { budgetPlaces: 1 },
+      { nonBudgetPlaces: 10 },
+    ]) {
+      const groups = [{ ...plan.groups[0], ...patch }, ...plan.groups.slice(1)];
+      expect(accepts({ ...entry, plan: { ...plan, groups } })).toBe(false);
+    }
+    expect(accepts({ ...entry, slug: "college-110674" })).toBe(false);
+    expect(accepts({ ...entry, plan: { ...plan, year: 2026 } })).toBe(false);
+    for (const change of [
+      { kind: "html" },
+      { url: plan.source.url.replace("#page=5", "#page=6") },
+      { url: plan.source.url.replace("18347761", "18347762") },
+      { sha256: "0".repeat(64) },
+      { section: plan.source.section.replace("5–6, 31", "5–6, 32") },
+    ]) {
+      const source = { ...plan.source, ...change };
+      expect(accepts({ ...entry, plan: { ...plan, source } })).toBe(false);
+    }
+  });
+
   it("matches the Petersburg finance and technology rates by form and grade", () => {
     const slug = "college-110583";
     const { plan } = getCollegeAdmissions(slug, 2026)!;
@@ -701,14 +978,15 @@ describe("college admission plans", () => {
   });
 
   it("keeps campuses distinct and excludes Ozery from the head college", () => {
-    const sites = getCollegeAdmissions("college-111121")!.plan.groups.filter(
-      ({ code }) => code === "09.02.06",
-    );
+    const sites = getCollegeAdmissions(
+      "college-111121",
+      2026,
+    )!.plan.groups.filter(({ code }) => code === "09.02.06");
     expect(sites).toMatchObject([
       { campus: expect.stringContaining("Долгое Ледово"), budgetPlaces: 26 },
       { campus: expect.stringContaining("Малопролетарской"), budgetPlaces: 26 },
     ]);
-    const egorievsk = getCollegeAdmissions("college-104897")!.plan.groups;
+    const egorievsk = getCollegeAdmissions("college-104897", 2026)!.plan.groups;
     expect(egorievsk).toHaveLength(9);
     expect(egorievsk.every(({ campus }) => campus?.includes("Егорьевск"))).toBe(
       true,
@@ -771,7 +1049,7 @@ describe("college admission plans", () => {
 
   it("separates annual prices, employer sponsorship and first-year fees", () => {
     expect(vladimir.plan.tuitionPeriod).toBe("first_year");
-    const plan = getCollegeAdmissions("college-104958")!.plan;
+    const plan = getCollegeAdmissions("college-104958", 2026)!.plan;
     expect(plan.tuitionPeriod).toBe("year");
     expect(plan.groups.find((row) => row.code === "18.02.14")).toMatchObject({
       nonBudgetPlaces: 20,
@@ -788,7 +1066,7 @@ describe("college admission plans", () => {
       ["college-104957", 925],
     ] as const) {
       expect(
-        getCollegeAdmissions(slug)!.plan.groups.reduce(
+        getCollegeAdmissions(slug, 2026)!.plan.groups.reduce(
           (sum, row) => sum + row.budgetPlaces!,
           0,
         ),

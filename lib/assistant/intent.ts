@@ -72,22 +72,36 @@ function findLocation(text: string, index: Index, college: boolean) {
         "$1санкт петербург",
       )
       .replace(/(^| )мск(?= |$)/u, "$1москва")
+      .replace(/(^| )нижнем новгороде(?= |$)/u, "$1нижний новгород")
+      .replace(/(^| )великом новгороде(?= |$)/u, "$1великий новгород")
+      .replace(/(^| )ростове на дону(?= |$)/u, "$1ростов на дону")
+      .replace(/(^| )камне на оби(?= |$)/u, "$1камень на оби")
       .replace(/([а-я]+)ой области(?= |$)/u, "$1ая область")
       .replace(/([а-я]+)ом крае(?= |$)/u, "$1ий край")
-      .replace(/московск[а-я]+ област[а-яь]*/u, "московская область") +
+      .replace(/(^| )подмосковь[еяю](?= |$)/u, "$1московская область")
+      .replace(
+        /(^| )московск(?:ая|ой|ую) област(?:ь|и|ью)(?= |$)/u,
+        "$1московская область",
+      ) +
     " ";
-  const has = (name: string) => words.includes(" " + name + " ");
   const isRegion = (name: string) =>
-    /област|край|республик|округ/i.test(name) && has(normalize(name));
+    /област|край|республик|округ/i.test(name) &&
+    words.includes(" " + normalize(name) + " ");
   const region =
     (college && collegeRegions.find(isRegion)) ||
     index.regions.find(([name]) => isRegion(name))?.[0];
-  if (region) return { region, city: "" };
+  if (region && !college) return { region, city: "" };
+  const cityWords = region
+    ? words.replace(" " + normalize(region) + " ", " ")
+    : words;
+  const has = (name: string) => cityWords.includes(" " + name + " ");
   const isCity = (key: string) => {
     return (
       has(key) ||
       has(key.replace(/[аяьйо]$/u, "") + "е") ||
       (/[ья]$/u.test(key) && has(key.slice(0, -1) + "и")) ||
+      (/[иы]$/u.test(key) && has(key.slice(0, -1) + "ах")) ||
+      (key.endsWith("ский") && has(key.slice(0, -2) + "ом")) ||
       (key.endsWith("ий") && has(key.slice(0, -2) + "ем")) ||
       (key.endsWith("ый") && has(key.slice(0, -2) + "ом"))
     );
@@ -95,11 +109,24 @@ function findLocation(text: string, index: Index, college: boolean) {
   const city =
     (college && collegeCities.find(({ key }) => isCity(key))?.name) ||
     index.cities.find(([name]) => isCity(normalize(name)))?.[0];
-  return city ? { city, region: "" } : null;
+  return city || region ? { city: city || "", region: region || "" } : null;
 }
 
 function school(text: string, index: Index) {
   if (/академи[а-я]* гпс|агпс мчс/.test(text)) return "academy-gps";
+  if (/(^| )ранхигс( |$)/u.test(text)) return "ranepa";
+  if (
+    /калининградск[а-я]* институт[а-я]* управления/u.test(text) ||
+    (/(^| )киу( |$)/u.test(text) && /калининград/u.test(text))
+  )
+    return "russia-2064";
+  if (
+    /благовещенск[а-я]* государственн[а-я]* педагогическ[а-я]* университет/u.test(
+      text,
+    ) ||
+    (/(^| )бгпу( |$)/u.test(text) && /благовещенск/u.test(text))
+  )
+    return "russia-21";
   if (/бауман/.test(text)) return "bmstu";
   if (/сеченов/.test(text)) return "sechenov";
   if (/(^| )вышк[аеу]( |$)/.test(text)) return "hse";
@@ -221,6 +248,7 @@ export function parseIntent(
   );
   let year: number | undefined;
   let grade: 9 | 11 | undefined;
+  let ranepaDates: "" | "main" | "additional" | "late" = "";
   for (const [i, message] of messages.entries()) {
     const { text, place, code: requestedCode } = message;
     year = message.year ?? year;
@@ -229,15 +257,33 @@ export function parseIntent(
     if (/после (?:любого класса|9 и 11)|все классы/.test(text))
       grade = undefined;
     const location = findLocation(text, index, college);
+    // Keep a branch or funding refinement tied to the same deadline question.
+    const refineDates: boolean =
+      ranepaDates !== "" &&
+      !place &&
+      !/цен|стоим|балл|мест|егэ|экзамен|профил|программ|направлен|вуз|специальност/.test(
+        text,
+      ) &&
+      (/^(?:а )?(?:на |по )?(?:платн|контракт|договор|бюджет|бесплат|заочно|очно|допнабор)[а-я ]*$/.test(
+        text,
+      ) ||
+        (!!location?.city && /^(?:а )?(?:в |во )?[а-я ]+$/.test(text)));
     if (location || /любо[мй] город|по всей россии|город не важ/.test(text)) {
       city = location?.city ?? "";
       region = location?.region ?? "";
-      university = "";
+      if (!refineDates) university = "";
     }
     if (place) university = place;
-    if (/бюджет (и|или) платн/.test(text)) funding = "";
+    if (university !== "ranepa") ranepaDates = "";
+    else if (/дополнительн[а-я]* этап/.test(text)) ranepaDates = "late";
+    else if (/допнабор|дополнительн[а-я]* прием/.test(text))
+      ranepaDates = "additional";
+    else if (/срок|документ|заявлен|зачислен|когда пода/.test(text))
+      ranepaDates = "main";
+    else if (!refineDates) ranepaDates = "";
+    if (/бюджет (и|или) (платн|договор|контракт)/.test(text)) funding = "";
     else if (/бюджет|бесплат/.test(text)) funding = "budget";
-    else if (/платн|контракт/.test(text)) funding = "paid";
+    else if (/платн|контракт|договор/.test(text)) funding = "paid";
     else if (/любо[ей] финанс|без фильтра/.test(text)) funding = "";
     if (message.requested) level = message.requested;
     if (/очно заоч/.test(text)) form = "part";
@@ -332,6 +378,8 @@ export function parseIntent(
       term = "";
     } else if (
       !location &&
+      !after &&
+      !/все классы|после любого класса/.test(text) &&
       !place &&
       !requestedCode &&
       !explicit &&
@@ -362,6 +410,7 @@ export function parseIntent(
   }
   return {
     year,
+    ranepaDates,
     grade,
     city,
     region,

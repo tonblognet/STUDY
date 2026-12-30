@@ -1,3 +1,10 @@
+import {
+  ranepaLocations,
+  ranepaDeadlines,
+  ranepaException,
+  ranepaSources,
+} from "@/lib/admissions/ranepa-2027";
+import ranepaEvidence from "@/data-sources/release/2026-12/evidence/2026-12-30-ranepa-dates-2027.json";
 import type { Program } from "@/lib/data";
 import { gpsMasters } from "@/data-sources/universities/academy-gps/intake-2027";
 import type { DirectoryDetails } from "@/lib/directory/model";
@@ -17,6 +24,10 @@ import { formatRoubles } from "@/lib/ui/format";
 import {
   budgetTotal,
   collegeGroupCity,
+  isInstitutionTotal,
+  collegePlanLink,
+  matchesCollegeGroup,
+  type CollegeFilters,
   collegePlansForYear,
 } from "@/lib/colleges/admissions";
 import { normalize } from "@/lib/colleges/registry";
@@ -131,6 +142,87 @@ export function admissionAnswer(
     !(year === 2026 && collegeRequest)
   )
     return;
+  if (
+    year === 2027 &&
+    !collegeRequest &&
+    !intent.university &&
+    !intent.city &&
+    /(?:^|[^а-я])бгпу(?:[^а-я]|$)/u.test(question)
+  )
+    return response("universities", [
+      "Уточни город или полное название БГПУ, чтобы я проверил условия нужного вуза.",
+    ]);
+  if (
+    year === 2027 &&
+    !collegeRequest &&
+    intent.university === "ranepa" &&
+    !intent.region &&
+    (!intent.level ||
+      intent.level === "bachelor" ||
+      intent.level === "specialist") &&
+    (!intent.code || /^[0-9]{2}\.0[35]\./.test(intent.code)) &&
+    intent.form !== "online" &&
+    intent.ranepaDates
+  ) {
+    const campus = ranepaLocations.find(
+      (row) => row.city === (intent.city || "Москва"),
+    );
+    if (!campus) return;
+    const excluded =
+      ranepaException &&
+      campus.city === ranepaException.campus &&
+      intent.form === "distance";
+    const dates = ranepaDeadlines({
+      funding: intent.funding,
+      additional: intent.ranepaDates === "additional",
+    }).filter((row) => !excluded || row.funding !== "budget");
+    if (!dates.length && !excluded) return;
+    return {
+      ...response("universities", [
+        "РАНХиГС · общие сроки бакалавриата и специалитета на 2027 год.",
+        ...(excluded ? ["В Москве нет заочного приёма на бюджет."] : []),
+      ]),
+      ...(excluded && {
+        references: [
+          {
+            url: ranepaSources.admissions.sourceUrl,
+            label: "Формы обучения РАНХиГС · 2027",
+          },
+        ],
+      }),
+      results: dates.map((row) => {
+        const late =
+          intent.ranepaDates === "late" &&
+          ranepaEvidence.deadlines.find(
+            (d) =>
+              d.year === year &&
+              d.status === "verified" &&
+              !d.conditional &&
+              d.funding === row.funding,
+          );
+        const label =
+          late && late.additionalOrder
+            ? "Дополнительный этап зачисления. " +
+              (late.additionalConsent
+                ? `Согласие до ${late.consentCloseTime} мск ${examDate(late.additionalConsent)}.`
+                : `Заключение договора до ${examDate(late.additionalContract!)}.`) +
+              ` Приказ ${examDate(late.additionalOrder)}.`
+            : row.documents + " " + row.enrollment;
+        return {
+          university: "РАНХиГС",
+          city: campus.city,
+          title: row.title,
+          href: "/universities/" + campus.universitySlug + "#admission-2027",
+          facts: [
+            {
+              label,
+              url: ranepaSources.dates.sourceUrl,
+            },
+          ],
+        };
+      }),
+    };
+  }
   const subjects = mentionedExams(question);
   if (calendar && year !== 2026) {
     const period = requestedPeriod(question);
@@ -261,31 +353,27 @@ export function admissionAnswer(
   if (collegeRequest) {
     const campaignYear = year ?? 2027;
     const grade = intent.grade;
-    const form = {
-      full: "Очная",
-      part: "Очно-заочная",
-      distance: "Заочная",
-      online: "Онлайн",
-    }[intent.form || "full"];
+    const filters: CollegeFilters = {
+      grade,
+      code: intent.code || undefined,
+      form: intent.form && intent.form !== "online" ? intent.form : undefined,
+      funding: intent.funding || undefined,
+    };
     const results: Answer["results"] = [];
     for (const { college, plan } of collegePlansForYear(campaignYear)) {
       if (intent.region && intent.region !== college.region) continue;
+      if (intent.city && isInstitutionTotal(plan)) continue;
       const selected = plan.groups.filter(
         (group) =>
           (!intent.city ||
             normalize(collegeGroupCity(college, group.campus) ?? "") ===
               normalize(intent.city)) &&
-          (!grade || group.afterGrade === grade) &&
-          (!intent.form || group.form === form) &&
-          (!intent.code || group.code === intent.code) &&
+          intent.form !== "online" &&
+          matchesCollegeGroup(group, filters) &&
           (!intent.topics.length ||
             intent.topics.some((topic) =>
               topic.groups.includes(group.code.slice(0, 2)),
-            )) &&
-          (!intent.funding ||
-            (intent.funding === "paid"
-              ? (group.nonBudgetPlaces ?? 0) > 0
-              : (group.budgetPlaces ?? 0) > 0)),
+            )),
       );
       if (!selected.length) continue;
       const paid = intent.funding === "paid";
@@ -299,19 +387,25 @@ export function admissionAnswer(
         : "Мест на бюджете";
       results.push({
         title: college.name,
-        href:
-          "/colleges/" +
-          college.slug +
-          "?year=" +
-          campaignYear +
-          (grade ? "&grade=" + grade : "") +
-          "#admissions",
+        href: collegePlanLink(college.slug, campaignYear, {
+          ...filters,
+          city: intent.city || undefined,
+        }),
         university: grade ? "После " + grade + " класса" : "СПО",
-        city: intent.city || (college.city ?? college.region),
+        city:
+          college.slug === "college-110820"
+            ? "Москва и Московская область"
+            : intent.city ||
+              (isInstitutionTotal(plan) || selected.some((g) => g.campus)
+                ? college.region
+                : (college.city ?? college.region)),
         facts: [
           {
             label:
-              count === null || plan.additionalSources?.length
+              count === null ||
+              (plan.additionalSources?.length &&
+                !isInstitutionTotal(plan) &&
+                college.slug !== "college-111197")
                 ? "План приёма " + campaignYear
                 : label +
                   " по проверенным группам · " +

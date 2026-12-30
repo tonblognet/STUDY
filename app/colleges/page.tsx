@@ -14,6 +14,7 @@ import {
   ownershipLabels,
   searchColleges,
 } from "@/lib/colleges/directory";
+import { collegeForms, collegePlanLink } from "@/lib/colleges/admissions";
 import { getCollegeProfile } from "@/lib/colleges/profiles";
 import { formatNumber } from "@/lib/ui/format";
 
@@ -40,6 +41,8 @@ export default async function CollegesPage({
       if (result.ownership) query.set("ownership", result.ownership);
       if (result.year) query.set("year", result.year);
       if (result.grade) query.set("grade", result.grade);
+      if (result.filters.form) query.set("form", result.filters.form);
+      if (result.filters.funding) query.set("funding", result.filters.funding);
       if (page > 1) query.set("page", String(page));
     }
     const suffix = query.toString();
@@ -51,6 +54,8 @@ export default async function CollegesPage({
     result.ownership,
     result.year,
     result.grade,
+    result.filters.form,
+    result.filters.funding,
   ].filter(Boolean).length;
 
   return (
@@ -75,8 +80,8 @@ export default async function CollegesPage({
               <CatalogInput
                 scope="colleges"
                 defaultValue={result.query}
-                placeholder="Например, медицинский колледж"
-                label="Название или адрес колледжа"
+                placeholder="Колледж или код, например 07.02.01"
+                label="Название или адрес колледжа, код специальности"
               />
               <button className="search__go" type="submit">
                 <Icon name="search" />
@@ -106,28 +111,32 @@ export default async function CollegesPage({
               <ul className="ledger">
                 {result.entries.map((entry) => {
                   const profile = getCollegeProfile(entry.slug);
-                  const plan = new URLSearchParams();
-                  if (result.year) plan.set("year", result.year);
-                  if (result.grade) plan.set("grade", result.grade);
+                  const city = result.city || entry.city;
                   return (
                     <li key={entry.slug} className="ledger__row">
                       <div className="stack stack--tight">
                         <h2 className="ledger__title">
                           <Link
-                            href={`/colleges/${entry.slug}${plan.size ? "?" + plan + "#admissions" : ""}`}
+                            href={collegePlanLink(
+                              entry.slug,
+                              result.year ? Number(result.year) : undefined,
+                              city && city !== entry.city
+                                ? { ...result.filters, city }
+                                : result.filters,
+                            )}
                             prefetch={false}
                           >
                             {entry.name}
                           </Link>
                         </h2>
                         <p className="ledger__meta">
-                          {entry.city && <b>{entry.city}</b>}
+                          {city && <b>{city}</b>}
                           <span>{entry.region}</span>
                           {entry.ownership === "private" && (
                             <span>частный</span>
                           )}
                         </p>
-                        {entry.address && (
+                        {entry.address && city === entry.city && (
                           <p className="ledger__sub">{entry.address}</p>
                         )}
                       </div>
@@ -197,6 +206,41 @@ export default async function CollegesPage({
             <option value="">Любого</option>
             <option value="9">После 9 класса</option>
             <option value="11">После 11 класса</option>
+          </select>
+        </div>
+        <div className="field">
+          <label className="field__label" htmlFor="college-form">
+            Форма обучения
+          </label>
+          <select
+            className="select"
+            id="college-form"
+            name="form"
+            defaultValue={result.filters.form ?? ""}
+            key={"form:" + result.filters.form}
+          >
+            <option value="">Любая</option>
+            {Object.entries(collegeForms).map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label className="field__label" htmlFor="college-funding">
+            Места
+          </label>
+          <select
+            className="select"
+            id="college-funding"
+            name="funding"
+            defaultValue={result.filters.funding ?? ""}
+            key={"funding:" + result.filters.funding}
+          >
+            <option value="">Любые</option>
+            <option value="budget">Бюджетные</option>
+            <option value="paid">Внебюджетные</option>
           </select>
         </div>
         <div className="field">

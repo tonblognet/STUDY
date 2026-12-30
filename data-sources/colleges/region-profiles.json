@@ -63184,6 +63184,2871 @@
           "checkedAt": "2026-12-30T14:24:03.646278Z"
         }
       ]
+    },
+    {
+      "slug": "college-104798",
+      "contacts": {
+        "telephone": {
+          "value": "8(4967)39-63-46",
+          "sourceUrl": "https://www.xn--90adedahlihclausyr3a.xn--p1ai/soo/osnova.html",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:13.495498Z",
+          "sourceSha256": "0dfa1952ce0b8b2d09f111fd420e69c3463e5acbd2c784273ae4fffd61ffe492"
+        },
+        "email": {
+          "value": "mo_gapougub@mosreg.ru",
+          "sourceUrl": "https://www.xn--90adedahlihclausyr3a.xn--p1ai/soo/osnova.html",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:13.495498Z",
+          "sourceSha256": "0dfa1952ce0b8b2d09f111fd420e69c3463e5acbd2c784273ae4fffd61ffe492"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-104883",
+      "contacts": {
+        "telephone": {
+          "value": "8-496-4-184-247",
+          "sourceUrl": "https://oztech.ru/o102-basic-information-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:13.520896Z",
+          "sourceSha256": "1547cedf68df7c8bc1021313cf3bcb316fa798efb6fd548faa57e3d7abe58559"
+        },
+        "email": {
+          "value": "mo_orzutechn@mosreg.ru",
+          "sourceUrl": "https://oztech.ru/o102-basic-information-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:13.520896Z",
+          "sourceSha256": "1547cedf68df7c8bc1021313cf3bcb316fa798efb6fd548faa57e3d7abe58559"
+        }
+      },
+      "programs": [
+        {
+          "code": "13.01.10",
+          "title": "Электромонтер по ремонту и обслуживанию электрооборудования (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 13.01.10",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "15.01.35",
+          "title": "Мастер слесарных работ",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.01.35",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "15.01.38",
+          "title": "Оператор-наладчик металлообрабатывающих станков",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.01.38",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "20.01.01",
+          "title": "Пожарный",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 20.01.01",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "23.01.17",
+          "title": "Мастер по ремонту и обслуживанию автомобилей",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 23.01.17",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "08.02.01",
+          "title": "Строительство и эксплуатация зданий и сооружений",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 08.02.01",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "08.02.08",
+          "title": "Монтаж и эксплуатация оборудования и систем газоснабжения",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 08.02.08",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "08.02.13",
+          "title": "Монтаж и эксплуатация внутренних сантехнических устройств, кондиционирования воздуха и вентиляции",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 08.02.13",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "09.02.06",
+          "title": "Сетевое и системное администрирование",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 09.02.06",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением технологий искусственного интеллекта",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 09.02.13",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "15.02.12",
+          "title": "Монтаж, техническое обслуживание и ремонт промышленного оборудования (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.02.12",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "15.02.17",
+          "title": "Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.02.17",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "15.02.16",
+          "title": "Технология машиностроения",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.02.16",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "20.02.02",
+          "title": "Защита в чрезвычайных ситуациях",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 20.02.02",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "20.02.05",
+          "title": "Организация оперативного (экстренного) реагирования в чрезвычайных ситуациях",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 20.02.05",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 25.02.08",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "34.02.01",
+          "title": "Сестринское дело",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 34.02.01",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "43.02.15",
+          "title": "Поварское и кондитерское дело",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 43.02.15",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технологии индустрии красоты",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 43.02.17",
+          "sourceUrl": "https://oztech.ru/o103-obrazovanie-oztech.htm",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:14.673010Z",
+          "sourceSha256": "155b105e2e72f62eb66dbbf53e05f181ec24d90644dd986d3c33cb335bf88991"
+        }
+      ]
+    },
+    {
+      "slug": "college-104887",
+      "contacts": {
+        "telephone": {
+          "value": "8 495 516-60-38",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/basic",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:15.130192Z",
+          "sourceSha256": "d2724a93f176b291378643aa045466e14bdcab0c3e8f54f4b8389b3858b60c35"
+        },
+        "email": {
+          "value": "mo_mcktechn@mosreg.ru",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/basic",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:15.130192Z",
+          "sourceSha256": "d2724a93f176b291378643aa045466e14bdcab0c3e8f54f4b8389b3858b60c35"
+        }
+      },
+      "programs": [
+        {
+          "code": "08.01.24",
+          "title": "Мастер столярно-плотничных, паркетных и стекольных работ",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 08.01.24",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "08.01.28",
+          "title": "Мастер отделочных строительных и декоративных работ",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 08.01.28",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "08.01.29",
+          "title": "Мастер по ремонту и обслуживанию инженерных систем жилищно-коммунального хозяйства",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 08.01.29",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "08.02.01",
+          "title": "Строительство и эксплуатация зданий и сооружений",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 08.02.01",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "08.02.04",
+          "title": "Водоснабжение и водоотведение",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 08.02.04",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "08.02.13",
+          "title": "Монтаж и эксплуатация внутренних сантехнических устройств, кондиционирования воздуха и вентиляции",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 08.02.13",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "08.02.14",
+          "title": "Эксплуатация и обслуживание многоквартирного дома",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 08.02.14",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "08.02.15",
+          "title": "Информационное моделирование в строительстве",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 08.02.15",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "09.01.03",
+          "title": "Оператор информационных систем и ресурсов",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 09.01.03",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 09.02.07",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "09.02.13",
+          "title": "Интеграция решений с применением технологий искусственного интеллекта",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 09.02.13",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "11.01.01",
+          "title": "Монтажник радиоэлектронной аппаратуры и приборов",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 11.01.01",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "11.02.16",
+          "title": "Монтаж, техническое обслуживание и ремонт электронных приборов и устройств",
+          "profile": null,
+          "forms": "Заочная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 11.02.16",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "13.02.07",
+          "title": "Электроснабжение (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 13.02.07",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "15.01.05",
+          "title": "Сварщик (ручной и частично механизированной сварки (наплавки))",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 15.01.05",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "15.01.35",
+          "title": "Мастер слесарных работ",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 15.01.35",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "15.01.37",
+          "title": "Слесарь-наладчик контрольно-измерительных приборов и автоматики",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 15.01.37",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "15.01.38",
+          "title": "Оператор-наладчик металлообрабатывающих станков",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 15.01.38",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "15.02.04",
+          "title": "Специальные машины и устройства",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 15.02.04",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "15.02.09",
+          "title": "Аддитивные технологии",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 15.02.09",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "15.02.16",
+          "title": "Технология машиностроения",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 15.02.16",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "15.02.19",
+          "title": "Сварочное производство",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 15.02.19",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "18.02.15",
+          "title": "Биохимическое производство",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 18.02.15",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "20.02.01",
+          "title": "Экологическая безопасность природных комплексов",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 20.02.01",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "21.02.19",
+          "title": "Землеустройство",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 21.02.19",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "22.02.06",
+          "title": "Сварочное производство",
+          "profile": null,
+          "forms": "Очная, Заочная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 22.02.06",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "23.01.17",
+          "title": "Мастер по ремонту и обслуживанию автомобилей",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 23.01.17",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "23.02.07",
+          "title": "Техническое обслуживание и ремонт автотранспортных средств",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 23.02.07",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "24.02.01",
+          "title": "Производство летательных аппаратов",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 24.02.01",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 25.02.08",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "27.02.07",
+          "title": "Управление качеством продукции, процессов и услуг (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 27.02.07",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "29.02.10",
+          "title": "Конструирование, моделирование и технология изготовления изделий легкой промышленности (по видам)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 29.02.10",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "35.01.19",
+          "title": "Мастер садово-паркового и ландшафтного строительства",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 35.01.19",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "35.02.01",
+          "title": "Лесное и лесопарковое хозяйство",
+          "profile": null,
+          "forms": "Очная, Заочная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 35.02.01",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "35.02.03",
+          "title": "Технология деревообработки",
+          "profile": null,
+          "forms": "Очная, Заочная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 35.02.03",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "35.02.12",
+          "title": "Садово-парковое и ландшафтное строительство",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 35.02.12",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "35.02.18",
+          "title": "Технология переработки древесины",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 35.02.18",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 38.02.01",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "Очная, Заочная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 38.02.03",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "42.02.01",
+          "title": "Реклама",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 42.02.01",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "43.02.15",
+          "title": "Поварское и кондитерское дело",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 43.02.15",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "43.02.16",
+          "title": "Туризм и гостеприимство",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 43.02.16",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технологии индустрии красоты",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 43.02.17",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "54.01.20",
+          "title": "Графический дизайнер",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 54.01.20",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "54.02.01",
+          "title": "Дизайн (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 54.02.01",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        },
+        {
+          "code": "54.02.02",
+          "title": "Декоративно-прикладное искусство и народные промыслы (по видам)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, таблица профессий и специальностей, строка 54.02.02",
+          "sourceUrl": "https://tspk-mo.ru/organization-details/education-levels",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:16.817794Z",
+          "sourceSha256": "af6f324b810eaa5948313c9caf1742fe4836c7aaa7c13b548db29af2fa13b926"
+        }
+      ]
+    },
+    {
+      "slug": "college-104890",
+      "contacts": {
+        "telephone": {
+          "value": "8 (496) 794-30-74",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/osnovnyie-svedeniya",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:19.394808Z",
+          "sourceSha256": "9cbda1e5eaf3a70672de33ee6d3e746c3404c251f2a5499721d52977a52145aa"
+        },
+        "email": {
+          "value": "mo_gapouprof@mosreg.ru",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/osnovnyie-svedeniya",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:19.394808Z",
+          "sourceSha256": "9cbda1e5eaf3a70672de33ee6d3e746c3404c251f2a5499721d52977a52145aa"
+        }
+      },
+      "programs": [
+        {
+          "code": "09.01.03",
+          "title": "Оператор информационных систем и ресурсов",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 09.01.03",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 09.02.07",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "09.02.08",
+          "title": "Интеллектуальные интегрированные системы",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 09.02.08",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "09.02.12",
+          "title": "Техническая эксплуатация и сопровождение информационных систем",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 09.02.12",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "13.01.10",
+          "title": "Электромонтер по ремонту и обслуживанию электрооборудования",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 13.01.10",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "13.02.13",
+          "title": "Эксплуатация и обслуживание электрического и электромеханического оборудования (по отраслям)",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 13.02.13",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "15.01.05",
+          "title": "Сварщик (ручной и частично механизированной сварки (наплавки))",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 15.01.05",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "15.01.35",
+          "title": "Мастер слесарных работ",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 15.01.35",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "15.02.19",
+          "title": "Сварочное производство",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 15.02.19",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "20.02.02",
+          "title": "Защита в чрезвычайных ситуациях",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 20.02.02",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "23.01.09",
+          "title": "Помощник машиниста",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 23.01.09",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "23.01.17",
+          "title": "Мастер по ремонту и обслуживанию автомобилей",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 23.01.17",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "23.02.01",
+          "title": "Организация перевозок и управление на транспорте",
+          "profile": "железнодорожный",
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 23.02.01",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "23.02.01",
+          "title": "Организация перевозок и управление на транспорте",
+          "profile": "воздушный",
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 23.02.01",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "23.02.01",
+          "title": "Организация перевозок и управление на транспорте",
+          "profile": "автомобильный",
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 23.02.01",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "23.02.06",
+          "title": "Техническая эксплуатация подвижного состава железных дорог",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 23.02.06",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "23.02.07",
+          "title": "Техническое обслуживание и ремонт автотранспортных средств",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 23.02.07",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "25.02.07",
+          "title": "Техническое обслуживание авиационных двигателей",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 25.02.07",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "25.02.08",
+          "title": "Эксплуатация беспилотных авиационных систем",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 25.02.08",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "25.02.10",
+          "title": "Транспортная безопасность воздушного транспорта",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 25.02.10",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "35.01.27",
+          "title": "Мастер сельскохозяйственного производства",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 35.01.27",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "38.02.03",
+          "title": "Операционная деятельность в логистике",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 38.02.03",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "40.02.02",
+          "title": "Правоохранительная деятельность",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 40.02.02",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "43.01.09",
+          "title": "Повар, кондитер",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 43.01.09",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "43.02.06",
+          "title": "Сервис на транспорте (воздушный)",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 43.02.06",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "43.02.15",
+          "title": "Поварское и кондитерское дело",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 43.02.15",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "43.02.17",
+          "title": "Технологии индустрии красоты",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 43.02.17",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        },
+        {
+          "code": "54.01.20",
+          "title": "Графический дизайнер",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, перечень специальностей и профессий, строка 54.01.20",
+          "sourceUrl": "https://xn--b1adcflhdeanqgb4b8p.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizaczii/obrazovanie",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:20.794291Z",
+          "sourceSha256": "459c415f88ba8cc8601891f28ea05a75c961493d628f4066d24e1ea5fa780336"
+        }
+      ]
+    },
+    {
+      "slug": "college-110652",
+      "contacts": {
+        "telephone": {
+          "value": "8 496 413 67 05",
+          "sourceUrl": "https://ozgt.ru/%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f/%d0%be%d1%81%d0%bd%d0%be%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:51.625884Z",
+          "sourceSha256": "9e07bb008c702d54ed57b35d9d20628456f81ed6fa1401382a4f8de016bebca6"
+        },
+        "email": {
+          "value": "mo_zhdtechn@mosreg.ru",
+          "sourceUrl": "https://ozgt.ru/%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f/%d0%be%d1%81%d0%bd%d0%be%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d1%8f/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:51.625884Z",
+          "sourceSha256": "9e07bb008c702d54ed57b35d9d20628456f81ed6fa1401382a4f8de016bebca6"
+        }
+      },
+      "programs": [
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 09.02.07",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 09.02.11",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "15.01.35",
+          "title": "Мастер слесарных работ",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.01.35",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "15.02.18",
+          "title": "Техническая эксплуатация и обслуживание роботизированного производства (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.02.18",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "13.01.07",
+          "title": "Электромонтер по ремонту электросетей",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 13.01.07",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "13.01.16",
+          "title": "Электромонтер по техническому обслуживанию и ремонту оборудования подстанций и сетей",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 13.01.16",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "15.01.36",
+          "title": "Дефектоскопист",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.01.36",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "23.01.09",
+          "title": "Помощник машиниста (по видам подвижного состава железнодорожного транспорта)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 23.01.09",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "08.02.01",
+          "title": "Строительство и эксплуатация зданий и сооружений",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 08.02.01",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "08.02.10",
+          "title": "Строительство железных дорог, путь и путевое хозяйство",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 08.02.10",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "09.02.06",
+          "title": "Сетевое и системное администрирование",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 09.02.06",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "13.02.07",
+          "title": "Электроснабжение (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 13.02.07",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "15.02.14",
+          "title": "Оснащение средствами автоматизации технологических процессов и производств (по отраслям)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.02.14",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "15.02.19",
+          "title": "Сварочное производство",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 15.02.19",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "23.02.01",
+          "title": "Организация перевозок и управление на транспорте (по видам)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 23.02.01",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "23.02.06",
+          "title": "Техническая эксплуатация подвижного состава железных дорог",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 23.02.06",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "23.02.08",
+          "title": "Строительство железных дорог, путь и путевое хозяйство",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 23.02.08",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "23.02.09",
+          "title": "Автоматика и телемеханика на транспорте (железнодорожном транспорте)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 23.02.09",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        },
+        {
+          "code": "43.02.06",
+          "title": "Сервис на транспорте (по видам транспорта)",
+          "profile": null,
+          "forms": "Очная",
+          "sourceSection": "Образование, очная форма обучения, строка 43.02.06",
+          "sourceUrl": "https://ozgt.ru/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:25:52.901120Z",
+          "sourceSha256": "206adfe068fd84b17f5cbb1902738ebc88b49d87db4b475b19b3f6164a11ab84"
+        }
+      ]
+    },
+    {
+      "slug": "college-104797",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (496) 613-23-48",
+          "sourceUrl": "https://1momk.ru/o-kolledzhe/osnovnyye-svedeniya.html",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:59.448379Z",
+          "sourceSha256": "3e54d5978001b6bcaf04b2016789f7122d4b1b2ced6475acb1847a4d9619787c"
+        },
+        "email": {
+          "value": "mk_1momk@mosreg.ru",
+          "sourceUrl": "https://1momk.ru/o-kolledzhe/osnovnyye-svedeniya.html",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:59.448379Z",
+          "sourceSha256": "3e54d5978001b6bcaf04b2016789f7122d4b1b2ced6475acb1847a4d9619787c"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-104801",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (495) 993 41 60",
+          "sourceUrl": "https://prokofievcollege.ru/about/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:54.428384Z",
+          "sourceSha256": "cc7833b4401ee51c6f40f4fc8b5927d741f93b383d42f25008a51d3af6539c74"
+        },
+        "email": {
+          "value": "mk_prokofievcollege@mosreg.ru",
+          "sourceUrl": "https://prokofievcollege.ru/about/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:54.428384Z",
+          "sourceSha256": "cc7833b4401ee51c6f40f4fc8b5927d741f93b383d42f25008a51d3af6539c74"
+        }
+      },
+      "programs": [
+        {
+          "code": "53.02.02",
+          "title": "Музыкальное искусство эстрады (по видам)",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.02",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        },
+        {
+          "code": "53.02.03",
+          "title": "Инструментальное исполнительство (по видам инструментов)",
+          "profile": "Фортепиано",
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.03",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        },
+        {
+          "code": "53.02.03",
+          "title": "Инструментальное исполнительство (по видам инструментов)",
+          "profile": "Оркестровые струнные инструменты",
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.03",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        },
+        {
+          "code": "53.02.03",
+          "title": "Инструментальное исполнительство (по видам инструментов)",
+          "profile": "Оркестровые духовые и ударные инструменты",
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.03",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        },
+        {
+          "code": "53.02.03",
+          "title": "Инструментальное исполнительство (по видам инструментов)",
+          "profile": "Инструменты народного оркестра",
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.03",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        },
+        {
+          "code": "53.02.04",
+          "title": "Вокальное искусство",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.04",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        },
+        {
+          "code": "53.02.05",
+          "title": "Сольное и хоровое народное пение",
+          "profile": "Хоровое народное пение",
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.05",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        },
+        {
+          "code": "53.02.06",
+          "title": "Хоровое дирижирование",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.06",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        },
+        {
+          "code": "53.02.07",
+          "title": "Теория музыки",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.07",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        },
+        {
+          "code": "53.02.08",
+          "title": "Музыкальное звукооператорское мастерство",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, направленность программ и форма обучения, строка 53.02.08",
+          "sourceUrl": "https://prokofievcollege.ru/about/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:55.623726Z",
+          "sourceSha256": "79cae25f15f8e317323c7e74754b46eb8f0c11b6ec7aa7aeda92cf620ad2fdf4"
+        }
+      ]
+    },
+    {
+      "slug": "college-104946",
+      "contacts": {
+        "telephone": {
+          "value": "+7(498)676-05-72",
+          "sourceUrl": "https://krasnoznamenskolimprez.edumsko.ru/about/info",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:56.484345Z",
+          "sourceSha256": "982e71161dad4d4d49e6190c105b6d7b71d0dc4c51ff099f8a3f4ff6243d2154"
+        },
+        "email": {
+          "value": "mfks_uor_1@mosreg.ru",
+          "sourceUrl": "https://krasnoznamenskolimprez.edumsko.ru/about/info",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:45:56.484345Z",
+          "sourceSha256": "982e71161dad4d4d49e6190c105b6d7b71d0dc4c51ff099f8a3f4ff6243d2154"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-111038",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (495) 570-22-44",
+          "sourceUrl": "https://moki.ru/contacts",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:08.888798Z",
+          "sourceSha256": "0c841eabbd8cddf8cc003ef27ee120fb5e5b993c08a3478c405e403c7444c374"
+        },
+        "email": {
+          "value": "mk_director_moki@mosreg.ru",
+          "sourceUrl": "https://moki.ru/contacts",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:08.888798Z",
+          "sourceSha256": "0c841eabbd8cddf8cc003ef27ee120fb5e5b993c08a3478c405e403c7444c374"
+        }
+      },
+      "programs": [
+        {
+          "code": "51.02.01",
+          "title": "Народное художественное творчество (по видам)",
+          "profile": "театральное творчество (фольклорный театр)",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 51.02.01",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "51.02.01",
+          "title": "Народное художественное творчество (по видам)",
+          "profile": "хореографическое творчество (народный танец)",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 51.02.01",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "51.02.01",
+          "title": "Народное художественное творчество (по видам)",
+          "profile": "хореографическое творчество (современный танец)",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 51.02.01",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "51.02.01",
+          "title": "Народное художественное творчество (по видам)",
+          "profile": "театральное творчество (русский театр)",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 51.02.01",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "51.02.02",
+          "title": "Социально-культурная деятельность (по видам)",
+          "profile": "организация культурно-досуговой деятельности",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 51.02.02",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "51.02.02",
+          "title": "Социально-культурная деятельность (по видам)",
+          "profile": "организация и постановка культурно-массовых мероприятий и театрализованных представлений (на базе 9 кл.)",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 51.02.02",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "51.02.03",
+          "title": "Библиотечно-информационная деятельность",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 51.02.03",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "52.02.04",
+          "title": "Актёрское искусство",
+          "profile": "актёр драматического театра и кино",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 52.02.04",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "53.02.02",
+          "title": "Музыкальное искусство эстрады (по видам)",
+          "profile": "инструменты эстрадного оркестра",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 53.02.02",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "53.02.02",
+          "title": "Музыкальное искусство эстрады (по видам)",
+          "profile": "эстрадное пение",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 53.02.02",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "53.02.03",
+          "title": "Инструментальное исполнительство (по видам инструментов)",
+          "profile": "фортепиано",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 53.02.03",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "53.02.03",
+          "title": "Инструментальное исполнительство (по видам инструментов)",
+          "profile": "оркестровые струнные инструменты",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 53.02.03",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "53.02.03",
+          "title": "Инструментальное исполнительство (по видам инструментов)",
+          "profile": "инструменты народного оркестра",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 53.02.03",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "53.02.03",
+          "title": "Инструментальное исполнительство (по видам инструментов)",
+          "profile": "оркестровые духовые и ударные инструменты",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 53.02.03",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "53.02.04",
+          "title": "Вокальное искусство",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 53.02.04",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "53.02.05",
+          "title": "Сольное и хоровое народное пение (по видам)",
+          "profile": "вид хоровое народное пение",
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 53.02.05",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        },
+        {
+          "code": "53.02.06",
+          "title": "Хоровое дирижирование",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образование, программы СПО, раздел 53.02.06",
+          "sourceUrl": "https://moki.ru/svedeniya/education",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:13.875959Z",
+          "sourceSha256": "69f4b1d5f6d59e690384e79e92ae71a079f3addfea08258482299d6bb3c00348"
+        }
+      ]
+    },
+    {
+      "slug": "college-120130",
+      "contacts": {
+        "telephone": {
+          "value": "+7(49636) 2-46-89",
+          "sourceUrl": "https://baesk.ru/index.php/15-svedeniya-ob-obrazovatelnoj-organizatsii/6-osnovnye-svedeniya",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:07.772271Z",
+          "sourceSha256": "838da71e5a908a7426f7e2213a7ee7aebf8cf1693dc68542b067f4a9fccaa3d5"
+        }
+      },
+      "programs": [
+        {
+          "code": "44.02.02",
+          "title": "Преподавание в начальных классах",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Абитуриенту, список специальностей, строка 44.02.02",
+          "sourceUrl": "https://baesk.ru/index.php/abiturientu",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:10.193394Z",
+          "sourceSha256": "9f4ad20df33bb8279785619f63e7768f9f6642fe329e1673af42304a3b90f36a"
+        },
+        {
+          "code": "38.02.06",
+          "title": "Финансы",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Абитуриенту, список специальностей, строка 38.02.06",
+          "sourceUrl": "https://baesk.ru/index.php/abiturientu",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:10.193394Z",
+          "sourceSha256": "9f4ad20df33bb8279785619f63e7768f9f6642fe329e1673af42304a3b90f36a"
+        },
+        {
+          "code": "43.02.16",
+          "title": "Туризм и гостеприимство",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Абитуриенту, список специальностей, строка 43.02.16",
+          "sourceUrl": "https://baesk.ru/index.php/abiturientu",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:10.193394Z",
+          "sourceSha256": "9f4ad20df33bb8279785619f63e7768f9f6642fe329e1673af42304a3b90f36a"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Абитуриенту, список специальностей, строка 40.02.04",
+          "sourceUrl": "https://baesk.ru/index.php/abiturientu",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:10.193394Z",
+          "sourceSha256": "9f4ad20df33bb8279785619f63e7768f9f6642fe329e1673af42304a3b90f36a"
+        },
+        {
+          "code": "34.02.01",
+          "title": "Сестринское дело",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Абитуриенту, список специальностей, строка 34.02.01",
+          "sourceUrl": "https://baesk.ru/index.php/abiturientu",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:10.193394Z",
+          "sourceSha256": "9f4ad20df33bb8279785619f63e7768f9f6642fe329e1673af42304a3b90f36a"
+        }
+      ]
+    },
+    {
+      "slug": "college-666669040",
+      "contacts": {
+        "telephone": {
+          "value": "+7 495 411 28 41",
+          "sourceUrl": "https://xn----gtbcfrecannh.xn--p1ai/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:20.298182Z",
+          "sourceSha256": "13870fadf5b6921ffe17f2f96194a67677e13bf2cb2c24ffec0b2ce974ea03c3"
+        },
+        "email": {
+          "value": "college.mok@yandex.ru",
+          "sourceUrl": "https://xn----gtbcfrecannh.xn--p1ai/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:46:20.298182Z",
+          "sourceSha256": "13870fadf5b6921ffe17f2f96194a67677e13bf2cb2c24ffec0b2ce974ea03c3"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102273",
+      "contacts": {
+        "telephone": {
+          "value": "(3852) 61-57-01",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizacii/obshhie-svedeniya/kontaktnaya-informaciya-mesto-nahozhdeniya-kontaktnye-telefony-i-adresa-elektronnoj-pochty.html",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:50:59.340127Z",
+          "sourceSha256": "8c847fff8e365842104c89d9f9a20ecf7a9ead114a239a499743c7b5bccc1c44"
+        },
+        "email": {
+          "value": "altgk@22edu.ru",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/svedeniya-ob-obrazovatelnoj-organizacii/obshhie-svedeniya/kontaktnaya-informaciya-mesto-nahozhdeniya-kontaktnye-telefony-i-adresa-elektronnoj-pochty.html",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:50:59.340127Z",
+          "sourceSha256": "8c847fff8e365842104c89d9f9a20ecf7a9ead114a239a499743c7b5bccc1c44"
+        }
+      },
+      "programs": [
+        {
+          "code": "08.01.30",
+          "title": "Электромонтажник слаботочных систем",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 08.01.30",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "08.01.31",
+          "title": "Электромонтажник электрических сетей и электрооборудования",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 08.01.31",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "08.02.01",
+          "title": "Строительство и эксплуатация зданий и сооружений",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 08.02.01",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "08.02.09",
+          "title": "Монтаж, наладка и эксплуатация электрооборудования промышленных и гражданских зданий",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 08.02.09",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "08.02.12",
+          "title": "Строительство и эксплуатация автомобильных дорог, аэродромов и городских путей сообщения",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 08.02.12",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "09.01.04",
+          "title": "Наладчик аппаратных и программных средств инфокоммуникационных систем",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 09.01.04",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "13.01.10",
+          "title": "Электромонтёр по ремонту и обслуживанию электрооборудования (по отраслям)",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 13.01.10",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "15.01.05",
+          "title": "Сварщик (ручной и частично механизированной сварки (наплавки))",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 15.01.05",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "15.02.06",
+          "title": "Монтаж, техническая эксплуатация и ремонт холодильно-компрессорных и теплонасосных машин и установок (по отраслям)",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 15.02.06",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "15.02.16",
+          "title": "Технология машиностроения",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 15.02.16",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "15.02.19",
+          "title": "Сварочное производство",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 15.02.19",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "23.01.17",
+          "title": "Мастер по ремонту и обслуживанию автомобилей",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 23.01.17",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "23.02.01",
+          "title": "Организация перевозок и управление на транспорте (по видам)",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 23.02.01",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "23.02.07",
+          "title": "Техническое обслуживание и ремонт автотранспортных средств",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 23.02.07",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "43.02.16",
+          "title": "Туризм и гостеприимство",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 43.02.16",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        },
+        {
+          "code": "46.02.01",
+          "title": "Документационное обеспечение управления и архивоведение",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образовательные программы 2026/27 учебного года, строка 46.02.01",
+          "sourceUrl": "https://xn--80agvc9a.xn--p1ai/postupayushhemu/obrazovatelnye-programmy-2026-27-uchebnyj-god.html",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:50:56.679574Z",
+          "sourceSha256": "e87212439833204e53a25c23b24a778b2f0e82cdaae3402e4c50c0c78a878929"
+        }
+      ]
+    },
+    {
+      "slug": "college-102277",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (3854) 36-33-76",
+          "sourceUrl": "https://akptib.ru/obshhie-svedeniya/kontakty/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:38.981095Z",
+          "sourceSha256": "aebe576ba79dd696945acca59f9afcd56d5160c31f9879ca290a274445627887"
+        },
+        "email": {
+          "value": "akptb@22edu.ru",
+          "sourceUrl": "https://akptib.ru/obshhie-svedeniya/kontakty/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:38.981095Z",
+          "sourceSha256": "aebe576ba79dd696945acca59f9afcd56d5160c31f9879ca290a274445627887"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102283",
+      "contacts": {
+        "telephone": {
+          "value": "8 (3852) 33-61-00",
+          "sourceUrl": "https://bgpk.edu22.info/%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB/%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:29.050566Z",
+          "sourceSha256": "115286d6924ac6056de4b6863de5fc6dff7ee20c075c039e69d385284c718438"
+        }
+      },
+      "programs": [
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": null,
+          "forms": "очно",
+          "sourceSection": "Перечень реализуемых программ, строка 09.02.07",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        },
+        {
+          "code": "40.02.02",
+          "title": "Правоохранительная деятельность",
+          "profile": null,
+          "forms": "очно, заочно",
+          "sourceSection": "Перечень реализуемых программ, строка 40.02.02",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        },
+        {
+          "code": "44.02.01",
+          "title": "Дошкольное образование",
+          "profile": null,
+          "forms": "очно, заочно",
+          "sourceSection": "Перечень реализуемых программ, строка 44.02.01",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        },
+        {
+          "code": "44.02.02",
+          "title": "Преподавание в начальных классах",
+          "profile": null,
+          "forms": "очно, заочно",
+          "sourceSection": "Перечень реализуемых программ, строка 44.02.02",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        },
+        {
+          "code": "44.02.04",
+          "title": "Специальное дошкольное образование",
+          "profile": null,
+          "forms": "очно",
+          "sourceSection": "Перечень реализуемых программ, строка 44.02.04",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        },
+        {
+          "code": "44.02.05",
+          "title": "Коррекционная педагогика в начальном образовании",
+          "profile": null,
+          "forms": "очно",
+          "sourceSection": "Перечень реализуемых программ, строка 44.02.05",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        },
+        {
+          "code": "53.02.01",
+          "title": "Музыкальное образование",
+          "profile": null,
+          "forms": "очно",
+          "sourceSection": "Перечень реализуемых программ, строка 53.02.01",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        },
+        {
+          "code": "54.02.06",
+          "title": "Изобразительное искусство и черчение",
+          "profile": null,
+          "forms": "очно",
+          "sourceSection": "Перечень реализуемых программ, строка 54.02.06",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        },
+        {
+          "code": "49.02.01",
+          "title": "Физическая культура",
+          "profile": null,
+          "forms": "заочно",
+          "sourceSection": "Перечень реализуемых программ, строка 49.02.01",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        },
+        {
+          "code": "49.02.02",
+          "title": "Адаптивная физическая культура",
+          "profile": null,
+          "forms": "очно",
+          "sourceSection": "Перечень реализуемых программ, строка 49.02.02",
+          "sourceUrl": "https://bgpk.edu22.info/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:32.579368Z",
+          "sourceSha256": "04779272ca3473e7bb641e7cffd050399cc8328ae9975a7ee75a779436d44c68"
+        }
+      ]
+    },
+    {
+      "slug": "college-102327",
+      "contacts": {
+        "telephone": {
+          "value": "+7 (3852) 36-88-23",
+          "sourceUrl": "https://bkt-akps.ru/info/osnovnye-svedeniya",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:27.564937Z",
+          "sourceSha256": "888c3f2c2367c4a059b276fe8e13515a4d0c78bb98315a89dba2386b4a10fee3"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-112117",
+      "contacts": {
+        "telephone": {
+          "value": "8 (38564) 21 3 50",
+          "sourceUrl": "https://kgoupl.edu22.info/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:51.640762Z",
+          "sourceSha256": "53cf3ffecf3d0087e353f5e24103ed7cea389c2f773332f83701c71b167d6800"
+        }
+      },
+      "programs": [
+        {
+          "code": "43.02.15",
+          "title": "Поварское и кондитерское дело",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образование, реализуемые программы, строка 43.02.15",
+          "sourceUrl": "https://kgoupl.edu22.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:53.356549Z",
+          "sourceSha256": "1368ebc977bb3c22e5d2595a26284877bf1b62fff78d1de1c8cce68b6e81bb87"
+        },
+        {
+          "code": "35.02.16",
+          "title": "Эксплуатация и ремонт сельскохозяйственной техники и оборудования",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образование, реализуемые программы, строка 35.02.16",
+          "sourceUrl": "https://kgoupl.edu22.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:53.356549Z",
+          "sourceSha256": "1368ebc977bb3c22e5d2595a26284877bf1b62fff78d1de1c8cce68b6e81bb87"
+        },
+        {
+          "code": "35.01.27",
+          "title": "Мастер сельскохозяйственного производства",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Образование, реализуемые программы, строка 35.01.27",
+          "sourceUrl": "https://kgoupl.edu22.info/sveden/education/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:53.356549Z",
+          "sourceSha256": "1368ebc977bb3c22e5d2595a26284877bf1b62fff78d1de1c8cce68b6e81bb87"
+        }
+      ]
+    },
+    {
+      "slug": "college-102293",
+      "contacts": {
+        "telephone": {
+          "value": "8(38584)3-56-29",
+          "sourceUrl": "https://agroteh.edu22.info/2015-05-18-05-36-23/osnovnye-svedeniya",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:44.050310Z",
+          "sourceSha256": "7297f078aa8e95099e868b5b2a13c6923e1609f6f8e70243653441b9c57a9816"
+        },
+        "email": {
+          "value": "agrkam@mail.ru",
+          "sourceUrl": "https://agroteh.edu22.info/2015-05-18-05-36-23/osnovnye-svedeniya",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:44.050310Z",
+          "sourceSha256": "7297f078aa8e95099e868b5b2a13c6923e1609f6f8e70243653441b9c57a9816"
+        }
+      },
+      "programs": [
+        {
+          "code": "36.02.01",
+          "title": "Ветеринария",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Приёмная комиссия, таблица плана приёма 2026 года, строка 36.02.01",
+          "sourceUrl": "https://agroteh.edu22.info/priemnaya",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:47:47.788995Z",
+          "sourceSha256": "b68f4ad8801d2c601577c7a01ee482d3ec2786d29a6c7567b24676214a96cef9"
+        },
+        {
+          "code": "23.02.01",
+          "title": "Организация перевозок и управление на транспорте (по видам)",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Приёмная комиссия, таблица плана приёма 2026 года, строка 23.02.01",
+          "sourceUrl": "https://agroteh.edu22.info/priemnaya",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:47:47.788995Z",
+          "sourceSha256": "b68f4ad8801d2c601577c7a01ee482d3ec2786d29a6c7567b24676214a96cef9"
+        },
+        {
+          "code": "23.02.07",
+          "title": "Техническое обслуживание и ремонт автотранспортных средств",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Приёмная комиссия, таблица плана приёма 2026 года, строка 23.02.07",
+          "sourceUrl": "https://agroteh.edu22.info/priemnaya",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:47:47.788995Z",
+          "sourceSha256": "b68f4ad8801d2c601577c7a01ee482d3ec2786d29a6c7567b24676214a96cef9"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Приёмная комиссия, таблица плана приёма 2026 года, строка 09.02.11",
+          "sourceUrl": "https://agroteh.edu22.info/priemnaya",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:47:47.788995Z",
+          "sourceSha256": "b68f4ad8801d2c601577c7a01ee482d3ec2786d29a6c7567b24676214a96cef9"
+        },
+        {
+          "code": "43.02.15",
+          "title": "Поварское и кондитерское дело",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Приёмная комиссия, таблица плана приёма 2026 года, строка 43.02.15",
+          "sourceUrl": "https://agroteh.edu22.info/priemnaya",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:47:47.788995Z",
+          "sourceSha256": "b68f4ad8801d2c601577c7a01ee482d3ec2786d29a6c7567b24676214a96cef9"
+        },
+        {
+          "code": "35.02.16",
+          "title": "Эксплуатация и ремонт сельскохозяйственной техники и оборудования",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Приёмная комиссия, таблица плана приёма 2026 года, строка 35.02.16",
+          "sourceUrl": "https://agroteh.edu22.info/priemnaya",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:47:47.788995Z",
+          "sourceSha256": "b68f4ad8801d2c601577c7a01ee482d3ec2786d29a6c7567b24676214a96cef9"
+        },
+        {
+          "code": "15.02.19",
+          "title": "Сварочное производство",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Приёмная комиссия, таблица плана приёма 2026 года, строка 15.02.19",
+          "sourceUrl": "https://agroteh.edu22.info/priemnaya",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:47:47.788995Z",
+          "sourceSha256": "b68f4ad8801d2c601577c7a01ee482d3ec2786d29a6c7567b24676214a96cef9"
+        },
+        {
+          "code": "23.01.17",
+          "title": "Мастер по ремонту и обслуживанию автомобилей",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Приёмная комиссия, таблица плана приёма 2026 года, строка 23.01.17",
+          "sourceUrl": "https://agroteh.edu22.info/priemnaya",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:47:47.788995Z",
+          "sourceSha256": "b68f4ad8801d2c601577c7a01ee482d3ec2786d29a6c7567b24676214a96cef9"
+        }
+      ]
+    },
+    {
+      "slug": "college-102298",
+      "contacts": {
+        "telephone": {
+          "value": "8 - (385) 81-2-72-16",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:56.057109Z",
+          "sourceSha256": "b4654c5cab2a180ec6087720190f95a285a0f316cfb7b4ea6386645411a3fad0"
+        },
+        "email": {
+          "value": "pcollege@22edu.ru",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:56.057109Z",
+          "sourceSha256": "b4654c5cab2a180ec6087720190f95a285a0f316cfb7b4ea6386645411a3fad0"
+        }
+      },
+      "programs": [
+        {
+          "code": "35.02.05",
+          "title": "Агрономия",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 35.02.05",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "36.02.01",
+          "title": "Ветеринария",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 36.02.01",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 40.02.04",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 09.02.07",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 09.02.11",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "23.02.07",
+          "title": "Техническое обслуживание и ремонт автотранспортных средств",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 23.02.07",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": null,
+          "forms": "заочная",
+          "sourceSection": "Реализуемые образовательные программы, раздел 38.02.01",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "35.02.18",
+          "title": "Технология переработки древесины",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 35.02.18",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "19.02.11",
+          "title": "Технология продуктов питания из растительного сырья",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 19.02.11",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "13.01.10",
+          "title": "Электромонтер по ремонту и обслуживанию электрооборудования (по отраслям)",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 13.01.10",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "35.01.15",
+          "title": "Мастер по ремонту и обслуживанию электрооборудования в сельском хозяйстве",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 35.01.15",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        },
+        {
+          "code": "35.01.01",
+          "title": "Мастер по лесному хозяйству",
+          "profile": null,
+          "forms": null,
+          "sourceSection": "Реализуемые образовательные программы, раздел 35.01.01",
+          "sourceUrl": "https://pavlagrteh.edu22.info/sveden/education?view=article&id=668:realizuemye-obrazovatelnye-programmy&catid=2",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:47:59.481055Z",
+          "sourceSha256": "1cb51bbec2c23754774d519fd03bab42f57abf8aa31893fc79b9449c2f269e58"
+        }
+      ]
+    },
+    {
+      "slug": "college-102306",
+      "contacts": {
+        "telephone": {
+          "value": "8 (385 68) 5-81-12",
+          "sourceUrl": "https://sagrar.ru/osnsved.html",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:04.118499Z",
+          "sourceSha256": "171abc2a844de1b46946b2d074472610200c7ac2199dc85f277a36fe07895eed"
+        },
+        "email": {
+          "value": "agrar@22edu.ru",
+          "sourceUrl": "https://sagrar.ru/osnsved.html",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:04.118499Z",
+          "sourceSha256": "171abc2a844de1b46946b2d074472610200c7ac2199dc85f277a36fe07895eed"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-112372",
+      "contacts": {
+        "telephone": {
+          "value": "8 (38594) 22448",
+          "sourceUrl": "https://pu92.edu22.info/2015-05-18-05-36-23/osnovnye-svedeniya",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:18.642097Z",
+          "sourceSha256": "3de1cd8be4c52153224a0849d757f91e027c1855d35b94f0facd881f9c08ab0c"
+        },
+        "email": {
+          "value": "slnptu@rambler.ru",
+          "sourceUrl": "https://pu92.edu22.info/2015-05-18-05-36-23/osnovnye-svedeniya",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:18.642097Z",
+          "sourceSha256": "3de1cd8be4c52153224a0849d757f91e027c1855d35b94f0facd881f9c08ab0c"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-110509",
+      "contacts": {
+        "telephone": {
+          "value": "8-38591-2-70-62",
+          "sourceUrl": "https://altai-ttt.ru/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:28.980741Z",
+          "sourceSha256": "c4a14b6a353402d260c9c3d01cd71616351439eddf10d937b67345aa0ff5c89e"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-112138",
+      "contacts": {
+        "telephone": {
+          "value": "8 385 99 22 1 50",
+          "sourceUrl": "https://pu56.edu22.info/%d0%ba%d0%be%d0%bd%d1%82%d0%b0%d0%ba%d1%82%d1%8b/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:37.143050Z",
+          "sourceSha256": "501be981f7b2d2988ffb6cabd254e4381a76ae6f5ccf7732c76987c0e4eb9b2d"
+        },
+        "email": {
+          "value": "uklpo@22edu.ru",
+          "sourceUrl": "https://pu56.edu22.info/%d0%ba%d0%be%d0%bd%d1%82%d0%b0%d0%ba%d1%82%d1%8b/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:37.143050Z",
+          "sourceSha256": "501be981f7b2d2988ffb6cabd254e4381a76ae6f5ccf7732c76987c0e4eb9b2d"
+        }
+      },
+      "programs": [
+        {
+          "code": "43.01.09",
+          "title": "Повар, кондитер",
+          "profile": null,
+          "forms": "Очно",
+          "sourceSection": "Основные образовательные программы, строка 43.01.09",
+          "sourceUrl": "https://pu56.edu22.info/%d0%b3%d0%bb%d0%b0%d0%b2%d0%bd%d0%b0%d1%8f-%d1%81%d1%82%d1%80%d0%b0%d0%bd%d0%b8%d1%86%d0%b0/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:33.480878Z",
+          "sourceSha256": "569160db9c882d2624930aa506c175d76b47b8d598a733aa28724e406cbc12f0"
+        },
+        {
+          "code": "35.02.16",
+          "title": "Эксплуатация и ремонт сельскохозяйственной техники и оборудования",
+          "profile": null,
+          "forms": "Очно",
+          "sourceSection": "Основные образовательные программы, строка 35.02.16",
+          "sourceUrl": "https://pu56.edu22.info/%d0%b3%d0%bb%d0%b0%d0%b2%d0%bd%d0%b0%d1%8f-%d1%81%d1%82%d1%80%d0%b0%d0%bd%d0%b8%d1%86%d0%b0/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:33.480878Z",
+          "sourceSha256": "569160db9c882d2624930aa506c175d76b47b8d598a733aa28724e406cbc12f0"
+        },
+        {
+          "code": "35.01.27",
+          "title": "Мастер сельскохозяйственного производства",
+          "profile": null,
+          "forms": "Очно",
+          "sourceSection": "Основные образовательные программы, строка 35.01.27",
+          "sourceUrl": "https://pu56.edu22.info/%d0%b3%d0%bb%d0%b0%d0%b2%d0%bd%d0%b0%d1%8f-%d1%81%d1%82%d1%80%d0%b0%d0%bd%d0%b8%d1%86%d0%b0/%d0%be%d0%b1%d1%80%d0%b0%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:33.480878Z",
+          "sourceSha256": "569160db9c882d2624930aa506c175d76b47b8d598a733aa28724e406cbc12f0"
+        }
+      ]
+    },
+    {
+      "slug": "college-111424",
+      "contacts": {
+        "telephone": {
+          "value": "(3852)40-16-80",
+          "sourceUrl": "https://al-tt.ru/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:35.721222Z",
+          "sourceSha256": "cf637778e338a6df1f54c123410644dacecd6e2c07ec0222bca07986a5e969ae"
+        },
+        "email": {
+          "value": "att@22edu.ru",
+          "sourceUrl": "https://al-tt.ru/stryktyra",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:40.197744Z",
+          "sourceSha256": "5755a63c5a0a24324645b53a5a70c4df4d503765b5a18b059afe0c761ee7c768"
+        }
+      },
+      "programs": []
+    },
+    {
+      "slug": "college-102276",
+      "contacts": {
+        "telephone": {
+          "value": "(38565) 22-4-12",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        "email": {
+          "value": "volcollege@22edu.ru",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        }
+      },
+      "programs": [
+        {
+          "code": "09.02.07",
+          "title": "Информационные системы и программирование",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 09.02.07",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "09.02.11",
+          "title": "Разработка и управление программным обеспечением",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 09.02.11",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "09.02.09",
+          "title": "Веб-разработка",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 09.02.09",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "38.02.01",
+          "title": "Экономика и бухгалтерский учет (по отраслям)",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 38.02.01",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "38.02.07",
+          "title": "Банковское дело",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 38.02.07",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "23.02.07",
+          "title": "Техническое обслуживание и ремонт автотранспортных средств",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 23.02.07",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "40.02.04",
+          "title": "Юриспруденция",
+          "profile": null,
+          "forms": "очная, заочная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 40.02.04",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "43.01.09",
+          "title": "Повар, кондитер",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 43.01.09",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "35.01.15",
+          "title": "Мастер по ремонту и обслуживанию электрооборудования в сельском хозяйстве",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 35.01.15",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "35.01.27",
+          "title": "Мастер сельскохозяйственного производства",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 35.01.27",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        },
+        {
+          "code": "35.01.01",
+          "title": "Мастер по лесному хозяйству",
+          "profile": null,
+          "forms": "очная",
+          "sourceSection": "Образование, таблица профессий и специальностей СПО, строка 35.01.01",
+          "sourceUrl": "https://volcollege.ru/about/obrazovanie.php",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:41.296289Z",
+          "sourceSha256": "12d13b7d7d1a8babedaacd977f5f469a0416d1f673322621e1dcfd4fd6244017"
+        }
+      ]
+    },
+    {
+      "slug": "college-111980",
+      "contacts": {
+        "telephone": {
+          "value": "(38595) 99102",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=543",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:49.564846Z",
+          "sourceSha256": "1f9ae9e5ea5758d2ccbc81cd71f9b3b9ccf140f00fb7656f94d9de1c4d8a32a2"
+        },
+        "email": {
+          "value": "zpt@22edu.ru",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=543",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:49.564846Z",
+          "sourceSha256": "1f9ae9e5ea5758d2ccbc81cd71f9b3b9ccf140f00fb7656f94d9de1c4d8a32a2"
+        }
+      },
+      "programs": [
+        {
+          "code": "08.02.09",
+          "title": "Монтаж, наладка и эксплуатация электрооборудования промышленных и гражданских зданий",
+          "profile": null,
+          "forms": "очное",
+          "sourceSection": "Абитуриенту, сведения о приёме в Заринске в 2026/27 году, таблица 1, строка 08.02.09",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=76",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:48:47.786877Z",
+          "sourceSha256": "2a33dfe8974e3e7af77523a9b0f6aa991873eb9274b0ae32623d124bad6f649b"
+        },
+        {
+          "code": "15.02.19",
+          "title": "Сварочное производство",
+          "profile": null,
+          "forms": "очное",
+          "sourceSection": "Абитуриенту, сведения о приёме в Заринске в 2026/27 году, таблица 1, строка 15.02.19",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=76",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:48:47.786877Z",
+          "sourceSha256": "2a33dfe8974e3e7af77523a9b0f6aa991873eb9274b0ae32623d124bad6f649b"
+        },
+        {
+          "code": "08.01.27",
+          "title": "Мастер общестроительных работ",
+          "profile": null,
+          "forms": "очное",
+          "sourceSection": "Абитуриенту, сведения о приёме в Заринске в 2026/27 году, таблица 1, строка 08.01.27",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=76",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:48:47.786877Z",
+          "sourceSha256": "2a33dfe8974e3e7af77523a9b0f6aa991873eb9274b0ae32623d124bad6f649b"
+        },
+        {
+          "code": "09.01.03",
+          "title": "Оператор информационных систем и ресурсов",
+          "profile": null,
+          "forms": "очное",
+          "sourceSection": "Абитуриенту, сведения о приёме в Заринске в 2026/27 году, таблица 1, строка 09.01.03",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=76",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:48:47.786877Z",
+          "sourceSha256": "2a33dfe8974e3e7af77523a9b0f6aa991873eb9274b0ae32623d124bad6f649b"
+        },
+        {
+          "code": "13.01.10",
+          "title": "Электромонтер по ремонту и обслуживанию электрооборудования (по отраслям)",
+          "profile": null,
+          "forms": "очное",
+          "sourceSection": "Абитуриенту, сведения о приёме в Заринске в 2026/27 году, таблица 1, строка 13.01.10",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=76",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:48:47.786877Z",
+          "sourceSha256": "2a33dfe8974e3e7af77523a9b0f6aa991873eb9274b0ae32623d124bad6f649b"
+        },
+        {
+          "code": "15.01.35",
+          "title": "Мастер слесарных работ",
+          "profile": null,
+          "forms": "очное",
+          "sourceSection": "Абитуриенту, сведения о приёме в Заринске в 2026/27 году, таблица 1, строка 15.01.35",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=76",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:48:47.786877Z",
+          "sourceSha256": "2a33dfe8974e3e7af77523a9b0f6aa991873eb9274b0ae32623d124bad6f649b"
+        },
+        {
+          "code": "15.01.37",
+          "title": "Слесарь-наладчик контрольно-измерительных приборов и автоматики",
+          "profile": null,
+          "forms": "очное",
+          "sourceSection": "Абитуриенту, сведения о приёме в Заринске в 2026/27 году, таблица 1, строка 15.01.37",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=76",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:48:47.786877Z",
+          "sourceSha256": "2a33dfe8974e3e7af77523a9b0f6aa991873eb9274b0ae32623d124bad6f649b"
+        },
+        {
+          "code": "29.01.33",
+          "title": "Мастер по изготовлению швейных изделий",
+          "profile": null,
+          "forms": "очное",
+          "sourceSection": "Абитуриенту, сведения о приёме в Заринске в 2026/27 году, таблица 1, строка 29.01.33",
+          "sourceUrl": "https://zpt.edu22.info/?page_id=76",
+          "sourceYear": 2026,
+          "checkedAt": "2026-12-30T20:48:47.786877Z",
+          "sourceSha256": "2a33dfe8974e3e7af77523a9b0f6aa991873eb9274b0ae32623d124bad6f649b"
+        }
+      ]
+    },
+    {
+      "slug": "college-112260",
+      "contacts": {
+        "telephone": {
+          "value": "8 (38582) 21150",
+          "sourceUrl": "https://rlpo-22.com.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:52.745962Z",
+          "sourceSha256": "b0f5c825df7fd7e94183827a26ff32a9e05064502418bea13d305839c3c61f4f"
+        },
+        "email": {
+          "value": "pu70altai@22edu.ru",
+          "sourceUrl": "https://rlpo-22.com.ru/sveden/common/",
+          "sourceYear": null,
+          "checkedAt": "2026-12-30T20:48:52.745962Z",
+          "sourceSha256": "b0f5c825df7fd7e94183827a26ff32a9e05064502418bea13d305839c3c61f4f"
+        }
+      },
+      "programs": []
     }
   ]
 }

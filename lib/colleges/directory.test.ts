@@ -82,6 +82,89 @@ describe("college directory", () => {
     expect(searchColleges({ ...unknown, grade: "11" }).total).toBe(0);
   });
 
+  it("matches the code, grade, funding and form within one group in the selected year", () => {
+    const query = {
+      q: "Петербургский архитектурно 07.02.01",
+      year: "2027",
+      grade: "11",
+      form: "full",
+      funding: "budget",
+    };
+    expect(searchColleges(query).entries.map(({ slug }) => slug)).toEqual([
+      "college-109725",
+    ]);
+    for (const change of [
+      { grade: "9" },
+      { funding: "paid" },
+      { form: "distance" },
+      { q: "Петербургский архитектурно 07.02.01 08.02.01" },
+    ]) {
+      expect(searchColleges({ ...query, ...change }).total).toBe(0);
+    }
+    const older = { ...query, year: "2026", grade: "9" };
+    expect(searchColleges(older).total).toBe(0);
+    expect(searchColleges({ ...older, funding: "paid" }).total).toBe(1);
+    const evening = {
+      ...query,
+      year: "2026",
+      q: "Петербургский архитектурно 08.02.01",
+      form: "distance",
+    };
+    expect(searchColleges(evening).total).toBe(0);
+    expect(searchColleges({ ...evening, funding: "paid" }).total).toBe(1);
+  });
+
+  it("учитывает варианты названия города и не сбрасывает город из другого региона", () => {
+    const query = { region: "Московская область", year: "2026" };
+    for (const [city, slug] of [
+      ["Королёв", "college-104887"],
+      ["Королев", "college-104887"],
+      ["Щелково", "college-111121"],
+      ["Щёлково", "college-111121"],
+      ["д. Долгое Ледово", "college-111121"],
+      ["Долгое Ледово", "college-111121"],
+    ]) {
+      expect(
+        searchColleges({ ...query, city }).entries.map((c) => c.slug),
+      ).toEqual([slug]);
+    }
+    expect(
+      searchColleges({ region: "г.Москва", city: "Химки", year: "2027" }),
+    ).toMatchObject({ city: "Химки", total: 0 });
+  });
+
+  it("находит площадку в Козино без указания года", () => {
+    const result = searchColleges({
+      city: "Козино",
+      region: "Московская область",
+      q: "Подмосковье",
+    });
+    expect(result.entries.map((c) => c.slug)).toEqual(["college-111197"]);
+    expect(result.city).toBe("Козино");
+  });
+
+  it("searches the teaching site instead of assigning the whole order to the legal address", () => {
+    const query = {
+      region: "Московская область",
+      year: "2027",
+      city: "Химки",
+      grade: "9",
+      q: "34.02.01",
+      funding: "budget",
+    };
+    expect(searchColleges(query).entries.map((c) => c.slug)).toEqual([
+      "college-111197",
+    ]);
+    expect(searchColleges({ ...query, city: "Солнечногорск" }).total).toBe(0);
+    expect(
+      searchColleges({
+        region: query.region,
+        year: "2027",
+        city: "Воскресенск",
+      }).total,
+    ).toBe(0);
+  });
+
   it("lists a college with two matching plans only once", () => {
     const params = {
       grade: "11",

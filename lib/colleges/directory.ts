@@ -1,4 +1,11 @@
-import { collegeAdmissionYears, hasCollegeIntake } from "./admissions";
+import {
+  collegeTeachingCities,
+  resolveCollegeCity,
+  sameCollegeCity,
+  collegeFilters,
+  collegeAdmissionYears,
+  hasCollegeIntake,
+} from "./admissions";
 import { collegeEntries, normalize } from "./registry";
 
 export * from "./registry";
@@ -18,11 +25,16 @@ export const collegeRegions = [
 
 export function collegeCities(region: string) {
   return [
-    ...new Set(
-      collegeEntries
+    ...new Set([
+      ...collegeTeachingCities(region).map(
+        (name) => resolveCollegeCity(name) ?? name,
+      ),
+      ...collegeEntries
         .filter((entry) => !region || entry.region === region)
-        .flatMap((entry) => (entry.city ? [entry.city] : [])),
-    ),
+        .flatMap((entry) =>
+          entry.city ? [resolveCollegeCity(entry.city) ?? entry.city] : [],
+        ),
+    ]),
   ].sort(compare);
 }
 
@@ -37,8 +49,8 @@ export function searchColleges(
       : "";
   const cities = collegeCities(region);
   const city =
-    typeof params.city === "string" && cities.includes(params.city)
-      ? params.city
+    typeof params.city === "string"
+      ? (resolveCollegeCity(params.city) ?? "")
       : "";
   const ownership =
     params.ownership === "public" || params.ownership === "private"
@@ -50,17 +62,26 @@ export function searchColleges(
       : "";
   const grade =
     params.grade === "9" || params.grade === "11" ? params.grade : "";
-  const tokens = normalize(query).split(" ").filter(Boolean);
+  const code = query.match(/(?:^|\s)(\d{2}\.0[12]\.\d{2})(?=\s|$)/)?.[1];
+  const filters = collegeFilters({ ...params, code, city: undefined });
+  const filtered = !!year || Object.values(filters).some(Boolean);
+  if (city && filtered) filters.city = city;
+  const tokens = normalize(code ? query.replace(code, " ") : query)
+    .split(" ")
+    .filter(Boolean);
   const matches = indexed.filter(
     ({ entry, text }) =>
       (!region || entry.region === region) &&
-      (!city || entry.city === city) &&
+      (filtered ||
+        !city ||
+        sameCollegeCity(entry.city, city) ||
+        hasCollegeIntake(entry.slug, undefined, { city })) &&
       (!ownership || entry.ownership === ownership) &&
-      ((!year && !grade) ||
+      (!filtered ||
         hasCollegeIntake(
           entry.slug,
           year ? Number(year) : undefined,
-          grade === "9" ? 9 : grade === "11" ? 11 : undefined,
+          filters,
         )) &&
       tokens.every((token) => text.includes(token)),
   );
@@ -79,6 +100,7 @@ export function searchColleges(
     ownership,
     year,
     years: collegeAdmissionYears,
+    filters,
     grade,
     page,
     pages,
