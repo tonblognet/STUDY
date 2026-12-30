@@ -62,7 +62,7 @@ type PublishedCatalog = {
 };
 const publishedCache = new WeakMap<
   PrismaClient,
-  { revisionId: string; loading: Promise<PublishedCatalog> }
+  { revisionId: string; checksum: string; loading: Promise<PublishedCatalog> }
 >();
 
 function deepFreeze<T>(value: T): T {
@@ -85,14 +85,21 @@ export async function readPublishedCatalog(
   const head = await db.catalogHead.findUnique({
     where: { id: "public" },
     select: {
-      revision: { select: { id: true, status: true, reviewedAt: true } },
+      revision: {
+        select: { id: true, status: true, reviewedAt: true, checksum: true },
+      },
     },
   });
   if (!head?.revision || head.revision.status !== "PUBLISHED")
     throw new CatalogError("Каталог ещё не опубликован", 503);
-  const { id: revisionId, reviewedAt } = head.revision;
+  const { id: revisionId, reviewedAt, checksum } = head.revision;
   const cached = publishedCache.get(db);
-  if (!refresh && cached?.revisionId === revisionId) return cached.loading;
+  if (
+    !refresh &&
+    cached?.revisionId === revisionId &&
+    cached.checksum === checksum
+  )
+    return cached.loading;
   // Share the first read too. Concurrent requests must not each download,
   // hash and parse a multi-megabyte snapshot before any one of them finishes.
   const loading = (async () => {
@@ -103,7 +110,11 @@ export async function readPublishedCatalog(
     >`
       SELECT checksum, payload::text AS payload FROM "CatalogRevision" WHERE id = ${revisionId}`;
     const payload: unknown = revision ? JSON.parse(revision.payload) : null;
-    if (!revision || catalogChecksum(payload) !== revision.checksum)
+    if (
+      !revision ||
+      revision.checksum !== checksum ||
+      catalogChecksum(payload) !== checksum
+    )
       throw new CatalogError("Нарушена целостность публикации каталога", 503);
     return deepFreeze({
       revisionId,
@@ -111,7 +122,7 @@ export async function readPublishedCatalog(
       snapshot: parseCatalog(payload),
     });
   })();
-  publishedCache.set(db, { revisionId, loading });
+  publishedCache.set(db, { revisionId, checksum, loading });
   loading.catch(() => {
     if (publishedCache.get(db)?.loading === loading) publishedCache.delete(db);
   });
@@ -301,7 +312,7 @@ export async function reviewCatalog(
 ) {
   assertCatalogEditor(options.actor);
   const reason = reasonText(options.reason);
-  let verified: PublishedCatalog | undefined;
+  let verified: { publication: PublishedCatalog; checksum: string } | undefined;
   const result = await db.$transaction(
     async (tx) => {
       await tx.$queryRaw`SELECT "id" FROM "CatalogHead" WHERE "id" = 'public' FOR UPDATE`;
@@ -341,9 +352,12 @@ export async function reviewCatalog(
         await validateOfferingSets(tx, snapshot);
         await syncCatalogEntities(tx, snapshot);
         verified = {
-          revisionId: id,
-          publishedAt: reviewedAt.toISOString(),
-          snapshot,
+          checksum: revision.checksum,
+          publication: {
+            revisionId: id,
+            publishedAt: reviewedAt.toISOString(),
+            snapshot,
+          },
         };
       }
       const status = decision === "publish" ? "PUBLISHED" : "REJECTED";
@@ -380,8 +394,12 @@ export async function reviewCatalog(
   // Only after COMMIT can the publishing process reuse this exact snapshot.
   // Every read still checks the head. Other processes verify their own copy.
   if (verified) {
-    const loading = Promise.resolve(deepFreeze(verified));
-    publishedCache.set(db, { revisionId: id, loading });
+    const loading = Promise.resolve(deepFreeze(verified.publication));
+    publishedCache.set(db, {
+      revisionId: id,
+      checksum: verified.checksum,
+      loading,
+    });
   }
   return result;
 }

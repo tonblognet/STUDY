@@ -279,10 +279,165 @@ describe("search rows", () => {
     }
   });
 
+  it("warms the offering sets from the same client as the head", async () => {
+    const { snapshot, sets } = externalizeOfferings({
+      ...catalog,
+      programs: [],
+      universities: [{ ...university, slug: "sample" }],
+      directoryDetails: [
+        { ...details, offerings: [offering({ id: "local" })] },
+      ],
+    });
+    const query = vi
+      .fn()
+      .mockResolvedValue([
+        { setDigest: sets[0].digest, data: JSON.stringify(sets[0].offerings) },
+      ]);
+    published.mockResolvedValue({ snapshot, revisionId: "local" });
+    const client = { $queryRaw: query } as unknown as NonNullable<
+      Parameters<typeof warmPublishedSearch>[1]
+    >;
+    expect(await warmPublishedSearch("local", client)).toBe(true);
+    expect(query).toHaveBeenCalledTimes(1);
+    expect(published).toHaveBeenCalledWith(client);
+  });
+
   it("survives the stored form unchanged", () => {
     expect(unpackSearchRows(packSearchRows(rows))).toEqual(rows);
     expect(packSearchRows(rows).urls).toEqual([
       "https://example.edu/sveden/education",
+    ]);
+  });
+
+  it("rechecks the index for a restored snapshot with the same revision ID", async () => {
+    const source = (id: string) => {
+      const { snapshot, sets } = externalizeOfferings({
+        ...catalog,
+        programs: [],
+        universities: [{ ...university, slug: "sample" }],
+        directoryDetails: [{ ...details, offerings: [offering({ id })] }],
+      });
+      read.mockResolvedValueOnce([
+        {
+          setDigest: sets[0].digest,
+          data: JSON.stringify(sets[0].offerings),
+        },
+      ]);
+      return {
+        snapshot,
+        revisionId: "restored",
+        publishedAt: new Date().toISOString(),
+      };
+    };
+    vi.stubEnv("CATALOG_STORAGE", "database");
+    try {
+      const first = source("before");
+      const restored = source("after");
+      const old = await searchIndex(first);
+      const fresh = await searchIndex(restored);
+      expect(fresh.rows.map((r) => r.id)).toEqual(["l:sample:after"]);
+      expect(old.rows.map((r) => r.id)).toEqual(["l:sample:before"]);
+      expect(await searchIndex(first)).toBe(old);
+    } finally {
+      vi.unstubAllEnvs();
+      read.mockReset();
+    }
+  });
+
+  it("discards earlier batches if a later set has a different digest", async () => {
+    const first = Array.from({ length: 10_000 }, (_, i) =>
+      offering({ id: String(i) }),
+    );
+    const last = [offering({ id: "tail" })];
+    const { snapshot, sets } = externalizeOfferings({
+      ...catalog,
+      programs: [],
+      universities: ["sample", "second"].map((slug) => ({
+        ...university,
+        slug,
+      })),
+      directoryDetails: [
+        { ...details, offerings: first },
+        { ...details, universitySlug: "second", offerings: last },
+      ],
+    });
+    const source = {
+      snapshot,
+      revisionId: "batched",
+      publishedAt: new Date().toISOString(),
+    };
+    const stored = sets.map(({ digest, offerings }) => [
+      { setDigest: digest, data: JSON.stringify(offerings) },
+    ]);
+    read
+      .mockReset()
+      .mockResolvedValueOnce(stored[0])
+      .mockResolvedValueOnce([
+        {
+          ...stored[1][0],
+          data: JSON.stringify([{ ...last[0], sourceYear: 2020 }]),
+        },
+      ])
+      .mockResolvedValueOnce(stored[0])
+      .mockResolvedValueOnce(stored[1]);
+    vi.stubEnv("CATALOG_STORAGE", "database");
+    try {
+      await expect(searchIndex(source)).rejects.toMatchObject({ status: 503 });
+      const [a, b] = await Promise.all([
+        searchIndex(source),
+        searchIndex(source),
+      ]);
+      expect(a).toBe(b);
+      expect(a.rows.map((row) => row.id).sort()).toEqual([
+        "l:sample:0",
+        "l:second:tail",
+      ]);
+      expect(read).toHaveBeenCalledTimes(4);
+    } finally {
+      vi.unstubAllEnvs();
+      read.mockReset();
+    }
+  });
+
+  it("keeps the original Russian order for equivalent titles and separate forms for each row", () => {
+    const universities = [
+      { ...university, slug: "sample", shortName: "Я" },
+      { ...university, slug: "second", shortName: "А" },
+    ];
+    const source = { universities, programs: [], directoryDetails: [] };
+    const entries = buildSearchRows(source, [
+      {
+        universitySlug: "sample",
+        offerings: [
+          offering({
+            id: "m",
+            code: "01.04.01",
+            level: "Высшее образование",
+            title: "Йога",
+          }),
+          offering({
+            id: "b",
+            code: "01.03.01",
+            level: "Высшее образование",
+            title: "Анализ",
+          }),
+        ],
+      },
+      {
+        universitySlug: "second",
+        offerings: [offering({ id: "s", title: "И\u0306ога" })],
+      },
+    ]);
+    expect(entries.map((row) => row.level)).toEqual([
+      "master",
+      "bachelor",
+      "bachelor",
+    ]);
+    expect(entries[0].forms).not.toBe(entries[1].forms);
+    expect(prepare(entries, source).rows.map((row) => row.id)).toEqual([
+      "l:sample:b",
+      "l:second:s",
+      "l:sample:m",
     ]);
   });
 

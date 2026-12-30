@@ -3,7 +3,7 @@ import { offeringSetDigest } from "./offering-sets";
 import type { UniversityOffering } from "@/lib/directory/model";
 import { generatedSearchRows } from "./generated";
 import {
-  buildSearchRows,
+  createSearchBuilder,
   listingForms,
   listingLevels,
   normalizeSearchText,
@@ -150,6 +150,7 @@ export function prepare(
   const regionCounts = new Map<string, number>();
   const indexed: IndexedRow[] = [];
   const schoolText = new Map<string, string>();
+  const titles = new Map<string, string>();
   const campusById = new Map(
     catalog.programs.map((p) => ["p:" + p.slug, p.campus]),
   );
@@ -187,6 +188,11 @@ export function prepare(
         university.region,
         (regionCounts.get(university.region) ?? 0) + 1,
       );
+    let titleText = titles.get(row.title);
+    if (titleText === undefined) {
+      titleText = normalizeSearchText(row.title);
+      titles.set(row.title, titleText);
+    }
     indexed.push({
       ...row,
       href:
@@ -204,17 +210,27 @@ export function prepare(
       region: university.region,
       universityName: university.shortName,
       group: directionGroupOf(row.code) ?? "",
-      titleText: normalizeSearchText(row.title),
+      titleText,
     });
   }
   // Default order: records with published conditions first, then by title.
   const weight = (row: IndexedRow) =>
     (row.kind === "program" ? 0 : 2) + (row.budget || row.paid ? 0 : 1);
   const compare = new Intl.Collator("ru").compare;
+  // Sort distinct titles once. Collation can consider non-identical strings
+  // equal, in which case the university still has to break the tie.
+  const titleOrder = new Map<string, number>();
+  let rank = 0;
+  let previous: string | undefined;
+  for (const title of [...new Set(titles.values())].sort(compare)) {
+    if (previous !== undefined && compare(previous, title)) rank++;
+    titleOrder.set(title, rank);
+    previous = title;
+  }
   indexed.sort(
     (a, b) =>
       weight(a) - weight(b) ||
-      compare(a.titleText, b.titleText) ||
+      titleOrder.get(a.titleText)! - titleOrder.get(b.titleText)! ||
       compare(a.universityName, b.universityName),
   );
   return {
@@ -226,31 +242,46 @@ export function prepare(
 }
 
 const prepared = new WeakMap<SearchRow[], SearchIndex>();
-const databaseIndexes = new Map<string, Promise<SearchIndex>>();
+// A restored publication can reuse an ID. Share a build only for the exact
+// validated snapshot, and let superseded snapshots and indexes be collected.
+const databaseIndexes = new WeakMap<CatalogSnapshot, Promise<SearchIndex>>();
+
+function* offeringBatches(catalog: CatalogSnapshot) {
+  let batch: { universitySlug: string; digest: string; count: number }[] = [];
+  let size = 0;
+  for (const { universitySlug, offeringSet } of catalog.directoryDetails) {
+    if (!offeringSet) continue;
+    if (size && size + offeringSet.count > 10_000) {
+      yield batch;
+      batch = [];
+      size = 0;
+    }
+    batch.push({ universitySlug, ...offeringSet });
+    size += offeringSet.count;
+  }
+  if (batch.length) yield batch;
+}
 
 async function databaseIndex(
-  key: string,
   catalog: CatalogSnapshot,
+  client = prisma,
 ): Promise<SearchIndex> {
-  const cached = databaseIndexes.get(key);
+  const cached = databaseIndexes.get(catalog);
   if (cached) return cached;
   const building = (async () => {
-    const external = catalog.directoryDetails.filter((row) => row.offeringSet);
-    const digests = external.map((row) => row.offeringSet!.digest);
-    // One ordered JSON string per immutable set. Avoid converting tens of
-    // thousands of nested objects to the ORM's intermediate representation.
-    const stored = external.length
-      ? await prisma.$queryRaw<{ setDigest: string; data: string }[]>`
+    const builder = createSearchBuilder(catalog);
+    // Keep only one batch of JSON strings live. Do not expose partial rows
+    // if a later set fails its count or canonical digest check.
+    for (const batch of offeringBatches(catalog)) {
+      const digests = batch.map(({ digest }) => digest);
+      const stored = await client.$queryRaw<
+        { setDigest: string; data: string }[]
+      >`
           SELECT "setDigest", json_agg(data ORDER BY position)::text AS data
           FROM "CatalogOffering" WHERE "setDigest" = ANY(${digests}::text[])
-          GROUP BY "setDigest"`
-      : [];
-    const byDigest = new Map(stored.map((row) => [row.setDigest, row.data]));
-    // Keep only one decoded set live at a time. Identical sets may occur
-    // under several universities, so iterate the references in catalog order.
-    function* sets() {
-      for (const { offeringSet, universitySlug } of external) {
-        const { digest, count } = offeringSet!;
+          GROUP BY "setDigest"`;
+      const byDigest = new Map(stored.map((row) => [row.setDigest, row.data]));
+      for (const { digest, count, universitySlug } of batch) {
         const data = byDigest.get(digest);
         const offerings: UniversityOffering[] | null = data
           ? JSON.parse(data)
@@ -261,18 +292,15 @@ async function databaseIndex(
           offeringSetDigest(offerings) !== digest
         )
           throw new CatalogError("Нарушена целостность перечня вуза", 503);
-        yield { universitySlug, offerings };
+        builder.append({ universitySlug, offerings });
       }
     }
-    const rows = buildSearchRows(catalog, sets());
-    byDigest.clear();
-    return prepare(rows, catalog);
+    return prepare(builder.rows, catalog);
   })();
-  databaseIndexes.set(key, building);
-  while (databaseIndexes.size > 2)
-    databaseIndexes.delete(databaseIndexes.keys().next().value!);
+  databaseIndexes.set(catalog, building);
   building.catch(() => {
-    if (databaseIndexes.get(key) === building) databaseIndexes.delete(key);
+    if (databaseIndexes.get(catalog) === building)
+      databaseIndexes.delete(catalog);
   });
   return building;
 }
@@ -290,10 +318,7 @@ export async function searchIndex(
     }
     return index;
   }
-  return databaseIndex(
-    publication.revisionId ?? "unpublished",
-    publication.snapshot,
-  );
+  return databaseIndex(publication.snapshot);
 }
 
 /** Prime only the committed head. Simultaneous readers share the same build.
@@ -301,7 +326,7 @@ export async function searchIndex(
 export async function warmPublishedSearch(revisionId: string, client = prisma) {
   const head = await readPublishedCatalog(client);
   if (head.revisionId !== revisionId) return false;
-  await databaseIndex(revisionId, head.snapshot);
+  await databaseIndex(head.snapshot, client);
   return true;
 }
 

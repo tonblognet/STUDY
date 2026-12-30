@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import type { PrismaClient } from "@prisma/client";
 import { baselineCatalog } from "./baseline";
-import { parseCatalog } from "./schema";
+import { parseCatalog, sourcedSchema } from "./schema";
+import { z } from "zod";
 import { catalogChecksum, catalogDiff } from "./diff";
 import { applyProgramEdit } from "./program-edit";
 import {
@@ -39,6 +40,25 @@ function scopedCatalog(...slugs: string[]): CatalogSnapshot {
 }
 
 describe("catalog publication boundaries", () => {
+  it("validates the full source URL and distinguishes credentials from @ in a path", () => {
+    const schema = sourcedSchema(z.number());
+    const valid = (sourceUrl: string) =>
+      schema.safeParse({
+        ...repositoryCatalog.programs[0].budgetPlacesValue,
+        sourceUrl,
+      }).success;
+    expect(valid("https://example.org/@admission")).toBe(true);
+    expect(valid("https://example.org/programs")).toBe(true);
+    for (const address of [
+      "https://user@example.org/",
+      "https://:test@example.org/",
+      "https://%75ser@example.org/",
+      "ftp://example.org/",
+      "https://",
+      "https://user@",
+    ])
+      expect(valid(address)).toBe(false);
+  });
   it("retries a failed shared read and scopes the snapshot to its database client", async () => {
     const snapshot = scopedCatalog("mgu");
     const revision = {
@@ -55,6 +75,7 @@ describe("catalog publication boundaries", () => {
           findUnique: async () => ({
             revision: {
               id: "shared-id",
+              checksum: revision.checksum,
               status: "PUBLISHED",
               reviewedAt: new Date(),
             },
@@ -72,6 +93,15 @@ describe("catalog publication boundaries", () => {
     expect(await readPublishedCatalog(db)).toBe(first);
     expect(await readPublishedCatalog(client())).not.toBe(first);
     expect(readRevision).toHaveBeenCalledTimes(3);
+
+    // Restoring another database can put another publication under this id.
+    const restored = scopedCatalog("madi");
+    revision.payload = JSON.stringify(restored);
+    revision.checksum = catalogChecksum(restored);
+    const next = await readPublishedCatalog(db);
+    expect(next.snapshot.universities[0].slug).toBe("madi");
+    expect(next).not.toBe(first);
+    expect(readRevision).toHaveBeenCalledTimes(4);
   });
   it("preserves reviewed partner course links without accepting arbitrary destinations", () => {
     const snapshot = scopedCatalog("hse");
@@ -244,23 +274,28 @@ describe("catalog publication boundaries", () => {
         /snapshot.*baseRevisionId/,
       );
     }
-    expect(
-      parseImportEnvelope({ snapshot: repositoryCatalog, baseRevisionId: null })
-        .snapshot.programs,
-    ).toEqual(repositoryCatalog.programs);
   });
-  it("accepts every existing program, source profile and separate creative campaign", () => {
-    const snapshot = parseCatalog(repositoryCatalog);
-    expect(snapshot.programs.map(({ id }) => id)).toEqual(
-      programs.map(({ id }) => id),
-    );
-    expect(snapshot.universities).toHaveLength(universities.length);
-    expect(snapshot.admissionCampaigns[0].groups).toHaveLength(5);
-    expect(
-      snapshot.programs.find((row) => row.slug === "mgu-01-05-01-1")
-        ?.passingScore,
-    ).toBeNull();
-  });
+  it(
+    "accepts every existing program, source profile and separate creative campaign",
+    { timeout: 30_000 },
+    () => {
+      // The full envelope validates the entire repository through parseCatalog.
+      const { snapshot } = parseImportEnvelope({
+        snapshot: repositoryCatalog,
+        baseRevisionId: null,
+      });
+      expect(snapshot.programs).toEqual(repositoryCatalog.programs);
+      expect(snapshot.programs.map(({ id }) => id)).toEqual(
+        programs.map(({ id }) => id),
+      );
+      expect(snapshot.universities).toHaveLength(universities.length);
+      expect(snapshot.admissionCampaigns[0].groups).toHaveLength(5);
+      expect(
+        snapshot.programs.find((row) => row.slug === "mgu-01-05-01-1")
+          ?.passingScore,
+      ).toBeNull();
+    },
+  );
   it("rejects untrusted domains, malformed dates and inconsistent public values", () => {
     for (const mutate of [
       (s: CatalogSnapshot) => {

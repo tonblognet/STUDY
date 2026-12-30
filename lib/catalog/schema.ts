@@ -20,15 +20,14 @@ const date = text.refine(
   (value) => Number.isFinite(Date.parse(value)),
   "Некорректная дата",
 );
-const url = z
-  .url()
-  .refine(
-    (value) =>
-      /^https?:\/\//.test(value) &&
-      !new URL(value).username &&
-      !new URL(value).password,
-    "Нужен HTTP(S) источник без учётных данных",
-  );
+const url = z.url().refine((value) => {
+  if (!/^https?:\/\//.test(value)) return false;
+  // Zod checks every URL. Only a literal @ can introduce credentials, so
+  // ordinary sources do not require a second parse for every fact.
+  if (!value.includes("@")) return true;
+  const parsed = URL.parse(value);
+  return parsed !== null && !parsed.username && !parsed.password;
+}, "Нужен HTTP(S) источник без учётных данных");
 const status = z.enum([
   "verified",
   "not_published",

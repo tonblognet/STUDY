@@ -174,6 +174,7 @@ function summarizeFacts(
   facts: AdmissionFact[],
   funding: "budget" | "paid",
 ): FundingSummary | null {
+  if (!facts.length) return null;
   const own = facts.filter((fact) => fact.funding === funding);
   if (!own.length) return null;
   const summary: FundingSummary = {};
@@ -215,13 +216,22 @@ export type OfferingSource = {
   offerings: readonly UniversityOffering[];
 };
 
+type SearchCatalog = Pick<
+  CatalogSnapshot,
+  "programs" | "universities" | "directoryDetails"
+>;
+
 export function buildSearchRows(
-  catalog: Pick<
-    CatalogSnapshot,
-    "programs" | "universities" | "directoryDetails"
-  >,
+  catalog: SearchCatalog,
   sets: Iterable<OfferingSource>,
 ): SearchRow[] {
+  const builder = createSearchBuilder(catalog);
+  for (const set of sets) builder.append(set);
+  return builder.rows;
+}
+
+/** One builder per revision, also used to consume bounded batches from PostgreSQL. */
+export function createSearchBuilder(catalog: SearchCatalog) {
   const universities = new Set(catalog.universities.map((row) => row.slug));
   const rows: SearchRow[] = [];
   const covered = new Map<string, Set<ListingForm>>();
@@ -310,8 +320,11 @@ export function buildSearchRows(
     if (!details.admissionFacts?.length) continue;
     const byCode = new Map<string, AdmissionFact[]>();
     for (const fact of details.admissionFacts)
-      for (const code of factCodes(fact))
-        byCode.set(code, [...(byCode.get(code) ?? []), fact]);
+      for (const code of factCodes(fact)) {
+        const group = byCode.get(code);
+        if (group) group.push(fact);
+        else byCode.set(code, [fact]);
+      }
     factsByUniversity.set(details.universitySlug, byCode);
   }
 
@@ -421,25 +434,43 @@ export function buildSearchRows(
       offerings: details.offerings,
     }));
 
-  function* sources() {
-    yield* inline;
-    yield* sets;
-  }
-  for (const set of sources()) {
-    if (!universities.has(set.universitySlug)) continue;
+  // The same published labels occur across many thousands of listings.
+  // A combined level label can mean different things for different codes.
+  const levels = new Map<string, Map<string, ListingLevel>>();
+  const formKeys = new Map<string | null, ListingForm[]>();
+  const titles = new Map<string, string>();
+  function append(set: OfferingSource) {
+    if (!universities.has(set.universitySlug)) return;
     const facts = factsByUniversity.get(set.universitySlug);
     const merged = new Map<string, SearchRow>();
     for (const offering of set.offerings) {
-      const level = listingLevel(offering.level, offering.code);
+      let byCode = levels.get(offering.level);
+      if (!byCode) {
+        byCode = new Map();
+        levels.set(offering.level, byCode);
+      }
+      let level = byCode.get(offering.code);
+      if (!level) {
+        level = listingLevel(offering.level, offering.code);
+        byCode.set(offering.code, level);
+      }
       const overlap = covered.get(
         `${set.universitySlug}|${offering.code}|${level}`,
       );
-      const listed = listingFormKeys(offering.forms);
+      let listed = formKeys.get(offering.forms);
+      if (!listed) {
+        listed = listingFormKeys(offering.forms);
+        formKeys.set(offering.forms, listed);
+      }
       const forms = overlap
         ? listed.filter((form) => !overlap.has(form))
-        : listed;
+        : listed.slice();
       if (overlap && !forms.length) continue;
-      const titleText = normalizeSearchText(offering.title);
+      let titleText = titles.get(offering.title);
+      if (titleText === undefined) {
+        titleText = normalizeSearchText(offering.title);
+        titles.set(offering.title, titleText);
+      }
       const profileText = offering.profile
         ? normalizeSearchText(offering.profile)
         : "";
@@ -512,5 +543,6 @@ export function buildSearchRows(
     }
     rows.push(...merged.values());
   }
-  return rows;
+  for (const set of inline) append(set);
+  return { rows, append };
 }

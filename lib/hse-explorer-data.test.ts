@@ -100,6 +100,13 @@ describe("HSE explorer evidence-based filters", () => {
     expect(filterHseExplorerRows(rows, { form: "Онлайн" })).toHaveLength(1);
   });
 
+  it("keeps the first matching tariff when an identity occurs twice", () => {
+    const later = { ...master, tuition: fact(1) };
+    const rows = hseExplorerRows([], [offering], [master, later]);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].masterTuition).toBe(master);
+  });
+
   it("joins master conditions only for the same title, code, campus and form", () => {
     const rows = hseExplorerRows([], [offering], [master]);
     expect(rows).toHaveLength(1);

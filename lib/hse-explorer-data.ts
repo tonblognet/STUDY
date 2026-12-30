@@ -213,6 +213,13 @@ export function hseExplorerRows(
     programUrl: program.admissionsUrl ?? program.sourceUrl,
     program,
   }));
+  const tuitionByIdentity = new Map<string, HseExplorerMaster>();
+  for (const tuition of masterTuition) {
+    const identity = masterIdentity(tuition);
+    // Preserve the first published match, including for duplicate identities.
+    if (!tuitionByIdentity.has(identity))
+      tuitionByIdentity.set(identity, tuition);
+  }
   const matchedTuition = new Set<string>();
   for (const offering of offerings) {
     const degreeCatalog = /\/n\/education\/(bachelor|magister)(\/|$)/.test(
@@ -243,7 +250,7 @@ export function hseExplorerRows(
     });
     const tuition =
       offering.level === "Магистратура"
-        ? masterTuition.find((row) => masterIdentity(row) === identity)
+        ? tuitionByIdentity.get(identity)
         : undefined;
     if (tuition) matchedTuition.add(identity);
     result.push({

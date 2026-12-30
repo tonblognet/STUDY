@@ -155,13 +155,22 @@ describe("PostgreSQL editorial publication", { concurrency: false }, () => {
     }
   });
   it("publishes once across concurrent confirmations and updates public and relational views", async () => {
+    // The writer has already validated this snapshot in the transaction.
+    // Its next read must check the head without downloading the payload again.
+    const writer = new Proxy(db, {
+      get(target, key) {
+        if (key === "$queryRaw")
+          return () => assert.fail("published snapshot was fetched twice");
+        return Reflect.get(target, key);
+      },
+    });
     await Promise.all([
-      reviewCatalog(db, first, "publish", options(null)),
-      reviewCatalog(db, first, "publish", options(null)),
+      reviewCatalog(writer, first, "publish", options(null)),
+      reviewCatalog(writer, first, "publish", options(null)),
     ]);
     const [current, parallel] = await Promise.all([
-      readPublishedCatalog(db),
-      readPublishedCatalog(db),
+      readPublishedCatalog(writer),
+      readPublishedCatalog(writer),
     ]);
     assert.ok(parallel === current, "concurrent readers share one snapshot");
     published = current.revisionId;
