@@ -40,6 +40,29 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("keeps the forestry university's 2026 listings separate from branch and admissions data", () => {
+    const profile = getDirectoryDetails("russia-232")!;
+    expect(profile.faculties).toHaveLength(6);
+    expect(profile.offerings).toHaveLength(136);
+    expect(
+      profile.offerings
+        ?.filter((row) => row.code === "35.02.12")
+        .map((row) => [row.profile, row.duration]),
+    ).toEqual([
+      ["На базе основного общего образования", "2 года 10 месяцев"],
+      ["На базе среднего общего образования", "1 год 10 месяцев"],
+    ]);
+    expect(profile.fields.hostelInfo?.value).toContain(
+      "семь общежитий, ещё одно у колледжа",
+    );
+    expect(
+      profile.admissionFacts?.every(
+        (row) => row.universitySlug === "russia-232",
+      ),
+    ).toBe(true);
+    expect(profile.licenseRegistry.value).toBe("not_checked");
+  });
+
   it("uses each branch's own licensed activity and keeps the historical intake", () => {
     const rgsu = getDirectoryDetails("rgsu")!;
     const sochi = getDirectoryDetails("russia-10000787")!;

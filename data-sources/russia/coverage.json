@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-30T18:50:55.524Z",
+  "generatedAt": "2026-12-30T19:07:33.521Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
-    "universitiesWithFields": 881,
-    "sourcedFields": 5616,
-    "universitiesWithFaculties": 517,
-    "faculties": 3641,
-    "universitiesWithEducationalListings": 672,
-    "educationalListings": 76826,
+    "universitiesWithFields": 882,
+    "sourcedFields": 5627,
+    "universitiesWithFaculties": 518,
+    "faculties": 3647,
+    "universitiesWithEducationalListings": 673,
+    "educationalListings": 76962,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 1352,
-    "verifiedAdmissionPrograms": 1223,
-    "universitiesWithoutFaculties": 708,
-    "universitiesWithoutAdmissionPrograms": 1157
+    "admissionPrograms": 1417,
+    "verifiedAdmissionPrograms": 1286,
+    "universitiesWithoutFaculties": 707,
+    "universitiesWithoutAdmissionPrograms": 1156
   },
   "cities": [
     {
@@ -1503,8 +1503,8 @@
     {
       "city": "Санкт-Петербург",
       "universities": 61,
-      "universitiesWithFaculties": 33,
-      "admissionPrograms": 172
+      "universitiesWithFaculties": 34,
+      "admissionPrograms": 237
     },
     {
       "city": "Саранск",
@@ -27379,29 +27379,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=232",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://spbftu.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 6,
+      "educationalListings": 136,
       "historicalEducationAreas": 13,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 65,
+      "verifiedAdmissionPrograms": 63,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "russia-239",
