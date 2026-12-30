@@ -60,6 +60,8 @@ export function getBankConfiguration(
   if (!terminalKey || terminalKey.length > 64 || !password) throw unavailable();
   const environment = env.TBANK_ENVIRONMENT ?? "live";
   if (environment !== "live" && environment !== "sandbox") throw unavailable();
+  if (env.DEPLOYMENT_MODE === "staging" && environment !== "sandbox")
+    throw unavailable();
   const host =
     environment === "live"
       ? "securepay.tinkoff.ru"

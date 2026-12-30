@@ -64,6 +64,31 @@ describe("payment activation and receipt", () => {
       }),
     ).toThrow();
   });
+  it("refuses live bank credentials on staging, including the default environment", () => {
+    const staging = { ...configured, DEPLOYMENT_MODE: "staging" };
+    for (const TBANK_ENVIRONMENT of [undefined, "live"]) {
+      expect(() =>
+        getCheckoutSettings({ ...staging, TBANK_ENVIRONMENT }),
+      ).toThrow();
+      expect(() =>
+        getBankConfiguration({ ...staging, TBANK_ENVIRONMENT }),
+      ).toThrow();
+    }
+    expect(
+      getCheckoutSettings({
+        ...staging,
+        TBANK_ENVIRONMENT: "sandbox",
+        PAYMENTS_LIVE: "false",
+      }).environment,
+    ).toBe("sandbox");
+    expect(
+      getBankConfiguration({
+        ...configured,
+        DEPLOYMENT_MODE: "production",
+        PAYMENT_PROVIDER: "disabled",
+      }).environment,
+    ).toBe("live");
+  });
   it("builds one amount-matched item with operator-selected fiscal settings", () => {
     const settings = getCheckoutSettings(configured);
     const receipt = buildReceipt(

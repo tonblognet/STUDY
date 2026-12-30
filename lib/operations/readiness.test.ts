@@ -12,6 +12,19 @@ const staging = {
 };
 
 describe("deployment readiness", () => {
+  it("rejects live payments and implicit live terminals on staging", () => {
+    expect(deploymentIssues({ ...staging, PAYMENTS_LIVE: "true" })).toContain(
+      "PAYMENTS_LIVE",
+    );
+    const bank = { ...staging, PAYMENT_PROVIDER: "tbank" };
+    expect(deploymentIssues(bank)).toContain("TBANK_ENVIRONMENT");
+    expect(deploymentIssues({ ...bank, TBANK_ENVIRONMENT: "live" })).toContain(
+      "TBANK_ENVIRONMENT",
+    );
+    expect(deploymentIssues({ ...bank, TBANK_ENVIRONMENT: "sandbox" })).toEqual(
+      [],
+    );
+  });
   it("requires an explicitly configured DB deployment and mail settings", () => {
     expect(deploymentIssues(staging)).toEqual([]);
     expect(

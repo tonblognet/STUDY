@@ -28,6 +28,13 @@ function origin(value: string | undefined, staging: boolean) {
 export function deploymentIssues(env: Environment = process.env): string[] {
   const issues: string[] = [];
   const staging = env.DEPLOYMENT_MODE === "staging";
+  if (staging && env.PAYMENTS_LIVE === "true") issues.push("PAYMENTS_LIVE");
+  if (
+    staging &&
+    env.PAYMENT_PROVIDER === "tbank" &&
+    env.TBANK_ENVIRONMENT !== "sandbox"
+  )
+    issues.push("TBANK_ENVIRONMENT");
   if (!staging && env.DEPLOYMENT_MODE !== "production")
     issues.push("DEPLOYMENT_MODE");
   if (env.CATALOG_STORAGE !== "database") issues.push("CATALOG_STORAGE");

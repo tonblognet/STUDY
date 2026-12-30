@@ -107,8 +107,10 @@ async function sample(origin, target) {
       issue ??= "content_type";
 
     const reader = response.body?.getReader();
-    const decoder = target.health ? new TextDecoder() : null;
+    const decoder = target.health || target.html ? new TextDecoder() : null;
     let health = "";
+    let htmlTail = "";
+    let hasMain = false;
     if (reader) {
       try {
         while (true) {
@@ -120,13 +122,20 @@ async function sample(origin, target) {
             await reader.cancel();
             break;
           }
-          if (decoder) health += decoder.decode(value, { stream: true });
+          if (target.health) health += decoder.decode(value, { stream: true });
+          if (target.html && !hasMain) {
+            const html = htmlTail + decoder.decode(value, { stream: true });
+            hasMain = /<main(?:\s|>)/i.test(html);
+            // Keep only a potential split opening tag. Still check the full body size.
+            htmlTail = html.slice(-"<main".length);
+          }
         }
       } finally {
         reader.releaseLock();
       }
     }
-    if (decoder && !issue) {
+    if (target.html && !hasMain) issue ??= "missing_main";
+    if (target.health && !issue) {
       try {
         if (JSON.parse(health + decoder.decode())?.status !== target.health)
           issue = "probe_body";
