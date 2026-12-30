@@ -510,12 +510,16 @@ export function parseCatalog(input: unknown): CatalogSnapshot {
     snapshot.programs.map((row) => row.id),
     "ID программ",
   );
+  // A URL can recur in thousands of facts. Cache only successful adapter
+  // checks for this parse and university. Directory-only exceptions stay local.
+  const checked = new Map<string, Set<string>>();
   const official = (
     universitySlug: string,
     sourceUrl: string,
     directory = false,
   ) => {
     if (directory && isReviewedDirectoryUrl(universitySlug, sourceUrl)) return;
+    if (checked.get(universitySlug)?.has(sourceUrl)) return;
     const adapter = getUniversityAdapter(universitySlug);
     if (!adapter) {
       errors.push(`Нет адаптера: ${universitySlug}`);
@@ -529,6 +533,8 @@ export function parseCatalog(input: unknown): CatalogSnapshot {
         year: 2026,
         format: "html",
       });
+      if (!checked.has(universitySlug)) checked.set(universitySlug, new Set());
+      checked.get(universitySlug)!.add(sourceUrl);
     } catch {
       errors.push(`Неофициальный источник: ${sourceUrl}`);
     }

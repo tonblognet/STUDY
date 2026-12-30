@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { catalogDiff, changeValue, referenceAdditions } from "./diff";
+import { createHash } from "node:crypto";
+import {
+  canonicalJson,
+  catalogChecksum,
+  catalogDiff,
+  changeValue,
+  referenceAdditions,
+} from "./diff";
 import type { CatalogSnapshot } from "./types";
 
 function snapshot(
@@ -25,6 +32,25 @@ const first = snapshot(
 );
 
 describe("revision change lists", () => {
+  it("hashes the original canonical bytes across chunk boundaries", () => {
+    for (const data of [
+      first,
+      null,
+      [],
+      {},
+      [undefined, null, false, 1, -0],
+      {
+        z: [{ c: undefined, b: null, a: 10 }],
+        'a"': "Я𐐷\n".repeat(40000),
+        "2": true,
+        "10": [1, 2],
+      },
+    ]) {
+      expect(catalogChecksum(data)).toBe(
+        createHash("sha256").update(canonicalJson(data)).digest("hex"),
+      );
+    }
+  });
   it("do not copy whole new entities that the revision payload already holds", () => {
     const changes = referenceAdditions(catalogDiff(null, first));
     expect(changes.map((change) => change.path)).toEqual([

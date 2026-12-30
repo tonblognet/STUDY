@@ -55,10 +55,9 @@ async function main() {
     for (const offering of set.offerings) {
       const track = offeringTrack(offering.level, offering.code);
       if (!track) continue;
-      tracks.set(track, [
-        ...(tracks.get(track) ?? []),
-        { universitySlug: set.universitySlug, offering },
-      ]);
+      const listings = tracks.get(track) ?? [];
+      listings.push({ universitySlug: set.universitySlug, offering });
+      tracks.set(track, listings);
     }
   for (const track of ["master", "aspirantura", "doctorate", "college"])
     await writeJson(

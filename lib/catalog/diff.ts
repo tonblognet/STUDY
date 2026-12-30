@@ -15,7 +15,45 @@ export function canonicalJson(value: unknown): string {
 }
 
 export function catalogChecksum(value: unknown): string {
-  return createHash("sha256").update(canonicalJson(value)).digest("hex");
+  // Keep the canonical byte stream identical without materialising a second
+  // complete UTF-16 copy of a revision. Flush only between JSON tokens.
+  const hash = createHash("sha256");
+  const keys = new Map<string, string>();
+  let chunk = "";
+  function write(item: unknown) {
+    if (Array.isArray(item)) {
+      chunk += "[";
+      for (let i = 0; i < item.length; i++) {
+        if (i) chunk += ",";
+        if (i in item) write(item[i]);
+      }
+      chunk += "]";
+    } else if (item !== null && typeof item === "object") {
+      const record = item as Record<string, unknown>;
+      chunk += "{";
+      let first = true;
+      for (const key of Object.keys(record).sort()) {
+        const child = record[key];
+        if (child === undefined) continue;
+        if (!first) chunk += ",";
+        first = false;
+        let label = keys.get(key);
+        if (label === undefined) {
+          label = JSON.stringify(key) + ":";
+          if (keys.size < 1024) keys.set(key, label);
+        }
+        chunk += label;
+        write(child);
+      }
+      chunk += "}";
+    } else chunk += JSON.stringify(item ?? null);
+    if (chunk.length >= 65536) {
+      hash.update(chunk);
+      chunk = "";
+    }
+  }
+  write(value);
+  return hash.update(chunk).digest("hex");
 }
 
 const COLLECTIONS = [

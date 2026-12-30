@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import { mkdirSync, writeFileSync, rmSync, rmdirSync } from "node:fs";
+import { resolve } from "node:path";
 import type { PrismaClient } from "@prisma/client";
 
 const elapsed = (start: number) => Math.round(performance.now() - start);
@@ -57,7 +59,11 @@ async function main() {
     !/^\/[A-Za-z0-9_]+_test$/.test(url.pathname)
   )
     throw new Error();
-  const schema = `catalog_measure_${randomUUID().replaceAll("-", "")}`;
+  const reader = process.argv[2] === "--cold-reader";
+  const schema = reader
+    ? url.searchParams.get("schema")
+    : `catalog_measure_${randomUUID().replaceAll("-", "")}`;
+  assert.ok(schema && /^catalog_measure_[0-9a-f]{32}$/.test(schema));
   url.searchParams.set("schema", schema);
   // The actual search implementation imports the application Prisma singleton.
   // Set its datasource before loading either module.
@@ -65,8 +71,44 @@ async function main() {
   process.env.CATALOG_STORAGE = "database";
   phase = "loading database client";
   const { prisma } = await import("../db/index");
+  if (reader) {
+    // A real replica has neither the publisher's snapshot nor its index.
+    // Load the same directory source summary as the deployed application.
+    phase = "reading the published head in a fresh process";
+    try {
+      const { readPublishedCatalog } = await import("../lib/catalog/service");
+      const { searchIndex, parseSearchQuery, filterSearchIndex } = await import(
+        "../lib/catalog/search"
+      );
+      const query = parseSearchQuery({});
+      const beforeMiB = memoryMiB();
+      const start = performance.now();
+      const publication = await readPublishedCatalog(prisma);
+      const readMs = elapsed(start);
+      assert.equal(publication.revisionId, process.argv[3]);
+      const index = await searchIndex(publication);
+      const indexMs = elapsed(start) - readMs;
+      const { total } = filterSearchIndex(index, query);
+      console.log(
+        JSON.stringify({
+          total,
+          totalMs: elapsed(start),
+          readMs,
+          indexMs,
+          beforeMiB,
+          afterMiB: memoryMiB(),
+        }),
+      );
+    } finally {
+      await prisma.$disconnect();
+    }
+    return;
+  }
   await import("../lib/catalog/repository-sources");
   const { baselineCatalog } = await import("../lib/catalog/baseline");
+  const { summarizeDirectorySources } = await import(
+    "../lib/catalog/directory-sources"
+  );
   const { catalogOfferingCount } = await import("../lib/catalog/offering-sets");
   const { buildSearchRows } = await import("../lib/catalog/search-index");
   const { readPublishedCatalog, reviewCatalog, stageCatalog } = await import(
@@ -78,6 +120,9 @@ async function main() {
     filterSearchIndex,
     warmPublishedSearch,
   } = await import("../lib/catalog/search");
+  const summaryDir = resolve("tmp", schema);
+  const summary = resolve(summaryDir, "directory-sources.json");
+  mkdirSync(summaryDir, { recursive: true });
   try {
     phase = "deploying test migrations";
     execFileSync(
@@ -91,6 +136,12 @@ async function main() {
     });
     const reason = "Замер публикации полного каталога";
     const input = baselineCatalog();
+    // Generate the same source allowlist as the standalone server, from the
+    // exact inputs about to be published, independent of other local builds.
+    writeFileSync(
+      summary,
+      JSON.stringify(summarizeDirectorySources(input.directoryDetails)),
+    );
     const query = parseSearchQuery({});
     const search = async (client: PrismaClient) => {
       const beforeMiB = memoryMiB();
@@ -128,6 +179,29 @@ async function main() {
         reviewCatalog(db, draft.result.id, "publish", { actor, reason }),
       );
       expectedRevisionId = draft.result.id;
+      phase = `${scenario} cold reader`;
+      const coldSearch = JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            "--import",
+            "tsx",
+            process.argv[1],
+            "--cold-reader",
+            expectedRevisionId,
+          ],
+          {
+            encoding: "utf8",
+            windowsHide: true,
+            stdio: "pipe",
+            env: {
+              ...process.env,
+              TEST_DATABASE_URL: url.href,
+              CATALOG_GENERATED_DIR: summaryDir,
+            },
+          },
+        ),
+      );
       phase = `${scenario} search warm-up`;
       const warmupStart = performance.now();
       assert.equal(
@@ -140,6 +214,7 @@ async function main() {
       // publisher for both searches, then bypass it for the cold read below.
       const cold = await search(published.client);
       assert.equal(cold.publication.revisionId, expectedRevisionId);
+      assert.equal(coldSearch.total, cold.result.total);
       phase = `${scenario} repeated search`;
       const warm = await search(published.client);
       assert.equal(cold.publication, warm.publication);
@@ -170,6 +245,7 @@ async function main() {
           searchRows: cold.result.total,
           draft: draft.timings,
           publication: published.timings,
+          coldSearch,
           warmupMs,
           firstSearch: cold.timings,
           repeatedSearch: warm.timings,
@@ -184,6 +260,8 @@ async function main() {
       );
     } finally {
       await prisma.$disconnect();
+      rmSync(summary, { force: true });
+      rmdirSync(summaryDir);
     }
   }
 }

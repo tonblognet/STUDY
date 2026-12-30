@@ -245,25 +245,28 @@ async function databaseIndex(
           FROM "CatalogOffering" WHERE "setDigest" = ANY(${digests}::text[])
           GROUP BY "setDigest"`
       : [];
-    const byDigest = new Map<string, UniversityOffering[]>();
-    for (const row of stored) {
-      const offerings: UniversityOffering[] = JSON.parse(row.data);
-      if (
-        !Array.isArray(offerings) ||
-        offeringSetDigest(offerings) !== row.setDigest
-      )
-        throw new CatalogError("Нарушена целостность перечня вуза", 503);
-      byDigest.set(row.setDigest, offerings);
+    const byDigest = new Map(stored.map((row) => [row.setDigest, row.data]));
+    // Keep only one decoded set live at a time. Identical sets may occur
+    // under several universities, so iterate the references in catalog order.
+    function* sets() {
+      for (const { offeringSet, universitySlug } of external) {
+        const { digest, count } = offeringSet!;
+        const data = byDigest.get(digest);
+        const offerings: UniversityOffering[] | null = data
+          ? JSON.parse(data)
+          : null;
+        if (
+          !Array.isArray(offerings) ||
+          offerings.length !== count ||
+          offeringSetDigest(offerings) !== digest
+        )
+          throw new CatalogError("Нарушена целостность перечня вуза", 503);
+        yield { universitySlug, offerings };
+      }
     }
-    // Never cache a partial index. Match repository order even when two
-    // universities reference identical content.
-    const sets = external.map(({ offeringSet, universitySlug }) => {
-      const offerings = byDigest.get(offeringSet!.digest);
-      if (!offerings || offerings.length !== offeringSet!.count)
-        throw new CatalogError("Нарушена целостность перечня вуза", 503);
-      return { universitySlug, offerings };
-    });
-    return prepare(buildSearchRows(catalog, sets), catalog);
+    const rows = buildSearchRows(catalog, sets());
+    byDigest.clear();
+    return prepare(rows, catalog);
   })();
   databaseIndexes.set(key, building);
   while (databaseIndexes.size > 2)
@@ -331,7 +334,12 @@ export function campaignRow(row: IndexedRow, year: string): IndexedRow | null {
   if (row.kind !== "program") return null;
   if (String(row.sourceYear) === year) return row;
   const intake = row.nextIntake;
-  if (!intake || String(intake.year) !== year) return null;
+  if (!intake || String(intake.year) !== year || intake.places === 0)
+    return null;
+  const details =
+    intake.places === undefined
+      ? {}
+      : { places: { year: intake.year, value: intake.places } };
   return {
     ...row,
     profile: null,
@@ -341,8 +349,8 @@ export function campaignRow(row: IndexedRow, year: string): IndexedRow | null {
     checkedAt: intake.checkedAt,
     href: row.href + "#next-intake",
     verified: undefined,
-    budget: intake.funding === "budget" ? {} : null,
-    paid: intake.funding === "paid" ? {} : null,
+    budget: intake.funding === "budget" ? details : null,
+    paid: intake.funding === "paid" ? details : null,
   };
 }
 

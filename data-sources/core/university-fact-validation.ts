@@ -1,9 +1,7 @@
 import { assertOfficialSource } from "./adapter";
 import { getUniversityAdapter } from "../universities";
-import {
-  universitySourcedFields,
-  type UniversityFactProfile,
-} from "../../lib/university-facts";
+import { universitySourcedFields } from "../../lib/university-fact-fields";
+import type { UniversityFactProfile } from "../../lib/university-facts";
 
 export function validateUniversityFactProfile(profile: UniversityFactProfile) {
   const errors: string[] = [];

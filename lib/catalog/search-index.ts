@@ -68,6 +68,7 @@ export type SearchRow = {
   nextIntake?: {
     year: number;
     funding: "paid" | "budget";
+    places?: number;
     sourceUrl: string;
     checkedAt: string;
   };
@@ -99,7 +100,7 @@ export function unpackSearchRows(stored: StoredSearchRows): SearchRow[] {
 
 export function normalizeSearchText(value: string): string {
   return value
-    .toLocaleLowerCase("ru")
+    .toLowerCase()
     .replaceAll("ё", "е")
     .replace(/[«»"'()]/g, " ")
     .replace(/\s+/g, " ")
@@ -292,6 +293,9 @@ export function buildSearchRows(
             nextIntake: {
               year: program.nextIntake.year,
               funding: program.nextIntake.funding,
+              ...(program.nextIntake.places !== undefined
+                ? { places: program.nextIntake.places }
+                : {}),
               sourceUrl: program.nextIntake.source.url,
               checkedAt: program.nextIntake.source.checkedAt.slice(0, 10),
             },
@@ -417,7 +421,11 @@ export function buildSearchRows(
       offerings: details.offerings,
     }));
 
-  for (const set of [...inline, ...sets]) {
+  function* sources() {
+    yield* inline;
+    yield* sets;
+  }
+  for (const set of sources()) {
     if (!universities.has(set.universitySlug)) continue;
     const facts = factsByUniversity.get(set.universitySlug);
     const merged = new Map<string, SearchRow>();
@@ -431,17 +439,17 @@ export function buildSearchRows(
         ? listed.filter((form) => !overlap.has(form))
         : listed;
       if (overlap && !forms.length) continue;
+      const titleText = normalizeSearchText(offering.title);
+      const profileText = offering.profile
+        ? normalizeSearchText(offering.profile)
+        : "";
       const profile =
-        offering.profile &&
-        normalizeSearchText(offering.profile) !==
-          normalizeSearchText(offering.title)
-          ? offering.profile
-          : null;
+        offering.profile && profileText !== titleText ? offering.profile : null;
       const key = JSON.stringify([
         level,
         offering.code,
-        normalizeSearchText(offering.title),
-        normalizeSearchText(profile ?? ""),
+        titleText,
+        profile ? profileText : "",
         offering.campus ?? "",
       ]);
       const existing = merged.get(key);

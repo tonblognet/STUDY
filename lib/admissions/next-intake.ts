@@ -2,6 +2,22 @@ import type { DirectoryDetails } from "@/lib/directory/model";
 import { z } from "zod";
 import { EXAM_SUBJECTS } from "./constants";
 
+// Annual fees are independently published, even before a contest opens.
+export function annualTuition(
+  profile: DirectoryDetails | undefined,
+  year: number,
+) {
+  return (profile?.admissionFacts ?? []).filter(
+    (fact) =>
+      fact.universitySlug === profile?.universitySlug &&
+      fact.year === year &&
+      fact.kind === "tuition" &&
+      fact.funding === "paid" &&
+      fact.period === "year" &&
+      fact.unit === "rub",
+  );
+}
+
 const exam = z.strictObject({
   subject: z.enum(EXAM_SUBJECTS),
   minimum: z.int().min(0).max(100),
@@ -15,6 +31,9 @@ export const nextIntakeSchema = z
     year: z.int().min(2027).max(2100),
     status: z.literal("verified"),
     funding: z.enum(["paid", "budget"]),
+    // Only the count for this exact competition in the cited intake document.
+    // For budget admissions use the general competition, excluding quotas.
+    places: z.int().nonnegative().optional(),
     path: z.literal("ege"),
     applicationsOpen: z.iso.date(),
     applicationsClose: z.iso.date(),

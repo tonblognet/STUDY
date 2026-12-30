@@ -311,6 +311,16 @@ describe("search rows", () => {
       href: row.href + "#next-intake",
     });
     expect(campaignRow(row, "2027")?.paid).toEqual({});
+    const withPlaces = (places: number) =>
+      campaignRow(
+        {
+          ...row,
+          nextIntake: { ...row.nextIntake!, places },
+        },
+        "2027",
+      );
+    expect(withPlaces(0)).toBeNull();
+    expect(withPlaces(11)?.paid).toEqual({ places: { year: 2027, value: 11 } });
     expect(campaignRow(row, "2028")).toBeNull();
     expect(campaignRow({ ...row, kind: "listing" }, "2026")).toBeNull();
     expect(
