@@ -490,8 +490,8 @@
     {
       "universitySlug": "russia-21",
       "file": "2026-12-30-russia-21-admissions.json",
-      "sha256": "9569a0059061473f901f614603405b4f45efc2aeb99a6d4d21d064527bbdd612",
-      "facts": 48
+      "sha256": "2433ab8bfadb56b3ddd25acae3601a3fb4119f774b51c9c614d3d77606f5a684",
+      "facts": 54
     },
     {
       "universitySlug": "russia-1714",
@@ -379623,6 +379623,29 @@
       }
     },
     {
+      "id": "bd0c41eb1466dc77",
+      "universitySlug": "russia-21",
+      "year": 2026,
+      "kind": "passing_score",
+      "funding": "budget",
+      "competition": null,
+      "stage": null,
+      "code": "02.03.03",
+      "label": "Технология программирования",
+      "form": "Очная",
+      "campus": "Благовещенск",
+      "value": 161,
+      "unit": "points",
+      "period": null,
+      "note": "Общие места. Приказ № 182-к/л, п. 6.4, с. 11, строка 13.",
+      "source": {
+        "url": "https://bgpu.ru/vikon/abitur/files/kek/Proxodnye_bally_2021-26_na_bakalavriate(1).doc",
+        "checkedAt": "2026-12-30T20:36:42.433580Z",
+        "sha256": "6ba16e6e09f20466f6cb96570a43cb4d0d2a21f74f54902f2dd036b472c6e413",
+        "section": "Проходные баллы на бюджетные места, очная форма, 02.03.03, Технология программирования, столбец 2026"
+      }
+    },
+    {
       "id": "1e71df5829f72125",
       "universitySlug": "russia-21",
       "year": 2026,
@@ -379781,6 +379804,29 @@
         "checkedAt": "2026-12-30T20:40:42.748093Z",
         "sha256": "b3238708f0aae3ca7ab4e5e781a51b43b8a7dcf017c041554450f5983c73850a",
         "section": "С. 1, п. 1.1. 02.03.03, Технология программирования, очная форма, первый курс, граждане РФ"
+      }
+    },
+    {
+      "id": "faa867fe57f4f09a",
+      "universitySlug": "russia-21",
+      "year": 2026,
+      "kind": "passing_score",
+      "funding": "budget",
+      "competition": null,
+      "stage": null,
+      "code": "04.03.01",
+      "label": "Аналитическая химия",
+      "form": "Очная",
+      "campus": "Благовещенск",
+      "value": 171,
+      "unit": "points",
+      "period": null,
+      "note": "Общие места. Приказ № 182-к/л, п. 1.4, с. 3, строка 14.",
+      "source": {
+        "url": "https://bgpu.ru/vikon/abitur/files/kek/Proxodnye_bally_2021-26_na_bakalavriate(1).doc",
+        "checkedAt": "2026-12-30T20:36:42.433580Z",
+        "sha256": "6ba16e6e09f20466f6cb96570a43cb4d0d2a21f74f54902f2dd036b472c6e413",
+        "section": "Проходные баллы на бюджетные места, очная форма, 04.03.01, Аналитическая химия, столбец 2026"
       }
     },
     {
@@ -379945,6 +379991,29 @@
       }
     },
     {
+      "id": "2f869328e53c65a8",
+      "universitySlug": "russia-21",
+      "year": 2026,
+      "kind": "passing_score",
+      "funding": "budget",
+      "competition": null,
+      "stage": null,
+      "code": "09.03.02",
+      "label": "Информационные системы и технологии",
+      "form": "Очная",
+      "campus": "Благовещенск",
+      "value": 179,
+      "unit": "points",
+      "period": null,
+      "note": "Общие места. Приказ № 182-к/л, п. 6.1, с. 10, строка 7.",
+      "source": {
+        "url": "https://bgpu.ru/vikon/abitur/files/kek/Proxodnye_bally_2021-26_na_bakalavriate(1).doc",
+        "checkedAt": "2026-12-30T20:36:42.433580Z",
+        "sha256": "6ba16e6e09f20466f6cb96570a43cb4d0d2a21f74f54902f2dd036b472c6e413",
+        "section": "Проходные баллы на бюджетные места, очная форма, 09.03.02, Информационные системы и технологии, столбец 2026"
+      }
+    },
+    {
       "id": "decf346b4c54dc74",
       "universitySlug": "russia-21",
       "year": 2026,
@@ -380103,6 +380172,29 @@
         "checkedAt": "2026-12-30T20:40:42.748093Z",
         "sha256": "b3238708f0aae3ca7ab4e5e781a51b43b8a7dcf017c041554450f5983c73850a",
         "section": "С. 1, п. 1.1. 09.03.02, Информационные системы и технологии, очная форма, первый курс, граждане РФ"
+      }
+    },
+    {
+      "id": "b98357d2ddc8dce3",
+      "universitySlug": "russia-21",
+      "year": 2026,
+      "kind": "passing_score",
+      "funding": "budget",
+      "competition": null,
+      "stage": null,
+      "code": "44.03.02",
+      "label": "Психология и социальная педагогика",
+      "form": "Очная",
+      "campus": "Благовещенск",
+      "value": 169,
+      "unit": "points",
+      "period": null,
+      "note": "Общие места. Приказ № 182-к/л, п. 4.3, с. 7, строка 13.",
+      "source": {
+        "url": "https://bgpu.ru/vikon/abitur/files/kek/Proxodnye_bally_2021-26_na_bakalavriate(1).doc",
+        "checkedAt": "2026-12-30T20:36:42.433580Z",
+        "sha256": "6ba16e6e09f20466f6cb96570a43cb4d0d2a21f74f54902f2dd036b472c6e413",
+        "section": "Проходные баллы на бюджетные места, очная форма, 44.03.02, Психология и социальная педагогика, столбец 2026"
       }
     },
     {
@@ -380267,6 +380359,29 @@
       }
     },
     {
+      "id": "357c29310c1693f4",
+      "universitySlug": "russia-21",
+      "year": 2026,
+      "kind": "passing_score",
+      "funding": "budget",
+      "competition": null,
+      "stage": null,
+      "code": "44.03.03",
+      "label": "Обучение лиц с нарушением речи (логопедия)",
+      "form": "Очная",
+      "campus": "Благовещенск",
+      "value": 167,
+      "unit": "points",
+      "period": null,
+      "note": "Общие места. Приказ № 182-к/л, п. 4.1, с. 6, строка 7.",
+      "source": {
+        "url": "https://bgpu.ru/vikon/abitur/files/kek/Proxodnye_bally_2021-26_na_bakalavriate(1).doc",
+        "checkedAt": "2026-12-30T20:36:42.433580Z",
+        "sha256": "6ba16e6e09f20466f6cb96570a43cb4d0d2a21f74f54902f2dd036b472c6e413",
+        "section": "Проходные баллы на бюджетные места, очная форма, 44.03.03, Обучение лиц с нарушением речи, столбец 2026"
+      }
+    },
+    {
       "id": "17e7d4feb4d1fda8",
       "universitySlug": "russia-21",
       "year": 2026,
@@ -380402,6 +380517,29 @@
         "checkedAt": "2026-12-30T20:37:08.444667Z",
         "sha256": "ef5cd438621dfb9119c6be196cf5fd3dea545f0f942f539338be4a242b89dc23",
         "section": "Количество мест для приёма, группа № 27, 44.03.03, Обучение лиц с нарушением речи (логопедия), очная форма, отдельная квота"
+      }
+    },
+    {
+      "id": "79e36b6f143807c8",
+      "universitySlug": "russia-21",
+      "year": 2026,
+      "kind": "passing_score",
+      "funding": "budget",
+      "competition": null,
+      "stage": null,
+      "code": "44.03.05",
+      "label": "История, обществознание",
+      "form": "Очная",
+      "campus": "Благовещенск",
+      "value": 150,
+      "unit": "points",
+      "period": null,
+      "note": "Общие места. Приказ № 184-к/л, п. 2.1, с. 2, строка 6. Проходной по итогам дополнительного этапа. На основном этапе было 181.",
+      "source": {
+        "url": "https://bgpu.ru/vikon/abitur/files/kek/Proxodnye_bally_2021-26_na_bakalavriate(1).doc",
+        "checkedAt": "2026-12-30T20:36:42.433580Z",
+        "sha256": "6ba16e6e09f20466f6cb96570a43cb4d0d2a21f74f54902f2dd036b472c6e413",
+        "section": "Проходные баллы на бюджетные места, очная форма, 44.03.05, История, обществознание, столбец 2026"
       }
     },
     {

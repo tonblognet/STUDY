@@ -57,6 +57,41 @@ describe("Благовещенский ГПУ", () => {
     }
   });
 
+  it("показывает проходной 2026 только при совпадении сводки и общих мест в приказах", () => {
+    const scores = new Map([
+      ["bgpu-02-03-03-full-1", 161],
+      ["bgpu-04-03-01-full-2", 171],
+      ["bgpu-09-03-02-full-4", 179],
+      ["bgpu-44-03-02-full-19", 169],
+      ["bgpu-44-03-03-full-27", 167],
+      ["bgpu-44-03-05-full-37", 150],
+    ]);
+    for (const card of cards) {
+      const results = card.passingHistory.filter(
+        (point) =>
+          point.year === 2026 &&
+          point.status === "verified" &&
+          point.value !== null,
+      );
+      if (card.slug === "bgpu-44-03-05-full-46") {
+        expect(results).toHaveLength(0);
+      } else {
+        expect(results).toHaveLength(1);
+        expect(results[0]).toMatchObject({
+          value: scores.get(card.slug),
+          sourceUrl: evidence.sources.history.url,
+          examScale: 300,
+        });
+      }
+      expect(
+        card.passingHistory.some(
+          (point) => point.year === 2025 && point.status === "verified",
+        ),
+      ).toBe(false);
+      expect(matchProgram(card, profile, "budget", 2026).margin).toBeNull();
+    }
+  });
+
   it("принимает литературу вместо обществознания на двух профилях истории только в 2027 году", () => {
     const history = cards.filter((card) => card.code === "44.03.05");
     expect(history).toHaveLength(2);

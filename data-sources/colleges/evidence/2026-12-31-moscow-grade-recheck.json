@@ -1,0 +1,267 @@
+{
+  "hashScope": "Байты исходных ответов HTML и PDF до извлечения текста",
+  "status": "recheck",
+  "resolution": "Для 2027/28 класс не указан. Числа из документов 2026 года или без явной кампании на новый год не переносить.",
+  "targets": [
+    {
+      "slug": "college-112831",
+      "year": 2027,
+      "source": {
+        "kind": "pdf",
+        "status": "verified",
+        "url": "https://mo.mosreg.ru/download/document/18347761#page=16",
+        "section": "Приказ министра образования Московской области № ПР-206 от 18.12.2026. PDF, с. 16–18, 37–38. Подмосковный колледж \"Энергия\". КЦП на 2027/28 год. Специалисты среднего звена, п. 24. Квалифицированные рабочие и служащие, п. 21.",
+        "checkedAt": "2026-12-30T20:22:07.611Z",
+        "sha256": "f1e22d5ba4f77833f9c72d0f5b9e506beb837e8a39e4d0e4b99c6feb5c74e75d"
+      },
+      "page": 16,
+      "code": "09.02.12",
+      "form": "Очная",
+      "afterGrade": null,
+      "budgetPlaces": 125
+    },
+    {
+      "slug": "college-112831",
+      "year": 2027,
+      "source": {
+        "kind": "pdf",
+        "status": "verified",
+        "url": "https://mo.mosreg.ru/download/document/18347761#page=17",
+        "section": "Приказ министра образования Московской области № ПР-206 от 18.12.2026. PDF, с. 16–18, 37–38. Подмосковный колледж \"Энергия\". КЦП на 2027/28 год. Специалисты среднего звена, п. 24. Квалифицированные рабочие и служащие, п. 21.",
+        "checkedAt": "2026-12-30T20:22:07.611Z",
+        "sha256": "f1e22d5ba4f77833f9c72d0f5b9e506beb837e8a39e4d0e4b99c6feb5c74e75d"
+      },
+      "page": 17,
+      "code": "15.02.16",
+      "form": "Очная",
+      "afterGrade": null,
+      "budgetPlaces": 100
+    },
+    {
+      "slug": "college-112831",
+      "year": 2027,
+      "source": {
+        "kind": "pdf",
+        "status": "verified",
+        "url": "https://mo.mosreg.ru/download/document/18347761#page=18",
+        "section": "Приказ министра образования Московской области № ПР-206 от 18.12.2026. PDF, с. 16–18, 37–38. Подмосковный колледж \"Энергия\". КЦП на 2027/28 год. Специалисты среднего звена, п. 24. Квалифицированные рабочие и служащие, п. 21.",
+        "checkedAt": "2026-12-30T20:22:07.611Z",
+        "sha256": "f1e22d5ba4f77833f9c72d0f5b9e506beb837e8a39e4d0e4b99c6feb5c74e75d"
+      },
+      "page": 18,
+      "code": "34.02.01",
+      "form": "Очная",
+      "afterGrade": null,
+      "budgetPlaces": 100
+    },
+    {
+      "slug": "college-666671182",
+      "year": 2027,
+      "source": {
+        "kind": "pdf",
+        "status": "verified",
+        "url": "https://mo.mosreg.ru/download/document/18347761#page=19",
+        "section": "Приказ министра образования Московской области № ПР-206 от 18.12.2026. PDF, с. 18–20. Подмосковный политехнический колледж. КЦП на 2027/28 год. Специалисты среднего звена, п. 25.",
+        "checkedAt": "2026-12-30T20:22:07.611Z",
+        "sha256": "f1e22d5ba4f77833f9c72d0f5b9e506beb837e8a39e4d0e4b99c6feb5c74e75d"
+      },
+      "page": 19,
+      "code": "13.02.13",
+      "form": "Очная",
+      "afterGrade": null,
+      "budgetPlaces": 100
+    },
+    {
+      "slug": "college-666671182",
+      "year": 2027,
+      "source": {
+        "kind": "pdf",
+        "status": "verified",
+        "url": "https://mo.mosreg.ru/download/document/18347761#page=19",
+        "section": "Приказ министра образования Московской области № ПР-206 от 18.12.2026. PDF, с. 18–20. Подмосковный политехнический колледж. КЦП на 2027/28 год. Специалисты среднего звена, п. 25.",
+        "checkedAt": "2026-12-30T20:22:07.611Z",
+        "sha256": "f1e22d5ba4f77833f9c72d0f5b9e506beb837e8a39e4d0e4b99c6feb5c74e75d"
+      },
+      "page": 19,
+      "code": "15.02.16",
+      "form": "Очная",
+      "afterGrade": null,
+      "budgetPlaces": 121
+    }
+  ],
+  "crossChecks": [
+    {
+      "url": "https://politeh-mo.ru/abitur/",
+      "checkedAt": "2026-12-30T21:34:10.369822Z",
+      "sourceSha256": "3bfb7a7eef5efb75f6548e34a93c9b76a872635fa775d9b64974a66318ad6973",
+      "slug": "college-666671182",
+      "year": 2026,
+      "note": "План набора 2026. По 15.02.16 очно после 9 класса Дубна 75 и Лыткарино 39, по 13.02.13 Лыткарино 40.",
+      "rows": [
+        {
+          "code": "15.02.16",
+          "xpath": "/html/body/div[1]/main/div/div/figure[4]/table/tbody/tr[8]",
+          "form": "Очная",
+          "afterGrade": 9,
+          "budgetPlaces": 75
+        },
+        {
+          "code": "13.02.13",
+          "xpath": "/html/body/div[1]/main/div/div/figure[6]/table/tbody/tr[9]",
+          "form": "Очная",
+          "afterGrade": 9,
+          "budgetPlaces": 40
+        },
+        {
+          "code": "15.02.16",
+          "xpath": "/html/body/div[1]/main/div/div/figure[6]/table/tbody/tr[10]",
+          "form": "Очная",
+          "afterGrade": 9,
+          "budgetPlaces": 39
+        }
+      ]
+    },
+    {
+      "url": "https://politeh-mo.ru/abiturexp/",
+      "checkedAt": "2026-12-30T21:34:07.255127Z",
+      "sourceSha256": "b7e4744f7ed0f9045ac53a228f8b47fe1587c44d8d4ef7172d74bfc23d6b8afc",
+      "slug": "college-666671182",
+      "year": null,
+      "note": "Эксперимент по приказу Р-132 от 27.02.2026. Сами строки не подтверждают 2027/28.",
+      "rows": [
+        {
+          "code": "13.02.13",
+          "xpath": "/html/body/div[1]/main/div/div/div[3]/div/div/div/div/div/figure/table/tbody/tr[9]",
+          "form": "Очная",
+          "afterGrade": 9,
+          "budgetPlaces": 40
+        },
+        {
+          "code": "15.02.16",
+          "xpath": "/html/body/div[1]/main/div/div/div[3]/div/div/div/div/div/figure/table/tbody/tr[10]",
+          "form": "Очная",
+          "afterGrade": 9,
+          "budgetPlaces": 75
+        },
+        {
+          "code": "15.02.16",
+          "xpath": "/html/body/div[1]/main/div/div/div[3]/div/div/div/div/div/figure/table/tbody/tr[11]",
+          "form": "Очная",
+          "afterGrade": 9,
+          "budgetPlaces": 39
+        }
+      ]
+    },
+    {
+      "url": "https://energypk.ru/fp-professionalitet/",
+      "checkedAt": "2026-12-30T21:32:53.483155Z",
+      "sourceSha256": "f0ed938b9ab5eb91d9866556ffeb2520930b4ee3c3e83801e5090dff17ef311f",
+      "slug": "college-112831",
+      "year": 2026,
+      "note": "ФП «Профессионалитет» на 2026/27. В Реутове по 09.02.12 опубликовано 35 бюджетных мест. Нет основания выбрать одну из двух таблиц для 2027/28.",
+      "rows": [
+        {
+          "code": "09.02.12",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[9]/div[2]/div/div/div[2]/div/div/table/tbody/tr[1]",
+          "form": "Очная",
+          "afterGrade": null,
+          "budgetPlaces": 35
+        },
+        {
+          "code": "15.02.16",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[9]/div[2]/div/div/div[2]/div/div/table/tbody/tr[4]",
+          "form": "Очная",
+          "afterGrade": null,
+          "budgetPlaces": 84
+        },
+        {
+          "code": "34.02.01",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[9]/div[2]/div/div/div[2]/div/div/table/tbody/tr[10]",
+          "form": "Очная",
+          "afterGrade": null,
+          "budgetPlaces": 100
+        },
+        {
+          "code": "09.02.12",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[9]/div[2]/div/div/div[2]/div/div/table/tbody/tr[18]",
+          "form": "Очная",
+          "afterGrade": null,
+          "budgetPlaces": 25
+        },
+        {
+          "code": "09.02.12",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[9]/div[2]/div/div/div[2]/div/div/table/tbody/tr[23]",
+          "form": "Очная",
+          "afterGrade": null,
+          "budgetPlaces": 25
+        },
+        {
+          "code": "15.02.16",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[9]/div[2]/div/div/div[2]/div/div/table/tbody/tr[26]",
+          "form": "Очная",
+          "afterGrade": null,
+          "budgetPlaces": 60
+        }
+      ]
+    },
+    {
+      "url": "https://energypk.ru/abiturientu/kolichestvo-mest/",
+      "checkedAt": "2026-12-30T21:32:48.300375Z",
+      "sourceSha256": "050576e508843fec4569518ea03e1035e2c6a0dacbae9fc21380a49f870b1a0f",
+      "slug": "college-112831",
+      "year": 2026,
+      "note": "Приём на 2026/27. Форма и база не указаны. В Реутове по 09.02.12 опубликовано 25 бюджетных мест.",
+      "rows": [
+        {
+          "code": "09.02.12",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[1]/div[2]/div/div/div[4]/div/div/table/tbody/tr[1]",
+          "form": null,
+          "afterGrade": null,
+          "budgetPlaces": 25
+        },
+        {
+          "code": "15.02.16",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[1]/div[2]/div/div/div[4]/div/div/table/tbody/tr[4]",
+          "form": null,
+          "afterGrade": null,
+          "budgetPlaces": 50
+        },
+        {
+          "code": "34.02.01",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[2]/div[2]/div/div/div[3]/div/div/table/tbody/tr[5]",
+          "form": null,
+          "afterGrade": null,
+          "budgetPlaces": 100
+        },
+        {
+          "code": "09.02.12",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[4]/div[2]/div/div/div[3]/div/div/table/tbody/tr[1]",
+          "form": null,
+          "afterGrade": null,
+          "budgetPlaces": null
+        },
+        {
+          "code": "09.02.12",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[6]/div[2]/div/div/div[3]/div/div/table/tbody/tr[3]",
+          "form": null,
+          "afterGrade": null,
+          "budgetPlaces": 25
+        },
+        {
+          "code": "09.02.12",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[8]/div[2]/div/div/div[3]/div/div/table/tbody/tr[2]",
+          "form": null,
+          "afterGrade": null,
+          "budgetPlaces": 25
+        },
+        {
+          "code": "15.02.16",
+          "xpath": "/html/body/div[1]/div/div/main/div/div/section[9]/div[2]/div/div/div[3]/div/div/table/tbody/tr[1]",
+          "form": null,
+          "afterGrade": null,
+          "budgetPlaces": 50
+        }
+      ]
+    }
+  ]
+}

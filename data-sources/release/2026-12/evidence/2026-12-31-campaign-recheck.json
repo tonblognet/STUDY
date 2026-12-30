@@ -1,0 +1,680 @@
+{
+  "checkedAt": "2026-12-30T21:38:14.495Z",
+  "hashBasis": "Байты файлов HTML, XML и PDF после распаковки HTTP. Сравнение с SHA-256 исходных документов в пакетах на 30.12.2026.",
+  "scope": "Повторная сверка приёма 2026 и публикаций на 2027/28 год. Время проверки по UTC. Статус относится к оставшимся расхождениям.",
+  "results": [
+    {
+      "university": "russia-242",
+      "pending": 5,
+      "checks": [
+        {
+          "refs": ["t-admission", "t-doc", "t-rs", "t-rules", "t-open"],
+          "finding": "Правила от 14.05.2026. Два файла имеют одинаковый текст. На 27–28 января 2027 назначены дни открытых дверей."
+        },
+        {
+          "refs": ["t-rules", "t-exams", "t-priority"],
+          "finding": "С. 44 и 48. Для 05.03.06 отсутствует минимум по информатике. 16.03.01 названо технической и прикладной физикой."
+        },
+        {
+          "refs": ["t-plan", "t-paid"],
+          "finding": "План, с. 2, 4 и приказ № 113-01-03, с. 2, 3. Очно 38.03.02 договор 87 против 85. Заочно 19.03.01 договор 50 против 90, 19.03.02 договор 60 против 30."
+        }
+      ]
+    },
+    {
+      "university": "russia-243",
+      "pending": 3,
+      "checks": [
+        {
+          "refs": ["g-doc", "g-plans", "g-rules", "g-landing", "g-archive"],
+          "finding": "Приём 2026/27. Последний год на странице проходных 2025 без разбивки по финансированию."
+        },
+        {
+          "refs": ["g-plan", "g-p4", "g-p5", "g-4s", "g-5s", "g-6s", "g-exams"],
+          "finding": "На изображениях приложений 4 и 5, с. 1–2, нет бюджетных 11.03.02 и 11.03.03, платной 12.03.04 соответственно. В HTML 125, 25 и 15. Минимумы совпадают с приложением 6, с. 2."
+        },
+        {
+          "refs": ["g-pr248", "g-319", "g-355", "g-430"],
+          "finding": "Квоты, пп. 48–49 приложения 1, п. 48 приложения 1, приложение 2. Приложения 4 и 5 с количествами мест эти приказы не исправляют."
+        }
+      ]
+    },
+    {
+      "university": "russia-1714",
+      "pending": 1,
+      "checks": [
+        {
+          "refs": ["v-in", "v-doc", "v-vb", "v-vp", "v-qa"],
+          "finding": "На 2027 год указаны восстановление и перевод. Текст и ссылки трёх изменившихся HTML совпадают с прежними."
+        },
+        {
+          "refs": [
+            "v-rs",
+            "v-vrules",
+            "v-vplan",
+            "v-vprice",
+            "v-en",
+            "v-endoc"
+          ],
+          "finding": "Две публикации правил, с. 61, и план, с. 1. В 36.05.01 две очные строки 300 и 200 без атрибуции гражданства или языка. В тарифах есть разделение, но это не распределение мест."
+        },
+        {
+          "refs": ["v-mm", "v-prog", "v-exams", "v-vrules"],
+          "finding": "Вторичные копии приложений подтверждают расхождение для магистратуры. С. 57–58 правил. По 35.04.07 заочная форма отсутствует в перечне минимумов, у 36.04.01 очно-заочная есть только в приложении 2.1."
+        }
+      ]
+    },
+    {
+      "university": "russia-21",
+      "checks": [
+        {
+          "refs": [
+            "admission26",
+            "admission27",
+            "rules26",
+            "rules27",
+            "profiles26",
+            "profiles27",
+            "history"
+          ],
+          "finding": "На двух страницах БГПУ изменились байты HTML при совпадении текста и ссылок. Состав ЕГЭ совпадает у пяти из семи профилей. Места 2027 года в перечне от 22 декабря 2026 года обозначены как проект. Сверка проходных с приказами приведена в пакете БГПУ."
+        }
+      ]
+    },
+    {
+      "university": "russia-2064",
+      "checks": [
+        {
+          "refs": [
+            "kiu26",
+            "kiuc",
+            "kiu27",
+            "kiur27",
+            "kiue27",
+            "kiue26",
+            "kiutuition",
+            "kiut26",
+            "kiuadmitted",
+            "kiuresults",
+            "kiuactivity",
+            "kiustudy",
+            "kiu90",
+            "kiu91",
+            "kiu92",
+            "kiu90copy",
+            "kiu91copy",
+            "kiu92copy"
+          ],
+          "finding": "В КИУ подтверждены 39 и 25 платных мест в двух очно-заочных группах на 2027 год. По итогам 2026 года средние баллы в сводке расходятся с приказами. Минимальные суммы 203 и 191 не включены в историю проходных."
+        }
+      ]
+    }
+  ],
+  "documents": {
+    "g-319": {
+      "url": "https://docs.guap.ru/pr_guap_05-319-26.pdf?1",
+      "retrievedAt": "2026-12-30T21:34:11.671Z",
+      "sha256": "533b1092f4e18fbfd5a8deae63c8083b4832693662299f140de2cbc1071cbfa6",
+      "compared": "new"
+    },
+    "g-355": {
+      "url": "https://docs.guap.ru/pr_guap_05-355-26.pdf?1",
+      "retrievedAt": "2026-12-30T21:34:13.441Z",
+      "sha256": "d348fb85b5687dfe2eb4d95b8c6507c715fe014f4062634541d0488ec40eb445",
+      "compared": "new"
+    },
+    "g-430": {
+      "url": "https://docs.guap.ru/pr_guap_05-430-26.pdf?1",
+      "retrievedAt": "2026-12-30T21:34:14.882Z",
+      "sha256": "070aa9fb305fe629323cc15b49f3cdbd29e80624beba63bd0b4c29c8898f4482",
+      "compared": "new"
+    },
+    "g-4s": {
+      "url": "https://docs.guap.ru/pr_guap_05-16-26_pril-4.pdf?1",
+      "retrievedAt": "2026-12-30T21:34:16.119Z",
+      "sha256": "d03531d8caf519cf381f5b8b11cc7f7bd4c02ea9431aa377cfa04d4e5de6f937",
+      "compared": "new"
+    },
+    "g-5s": {
+      "url": "https://docs.guap.ru/pr_guap_05-16-26_pril-5.pdf?1",
+      "retrievedAt": "2026-12-30T21:34:17.419Z",
+      "sha256": "fbf0c9fa8aee00fad9c9fd1da6325988ffb96881a95e800a865dac2c93bf48ec",
+      "compared": "new"
+    },
+    "g-6s": {
+      "url": "https://docs.guap.ru/pr_guap_05-16-26_pril-6.pdf?1",
+      "retrievedAt": "2026-12-30T21:34:18.664Z",
+      "sha256": "b41b13f8cdb102f8547e6982e4373e58ff342e44f17ca572fd29c2541a66f505",
+      "compared": "new"
+    },
+    "g-archive": {
+      "url": "https://priem.guap.ru/bach/archive",
+      "retrievedAt": "2026-12-30T21:33:12.824Z",
+      "sha256": "a5111bb1fb75c97076bd4bd121dc6ba234cce0dc51d3b0c7153eea6e9cea84f6",
+      "compared": "same"
+    },
+    "g-bach": {
+      "url": "https://priem.guap.ru/bach",
+      "retrievedAt": "2026-12-30T21:33:11.211Z",
+      "sha256": "4bb6b0bd0c3b90fb35c3addc408c9fa85e674c56d077d32e9f8b4d39e37e2bd8",
+      "compared": "same"
+    },
+    "g-dates": {
+      "url": "https://priem.guap.ru/bach/dates",
+      "retrievedAt": "2026-12-30T21:34:54.624Z",
+      "sha256": "1efe568e30ffe30c66ef3d263a840f72b1cb1d908c3eaa903c473997e214e620",
+      "compared": "same"
+    },
+    "g-doc": {
+      "url": "https://guap.ru/sveden/document",
+      "retrievedAt": "2026-12-30T21:33:08.447Z",
+      "sha256": "50120138774513192ebdb3761878c2e4c7ad5dc986a15e28a23a6021c7cb9246",
+      "compared": "new"
+    },
+    "g-edu": {
+      "url": "https://guap.ru/sveden/education/tab1",
+      "retrievedAt": "2026-12-30T21:36:45.053Z",
+      "sha256": "7d6a3d0ea6f85e6b403b22fd7198160cc3cc25aca682c7b857569868c694b4d7",
+      "compared": "same"
+    },
+    "g-exams": {
+      "url": "https://priem.guap.ru/bach/exams_list",
+      "retrievedAt": "2026-12-30T21:33:36.617Z",
+      "sha256": "f79d455d4d78d3d21cc24e28bb1ca18ef9f78149b17591d733b013577c2ac76c",
+      "compared": "same"
+    },
+    "g-fees": {
+      "url": "https://priem.guap.ru/bach/price",
+      "retrievedAt": "2026-12-30T21:34:56.278Z",
+      "sha256": "2511847395f8895cee6810651a43f71c02518b08b2d33796982eaa0db5f9ff1a",
+      "compared": "same"
+    },
+    "g-landing": {
+      "url": "https://priem.guap.ru/",
+      "retrievedAt": "2026-12-30T21:36:08.880Z",
+      "sha256": "8451c2d0df96b04a4547fc276349c9b250d6d3b2f279a1ab2c972c01c4fe745e",
+      "compared": "new"
+    },
+    "g-map": {
+      "url": "https://priem.guap.ru/sitemap.xml",
+      "retrievedAt": "2026-12-30T21:35:26.541Z",
+      "sha256": "98ebaeff64c3c3cf37d6752d15800da547588f92b99e6c5c0b51c160c0ae1771",
+      "compared": "new"
+    },
+    "g-p4": {
+      "url": "https://docs.guap.ru/pr_guap_05-16-26_pril-4.pdf",
+      "retrievedAt": "2026-12-30T21:33:15.428Z",
+      "sha256": "d03531d8caf519cf381f5b8b11cc7f7bd4c02ea9431aa377cfa04d4e5de6f937",
+      "compared": "same"
+    },
+    "g-p5": {
+      "url": "https://docs.guap.ru/pr_guap_05-16-26_pril-5.pdf",
+      "retrievedAt": "2026-12-30T21:33:16.751Z",
+      "sha256": "fbf0c9fa8aee00fad9c9fd1da6325988ffb96881a95e800a865dac2c93bf48ec",
+      "compared": "same"
+    },
+    "g-plan": {
+      "url": "https://priem.guap.ru/bach/plan/plan_2026o",
+      "retrievedAt": "2026-12-30T21:33:38.063Z",
+      "sha256": "6d99404bef6eb077d65e40675bffcfeb439abb1b8278644352f03e6f6bc26c6f",
+      "compared": "same"
+    },
+    "g-plans": {
+      "url": "https://priem.guap.ru/bach/plan",
+      "retrievedAt": "2026-12-30T21:36:10.568Z",
+      "sha256": "65438ae680879f25aa53c0cb615f97d804eeb347190a123773a7f4e03341564e",
+      "compared": "new"
+    },
+    "g-pr248": {
+      "url": "https://docs.guap.ru/pr_guap_05-248-26.pdf?1=",
+      "retrievedAt": "2026-12-30T21:34:21.726Z",
+      "sha256": "a9dde2d552f4f1dd0ba5743e06371b431cbd49b82dc0cf811c962334d91b28db",
+      "compared": "same"
+    },
+    "g-qa": {
+      "url": "https://priem.guap.ru/bach/faq",
+      "retrievedAt": "2026-12-30T21:36:12.207Z",
+      "sha256": "ff15b360d0bf3047516006736a280a9147a9db2f8d7af53f2f850dfff2fc3f2a",
+      "compared": "new"
+    },
+    "g-rules": {
+      "url": "https://priem.guap.ru/bach/rules",
+      "retrievedAt": "2026-12-30T21:32:51.986Z",
+      "sha256": "52b9e68a5aa9e9df0504110a0308ce0b0ace76f120470b82f59323d33f7770bb",
+      "compared": "same"
+    },
+    "t-admission": {
+      "url": "https://spbti.ru/abiturientu/priemnaya_komissiya",
+      "retrievedAt": "2026-12-30T21:32:49.033Z",
+      "sha256": "86a0d7f0054408f2157940f6ac4ae77264d8608d1d8ba60d0aadfe3429ee7d5d",
+      "compared": "same"
+    },
+    "t-budget": {
+      "url": "https://spbti.ru/public/userfiles/6/2026/prikaz_plan_priema_2026.pdf",
+      "retrievedAt": "2026-12-30T21:34:52.870Z",
+      "sha256": "72ef2b70403fc53db49fb892c3c121bbf0cb314315292e047b4437813d2fc911",
+      "compared": "same"
+    },
+    "t-courses": {
+      "url": "https://spbti.ru/test_Vikon",
+      "retrievedAt": "2026-12-30T21:36:05.660Z",
+      "sha256": "877d8c92b20ed8b87e97707c184bbe608f3bf1d4079a5fa02d59483fce15c27d",
+      "compared": "new"
+    },
+    "t-doc": {
+      "url": "https://spbti.ru/sveden/document/",
+      "retrievedAt": "2026-12-30T21:33:09.663Z",
+      "sha256": "84c385bb5bf74eb9ed87e5ad8e4969e65c889a6aa715688b1f6b1c6f26570a8b",
+      "compared": "new"
+    },
+    "t-exams": {
+      "url": "https://spbti.ru/public/userfiles/6/2026/%D0%9C%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%D0%B1%D0%B0%D0%BB%D0%BB%D0%BE%D0%B2%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D0%B1%D1%89%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B2%D1%81%D1%82%D1%83%D0%BF%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%D1%81%D0%BF%D1%8B%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%BA%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D0%B9%20%D0%B0%D0%B1%D0%B8%D1%82%D1%83%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2.pdf",
+      "retrievedAt": "2026-12-30T21:33:31.803Z",
+      "sha256": "902d40504a1809c8297378b4b5260d92f73be9ee7572bf4a9b83c6c916612b66",
+      "compared": "same"
+    },
+    "t-fees": {
+      "url": "https://spbti.ru/public/userfiles/6/2026/Stoimost_obuch_08_08_2026.pdf",
+      "retrievedAt": "2026-12-30T21:34:51.249Z",
+      "sha256": "aff5a8f68016b28135d52f662fc23255d05c3c094df0696abbb7a16c6645f94d",
+      "compared": "same"
+    },
+    "t-map": {
+      "url": "https://spbti.ru/sitemap.xml",
+      "retrievedAt": "2026-12-30T21:34:24.847Z",
+      "sha256": "710c00654f0a00bbc77723cd2dda9a07b787f0c7cdc53219666808bc9b3f0d87",
+      "compared": "new"
+    },
+    "t-od": {
+      "url": "https://spbti.ru/public/userfiles/6/2026/%D0%B4%D0%B5%D0%BD%D1%8C%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D1%85%20%D0%B4%D0%B2%D0%B5%D1%80%D0%B5%D0%B9.pdf",
+      "retrievedAt": "2026-12-30T21:36:38.100Z",
+      "sha256": "7bca93e46db87f5960dfc3a70cdf7c5b6dfbb15393188d0b6f549b357cd3c5e8",
+      "compared": "new"
+    },
+    "t-open": {
+      "url": "https://spbti.ru/abiturientu/doors_open_days",
+      "retrievedAt": "2026-12-30T21:35:23.544Z",
+      "sha256": "3ec88cee2661e685053e45b75249b945e549e41389403e589fa4833b92f37e0d",
+      "compared": "new"
+    },
+    "t-paid": {
+      "url": "https://spbti.ru/public/userfiles/6/2026/prikaz_plan_priema_2026_platnaya_aprely.pdf",
+      "retrievedAt": "2026-12-30T21:33:27.751Z",
+      "sha256": "e46416b2c5b1e5319b2b5478d25ba70d4371079b37cdb465b5f4985279710c77",
+      "compared": "same"
+    },
+    "t-pass26": {
+      "url": "https://spbti.ru/public/userfiles/6/2026/%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0_2026.pdf",
+      "retrievedAt": "2026-12-30T21:36:39.556Z",
+      "sha256": "b00e571a452e031dce088950c39c5d736fb46c6976965deb29c65d36c5bef754",
+      "compared": "same"
+    },
+    "t-plan": {
+      "url": "https://spbti.ru/public/userfiles/6/2026/%D0%92%D1%81%D0%B5%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0%2026-27.pdf",
+      "retrievedAt": "2026-12-30T21:33:29.029Z",
+      "sha256": "72f44e6e6b5e9054499876ee81404650d7a6f968165ded9867453ecd84e4b40f",
+      "compared": "same"
+    },
+    "t-priority": {
+      "url": "https://spbti.ru/public/userfiles/6/2026/%D0%9F%D0%B5%D1%80%D0%B5%D1%87%D0%B5%D0%BD%D1%8C%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D0%BE%D0%B2%20%D0%B8%20%D1%80%D0%B0%D0%BD%D0%B6%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_2026.pdf",
+      "retrievedAt": "2026-12-30T21:33:30.371Z",
+      "sha256": "5f44e7e863eb132ecf72709e86d2b60c9ed8c55678939a47de25ab65a734f6bb",
+      "compared": "same"
+    },
+    "t-qa": {
+      "url": "https://spbti.ru/abiturientu/voprosi_po_postupleniyu_i_rekomendatcii",
+      "retrievedAt": "2026-12-30T21:35:22.190Z",
+      "sha256": "474a912e70ff154aa4964ef118a79b1345450b1c65b967a26acede3f30c791e6",
+      "compared": "new"
+    },
+    "t-rs": {
+      "url": "https://spbti.ru/sveden/files/zik/Pravila_priema_SPbGTI_VO_2026.pdf",
+      "retrievedAt": "2026-12-30T21:34:23.169Z",
+      "sha256": "dc325b4ff2016b74be82d3cbe99d0715536c7ef2ee5cc148fd5fa78dd7aa96ce",
+      "compared": "new"
+    },
+    "t-rules": {
+      "url": "https://spbti.ru/public/userfiles/6/2026/%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B/Pravila_priema_SPbGTI_VO_2026%20%282%29.pdf",
+      "retrievedAt": "2026-12-30T21:33:25.994Z",
+      "sha256": "5cfaf2aecd0b5b288682095ec98001820788ec81a1d03bf1b2d53fd57e8e5b83",
+      "compared": "same"
+    },
+    "t-stat": {
+      "url": "https://spbti.ru/abiturientu/priemnaya_komissiya/itogi_priema",
+      "retrievedAt": "2026-12-30T21:36:07.359Z",
+      "sha256": "8623c9abf0a09500828da17c1b2d74a67b56a5df44426c62655ea39f293f9bbb",
+      "compared": "new"
+    },
+    "v-ab": {
+      "url": "https://spbguvm.ru/abitur/bachelor/",
+      "retrievedAt": "2026-12-30T21:33:05.861Z",
+      "sha256": "140c64ee282234e29428b17b48eb001304001c5e2c4e4d2a4b9041d4a935aefc",
+      "compared": "new"
+    },
+    "v-admission": {
+      "url": "https://spbguvm.ru/admission/",
+      "retrievedAt": "2026-12-30T21:36:36.832Z",
+      "sha256": "ab56b12a2a0f5522293b29e2cdbc2ae2ae58e5ac34f56d31dbf754e9d7af1af4",
+      "compared": "new"
+    },
+    "v-doc": {
+      "url": "https://spbguvm.ru/sveden/document/",
+      "retrievedAt": "2026-12-30T21:34:01.592Z",
+      "sha256": "d275861892fbbfe570e911655d0fa399a6d70766dbfb5ffc513daa35d98135e4",
+      "compared": "new"
+    },
+    "v-en-map": {
+      "url": "https://spbguvm.ru/en/wp-sitemap-posts-page-1.xml",
+      "retrievedAt": "2026-12-30T21:36:04.077Z",
+      "sha256": "5ad0325a602b7c9b593bf7acd2e4ec26b3294fa949296e62a4024bb5fcfe73a6",
+      "compared": "new"
+    },
+    "v-en": {
+      "url": "https://spbguvm.ru/a-training-program-in-english/",
+      "retrievedAt": "2026-12-30T21:34:40.482Z",
+      "sha256": "3ac9785933f85f342f505e0dc054fad4d8d5d7ca5ae9b33a3488ee278c82c82d",
+      "compared": "new"
+    },
+    "v-endoc": {
+      "url": "https://spbguvm.ru/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC-%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2/",
+      "retrievedAt": "2026-12-30T21:35:09.618Z",
+      "sha256": "d224c254c5e2dad37ba5698749a583031c9b0ff62aa114efd3efa160b00a0bd7",
+      "compared": "new"
+    },
+    "v-enex": {
+      "url": "https://spbguvm.ru/%D0%B2%D1%81%D1%82%D1%83%D0%BF%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D1%8D%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%8B/",
+      "retrievedAt": "2026-12-30T21:35:13.978Z",
+      "sha256": "4ae3e63b01ce33a25762ce88d2acf079195f16f16fec80ef486c489cbe30e199",
+      "compared": "new"
+    },
+    "v-enterm": {
+      "url": "https://spbguvm.ru/%D1%81%D1%80%D0%BE%D0%BA%D0%B8-%D0%B8-%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA-%D0%B7%D0%B0%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F/",
+      "retrievedAt": "2026-12-30T21:35:18.136Z",
+      "sha256": "412347da5cd00d69a3d7b95927f6ee224e94ecab72cb1c90f1b9b31b1747e557",
+      "compared": "new"
+    },
+    "v-exams": {
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/01/%D0%BF%D0%B5%D1%80%D0%B5%D1%87%D0%B5%D0%BD%D1%8C-%D0%B2%D0%B8-26.pdf",
+      "retrievedAt": "2026-12-30T21:35:19.479Z",
+      "sha256": "33326c1f43f16a3dc64608701167291ee82a9e88165a077f93a98b7a3ac9168f",
+      "compared": "new"
+    },
+    "v-f": {
+      "url": "https://spbguvm.ru/%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B5-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8/",
+      "retrievedAt": "2026-12-30T21:34:45.009Z",
+      "sha256": "079c8db68a6e27fc3d393365c5c5e7a48ae69ead3aa2ecba6958723ca3721d92",
+      "compared": "new"
+    },
+    "v-in": {
+      "url": "https://spbguvm.ru/incoming/",
+      "retrievedAt": "2026-12-30T21:34:00.358Z",
+      "sha256": "10cb5e594d9ddc1b73e87f92a2bf9c05aae4160d4de4decd98596389ddb0c3d4",
+      "compared": "new"
+    },
+    "v-int": {
+      "url": "https://spbguvm.ru/%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D1%84%D0%B0%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D0%B5%D1%82-%D0%B4%D0%BB%D1%8F-%D0%B8%D0%BD%D0%BE%D1%81/",
+      "retrievedAt": "2026-12-30T21:34:49.897Z",
+      "sha256": "9267e948fb392d9893e514946dc343a4513bbb62cfceb1e818743626e1970792",
+      "compared": "new"
+    },
+    "v-itog": {
+      "url": "https://spbguvm.ru/abitur/itogi-priema/",
+      "retrievedAt": "2026-12-30T21:34:05.567Z",
+      "sha256": "8bbd2d5f70ab958329d887ffe5555c1f625c3bf20432c92bd6eb7cc592c3dc9e",
+      "compared": "new"
+    },
+    "v-map": {
+      "url": "https://spbguvm.ru/wp-sitemap.xml",
+      "retrievedAt": "2026-12-30T21:35:29.059Z",
+      "sha256": "3b75c00bf6a8715e51b5af8087841c9662e8a84b0ff8c26e7b7fc74c793e5b4b",
+      "compared": "new"
+    },
+    "v-mm": {
+      "url": "https://spbguvm.ru/%D0%BF%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B2-%D0%BC%D0%B0%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D1%83%D1%80%D1%83/",
+      "retrievedAt": "2026-12-30T21:34:35.879Z",
+      "sha256": "289a0c86f83177f83e563657cac7230f58d6010fc4af1c2cf8591c27698e56f0",
+      "compared": "new"
+    },
+    "v-page-map": {
+      "url": "https://spbguvm.ru/wp-sitemap-posts-page-1.xml",
+      "retrievedAt": "2026-12-30T21:35:58.408Z",
+      "sha256": "79c4e909c367822be17265f3d5912403cf1acdf8e14921627acc262a61deb01f",
+      "compared": "new"
+    },
+    "v-posts-map": {
+      "url": "https://spbguvm.ru/wp-sitemap-posts-post-1.xml",
+      "retrievedAt": "2026-12-30T21:36:01.709Z",
+      "sha256": "07a745f778f2227c517d7a8141fed5e2eb923a2edf2a1bb0de6030fe7922f9f4",
+      "compared": "new"
+    },
+    "v-prog": {
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/01/%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B8.pdf",
+      "retrievedAt": "2026-12-30T21:35:20.813Z",
+      "sha256": "c9891acc04f0ccd123f75a9e954c8a4e715866ccc3f72870d98e0dc98af48313",
+      "compared": "new"
+    },
+    "v-qa": {
+      "url": "https://spbguvm.ru/faq/",
+      "retrievedAt": "2026-12-30T21:34:10.144Z",
+      "sha256": "a164b50498f412f554ac1750e44aa08ed9a0bbc35950bf97c617b34deae3fae1",
+      "compared": "changed",
+      "visibleTextAndLinksMatchPrevious": true
+    },
+    "v-rs": {
+      "url": "https://spbguvm.ru/sveden/files/rio/Pravila-priema-2026_%281%29.pdf",
+      "retrievedAt": "2026-12-30T21:34:30.556Z",
+      "sha256": "311656b21031407cd79da004ee06f519b09d3931ca4a8cf0b91776bdbd759c2c",
+      "compared": "new"
+    },
+    "v-vb": {
+      "url": "https://spbguvm.ru/%d0%b1%d0%b0%d0%ba%d0%b0%d0%bb%d0%b0%d0%b2%d1%80%d0%b8%d0%b0%d1%82/",
+      "retrievedAt": "2026-12-30T21:33:55.458Z",
+      "sha256": "beb4c69d65e8cfd4868df408dc5cc4f6385cf7418ce9eaea124f9b7ef4de662e",
+      "compared": "changed",
+      "visibleTextAndLinksMatchPrevious": true
+    },
+    "v-vp": {
+      "url": "https://spbguvm.ru/%d0%bf%d1%80%d0%be%d1%85%d0%be%d0%b4%d0%bd%d0%be%d0%b9-%d0%b1%d0%b0%d0%bb%d0%bb/",
+      "retrievedAt": "2026-12-30T21:33:24.426Z",
+      "sha256": "7cecc5cf2ba3adca408aac20ab1b897f2ba47f8ce2567082c02f8689ec86bd1a",
+      "compared": "changed",
+      "visibleTextAndLinksMatchPrevious": true
+    },
+    "v-vplan": {
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/04/%D0%9A%D0%A6%D0%9F-26.pdf",
+      "retrievedAt": "2026-12-30T21:33:18.056Z",
+      "sha256": "1c7b221817722bfc38ea099045080d4b4426fc8963b0842243db2f1bd3e1aa32",
+      "compared": "same"
+    },
+    "v-vprice": {
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/04/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7-262-%D0%A1%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F-26.pdf",
+      "retrievedAt": "2026-12-30T21:36:43.304Z",
+      "sha256": "1f9a2067dc0011f8b6d235e9acb6e2abe19c320b3d67cab53327e8a6e1b95713",
+      "compared": "same"
+    },
+    "v-vrules": {
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/05/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0-2026-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5.pdf",
+      "retrievedAt": "2026-12-30T21:33:20.079Z",
+      "sha256": "506e4abbd4a4125b410f7a14599e5f0a783db14a1cb165cbb6f314fc9125157e",
+      "compared": "same"
+    },
+    "kiu26": {
+      "url": "https://org.kiu39.ru/abitur/archive/priemnaya-kampaniya-na-2026-2027-uchebnyy-god/bachelor/",
+      "sha256": "2c3a3a849b12fd1ccdad1ae442e45b41cc290388c9bf518b6b84474a42cc2298",
+      "hashScope": "Байты тела ответа HTML",
+      "retrievedAt": "2026-12-30T21:32:14.926215Z",
+      "sameBytes": true
+    },
+    "kiuc": {
+      "url": "https://org.kiu39.ru/abitur/",
+      "sha256": "298bd7324e8eb0427cc8b2eff7f0d8c4840c36461422dffa8d57abaa377ec6d1",
+      "hashScope": "Байты тела ответа HTML",
+      "retrievedAt": "2026-12-30T21:32:17.601356Z",
+      "sameBytes": true
+    },
+    "kiu27": {
+      "url": "https://org.kiu39.ru/abitur/bachelor/",
+      "sha256": "2ff12db1730fa5f9f023bec63f4e00a4f903fec04be8cefe94e24ac6a93b77c3",
+      "hashScope": "Байты тела ответа HTML",
+      "retrievedAt": "2026-12-30T21:32:12.167580Z",
+      "sameBytes": true
+    },
+    "kiur27": {
+      "url": "https://org.kiu39.ru/abitur/files/aia/Prikaz_ob_utv._Pravil_priema_-_bakalavriat_i_magistratura_2027-2028_No_123_(s_prilogheniem)_22.12.2026(2).pdf",
+      "sha256": "71ce25163ed4f164abd4c95a275708a5d61c9364c9c3278f95e40d8c5d485f80",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:35.576046Z",
+      "sameBytes": true
+    },
+    "kiue27": {
+      "url": "https://org.kiu39.ru/abitur/files/kek/Prikaz_ob_utv._perechnya_VI_No_128_(s_prilogheniyami)_22.12.2026(2).pdf",
+      "sha256": "6d0861d9478ed47af2c9f9eeea33e7fdfe3eeb2221c550b6106788a78f268c36",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:37.454894Z",
+      "sameBytes": true
+    },
+    "kiue26": {
+      "url": "https://org.kiu39.ru/abitur/files/eij/Prikaz_ob_utv._perechnya_VI_No_12_(s_prilogheniyami)_14.01.2026_(2).pdf",
+      "sha256": "5f2a417b8b59617ec16ab8cb91ae40dc6969bde686e9a37d577ec188a0f79ffe",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:25.453429Z",
+      "sameBytes": true
+    },
+    "kiutuition": {
+      "url": "https://org.kiu39.ru/sveden/paid_edu/",
+      "sha256": "09ac481dfc274701a774c888bd741a9c687c6c47744d71901b21e3b651e65e6f",
+      "hashScope": "Байты тела ответа HTML",
+      "retrievedAt": "2026-12-30T21:32:13.507081Z",
+      "sameBytes": true
+    },
+    "kiut26": {
+      "url": "https://org.kiu39.ru/sveden/files/ziy/Prikaz_O_stoimosti_obrazovatelynyx_uslug_VO_No_51_(s_prilogheniem)_22.05.2026.pdf",
+      "sha256": "1a208c26905d21957617404787a3d29650f651e88f063b7fe5f978194b995765",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:26.834363Z",
+      "sameBytes": true
+    },
+    "kiuadmitted": {
+      "url": "https://org.kiu39.ru/sveden/education/priem/",
+      "sha256": "64828f6f77c236ef7acef7b34dfa69d99987fac7310e6d11c91d401e254865b4",
+      "hashScope": "Байты тела ответа HTML",
+      "retrievedAt": "2026-12-30T21:32:16.262934Z",
+      "sameBytes": true
+    },
+    "kiuresults": {
+      "url": "https://org.kiu39.ru/sveden/files/ail/Informaciya_o_rezulytatax_priema_2026-2027_01.12.2026.pdf",
+      "sha256": "a8e4f5b4640abba81dac066770715c7090889623beceaa757befad313741b111",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:38.972616Z",
+      "sameBytes": true
+    },
+    "kiuactivity": {
+      "url": "https://org.kiu39.ru/sveden/files/vid/Informaciya_o_rezulytatax_perevoda,_vosstanovleniya_i_otchisleniya_20.11.2026.pdf",
+      "sha256": "6952b23df93523640c68220ea60d3d60230f6bb067b7572bbaef5e4ff790940d",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:42.317213Z",
+      "sameBytes": true
+    },
+    "kiustudy": {
+      "url": "https://org.kiu39.ru/sveden/files/vis/Informaciya_o_chislennosti_obuchayuschixsya_20.11.2026(1).pdf",
+      "sha256": "111b52893c61a1ea57b6a57b13db72fbea873695393e571f983ed033bb378e70",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:40.531110Z",
+      "sameBytes": true
+    },
+    "kiu90": {
+      "url": "https://org.kiu39.ru/abitur/files/vif/Prikaz_No90_o_zachislenii_v_gruppu_26VGBOZ_21.09.2026.pdf",
+      "sha256": "aed9f14853aba0c6c74b17a766d7b9abb41780581ce1472bc8fd10cd14945b9d",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:36:58.579657Z",
+      "sameBytes": true
+    },
+    "kiu91": {
+      "url": "https://org.kiu39.ru/abitur/files/kek/Prikaz_No91_o_zachislenii_v_gruppu_26VGBOZ-2_21.09.2026.pdf",
+      "sha256": "4bdbcd73c3983b77356d5d18de2927d75e301e6a030e52c86898d413335a1a7d",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:37:00.344075Z",
+      "sameBytes": true
+    },
+    "kiu92": {
+      "url": "https://org.kiu39.ru/abitur/files/vie/Prikaz_No92_o_zachislenii_v_gruppu_26VMBOZ_21.09.2026.pdf",
+      "sha256": "0f0ca7580460d91cfa00674380e9591e810bdbc6290c5583d049c8a8f7e1de3a",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:37:01.969737Z",
+      "sameBytes": true
+    },
+    "kiu90copy": {
+      "url": "https://org.kiu39.ru/sveden/files/vif/Prikaz_No90_o_zachislenii_v_gruppu_26VGBOZ_21.09.2026.pdf",
+      "sha256": "8f17f8b1494488877313ab73ea05c2e1501364f24c311fa59b1a2af5a2db61d7",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:37:03.573349Z",
+      "sameBytes": true
+    },
+    "kiu91copy": {
+      "url": "https://org.kiu39.ru/sveden/files/kek/Prikaz_No91_o_zachislenii_v_gruppu_26VGBOZ-2_21.09.2026.pdf",
+      "sha256": "c32e7d1f19cea6f33c1c260e284119326bdf013ea7e6c0e8c251838f5894e26e",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:37:05.297044Z",
+      "sameBytes": true
+    },
+    "kiu92copy": {
+      "url": "https://org.kiu39.ru/sveden/files/vie/Prikaz_No92_o_zachislenii_v_gruppu_26VMBOZ_21.09.2026.pdf",
+      "sha256": "58dddd7d1fc674b3c620a97090a9f56ef4cffc1036ac255711639749b7c3dec4",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:37:07.147476Z",
+      "sameBytes": true
+    },
+    "admission26": {
+      "url": "https://bgpu.ru/abitur/bachelor",
+      "sha256": "e4d784fef65db53ae6f860b7dcc935dfc1c49895a03ab7acd848cf6c569620c5",
+      "hashScope": "Байты тела ответа HTML",
+      "retrievedAt": "2026-12-30T21:32:23.386554Z",
+      "sameBytes": false,
+      "sameTextAndLinks": true
+    },
+    "admission27": {
+      "url": "https://bgpu.ru/abitur/priemnaya-kampaniya-na-2027-2028-uchebnyy-god/bachelor",
+      "sha256": "1cd3c5eb108b31255efcea961265e6b5ada7df42396390d05e43b78b0b9d39ba",
+      "hashScope": "Байты тела ответа HTML",
+      "retrievedAt": "2026-12-30T21:32:20.894155Z",
+      "sameBytes": false,
+      "sameTextAndLinks": true
+    },
+    "rules26": {
+      "url": "https://bgpu.ru/vikon/abitur/files/eij/Pravila_priema_v_BGPU_na_2026_g._ot_20.01.2026.pdf",
+      "sha256": "4b6b5eae6ec4d41a8ce645ad4766da8b788636e91580c1354343d3b3ecb85bc2",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:36.917729Z",
+      "sameBytes": true
+    },
+    "rules27": {
+      "url": "https://bgpu.ru/vikon/abitur/files/rij/Pravila_priema_v_BGPU_na_2027_god_ot_24.12.2026.pdf",
+      "sha256": "e59236a49117270a1a11ae1620f641367d21fd0bf371e5b6b0290bb73792b24a",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:39.229896Z",
+      "sameBytes": true
+    },
+    "profiles26": {
+      "url": "https://bgpu.ru/vikon/abitur/files/aii/Profili_bakalavriat_na_2026_20.04.2026_s_celevoi_kvotoi.doc",
+      "sha256": "d2796c4d73579046cd6391bd20cee0be13405837fc55dc7e6234df571535d088",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:41.268232Z",
+      "sameBytes": true
+    },
+    "profiles27": {
+      "url": "https://bgpu.ru/vikon/abitur/files/vik/Profili_na_2027_bakalavriat_s_novymi_ekzamenami_22.12.2026.doc",
+      "sha256": "af461f9584aa989b1dbb955799cd2e7306593bd8c15c545975012bb30aa11ffc",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:43.411750Z",
+      "sameBytes": true
+    },
+    "history": {
+      "url": "https://bgpu.ru/vikon/abitur/files/kek/Proxodnye_bally_2021-26_na_bakalavriate(1).doc",
+      "sha256": "6ba16e6e09f20466f6cb96570a43cb4d0d2a21f74f54902f2dd036b472c6e413",
+      "hashScope": "Байты исходного файла",
+      "retrievedAt": "2026-12-30T21:32:45.469632Z",
+      "sameBytes": true
+    }
+  },
+  "status": "pending_review"
+}
