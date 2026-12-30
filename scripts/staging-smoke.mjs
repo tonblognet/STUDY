@@ -66,16 +66,33 @@ function targets({ staging, ready }) {
       health: ready ? "ready" : "not_ready",
     },
   ];
+  const pages = ["/", "/programs", "/universities"].map((path) =>
+    staging
+      ? { path, expected: 401, basic: true }
+      : { path, expected: 200, html: true },
+  );
+  // Caddy exposes metrics on its private listener only.
   return staging
-    ? [...probes, { path: "/", expected: 401, basic: true }]
-    : [
-        ...probes,
-        ...["/", "/programs", "/universities"].map((path) => ({
-          path,
-          expected: 200,
-          html: true,
-        })),
-      ];
+    ? [...probes, ...pages, { path: "/metrics", expected: 404 }]
+    : [...probes, ...pages];
+}
+
+function stagingGateIssue(headers) {
+  if (!/^Basic(?:\s|$)/i.test(headers.get("www-authenticate") ?? ""))
+    return "staging_gate";
+  const directives = (name) =>
+    new Set(
+      (headers.get(name) ?? "")
+        .toLowerCase()
+        .split(",")
+        .map((item) => item.trim()),
+    );
+  const cache = directives("cache-control");
+  if (!cache.has("private") || !cache.has("no-store")) return "staging_cache";
+  const robots = directives("x-robots-tag");
+  if (!robots.has("noindex") || !robots.has("nofollow"))
+    return "staging_robots";
+  return null;
 }
 
 async function sample(origin, target) {
@@ -95,11 +112,7 @@ async function sample(origin, target) {
     status = response.status;
     headersMs = Math.round(performance.now() - start);
     if (status !== target.expected) issue = "status";
-    if (
-      target.basic &&
-      !/^Basic\b/i.test(response.headers.get("www-authenticate") ?? "")
-    )
-      issue ??= "staging_gate";
+    if (target.basic) issue ??= stagingGateIssue(response.headers);
     if (
       target.html &&
       !/^text\/html\b/i.test(response.headers.get("content-type") ?? "")
