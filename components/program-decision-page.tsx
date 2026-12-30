@@ -268,7 +268,13 @@ export function ProgramDecisionPage({
       </nav>
 
       <div className="shell">
-        {program.nextIntake && <UpcomingIntake intake={program.nextIntake} />}
+        {program.nextIntake && (
+          <UpcomingIntake
+            key={program.slug}
+            intake={program.nextIntake}
+            program={program}
+          />
+        )}
         <section id="fit" className="section" aria-labelledby="fit-heading">
           <div className="section__head">
             <div>

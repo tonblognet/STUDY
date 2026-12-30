@@ -1,4 +1,5 @@
 import type { Program } from "@/lib/data";
+import { gpsMasters } from "@/data-sources/universities/academy-gps/intake-2027";
 import type { DirectoryDetails } from "@/lib/directory/model";
 import {
   ege2027,
@@ -7,8 +8,18 @@ import {
   periods,
   type Period,
 } from "@/lib/admissions/ege-2027";
-import { intakeResult, publishedExams } from "@/lib/admissions/next-intake";
-import { budgetTotal, collegePlansForYear } from "@/lib/colleges/admissions";
+import {
+  annualTuition,
+  intakeResult,
+  publishedExams,
+} from "@/lib/admissions/next-intake";
+import { formatRoubles } from "@/lib/ui/format";
+import {
+  budgetTotal,
+  collegeGroupCity,
+  collegePlansForYear,
+} from "@/lib/colleges/admissions";
+import { normalize } from "@/lib/colleges/registry";
 import { mentionedExams, type Index, type parseIntent } from "./intent";
 import type { Answer, Question } from "./contract";
 
@@ -40,6 +51,53 @@ function requestedPeriod(text: string): Period {
   return reserve ? "reserve" : "main";
 }
 
+function matchingFees(
+  profile: DirectoryDetails | undefined,
+  year: number,
+  intent: ReturnType<typeof parseIntent>,
+  question: string,
+) {
+  const stage =
+    intent.level &&
+    {
+      basic: /базовое высшее/i,
+      bachelor: /бакалавриат/i,
+      master: /магистратура/i,
+      postgraduate: /аспирантура/i,
+      specialist: /специалитет/i,
+      residency: /ординатура/i,
+      college: /СПО/,
+      other: /другое/i,
+    }[intent.level];
+  const fees = annualTuition(profile, year).filter(
+    (fee) => !stage || stage.test(fee.stage ?? ""),
+  );
+  const foreign = /английск|иностранн[а-я]* язык|англоязычн/.test(question);
+  const russian = /на русском|русскоязычн/.test(question);
+  const fbvt = /фбвт/.test(question);
+  const online = intent.form === "online" || /пуск/.test(question);
+  // An all-programmes rate is evidence for its published level only.
+  // A programme code can select that level but never creates a new tariff.
+  const stages = new Set(
+    fees.filter((f) => f.code === intent.code).map((f) => f.stage),
+  );
+  return fees.filter((fee) => {
+    if (foreign && !/на иностранных языках/i.test(fee.label)) return false;
+    if (russian && !/на русском языке/i.test(fee.label)) return false;
+    if (online && !/онлайн/i.test(fee.label)) return false;
+    if (/пуск/.test(question) && !/«Пуск»/.test(fee.label)) return false;
+    if (/вшси/.test(question) && !fee.label.startsWith("ВШСИ")) return false;
+    if (fbvt && !fee.label.startsWith("ФБВТ") && !foreign) return false;
+    if (!intent.code || fee.code === intent.code) return true;
+    return (
+      !fee.code &&
+      stages.has(fee.stage) &&
+      ((fbvt && fee.label.startsWith("ФБВТ")) ||
+        (foreign && /все направления|все группы|общий тариф/i.test(fee.label)))
+    );
+  });
+}
+
 export function admissionAnswer(
   input: Question,
   intent: ReturnType<typeof parseIntent>,
@@ -65,9 +123,16 @@ export function admissionAnswer(
       offerPlus: false,
       showMatch: false,
     };
-  if (year !== 2027 && (year || !calendar)) return;
+  const collegeRequest =
+    intent.level === "college" || /^\d{2}\.0[12]\./.test(intent.code);
+  if (
+    year !== 2027 &&
+    (year || !calendar) &&
+    !(year === 2026 && collegeRequest)
+  )
+    return;
   const subjects = mentionedExams(question);
-  if (calendar) {
+  if (calendar && year !== 2026) {
     const period = requestedPeriod(question);
     const dates = examDays(period);
     const lines: string[] = [];
@@ -118,8 +183,52 @@ export function admissionAnswer(
     };
   }
   if (
-    intent.university === "mdab" ||
-    /мдаб|академи[а-я]* [«"]?благодать/.test(question)
+    !collegeRequest &&
+    year === 2027 &&
+    intent.university &&
+    (!intent.form || intent.form === "online") &&
+    !intent.region &&
+    intent.funding !== "budget" &&
+    /стоим|цен[аыу]|стоит|тариф/.test(question)
+  ) {
+    const school = index.universities.get(intent.university);
+    const profile = directoryDetails?.find(
+      (p) => p.universitySlug === intent.university,
+    );
+    const rates = matchingFees(profile, year, intent, question);
+    if (
+      rates.length &&
+      school &&
+      (!intent.city || intent.city === school.city)
+    ) {
+      return {
+        ...response("universities", [
+          `${school.shortName} · Тарифы на 2027/28 учебный год. Число мест проверяется отдельно.`,
+          ...(rates.length > 4
+            ? [
+                `Первые 4 из ${rates.length}. Укажи код направления для поиска тарифа.`,
+              ]
+            : []),
+        ]),
+        results: rates.slice(0, 4).map((fee) => ({
+          title: [fee.code, fee.label].filter(Boolean).join(" · "),
+          university: [school.shortName, fee.stage].filter(Boolean).join(" · "),
+          city: school.city,
+          href: "/universities/" + intent.university + "#admission-results",
+          facts: [
+            {
+              label: formatRoubles(fee.value) + " за год · 2027",
+              url: fee.source.url,
+            },
+          ],
+        })),
+      };
+    }
+  }
+  if (
+    !collegeRequest &&
+    (intent.university === "mdab" ||
+      /мдаб|академи[а-я]* [«"]?благодать/.test(question))
   ) {
     const profile = directoryDetails?.find(
       (row) => row.universitySlug === "mdab",
@@ -149,7 +258,8 @@ export function admissionAnswer(
       references: [{ url: dates.sourceUrl, label: "Правила 2027 · с. 4, 9" }],
     };
   }
-  if (intent.level === "college" || /^\d{2}\.0[12]\./.test(intent.code)) {
+  if (collegeRequest) {
+    const campaignYear = year ?? 2027;
     const grade = intent.grade;
     const form = {
       full: "Очная",
@@ -158,14 +268,13 @@ export function admissionAnswer(
       online: "Онлайн",
     }[intent.form || "full"];
     const results: Answer["results"] = [];
-    for (const { college, plan } of collegePlansForYear(2027)) {
-      if (
-        (intent.city && intent.city !== college.city) ||
-        (intent.region && intent.region !== college.region)
-      )
-        continue;
+    for (const { college, plan } of collegePlansForYear(campaignYear)) {
+      if (intent.region && intent.region !== college.region) continue;
       const selected = plan.groups.filter(
         (group) =>
+          (!intent.city ||
+            normalize(collegeGroupCity(college, group.campus) ?? "") ===
+              normalize(intent.city)) &&
           (!grade || group.afterGrade === grade) &&
           (!intent.form || group.form === form) &&
           (!intent.code || group.code === intent.code) &&
@@ -179,25 +288,36 @@ export function admissionAnswer(
               : (group.budgetPlaces ?? 0) > 0)),
       );
       if (!selected.length) continue;
-      const count = budgetTotal(selected);
+      const paid = intent.funding === "paid";
+      const count = paid
+        ? selected.reduce((sum, group) => sum + group.nonBudgetPlaces!, 0)
+        : budgetTotal(selected);
+      const label = paid
+        ? plan.nonBudgetKind === "contract"
+          ? "Платных мест"
+          : "Внебюджетных мест"
+        : "Мест на бюджете";
       results.push({
         title: college.name,
         href:
           "/colleges/" +
           college.slug +
-          "?year=2027" +
+          "?year=" +
+          campaignYear +
           (grade ? "&grade=" + grade : "") +
           "#admissions",
         university: grade ? "После " + grade + " класса" : "СПО",
-        city: college.city ?? college.region,
+        city: intent.city || (college.city ?? college.region),
         facts: [
           {
             label:
-              count === null || intent.funding === "paid"
-                ? "План приёма 2027"
-                : "Мест на бюджете по проверенным группам · " +
+              count === null || plan.additionalSources?.length
+                ? "План приёма " + campaignYear
+                : label +
+                  " по проверенным группам · " +
                   count +
-                  " · 2027",
+                  " · " +
+                  campaignYear,
             url: plan.source.url,
           },
         ],
@@ -205,10 +325,11 @@ export function admissionAnswer(
       if (results.length === 4) break;
     }
     return {
+      collegeYear: campaignYear === 2026 ? 2026 : 2027,
       ...response("colleges", [
         results.length
-          ? "Планы приёма в колледжи на 2027 год по опубликованным группам."
-          : "Для такого запроса пока нет подтверждённого плана СПО на 2027 год.",
+          ? `Планы приёма в колледжи на ${campaignYear} год по опубликованным группам.`
+          : `Для такого запроса пока нет подтверждённого плана СПО на ${campaignYear} год.`,
       ]),
       results,
     };
@@ -236,6 +357,61 @@ export function admissionAnswer(
       ["science", "education"],
     );
   }
+  if (
+    (intent.level === "master" ||
+      (!intent.level && /^\d{2}\.04\./.test(intent.code))) &&
+    (!intent.university || intent.university === "academy-gps") &&
+    (!intent.form || intent.form === "distance") &&
+    (!intent.city || intent.city === "Москва") &&
+    !intent.region &&
+    intent.funding !== "budget" &&
+    !intent.subjects.length &&
+    !intent.total &&
+    !/егэ|стоим|тариф|стоит|цен[ыау]/.test(question)
+  ) {
+    const matches = gpsMasters(programs).filter(
+      (row) =>
+        (!intent.code || intent.code === row.code) &&
+        (!intent.topics.length ||
+          intent.topics.some((t) => t.groups.includes(row.code.slice(0, 2)))) &&
+        (!intent.term ||
+          institution ||
+          intent.term
+            .split(" ")
+            .every((term) =>
+              (row.label + " " + row.profile + " Академия ГПС МЧС")
+                .toLowerCase()
+                .includes(term),
+            )),
+    );
+    if (matches.length)
+      return {
+        ...response("universities", [
+          "Заочная магистратура для поступающих с высшим образованием. Срок обучения 2,5 года.",
+        ]),
+        results: matches.map((row) => ({
+          university: "Академия ГПС МЧС",
+          city: "Москва",
+          title: row.code + " · " + row.profile,
+          href: "/universities/" + row.universitySlug,
+          facts: [
+            {
+              label:
+                "Платное · документы с " +
+                examDate(row.applicationsOpen) +
+                " по " +
+                examDate(row.applicationsClose) +
+                " 2027",
+              url: row.source.url,
+            },
+            {
+              label: row.exam + " · до " + row.maximum + " баллов · 2027",
+              url: row.source.url,
+            },
+          ],
+        })),
+      };
+  }
   // Old search rows can carry last year's prices and places. Match only
   // separately verified groups for the requested campaign.
   const groups = new Set(intent.topics.flatMap((topic) => topic.groups));
@@ -248,7 +424,7 @@ export function admissionAnswer(
   const funding = new Set<"budget" | "paid">();
   for (const program of programs) {
     const intake = program.nextIntake;
-    if (!intake || intake.year !== 2027) continue;
+    if (!intake || intake.year !== 2027 || intake.places === 0) continue;
     const row = rows.get("p:" + program.slug);
     if (
       !row ||

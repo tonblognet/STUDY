@@ -18,8 +18,17 @@ export function OccupancyMeter({ data }: { data: BudgetOccupancy }) {
   const { enrolled, total, expiresAt } = data;
   useEffect(() => {
     const expire = () => setExpired(expiresAt);
+    const recheck = () => {
+      if (Date.now() >= expiresAt) expire();
+    };
     const timer = setTimeout(expire, Math.max(0, expiresAt - Date.now()));
-    return () => clearTimeout(timer);
+    window.addEventListener("pageshow", recheck);
+    document.addEventListener("visibilitychange", recheck);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("pageshow", recheck);
+      document.removeEventListener("visibilitychange", recheck);
+    };
   }, [expiresAt]);
   if (expired === expiresAt) return null;
 

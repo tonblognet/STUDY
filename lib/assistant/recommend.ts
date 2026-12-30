@@ -1,4 +1,4 @@
-import { matchProgram } from "@/lib/admissions/matching";
+import { matchProgram, noGeneralCompetition } from "@/lib/admissions/matching";
 import { isReviewed } from "@/lib/admissions/completeness";
 import { getAdditionalExams, isCurrentFact } from "@/lib/admissions/exams";
 import { counted } from "@/lib/ui/format";
@@ -15,16 +15,9 @@ type Result = Answer["results"][number];
 
 function scoreFor(program: Program, paid: boolean) {
   const places = paid ? program.paidPlacesValue : program.budgetPlacesValue;
-  if (
-    places?.year === program.trust.dataYear &&
-    places.status === "not_published"
-  )
+  if (!isCurrentFact(places, program.trust.dataYear) || places.value <= 0)
     return null;
-  if (
-    !paid &&
-    isCurrentFact(program.quotas?.general, program.trust.dataYear) &&
-    program.quotas.general.value === 0
-  )
+  if (!paid && noGeneralCompetition(program, program.trust.dataYear))
     return null;
   const score = paid
     ? program.paidPassingHistory?.find(

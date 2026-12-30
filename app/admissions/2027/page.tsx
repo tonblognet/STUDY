@@ -9,10 +9,12 @@ import {
   examDays,
   periods,
 } from "@/lib/admissions/ege-2027";
-import { publishedExams } from "@/lib/admissions/next-intake";
+import { annualTuition, publishedExams } from "@/lib/admissions/next-intake";
+import { formatRoubles } from "@/lib/ui/format";
 import { getCatalog } from "@/lib/catalog/server";
 import { budgetTotal, collegePlansForYear } from "@/lib/colleges/admissions";
 import { vocationalPlansForYear } from "@/lib/colleges/vocational-training";
+import { gpsMasters } from "@/data-sources/universities/academy-gps/intake-2027";
 
 export const metadata: Metadata = {
   title: "Приём 2027",
@@ -36,8 +38,15 @@ export default async function AdmissionYear({
   const colleges = collegePlansForYear(ege2027.year);
   const vocational = vocationalPlansForYear(ege2027.year);
   const { programs, directoryDetails, universities } = await getCatalog();
+  const masters = gpsMasters(programs);
+  const rates = directoryDetails.flatMap((profile) => {
+    const fees = annualTuition(profile, 2027);
+    if (!fees.length) return [];
+    const school = universities.find((u) => u.slug === profile.universitySlug);
+    return school ? [{ school, fees }] : [];
+  });
   const groups = programs.flatMap((program) =>
-    program.nextIntake?.year === 2027
+    program.nextIntake?.year === 2027 && program.nextIntake.places !== 0
       ? [{ program, intake: program.nextIntake }]
       : [],
   );
@@ -55,7 +64,7 @@ export default async function AdmissionYear({
         <nav className="cluster page-head__meta" aria-label="Приём 2027">
           <a href="#calendar">Расписание ЕГЭ</a>
           <a href="#minimums">Минимальные баллы</a>
-          {(groups.length > 0 || !!academyExams.length) && (
+          {(groups.length > 0 || !!academyExams.length || rates.length > 0) && (
             <a href="#universities">Условия вузов</a>
           )}
           {!!colleges.length && <a href="#colleges">Колледжи</a>}
@@ -138,7 +147,7 @@ export default async function AdmissionYear({
           year={ege2027.year}
         />
       </div>
-      {(groups.length > 0 || !!academyExams.length) && (
+      {(groups.length > 0 || !!academyExams.length || rates.length > 0) && (
         <section
           className="section"
           id="universities"
@@ -179,6 +188,36 @@ export default async function AdmissionYear({
                     href={intake.source.url}
                   >
                     Правила 2027
+                  </a>
+                </div>
+              </li>
+            ))}
+            {masters.map((row) => (
+              <li className="ledger__row" key={row.code}>
+                <div>
+                  <h3 className="ledger__title">
+                    {row.code} · {row.profile}
+                  </h3>
+                  <p className="ledger__sub">
+                    Академия ГПС МЧС · Магистратура · {row.form} · 2,5 года ·
+                    Платное
+                  </p>
+                  <p className="ledger__sub">
+                    {row.exam} · до {row.maximum} баллов
+                  </p>
+                </div>
+                <div className="ledger__side">
+                  <span>
+                    Документы с {examDate(row.applicationsOpen)} по{" "}
+                    {examDate(row.applicationsClose)}
+                  </span>
+                  <a
+                    className="src"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={row.source.url}
+                  >
+                    Правила {row.year} · с. 27–34
                   </a>
                 </div>
               </li>
@@ -226,6 +265,35 @@ export default async function AdmissionYear({
               </li>
             )}
           </ul>
+          {rates.map(({ school, fees }) => (
+            <details
+              className="fold"
+              key={school.slug}
+              id={"fees-" + school.slug}
+            >
+              <summary className="fold__head">
+                {school.shortName} · Стоимость обучения в 2027/28 году
+                <span className="fold__aside">{fees.length}</span>
+              </summary>
+              <ul className="fold__body bullets">
+                {fees.map((fee) => (
+                  <li key={fee.id}>
+                    {[fee.stage, fee.code, fee.label, fee.form, fee.campus]
+                      .filter(Boolean)
+                      .join(" · ")}{" "}
+                    <a
+                      className="out"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href={fee.source.url}
+                    >
+                      {formatRoubles(fee.value)} за год · {fee.year}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
         </section>
       )}
       {!!colleges.length && (

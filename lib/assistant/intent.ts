@@ -1,6 +1,8 @@
 import type { searchIndex } from "@/lib/catalog/search";
 import type { ListingForm, ListingLevel } from "@/lib/catalog/search-index";
 import type { Funding } from "@/lib/admissions/types";
+import { collegePlanCities } from "@/lib/colleges/admissions";
+import { collegeDirectoryEntries } from "@/lib/colleges/registry";
 import { topicsIn } from "./interests";
 import type { Question } from "./contract";
 
@@ -42,7 +44,26 @@ export function mentionedExams(question: string) {
     .map(([subject]) => subject);
 }
 
-function findLocation(text: string, index: Index) {
+const collegeRegions = [
+  ...new Set(collegeDirectoryEntries.map((entry) => entry.region)),
+];
+// Prefer the spelling used by the published plan, including ё. A town can
+// also be listed with a settlement prefix in the monitoring directory.
+const collegeCities = [
+  ...new Set([
+    ...collegePlanCities,
+    ...collegeDirectoryEntries.flatMap((entry) =>
+      entry.city ? [entry.city] : [],
+    ),
+  ]),
+]
+  .map((name) => ({
+    name,
+    key: normalize(name.replace(/^(?:пгт|пос|рп|п|с|г)\.\s*/iu, "")),
+  }))
+  .sort((a, b) => b.key.length - a.key.length);
+
+function findLocation(text: string, index: Index, college: boolean) {
   const words =
     " " +
     text
@@ -51,28 +72,34 @@ function findLocation(text: string, index: Index) {
         "$1санкт петербург",
       )
       .replace(/(^| )мск(?= |$)/u, "$1москва")
+      .replace(/([а-я]+)ой области(?= |$)/u, "$1ая область")
+      .replace(/([а-я]+)ом крае(?= |$)/u, "$1ий край")
       .replace(/московск[а-я]+ област[а-яь]*/u, "московская область") +
     " ";
   const has = (name: string) => words.includes(" " + name + " ");
-  const region = index.regions.find(
-    ([name]) =>
-      /област|край|республик|округ/i.test(name) && has(normalize(name)),
-  )?.[0];
+  const isRegion = (name: string) =>
+    /област|край|республик|округ/i.test(name) && has(normalize(name));
+  const region =
+    (college && collegeRegions.find(isRegion)) ||
+    index.regions.find(([name]) => isRegion(name))?.[0];
   if (region) return { region, city: "" };
-  const city = index.cities.find(([name]) => {
-    const key = normalize(name);
+  const isCity = (key: string) => {
     return (
       has(key) ||
-      has(key.replace(/[аяьй]$/u, "") + "е") ||
+      has(key.replace(/[аяьйо]$/u, "") + "е") ||
       (/[ья]$/u.test(key) && has(key.slice(0, -1) + "и")) ||
       (key.endsWith("ий") && has(key.slice(0, -2) + "ем")) ||
       (key.endsWith("ый") && has(key.slice(0, -2) + "ом"))
     );
-  })?.[0];
+  };
+  const city =
+    (college && collegeCities.find(({ key }) => isCity(key))?.name) ||
+    index.cities.find(([name]) => isCity(normalize(name)))?.[0];
   return city ? { city, region: "" } : null;
 }
 
 function school(text: string, index: Index) {
+  if (/академи[а-я]* гпс|агпс мчс/.test(text)) return "academy-gps";
   if (/бауман/.test(text)) return "bmstu";
   if (/сеченов/.test(text)) return "sechenov";
   if (/(^| )вышк[аеу]( |$)/.test(text)) return "hse";
@@ -97,6 +124,57 @@ export function wantsConsultation(input: Question) {
       normalize(input.question),
     )
   );
+}
+
+function requestedLevel(text: string): ListingLevel | "" {
+  if (/ординатур/.test(text)) return "residency";
+  if (/аспира[нт]/.test(text)) return "postgraduate";
+  if (/магистр/.test(text)) return "master";
+  if (/базов[а-я]* высш|(?:^| )бво(?: |$)/.test(text)) return "basic";
+  if (/бакалав/.test(text)) return "bachelor";
+  if (/специалитет/.test(text)) return "specialist";
+  if (/колледж|техникум|(?:^| )спо(?: |$)/.test(text)) return "college";
+  return "";
+}
+
+// Keep short refinements together. A switch between college and university
+// starts a new search, including its own year, location and exam choices.
+function currentSearch(messages: string[], index: Index) {
+  let start = 0;
+  let college: boolean | undefined;
+  let level: ListingLevel | "" = "";
+  const parsed = messages.map((message, i) => {
+    let year: number | undefined;
+    const text = normalize(
+      message.replace(admissionYear, (_, start: string) => {
+        year = Number(start);
+        return " ";
+      }),
+    );
+    const code = text.match(/\b\d{2}\.\d{2}\.\d{2}\b/)?.[0];
+    const place = school(text, index);
+    const requested = requestedLevel(text);
+    const next = requested
+      ? requested === "college"
+      : code
+        ? /^\d{2}\.0[12]\./.test(code)
+        : place || /(?:^| )вуз[а-я]*(?: |$)/.test(text)
+          ? false
+          : undefined;
+    if (next !== undefined) {
+      if (
+        (college !== undefined && college !== next) ||
+        (level && requested && level !== requested)
+      ) {
+        start = i;
+        level = "";
+      }
+      college = next;
+      if (requested) level = requested;
+    }
+    return { text, year, code, place, requested };
+  });
+  return { messages: parsed.slice(start), college: college === true };
 }
 
 export function parseIntent(
@@ -125,34 +203,32 @@ export function parseIntent(
     /минимум|порог|резерв|пересда|когда|дат[ыау]|расписани|досроч/.test(
       question,
     );
-  const messages = [
-    ...input.previous.filter(
-      (message) =>
-        calendarFollowUp ||
-        !(
-          /егэ|экзамен/.test(normalize(message)) &&
-          /когда|дат[ыау]|расписани|пересда|резерв|досроч|минимум|порог/.test(
-            normalize(message),
-          )
-        ),
-    ),
-    input.question,
-  ];
+  const { messages, college } = currentSearch(
+    [
+      ...input.previous.filter(
+        (message) =>
+          calendarFollowUp ||
+          !(
+            /егэ|экзамен/.test(normalize(message)) &&
+            /когда|дат[ыау]|расписани|пересда|резерв|досроч|минимум|порог/.test(
+              normalize(message),
+            )
+          ),
+      ),
+      input.question,
+    ],
+    index,
+  );
   let year: number | undefined;
   let grade: 9 | 11 | undefined;
   for (const [i, message] of messages.entries()) {
-    const text = normalize(
-      message.replace(admissionYear, (_, start: string) => {
-        year = Number(start);
-        return " ";
-      }),
-    );
+    const { text, place, code: requestedCode } = message;
+    year = message.year ?? year;
     const after = text.match(/после (9|11)(?!\d)/)?.[1];
     if (after) grade = after === "9" ? 9 : 11;
     if (/после (?:любого класса|9 и 11)|все классы/.test(text))
       grade = undefined;
-    const location = findLocation(text, index);
-    const place = school(text, index);
+    const location = findLocation(text, index, college);
     if (location || /любо[мй] город|по всей россии|город не важ/.test(text)) {
       city = location?.city ?? "";
       region = location?.region ?? "";
@@ -163,18 +239,11 @@ export function parseIntent(
     else if (/бюджет|бесплат/.test(text)) funding = "budget";
     else if (/платн|контракт/.test(text)) funding = "paid";
     else if (/любо[ей] финанс|без фильтра/.test(text)) funding = "";
-    if (/ординатур/.test(text)) level = "residency";
-    else if (/аспира[нт]/.test(text)) level = "postgraduate";
-    else if (/магистр/.test(text)) level = "master";
-    else if (/базов[а-я]* высш|(?:^| )бво(?: |$)/.test(text)) level = "basic";
-    else if (/бакалав/.test(text)) level = "bachelor";
-    else if (/специалитет/.test(text)) level = "specialist";
-    else if (/колледж|техникум|(?:^| )спо(?: |$)/.test(text)) level = "college";
+    if (message.requested) level = message.requested;
     if (/очно заоч/.test(text)) form = "part";
     else if (/заочн/.test(text)) form = "distance";
     else if (/очно|очн[ау]/.test(text)) form = "full";
     else if (/онлайн|дистанцион/.test(text)) form = "online";
-    const requestedCode = text.match(/\b\d{2}\.\d{2}\.\d{2}\b/)?.[0];
     const examPhrase =
       /(сдаю|сдам|сдавал[аи]?|сдавать|предмет[а-я]*|егэ|сдал[аи]?)( |$)/u.exec(
         text,
@@ -268,6 +337,7 @@ export function parseIntent(
       !explicit &&
       !points &&
       !negative &&
+      !(message.year && /^(?:а )?(?:в )?(?:год[уа]?|г)$/.test(text)) &&
       !/бюджет|платн|профориентац|подходит|разбор|професси|кем (мне )?стать|стратеги|сильн|посоветуй|помоги|привет|определиться|любо[мй] город|по всей россии|город не важ|консультаци|магистр|бакалав|специалитет|очн|колледж|ординатур|аспирант/.test(
         text,
       )

@@ -8,9 +8,46 @@ import {
   examDate,
 } from "./ege-2027";
 import { intakeResult, nextIntakeSchema } from "./next-intake";
-import { gpsPaidIntake } from "@/data-sources/universities/academy-gps/intake-2027";
+import {
+  gpsMasters,
+  gpsPaidIntake,
+} from "@/data-sources/universities/academy-gps/intake-2027";
 
 describe("Кампания 2027", () => {
+  it("показывает магистратуру ГПС только для проверенной редакции правил", () => {
+    const nextIntake = gpsPaidIntake("40.05.03", "Очная")!;
+    const current = { universitySlug: "academy-gps", nextIntake };
+    expect(gpsMasters([])).toEqual([]);
+    expect(
+      gpsMasters([
+        {
+          ...current,
+          nextIntake: {
+            ...nextIntake,
+            source: { ...nextIntake.source, sha256: "a".repeat(64) },
+          },
+        },
+      ]),
+    ).toEqual([]);
+    const rows = gpsMasters([current]);
+    expect(rows.map((row) => row.code).sort()).toEqual([
+      "20.04.01",
+      "38.04.04",
+    ]);
+    for (const row of rows) {
+      expect(row).toMatchObject({
+        form: "Заочная",
+        durationYears: 2.5,
+        funding: "paid",
+        applicationsOpen: "2027-06-20",
+        applicationsClose: "2027-09-10",
+        exam: "Устный экзамен по специальности",
+        maximum: 100,
+      });
+      expect(row).not.toHaveProperty("places");
+      expect(row).not.toHaveProperty("minimum");
+    }
+  });
   it("различает два приказа и каждую из 11 дисциплин", () => {
     expect(
       EXAM_SUBJECTS.map((subject) => Object.values(ege2027.minimums[subject])),

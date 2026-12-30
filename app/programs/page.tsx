@@ -269,6 +269,26 @@ export default async function ProgramsPage({
                     <Link className="btn btn--small" href="/programs">
                       Сбросить
                     </Link>
+                    {q.year && (
+                      <Link
+                        className="btn btn--quiet btn--small"
+                        href={searchHref(q, {
+                          year: "",
+                          detailed: false,
+                          page: 1,
+                        })}
+                      >
+                        Все годы
+                      </Link>
+                    )}
+                    {q.level === "college" && (
+                      <Link
+                        className="btn btn--quiet btn--small"
+                        href={"/colleges" + (q.year ? "?year=" + q.year : "")}
+                      >
+                        Колледжи {q.year}
+                      </Link>
+                    )}
                     {q.q && (
                       <Link
                         className="btn btn--quiet btn--small"

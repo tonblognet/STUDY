@@ -17,7 +17,11 @@ export default async function MatchPage({
   searchParams,
 }: {
   searchParams: Promise<
-    ViewSearch & { fromScout?: string | string[]; fromMax?: string | string[] }
+    ViewSearch & {
+      fromScout?: string | string[];
+      fromMax?: string | string[];
+      fromIntake?: string | string[];
+    }
   >;
 }) {
   const params = await searchParams;
@@ -29,6 +33,11 @@ export default async function MatchPage({
       universities={universities}
       initialView={initialView(matchViewSchema, params)}
       fromScout={typeof answer === "string" ? answer : undefined}
+      fromIntake={
+        typeof params.fromIntake === "string" && !answer
+          ? params.fromIntake
+          : undefined
+      }
     />
   );
 }

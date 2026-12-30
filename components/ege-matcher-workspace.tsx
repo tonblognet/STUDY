@@ -4,7 +4,11 @@ import { ForeignLanguageSelect } from "./foreign-language-select";
 import { Hint } from "@/components/hint";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import {
+  intakeDraftScores,
+  clearIntakeDraft,
+} from "@/lib/admissions/intake-draft";
 import { matchDraft } from "@/lib/assistant/history";
 import { matchViewSchema } from "@/lib/catalog/view-state";
 import { useSavedFilters } from "./use-saved-filters";
@@ -54,6 +58,7 @@ type WorkspaceProps = {
   universities: University[];
   initialView?: string;
   fromScout?: string;
+  fromIntake?: string;
 };
 
 const subscribe = () => () => {};
@@ -66,7 +71,7 @@ export function EgeMatcherWorkspace(props: WorkspaceProps) {
   );
   return (
     <Workspace
-      key={JSON.stringify([scope, props.fromScout])}
+      key={JSON.stringify([scope, props.fromScout, props.fromIntake])}
       {...props}
       scope={scope}
     />
@@ -78,17 +83,24 @@ function Workspace({
   universities,
   initialView,
   fromScout,
+  fromIntake,
   scope,
 }: WorkspaceProps & {
   scope: string | null;
 }) {
   const { scoreSets, saveScoreSet, removeScoreSet } = useUserState();
   const [draft] = useState(() => matchDraft(scope, fromScout));
+  const [intakeScores] = useState(() => intakeDraftScores(scope, fromIntake));
+  useEffect(() => {
+    if (scope && fromIntake) clearIntakeDraft();
+  }, [scope, fromIntake]);
   const [profile, setProfile] = useState<ScoreSet>(() => ({
     ...makeDraft(),
-    scores: draft?.scores ?? {},
+    scores: draft?.scores ?? intakeScores ?? {},
   }));
-  const [selected, setSelected] = useState<string[]>(draft?.subjects ?? []);
+  const [selected, setSelected] = useState<string[]>(
+    draft?.subjects ?? Object.keys(intakeScores ?? {}),
+  );
   const [onlySuggested, setOnlySuggested] = useState(!!draft?.programs.size);
   const [filters, setFilters] = useSavedFilters(
     "/match",

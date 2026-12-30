@@ -33,7 +33,10 @@ function Turn({ item }: { item: History[number] }) {
       {answer.results.length > 0 && (
         <ul>
           {answer.results.map((row) => (
-            <li className="assistant__result" key={row.href}>
+            <li
+              className="assistant__result"
+              key={JSON.stringify([row.href, row.title, row.university])}
+            >
               <div>
                 <strong>
                   <Link href={row.href} prefetch={false}>
@@ -67,15 +70,17 @@ function Turn({ item }: { item: History[number] }) {
         <div className="cluster">
           <Link
             href={
-              "/admissions/2027" +
-              (answer.calendarPeriod && answer.calendarPeriod !== "main"
-                ? "?period=" + answer.calendarPeriod
-                : "") +
-              "#" +
-              answer.campaign
+              answer.campaign === "colleges" && answer.collegeYear === 2026
+                ? "/colleges?year=2026"
+                : "/admissions/2027" +
+                  (answer.calendarPeriod && answer.calendarPeriod !== "main"
+                    ? "?period=" + answer.calendarPeriod
+                    : "") +
+                  "#" +
+                  answer.campaign
             }
           >
-            Приём 2027
+            Приём {answer.collegeYear ?? 2027}
           </Link>
           {answer.references?.map((ref) => (
             <a

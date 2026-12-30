@@ -53,6 +53,26 @@ const check = (entries: unknown[], group = program) =>
   verifiedOccupancy({ schemaVersion: 1, entries }, group, school, now);
 
 describe("зачисление на бюджет", () => {
+  it("закрывает последнюю сводку года в полночь по Москве даже в открытой вкладке", () => {
+    const data = {
+      schemaVersion: 1,
+      entries: [
+        {
+          ...sample,
+          asOf: "2026-12-31T23:50:00+03:00",
+          source: { ...sample.source, checkedAt: "2026-12-31T23:55:00+03:00" },
+        },
+      ],
+    };
+    const midnight = Date.parse("2027-01-01T00:00:00+03:00");
+    expect(
+      verifiedOccupancy(data, program, school, new Date(midnight - 1))
+        ?.expiresAt,
+    ).toBe(midnight);
+    expect(
+      verifiedOccupancy(data, program, school, new Date(midnight)),
+    ).toBeNull();
+  });
   it("выводит фактическое число, план, остаток, дату и источник одного среза", () => {
     const data = check([sample]);
     expect(data).not.toBeNull();

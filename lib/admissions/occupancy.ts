@@ -89,7 +89,10 @@ export function verifiedOccupancy(
   const row = rows[0];
   const asOf = Date.parse(row.asOf);
   const checkedAt = Date.parse(row.source.checkedAt);
-  const expiresAt = asOf + day;
+  const expiresAt = Math.min(
+    asOf + day,
+    Date.parse(`${row.year + 1}-01-01T00:00:00+03:00`),
+  );
   if (
     row.universitySlug !== school.slug ||
     row.code !== program.code ||

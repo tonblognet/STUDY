@@ -237,6 +237,18 @@ export default async function checkSite(page, fixture) {
       await tab.getByRole("button", { name: "Очистить баллы" }).click();
       confirm((await input.inputValue()) === "", "clear private score");
       confirm(await fits(), "calendar fits");
+      const fees = tab.locator("#fees-mipt");
+      await fees.locator("summary").press("Enter");
+      await fees.getByText(/ФБВТ/).first().waitFor();
+      confirm(await fits(), "annual rates fit");
+      await fees.locator("summary").press("Enter");
+      confirm(
+        (await tab
+          .locator("#universities")
+          .getByText(/Устный экзамен/)
+          .count()) === 2,
+        "graduate admission is separate from school exams",
+      );
       await tab.getByText("После 9 класса · мест на бюджете 500").waitFor();
       await tab.getByText("После 9 класса · мест на бюджете 275").waitFor();
       await tab.getByText("После 11 класса · мест на бюджете 75").waitFor();
@@ -253,6 +265,29 @@ export default async function checkSite(page, fixture) {
       await next.getByLabel(/Информатика/).fill("39");
       await next.getByLabel(/История/).fill("0");
       await next.getByText(/Ниже минимума/).waitFor();
+      await next.getByLabel(/История/).fill("32");
+      await next.getByText("110", { exact: true }).waitFor();
+      await next
+        .getByRole("link", { name: "Продолжить с этими баллами" })
+        .press("Enter");
+      await tab.waitForURL(/\/match\?fromIntake=/);
+      confirm(
+        !/русский|обществознание|история|информатика|scores|exams/i.test(
+          decodeURIComponent(tab.url()),
+        ),
+        "private scores stay off the card link",
+      );
+      await tab
+        .locator(".ledger__num b")
+        .filter({ hasText: /^110$/ })
+        .first()
+        .waitFor();
+      confirm(
+        (await tab
+          .getByRole("combobox", { name: "Год приёма" })
+          .inputValue()) === "2027",
+        "the year follows the card",
+      );
       await open("/programs#max");
       await tab.getByRole("button", { name: "Очистить чат" }).click();
     });

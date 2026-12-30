@@ -3,10 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { intakeResult, type NextIntake } from "@/lib/admissions/next-intake";
+import { prepareIntakeDraft } from "@/lib/admissions/intake-draft";
+import { matchProgram } from "@/lib/admissions/matching";
+import type { Program } from "@/lib/data";
+import { useUserState } from "./user-state-provider";
 import { formatDate } from "@/lib/ui/format";
 import { Hint } from "./hint";
 
-export function UpcomingIntake({ intake }: { intake: NextIntake }) {
+export function UpcomingIntake({
+  intake,
+  program,
+}: {
+  intake: NextIntake;
+  program: Program;
+}) {
+  const { deviceScope } = useUserState();
   const [values, setValues] = useState<Record<string, string>>({});
   const { source, year, applicationsOpen, applicationsClose, requirements } =
     intake;
@@ -20,6 +31,32 @@ export function UpcomingIntake({ intake }: { intake: NextIntake }) {
     (key) => values[key] && scores[key] === undefined,
   );
   const entered = Object.values(values).some(Boolean);
+  const match =
+    entered && !invalid && !missing.length && !below.length
+      ? matchProgram(
+          program,
+          {
+            id: "intake",
+            name: "ЕГЭ",
+            scores,
+            individualAchievements: 0,
+            updatedAt: source.checkedAt,
+          },
+          intake.funding,
+          year,
+        )
+      : null;
+  const link = new URLSearchParams({
+    fromIntake: program.slug,
+    filters: JSON.stringify({
+      year,
+      referenceFunding: intake.funding,
+      university: program.universitySlug,
+      query: program.code,
+      campus: program.campus ?? "",
+      form: program.form,
+    }),
+  });
   return (
     <section
       className="section"
@@ -70,11 +107,6 @@ export function UpcomingIntake({ intake }: { intake: NextIntake }) {
           {year === 2027 && (
             <div>
               <Link href="/admissions/2027">Расписание ЕГЭ 2027</Link>
-              <p>
-                <Link href={`/match?year=2027&funding=${intake.funding}`}>
-                  Подбор по баллам 2027
-                </Link>
-              </p>
             </div>
           )}
         </div>
@@ -120,6 +152,24 @@ export function UpcomingIntake({ intake }: { intake: NextIntake }) {
                     ? "Осталось проверить — " + missing.join(", ")
                     : "Минимумы ЕГЭ выполнены"}
           </p>
+          {match?.consideredScore != null && (
+            <p role="status">
+              Сумма ЕГЭ · <strong>{match.consideredScore}</strong>
+            </p>
+          )}
+          {intake.places !== 0 && !invalid && (
+            <Link
+              href={"/match?" + link}
+              prefetch={false}
+              onNavigate={() =>
+                prepareIntakeDraft(deviceScope, program.slug, scores)
+              }
+            >
+              {entered
+                ? "Продолжить с этими баллами"
+                : "Подбор по баллам " + year}
+            </Link>
+          )}
           {entered && (
             <div>
               <button

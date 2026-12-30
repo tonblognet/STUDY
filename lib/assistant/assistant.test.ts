@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { IndexedRow } from "@/lib/catalog/search";
 import type { Program } from "@/lib/data";
+import type { DirectoryDetails } from "@/lib/directory/model";
 import { gpsPaidIntake } from "@/data-sources/universities/academy-gps/intake-2027";
 import { questionSchema, answerSchema, historySchema } from "./contract";
 import { parseIntent, type Index } from "./intent";
@@ -84,6 +85,106 @@ const answer = (question: string, previous: string[] = []) =>
   );
 
 describe("Подбор со Скаутом", () => {
+  it("не смешивает заочную магистратуру ГПС с подбором по ЕГЭ", () => {
+    const gps = {
+      ...program,
+      universitySlug: "academy-gps",
+      nextIntake: gpsPaidIntake("40.05.03", "Очная"),
+    };
+    const check = (filter: string) =>
+      answerSchema.parse(
+        recommend(
+          ask("Магистратура Академии ГПС в 2027 году " + filter),
+          index,
+          [gps],
+          false,
+        ),
+      );
+    const response = check("");
+    expect(response.results).toHaveLength(2);
+    expect(response.showMatch).toBe(false);
+    expect(response.results[0].facts[0].label).toContain("10 сентября 2027");
+    expect(check("20.04.01").results).toHaveLength(1);
+    for (const filter of ["на бюджет", "очно", "с ЕГЭ", "в Санкт-Петербурге"]) {
+      expect(check(filter).results, filter).toEqual([]);
+    }
+  });
+  it("отделяет годовой тариф МФТИ от мест, другого года и семестра", () => {
+    const rate = {
+      universitySlug: "mipt",
+      year: 2027,
+      kind: "tuition",
+      period: "year",
+      funding: "paid",
+      unit: "rub",
+      code: "01.03.02",
+      label: "На русском языке, кроме ФБВТ",
+      stage: "Базовое высшее образование и бакалавриат",
+      value: 1521000,
+      source: { url: sourceUrl },
+    };
+    const profile = {
+      universitySlug: "mipt",
+      admissionFacts: [
+        rate,
+        {
+          ...rate,
+          code: null,
+          label: "ФБВТ · все направления на русском языке",
+          value: 2300000,
+        },
+        {
+          ...rate,
+          code: null,
+          label: "БВО и бакалавриат · все направления на иностранных языках",
+          value: 1624500,
+        },
+        {
+          ...rate,
+          code: null,
+          stage: "Магистратура",
+          label:
+            "Магистратура · онлайн-программы центра «Пуск» на русском языке",
+          value: 698000,
+        },
+        { ...rate, period: "semester" },
+        { ...rate, year: 2026 },
+      ],
+    } as unknown as DirectoryDetails;
+    const current = {
+      ...index,
+      universities: new Map([
+        ["mipt", { shortName: "МФТИ", name: "МФТИ", city: "Долгопрудный" }],
+      ]),
+    };
+    const cost = (q: string) =>
+      answerSchema.parse(
+        recommend(ask(q), current, [], false, undefined, [profile]),
+      );
+    const reply = cost("Сколько стоит 01.03.02 в МФТИ в 2027 году?");
+    expect(reply.results).toHaveLength(1);
+    expect(reply.results[0].facts[0].label.replace(/\s/g, "")).toContain(
+      "1521000₽загод",
+    );
+    expect(reply.showMatch).toBe(false);
+    for (const [q, value] of [
+      ["ФБВТ 01.03.02", "2300000"],
+      ["01.03.02 на английском", "1624500"],
+      ["онлайн-магистратура Пуск", "698000"],
+    ]) {
+      const { results } = cost("Стоимость МФТИ 2027 " + q);
+      expect(results).toHaveLength(1);
+      expect(results[0].facts[0].label.replace(/\s/g, "")).toContain(
+        value + "₽",
+      );
+    }
+    for (const q of [
+      "Стоимость МФТИ 2027 в магистратуре 01.03.02",
+      "Стоимость МФТИ 2027 01.03.01",
+      "Цена МФТИ 2027 заочно",
+    ])
+      expect(cost(q).results).toEqual([]);
+  });
   it("выбирает базовое высшее образование отдельно от бакалавриата", () => {
     const basic = { ...row, level: "basic" as const };
     for (const question of ["БВО", "базовое высшее образование"]) {
@@ -167,6 +268,44 @@ describe("Подбор со Скаутом", () => {
     expect(result.facts[0].label).toContain("25 · 2027");
     expect(answer("Колледжи 2027 в Москве").results).toEqual([]);
     expect(answer("Колледжи 2027 платно в Петербурге").results).toEqual([]);
+  });
+  it("считает места СПО по площадке, исключая совместные группы с другим городом", () => {
+    const count = (slug: string, q: string) =>
+      answer(q).results.find((r) => r.href.includes(slug))?.facts[0].label;
+    expect(
+      count(
+        "college-107125",
+        "СПО в Твери 2026 после 9 класса 13.02.13 на бюджет",
+      ),
+    ).toBeUndefined();
+    expect(
+      count(
+        "college-107125",
+        "СПО в Селижарово 2026 после 9 класса 13.02.13 на бюджет",
+      ),
+    ).toContain("25 · 2026");
+    expect(
+      count("college-103410", "Владимир 2026 СПО 34.02.01 очно-заочно платно"),
+    ).toContain("75 · 2026");
+    expect(
+      count("college-101402", "Колледжи 2026 Петрозаводск 15.02.17 на бюджет"),
+    ).toBeUndefined();
+  });
+  it("переключает кампанию СПО и считает только указанную основу оплаты", () => {
+    const query = "Колледжи 2026 после 9 класса 34.02.01 платно";
+    const result = answer(query, ["Когда ЕГЭ по физике в 2027 году?"]);
+    expect(result.campaign).toBe("colleges");
+    expect(result.collegeYear).toBe(2026);
+    const medical = result.results.find((r) =>
+      r.href.includes("college-103410"),
+    );
+    expect(medical?.href).toBe(
+      "/colleges/college-103410?year=2026&grade=9#admissions",
+    );
+    expect(medical?.facts[0].label).toBe(
+      "Платных мест по проверенным группам · 50 · 2026",
+    );
+    expect(answer("А в 2027?", [query]).results).toEqual([]);
   });
   it("различает сроки вступительных и периоды ЕГЭ", () => {
     expect(answer("Когда вступительные экзамены в МДАБ 2027?").campaign).toBe(

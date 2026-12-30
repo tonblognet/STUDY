@@ -40,6 +40,7 @@ export const answerSchema = z.strictObject({
   campaign: z
     .enum(["calendar", "minimums", "universities", "colleges"])
     .optional(),
+  collegeYear: z.union([z.literal(2026), z.literal(2027)]).optional(),
   calendarPeriod: z
     .enum([
       "main",
