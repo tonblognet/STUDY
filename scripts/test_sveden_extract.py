@@ -410,6 +410,15 @@ class FakeNetworkTests(unittest.TestCase):
 
 
 class HelperTests(unittest.TestCase):
+    def test_college_region_skips_withdrawn_websites_before_fetch(self):
+        catalog = reader.colleges()
+        for slug in ("college-101039", "college-107204", "college-110820", "college-102716"):
+            profile, report = reader.collect(slug, catalog[slug], None, college=True)
+            self.assertIsNone(profile)
+            self.assertEqual(report["status"], "withdrawn_website")
+        self.assertFalse(reader.withdrawn_college_website("college-103266", "http://pedcolledge.ru"))
+        self.assertFalse(reader.withdrawn_college_website("college-107204", "https://new.example.org"))
+
     def test_combined_forms_with_any_separator(self):
         # The 20.11 crawl wrote forms separated by spaces; they are combined too.
         self.assertEqual(reader.aggregate_forms("Очная Заочная"), {"очная", "заочная"})

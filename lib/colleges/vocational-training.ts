@@ -1,8 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { officialWebsite } from "@/lib/website-health";
-import { branchesByHead, getCollege, safeWebsite } from "./registry";
+import {
+  branchesByHead,
+  getCollege,
+  isOfficialCollegeSource,
+} from "./registry";
 import { collegePlanSourceSchema } from "./admissions";
 
 const slug = z.string().regex(/^college-\d+$/);
@@ -26,16 +29,10 @@ const plan = z
     source: collegePlanSourceSchema,
     groups: z.array(group).min(1),
   })
-  .refine(({ slug, source }) => {
-    const college = getCollege(slug);
-    const website = college && safeWebsite(officialWebsite(college));
-    if (!website || !safeWebsite(source.url)) return false;
-    const host = new URL(website).hostname.replace(/^www\./, "");
-    const url = new URL(source.url);
-    return (
-      !url.port && (url.hostname === host || url.hostname.endsWith(`.${host}`))
-    );
-  }, "Нужен официальный источник головного колледжа")
+  .refine(
+    ({ slug, source }) => isOfficialCollegeSource(slug, source.url),
+    "Нужен официальный источник головного колледжа",
+  )
   .refine(
     ({ slug, groups }) =>
       groups.every(

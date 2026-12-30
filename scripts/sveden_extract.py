@@ -45,6 +45,7 @@ import codecs
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
+from functools import cache
 import hashlib
 import importlib.util
 import json
@@ -186,6 +187,29 @@ def queue_slugs(text, statuses=("ждёт",)):
 def official_base(website):
     host = (urlparse(website or "").hostname or "").lower().rstrip(".")
     return host.removeprefix("www.") if "." in host else None
+
+
+@cache
+def withdrawn_college_sites():
+    # Read the same reviewed evidence as officialWebsite. Stop before any
+    # request if a format change would silently omit a reviewed college.
+    source = (ROOT / "lib/website-health.ts").read_text(encoding="utf-8")
+    keys = re.findall(r'"(college-\d+)"\s*:', source)
+    entries = re.findall(
+        r'"(college-\d+)"\s*:\s*\{\s*website:\s*"([^"]+)",\s*'
+        r'(?:replacement:\s*\w+,\s*)?reason:\s*"(parked_domain|hijacked_domain|unrelated_content)"',
+        source,
+    )
+    if not keys or keys != [slug for slug, _, _ in entries]:
+        raise ValueError("could not load withdrawn college websites")
+    addresses = {slug: url for slug, url, _ in entries}
+    domains = {official_base(url) for _, url, reason in entries if reason != "unrelated_content"}
+    return addresses, domains
+
+
+def withdrawn_college_website(slug, website):
+    addresses, domains = withdrawn_college_sites()
+    return (slug in addresses and addresses[slug] == website) or official_base(website) in domains
 
 
 def allowed(url, base):
@@ -682,6 +706,9 @@ def admissions_link(doc, page_url, base):
 def collect(slug, university, fetcher, max_pages=25, *, college=False):
     base = official_base(university.get("website"))
     report = {"universitySlug": slug, "name": university.get("shortName") or university.get("name"), "website": university.get("website"), "pages": [], "issues": []}
+    if college and withdrawn_college_website(slug, university.get("website")):
+        report["status"] = "withdrawn_website"
+        return None, report
     if not base:
         report["status"] = "no_website"
         return None, report

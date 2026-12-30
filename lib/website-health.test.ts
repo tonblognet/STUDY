@@ -12,6 +12,12 @@ describe("withdrawn organisation websites", () => {
     ...collegeDirectoryEntries,
   ];
 
+  it("does not offer the hosting provider's error page as Shaninka's site", () => {
+    const school = universities.find((row) => row.slug === "shaninka")!;
+    expect(officialWebsite(school)).toBeNull();
+    expect(withdrawnWebsites.shaninka.reason).toBe("parked_domain");
+  });
+
   it("withdraws a hijacked college address for every branch listing that exact URL", () => {
     const dangerous = new Set(
       entries
@@ -69,6 +75,33 @@ describe("withdrawn organisation websites", () => {
     }
   });
 
+  // These entries have no separate network capture. They refer to the
+  // domain already checked on another card in the same college network.
+  const sharedDomains = new Map([
+    ["college-101039", "college-14013545"],
+    ["college-14014269", "college-107204"],
+    ["college-14014270", "college-107204"],
+  ]);
+  it("covers the head and branches sharing a compromised domain, but keeps unrelated hosts", () => {
+    for (const [slug, reviewed] of sharedDomains) {
+      const college = collegeDirectoryEntries.find((row) => row.slug === slug)!;
+      expect(new URL(college.website!).hostname.replace(/^www\./, "")).toBe(
+        new URL(withdrawnWebsites[reviewed].website).hostname.replace(
+          /^www\./,
+          "",
+        ),
+      );
+      expect(officialWebsite(college), slug).toBeNull();
+      expect(
+        officialWebsite({ slug, website: "https://new-official.example.ru" }),
+      ).toBe("https://new-official.example.ru");
+    }
+    const legitimate = collegeDirectoryEntries.find(
+      (row) => row.slug === "college-103266",
+    )!;
+    expect(officialWebsite(legitimate)).toBe("http://pedcolledge.ru");
+  });
+
   it("drops only the withdrawn link and keeps every other website", () => {
     for (const [slug, entry] of entries) {
       const shown = officialWebsite({ slug, website: entry.website });
@@ -76,7 +109,7 @@ describe("withdrawn organisation websites", () => {
       expect(shown, slug).toBe(entry.replacement?.website ?? null);
     }
     for (const organisation of organisations.filter(
-      (row) => !withdrawnWebsites[row.slug],
+      (row) => !withdrawnWebsites[row.slug] && !sharedDomains.has(row.slug),
     ))
       expect(officialWebsite(organisation)).toBe(organisation.website);
   });

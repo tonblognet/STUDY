@@ -22,29 +22,37 @@ def section(label):
         return "common"
     if label == "образование":
         return "education"
-    if re.fullmatch(r"приемная комиссия|абитуриент(?:у|ам)?|поступающим|абитуриент ?[–-]? ?20\d\d", label):
+    if label in ("контакты", "контактная информация", "наши контакты"):
+        return "contacts"
+    if re.fullmatch(
+        r"(?:приемная комиссия|приемная кампания|условия приема|прием|абитуриент(?:у|ам)?|поступающим|поступающему)"
+        r"(?: ?(?:[–-]|в|на)? ?20\d\d(?:[/–-](?:20)?\d\d)?(?: г(?:од[ау]?)?)?)?", label
+    ):
         return "admission"
     if re.search(r"\bкцп\b|контрольн.{0,6}цифр|план приема|количеств.{0,8}мест", label) and not re.search(
-        r"вакант|заселен|общежит", label
+        r"вакант|заселен|общежит|предложени|проект|рейтинг|списки|заявлени|выполнени|зачислени", label
     ):
         return "plan"
     return None
 
 
-def official_link(current, href, website):
+def official_link(current, href, website, *, document=False):
     try:
         dest = urlparse(urljoin(current, href.strip()))
         if dest.scheme not in ("http", "https") or not dest.hostname or dest.port or dest.username or dest.password:
             return None
-        prefix = urlparse(website).path.rstrip("/") + "/"
-        if not dest.path.startswith(prefix) or re.search(r"%2e|%2f|%5c|\\", dest.path, re.I):
+        prefix = urlparse(website).path.removesuffix("/index.html").rstrip("/") + "/"
+        if not dest.path.startswith(prefix) or re.search(r"%(?:25|2e|2f|5c)|\\", dest.path, re.I):
             return None
         url = urlunparse((
             "https", dest.hostname, quote(dest.path, safe="%/@.-_=+"), "",
             quote(dest.query, safe="!$&%/:()@.-_=+"), "",
         ))
-        if reader.allowed(url, reader.official_base(website)) and not reader.FILE_LINK.search(url):
-            return url
+        if reader.allowed(url, reader.official_base(website)):
+            if document:
+                return url if re.search(r"\.(pdf|docx|xlsx)$", dest.path, re.I) else None
+            if not reader.FILE_LINK.search(url):
+                return url
     except ValueError:
         pass
     return None
@@ -52,12 +60,16 @@ def official_link(current, href, website):
 
 def discover(college, fetcher):
     slug, website = college["slug"], college["website"]
+    if reader.withdrawn_college_website(slug, website):
+        raise ValueError(f"withdrawn college website: {slug}")
     home = urlparse(website)
-    root = f"https://{home.hostname}{home.path.rstrip('/')}/"
+    entry = home.path if home.path.endswith("/index.html") else home.path.rstrip("/") + "/"
+    root = f"https://{home.hostname}{entry}"
     links = {"home": root}
     seen = set()
     pages = []
-    for kind in ("home", "info", "common", "education", "admission", "plan"):
+    documents = {}
+    for kind in ("home", "info", "common", "education", "admission", "plan", "contacts"):
         url = links.get(kind)
         if not url or url in seen:
             continue
@@ -67,18 +79,27 @@ def discover(college, fetcher):
             continue
         if not official_link(root, record["url"], website):
             continue
+        if record["url"] != url and record["url"] in seen:
+            continue
+        seen.add(record["url"])
         doc, _ = reader.document(fetcher, slug, record)
         pages.append({"kind": kind, "url": record["url"], "sha256": record["sourceSha256"],
                       "checkedAt": record["checkedAt"], "requestedUrl": url})
         for node in doc.xpath("//a[@href]"):
             label = reader.node_text(node)
-            key = section(label) if len(label) <= 120 else None
+            key = section(label) if len(label) <= 240 else None
+            if key == "plan":
+                attachment = official_link(record["url"], node.get("href"), website, document=True)
+                if attachment:
+                    documents.setdefault(attachment, {"url": attachment, "label": label, "page": record["url"]})
+                    continue
             if not key or key in links:
                 continue
             target = official_link(record["url"], node.get("href"), website)
             if target and target not in seen:
                 links[key] = target
-    return {"slug": slug, "pages": pages}
+    # Links are hints for review. Only the referring page was fetched and hashed.
+    return {"slug": slug, "pages": pages, "documents": list(documents.values())}
 
 
 def main():
@@ -93,12 +114,10 @@ def main():
     parser.add_argument("--timeout", type=int, default=15)
     args = parser.parse_args()
     catalog = reader.colleges()
-    withdrawn = set(re.findall(r'"(college-\d+)":', (reader.ROOT / "lib/website-health.ts").read_text("utf8")))
-    if not withdrawn:
-        parser.error("could not load withdrawn college websites")
     requested = list(dict.fromkeys(args.slugs))
     for slug in requested:
-        if slug not in catalog or slug in withdrawn or not reader.official_base(catalog[slug]["website"]):
+        website = catalog.get(slug, {}).get("website")
+        if not reader.official_base(website) or reader.withdrawn_college_website(slug, website):
             parser.error(f"not an eligible head college: {slug}")
     args.cache_dir.mkdir(parents=True, exist_ok=True)
     fetcher = reader.Fetcher(args.cache_dir, refresh=args.refresh, offline=args.offline,

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { officialWebsite } from "@/lib/website-health";
-import { getCollege, safeWebsite } from "./registry";
+import { getCollege, isOfficialCollegeSource, safeWebsite } from "./registry";
 
 const text = z.string().trim().min(1).max(500);
 const year = z.int().min(2000).max(2100);
@@ -14,6 +14,49 @@ export const collegePlanSourceSchema = z.strictObject({
   checkedAt: z.iso.datetime({ offset: true }),
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
 });
+
+// The regional order is published by Kola Transport College. Its host does
+// not generally supply evidence for other colleges in the region.
+const murmanskOrder =
+  "https://www.ktk51.ru/downloads/zayavlenie_postuplenie/nabor_2026/prikaz_KCP2026_295_27.02.2026.pdf";
+const murmanskOrderPages = new Map([
+  ["college-105141", "2–3"],
+  ["college-110847", "3–4"],
+  ["college-105143", "4"],
+  ["college-105159", "4–5"],
+  ["college-105146", "5–6"],
+  ["college-105155", "6–7"],
+  ["college-105160", "7"],
+  ["college-105147", "7–8"],
+  ["college-105148", "8–9"],
+  ["college-105149", "10"],
+  ["college-105154", "10–11"],
+  ["college-110850", "11–12"],
+  ["college-105150", "12"],
+  ["college-105151", "12–13"],
+  ["college-105157", "13"],
+  ["college-105158", "13"],
+]);
+
+function isMurmanskOrder(
+  slug: string,
+  year: number,
+  source: z.infer<typeof collegePlanSourceSchema>,
+) {
+  const pages = murmanskOrderPages.get(slug);
+  const entry = getCollege(slug);
+  return (
+    pages !== undefined &&
+    entry?.region === "Мурманская область" &&
+    year === 2026 &&
+    source.kind === "pdf" &&
+    source.url === murmanskOrder + "#page=" + pages.split("–")[0] &&
+    source.sha256 ===
+      "d2681056df07f18e5fbee571f36c53daea3ad5814b702e452a131fe3e33bb8c0" &&
+    source.section.includes(`PDF, с. ${pages}. ${entry.name}.`) &&
+    isOfficialCollegeSource("college-105144", murmanskOrder)
+  );
+}
 
 const specialty = {
   code: z.string().regex(/^\d{2}\.0[12]\.\d{2}$/),
@@ -93,11 +136,8 @@ const college = z
     const site = entry && safeWebsite(officialWebsite(entry));
     if (!site) return false;
     const domain = new URL(site).hostname.replace(/^www\./, "");
-    const matches = (url: string) => {
-      if (!safeWebsite(url)) return false;
-      const { hostname, port } = new URL(url);
-      return !port && (hostname === domain || hostname.endsWith(`.${domain}`));
-    };
+    const matches = (url: string) =>
+      url.split("#")[0] !== murmanskOrder && isOfficialCollegeSource(slug, url);
     // https://spask.ru/ru/priem/priem-god links to this specific scan.
     // Pin the reviewed document, without trusting the file host in general.
     const linkedOrder =
@@ -109,7 +149,9 @@ const college = z
       plan.source.sha256 ===
         "f29316bd58e53b5ec8019bf0d0810be32d04298b4f9137776c664c6fb7946c92";
     return (
-      (matches(plan.source.url) || linkedOrder) &&
+      (matches(plan.source.url) ||
+        linkedOrder ||
+        isMurmanskOrder(slug, plan.year, plan.source)) &&
       (plan.additionalSources ?? []).every((entry) => matches(entry.url)) &&
       unique([plan.source, ...(plan.additionalSources ?? [])], (entry) => {
         const url = new URL(entry.url);
@@ -216,6 +258,46 @@ export function collegePlansForYear(year: number) {
     return [{ college, plan }];
   });
 }
+
+// A single plan may cover several towns. A shared seat count cannot be
+// assigned to either town, even when one is the college's legal address.
+export function collegeGroupCity(
+  college: { slug: string; city: string | null },
+  campus: string | null,
+): string | null {
+  if (!campus) return college.city;
+  if (college.slug === "college-111121") {
+    if (campus.startsWith('ГСП "Долгое Ледово"')) return "Долгое Ледово";
+    const locality = campus.match(
+      /(?:п\.|г\.о\.) (Фряново|Фрязино|Лосино-Петровский),/u,
+    );
+    if (locality) return locality[1];
+    if (/^СП № [3-6] .*г\.о\. Щелково,/u.test(campus)) return "Щёлково";
+    return null;
+  }
+  if (college.slug === "college-101402" && campus.includes(",")) return null;
+  if (college.slug === "college-104957" && campus.includes("корпус (ул."))
+    return college.city;
+  if (college.slug === "college-104958" && campus.includes(", Воскресенск,"))
+    return "Воскресенск";
+  if (college.slug === "college-104897" && campus.includes("г.Егорьевск,"))
+    return "Егорьевск";
+  const town = campus.replace(/^г\.\s*/u, "").split(",")[0];
+  return /^[А-ЯЁ][а-яё]+(?:[- ][А-ЯЁ][а-яё]+)*$/u.test(town) ? town : null;
+}
+
+export const collegePlanCities = [
+  ...new Set(
+    colleges
+      .flatMap(({ slug, plan }) => {
+        const college = getCollege(slug);
+        return college
+          ? plan.groups.map((group) => collegeGroupCity(college, group.campus))
+          : [];
+      })
+      .filter((city): city is string => !!city),
+  ),
+];
 
 // Only report totals for groups with an explicit seat count in the source.
 export function budgetTotal(groups: CollegeAdmissions["plan"]["groups"]) {

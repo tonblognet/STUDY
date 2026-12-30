@@ -5,6 +5,7 @@ import {
   collegeDirectoryEntries,
   collegeEntries,
   getCollege,
+  isOfficialCollegeSource,
   outsideCatalog,
   safeWebsite,
   searchColleges,
@@ -108,9 +109,49 @@ describe("college directory", () => {
     expect(safeWebsite("javascript:alert(1)")).toBeNull();
     expect(safeWebsite("https://name:password@college.ru")).toBeNull();
   });
+
+  it("restricts evidence to the college's published folder and current host", () => {
+    const slug = "college-110689";
+    const site = "https://edu.tatar.ru/r_sloboda/org6224/main-news";
+    expect(isOfficialCollegeSource(slug, site + "/sveden/common/")).toBe(true);
+    for (const url of [
+      site.replace(/^https/, "http"),
+      site + "-other/sveden/common/",
+      site + "/%252e%252e/other",
+      site + "/../other",
+      "https://edu.tatar.ru/other",
+      "https://tatar.ru/r_sloboda/org6224/main-news",
+      "https://edu.tatar.ru:8001/r_sloboda/org6224/main-news",
+      "https://user@edu.tatar.ru/r_sloboda/org6224/main-news",
+    ]) {
+      expect(isOfficialCollegeSource(slug, url), url).toBe(false);
+    }
+    expect(isOfficialCollegeSource("college-110820", "https://momk.ru/")).toBe(
+      false,
+    );
+    expect(
+      isOfficialCollegeSource(
+        "college-110820",
+        "https://mocomk.ru/sveden/common/",
+      ),
+    ).toBe(true);
+  });
 });
 
 describe("college profiles from official sites", () => {
+  it("keeps the Kamyshlov 2027 announcement independent of the 2026 plan", () => {
+    const profile = getCollegeProfile("college-106769")!;
+    expect(profile.programs).toHaveLength(5);
+    expect(
+      profile.programs.every((p) => p.forms === null && p.sourceYear === 2027),
+    ).toBe(true);
+    const query = { q: "Камышловский педагогический колледж" };
+    expect(searchColleges({ ...query, year: "2026", grade: "11" }).total).toBe(
+      1,
+    );
+    expect(searchColleges({ ...query, year: "2027" }).total).toBe(0);
+  });
+
   it("keeps the Parus announcement separate from confirmed admission plans", () => {
     const profile = getCollegeProfile("college-105020")!;
     expect(profile.programs.map(({ code }) => code)).toEqual([

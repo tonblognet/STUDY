@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isOfficialCollegeSource } from "./registry";
 
 interface Evidence {
   sourceUrl: string;
@@ -38,6 +39,16 @@ const regions = JSON.parse(
 ) as { profiles: CollegeProfile[] };
 
 export const collegeProfiles = [...moscow.profiles, ...regions.profiles];
+for (const { slug, contacts, programs } of collegeProfiles) {
+  const sources = new Set(
+    [...Object.values(contacts), ...programs].map((fact) => fact.sourceUrl),
+  );
+  for (const source of sources) {
+    if (!isOfficialCollegeSource(slug, source)) {
+      throw new Error(`У профиля ${slug} нет официального источника`);
+    }
+  }
+}
 const profilesBySlug = new Map(
   collegeProfiles.map((profile) => [profile.slug, profile]),
 );

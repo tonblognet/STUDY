@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { officialWebsite } from "@/lib/website-health";
 
 export type Ownership = "public" | "private";
 
@@ -120,4 +121,24 @@ const bySlug = new Map(collegeEntries.map((entry) => [entry.slug, entry]));
 
 export function getCollege(slug: string) {
   return bySlug.get(slug);
+}
+
+// Several institutions share a regional portal. The path in the directory is
+// part of the college's identity on that host.
+export function isOfficialCollegeSource(slug: string, value: string) {
+  const entry = getCollege(slug);
+  const website = entry && safeWebsite(officialWebsite(entry));
+  const source = safeWebsite(value);
+  if (!website || !source) return false;
+  const site = new URL(website);
+  const url = new URL(source);
+  const domain = site.hostname.replace(/^www\./, "");
+  const folder = site.pathname.replace(/\/(?:index\.html)?$/, "");
+  return (
+    url.protocol === "https:" &&
+    !url.port &&
+    (url.hostname === domain || url.hostname.endsWith(`.${domain}`)) &&
+    (url.pathname === folder || url.pathname.startsWith(`${folder}/`)) &&
+    !/%(?:25|2e|2f|5c)/i.test(url.pathname)
+  );
 }

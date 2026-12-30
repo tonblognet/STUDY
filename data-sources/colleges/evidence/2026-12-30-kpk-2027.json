@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "college-106769",
+  "year": 2027,
+  "status": "pending_review",
+  "reason": "Форма и число групп не указаны. Для 54.02.02 нет и базового класса. Пять платных мест на группу нельзя распределить по специальностям без подтверждения числа групп. Приём 2026 года по тем же специальностям не подтверждает набор 2027 года.",
+  "source": {
+    "kind": "html",
+    "url": "https://kpk.uralschool.ru/?section_id=927",
+    "checkedAt": "2026-12-30T14:14:16.902223Z",
+    "sha256": "24e4638070ac25a90879e779b802ca3cf738d625d306f69abe835d8e374710bf",
+    "hashScope": "Байты HTML до декодирования текста",
+    "section": "Специальности набора 2027 от 01.12.2026, строки 1–5 по коду и абзац о платных местах."
+  },
+  "announcedPaidPlacesPerGroup": 5,
+  "groups": [
+    {
+      "code": "44.02.02",
+      "title": "Преподавание в начальных классах",
+      "afterGrade": 9,
+      "form": null,
+      "announcedBudgetPlaces": 50,
+      "announcedNonBudgetPlaces": null
+    },
+    {
+      "code": "44.02.01",
+      "title": "Дошкольное образование",
+      "afterGrade": 9,
+      "form": null,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": null
+    },
+    {
+      "code": "44.02.05",
+      "title": "Коррекционная педагогика в начальном образовании",
+      "afterGrade": 9,
+      "form": null,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": null
+    },
+    {
+      "code": "49.02.01",
+      "title": "Физическая культура",
+      "afterGrade": 9,
+      "form": null,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": null
+    },
+    {
+      "code": "54.02.02",
+      "title": "Декоративно-прикладное искусство и народные промыслы (по видам)",
+      "afterGrade": null,
+      "form": null,
+      "announcedBudgetPlaces": 25,
+      "announcedNonBudgetPlaces": null
+    }
+  ]
+}

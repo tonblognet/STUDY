@@ -56,6 +56,14 @@ const moscowMedicalCollegeWebsite: ConfirmedWebsite = {
 };
 
 export const withdrawnWebsites: Readonly<Record<string, WithdrawnWebsite>> = {
+  shaninka: {
+    website: "https://bitrix390.timeweb.ru/noactive/?ref=msses.ru",
+    reason: "parked_domain",
+    observed:
+      "Страница хостинга Timeweb «Сайт временно недоступен». Оба адреса msses.ru и www.msses.ru ведут на заглушку.",
+    bodySha256Prefix: "7de9079a0b8e432b",
+    checkedAt: "2026-12-30T14:26:36.390206Z",
+  },
   // Повторная проверка не ответивших 9 декабря адресов. Хеши первых
   // 400 000 байт ответа или всего ответа, если он меньше.
   "college-103497": {
@@ -1207,6 +1215,24 @@ export function withdrawnWebsite(slug: string): WithdrawnWebsite | undefined {
   return withdrawnWebsites[slug];
 }
 
+function domain(website: string) {
+  return URL.parse(website)
+    ?.hostname.replace(/^www\./, "")
+    .replace(/\.$/, "");
+}
+
+// A head college and its branches can list the same lost domain with
+// different schemes, www prefixes and paths. A valid site incorrectly
+// attributed to another college is only withdrawn for that specific card.
+const unsafeCollegeDomains = new Set(
+  Object.entries(withdrawnWebsites).flatMap(([slug, entry]) => {
+    if (!slug.startsWith("college-") || entry.reason === "unrelated_content")
+      return [];
+    const host = domain(entry.website);
+    return host ? [host] : [];
+  }),
+);
+
 /**
  * The organisation's website, or null when none is listed or the listed
  * address no longer belongs to it and no current one is confirmed. A withdrawn
@@ -1219,7 +1245,11 @@ export function officialWebsite(organisation: {
   website: string | null;
 }): string | null {
   const withdrawn = withdrawnWebsites[organisation.slug];
-  return withdrawn && withdrawn.website === organisation.website
-    ? (withdrawn.replacement?.website ?? null)
-    : organisation.website;
+  if (withdrawn && withdrawn.website === organisation.website)
+    return withdrawn.replacement?.website ?? null;
+  if (organisation.website && organisation.slug.startsWith("college-")) {
+    const host = domain(organisation.website);
+    if (host && unsafeCollegeDomains.has(host)) return null;
+  }
+  return organisation.website;
 }
