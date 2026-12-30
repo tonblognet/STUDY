@@ -53,6 +53,9 @@ import catalogFillDecember08A09 from "@/data-sources/russia/fill-2026-12-08-a09.
 import catalogFillDecember16 from "@/data-sources/russia/fill-2026-12-16.json";
 import catalogFillDecember17 from "@/data-sources/russia/fill-2026-12-17.json";
 import catalogFillDecember29 from "@/data-sources/russia/fill-2026-12-29.json";
+import catalogFillDecember30 from "@/data-sources/russia/fill-2026-12-30.json";
+import licenseRegistry from "@/data-sources/russia/license-registry-2026-12-30.json";
+import { attachLicenseRegistry } from "@/lib/directory/license-registry";
 import admissionFactsData from "@/data-sources/admissions/facts.json";
 import mdab from "@/data-sources/release/2026-12/evidence/2026-12-16-mdab-admissions.json";
 import { intakeDatesSchema } from "@/lib/admissions/next-intake";
@@ -77,7 +80,7 @@ for (const fact of admissionFactsData.facts as AdmissionFact[])
     fact,
   ]);
 
-export const directoryDetails = mergeDirectoryEnrichment(
+const enrichedProfiles = mergeDirectoryEnrichment(
   [...snapshot.profiles, ...regionalSnapshot.profiles] as DirectoryDetails[],
   [
     ...enrichment.profiles,
@@ -131,7 +134,13 @@ export const directoryDetails = mergeDirectoryEnrichment(
     ...catalogFillDecember16.profiles,
     ...catalogFillDecember17.profiles,
     ...catalogFillDecember29.profiles,
+    ...catalogFillDecember30.profiles,
   ] as DirectoryEnrichment[],
+);
+
+export const directoryDetails = attachLicenseRegistry(
+  enrichedProfiles,
+  licenseRegistry,
 )
   .map((profile) =>
     profile.universitySlug === "hse"

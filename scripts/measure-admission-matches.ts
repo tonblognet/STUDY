@@ -2,6 +2,7 @@ import { generatedCatalog } from "../lib/catalog/generated";
 import { EXAM_SUBJECTS } from "../lib/admissions/constants";
 import { getAdditionalExams, additionalExamKey } from "../lib/admissions/exams";
 import { matchProgram } from "../lib/admissions/matching";
+import { isCurrentFact } from "../lib/admissions/exams";
 import type { ScoreSet } from "../lib/admissions/types";
 import type { Program } from "../lib/data";
 
@@ -24,8 +25,9 @@ for (const year of [...years].sort()) {
         (p.nextIntake?.year === year && p.nextIntake.funding === funding),
     );
     const sums: Program[] = [],
+      confirmed: Program[] = [],
       comparisons: Program[] = [];
-    for (const program of candidates) {
+    for (const program of programs) {
       const profile: ScoreSet = {
         id: "synthetic",
         name: "Тест",
@@ -36,7 +38,7 @@ for (const year of [...years].sort()) {
         ),
         individualAchievements: 0,
         additionalExamScores: Object.fromEntries(
-          getAdditionalExams(program).flatMap((exam) =>
+          getAdditionalExams(program, funding).flatMap((exam) =>
             exam.maximum.value === null
               ? []
               : [[additionalExamKey(program, exam), exam.maximum.value]],
@@ -44,18 +46,48 @@ for (const year of [...years].sort()) {
         ),
       };
       const result = matchProgram(program, profile, funding, year);
-      if (result.consideredScore !== null) sums.push(program);
-      if (result.margin !== null) comparisons.push(program);
+      if (result.consideredScore === null) continue;
+      sums.push(program);
+      const current =
+        funding === "budget"
+          ? program.budgetPlacesValue
+          : program.paidPlacesValue;
+      const places =
+        program.trust.dataYear === year
+          ? isCurrentFact(current, year)
+            ? current.value
+            : null
+          : program.nextIntake?.year === year &&
+              program.nextIntake.funding === funding
+            ? program.nextIntake.places
+            : null;
+      if (places != null && places > 0) confirmed.push(program);
+      if (result.margin !== null) {
+        if (places == null || places <= 0)
+          throw new Error("Сравнение без подтверждённых мест: " + program.slug);
+        comparisons.push(program);
+      }
     }
     console.log(
       JSON.stringify({
         year,
         funding,
+        evaluated: programs.length,
         cards: candidates.length,
         sums: sums.length,
         sumUniversities: universities(sums),
+        sumsWithPlaces: confirmed.length,
+        universitiesWithPlaces: universities(confirmed),
         comparisons: comparisons.length,
         comparisonUniversities: universities(comparisons),
+        comparisonsByUniversity: Object.fromEntries(
+          [...new Set(comparisons.map((p) => p.universitySlug))]
+            .sort()
+            .map((slug) => [
+              slug,
+              comparisons.filter((p) => p.universitySlug === slug).length,
+            ]),
+        ),
       }),
     );
   }

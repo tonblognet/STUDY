@@ -33,6 +33,7 @@ import { rgsuBranchPackages } from "@/data-sources/universities/rgsu/branch-pack
 import mma from "@/data-sources/release/2026-12/evidence/2026-12-29-mma-admissions.json";
 import rgsu from "@/data-sources/release/2026-12/evidence/2026-12-29-rgsu-admissions.json";
 import stroganov from "@/data-sources/release/2026-12/evidence/2026-12-29-stroganov-admissions.json";
+import kino from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-1738-admissions.json";
 import miit from "@/data-sources/release/2026-12/evidence/2026-12-29-miit-admissions.json";
 
 /**
@@ -169,6 +170,7 @@ export const programPackages: ProgramsPackage[] = [
   ...rgsuBranchPackages,
   stroganov,
   miit,
+  kino,
 ];
 
 /** Earlier cards that a package card replaces; they are not published. */

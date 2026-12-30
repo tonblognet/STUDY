@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { programs } from "@/lib/data";
 import { hseMasterTuition } from "./hse-admissions";
 import { matchProgram } from "./admissions/matching";
+import { programListItem } from "./catalog/program-list";
+import { EXAM_SUBJECTS } from "./admissions/constants";
 import { isReviewed } from "./admissions/completeness";
 import review from "@/data-sources/universities/hse/review-2026-12-09.json";
 import followup from "@/data-sources/universities/hse/review-2026-12-29.json";
@@ -11,6 +13,38 @@ import snapshot from "@/data-sources/release/2026-12/evidence/2026-11-16-hse-ful
 const hse = programs.filter((row) => row.universitySlug === "hse");
 
 describe("HSE published 2026 admission groups", () => {
+  it("отделяет платные программы от занятых на приоритетном этапе бюджетных мест", () => {
+    const scores = {
+      id: "synthetic",
+      name: "Проверка",
+      updatedAt: "2026-12-30T00:00:00Z",
+      scores: Object.fromEntries(EXAM_SUBJECTS.map((s) => [s, 100])),
+      individualAchievements: 0,
+      foreignLanguage: "Английский",
+    };
+    const paidOnly = hse.filter(
+      (p) => p.budgetPlacesValue.status === "not_applicable",
+    );
+    expect(paidOnly).toHaveLength(16);
+    for (const p of paidOnly) {
+      expect(p.budgetPlaces).toBeNull();
+      expect(matchProgram(p, scores, "budget").eligibility).toBe("ineligible");
+    }
+    const business = paidOnly.find((p) => p.slug === "hse-moscow-ib-380302")!;
+    expect(
+      matchProgram(business, scores, "paid").consideredScore,
+    ).not.toBeNull();
+    const ai = hse.find((p) => p.slug === "hse-nnov-ait-090304")!;
+    expect(ai.budgetPlaces).toBe(10);
+    expect(ai.passingScoreValue.value).toBe(290);
+    for (const p of [ai, programListItem(ai)]) {
+      expect(matchProgram(p, scores, "budget")).toMatchObject({
+        consideredScore: 300,
+        margin: null,
+      });
+      expect(matchProgram(p, scores, "paid").margin).toBe(71);
+    }
+  });
   it("preserves each campus and the combined Nizhny Novgorod mathematics contest", () => {
     expect(hse).toHaveLength(121);
     expect(
@@ -69,13 +103,17 @@ describe("HSE published 2026 admission groups", () => {
     expect(actor.additionalExams!.map((exam) => exam.minimum.value)).toEqual([
       60, 60,
     ]);
-    const result = matchProgram(actor, {
+    const inputs = {
       id: "actor-boundary",
       name: "Synthetic exam profile",
       scores: { "Русский язык": 100, Литература: 100 },
       individualAchievements: 0,
       updatedAt: "2026-11-16T00:00:00.000Z",
-    });
+    };
+    expect(matchProgram(actor, inputs, "budget").eligibility).toBe(
+      "ineligible",
+    );
+    const result = matchProgram(actor, inputs, "paid");
     expect(result.eligibility).toBe("unknown");
     expect(result.requirementsMissing.join(" ")).toContain("ДВИ");
   });
@@ -120,8 +158,8 @@ describe("HSE published 2026 admission groups", () => {
     expect(verified.size).toBe(42);
     expect(Object.keys(review.pending)).toHaveLength(31);
     const additional = new Set(Object.keys(followup.verified));
-    expect(additional.size).toBe(72);
-    expect(Object.keys(followup.pending)).toHaveLength(7);
+    expect(additional.size).toBe(74);
+    expect(Object.keys(followup.pending)).toHaveLength(5);
     for (const source of [
       ...review.sources,
       ...Object.values(followup.sources),
@@ -215,7 +253,7 @@ describe("HSE published 2026 admission groups", () => {
   });
 
   it("requires the same campus, codes, subject alternatives and exams in the archived competition", () => {
-    expect(Object.keys(scales.verified)).toHaveLength(85);
+    expect(Object.keys(scales.verified)).toHaveLength(88);
     for (const source of Object.values(scales.sources)) {
       expect(new URL(source.url).hostname).toMatch(/(^|\.)hse\.ru$/);
       expect(source.sha256).toMatch(/^[a-f0-9]{64}$/);
@@ -245,18 +283,62 @@ describe("HSE published 2026 admission groups", () => {
         }
       }
     }
-    expect(hse.filter((row) => row.passingScoreExamScale)).toHaveLength(60);
+    expect(hse.filter((row) => row.passingScoreExamScale)).toHaveLength(62);
     expect(
       hse.filter((row) =>
         row.paidPassingHistory?.some(
           (point) => point.year === 2025 && point.examScale,
         ),
       ),
-    ).toHaveLength(63);
+    ).toHaveLength(66);
     expect(hse.every((row) => row.passingScoreValue.year === 2025)).toBe(true);
     const changed = hse.find((row) => row.slug === "hse-spb-bi-380305")!;
     expect(changed.passingScoreValue.value).toBe(277);
     expect(changed.passingScoreExamScale).toBeNull();
+  });
+
+  it("retains the Moscow programme identity across a rename and a paid-only listing", () => {
+    const telecom = hse.find((row) => row.slug === "hse-moscow-it-110302")!;
+    const business = hse.find((row) => row.slug === "hse-moscow-ib-380302")!;
+    expect(scales.verified["hse-moscow-it-110302"].priorTitle).toBe(
+      "Инфокоммуникационные технологии и системы связи",
+    );
+    expect(telecom.passingScoreValue.value).toBe(236);
+    expect(telecom.passingScoreExamScale).toBe(300);
+    expect(business.passingScoreExamScale).toBeNull();
+    for (const [card, value] of [
+      [telecom, 201],
+      [business, 227],
+    ] as const) {
+      expect(card.paidPassingHistory).toContainEqual(
+        expect.objectContaining({ year: 2025, value, examScale: 300 }),
+      );
+    }
+  });
+
+  it("checks the Nizhny Novgorod fees by programme without substituting a 2025 score for 2026", () => {
+    const ai = hse.find((row) => row.slug === "hse-nnov-ait-090304")!;
+    const psychology = hse.find(
+      (row) => row.slug === "hse-nnov-psychology-370301",
+    )!;
+    expect(ai).toMatchObject({
+      tuition: 590000,
+      paidPlaces: 50,
+      budgetPlaces: 10,
+    });
+    expect(psychology).toMatchObject({
+      code: "37.03.01",
+      tuition: 440000,
+      paidPlaces: 19,
+    });
+    expect(ai.passingScoreValue.value).toBe(290);
+    expect(ai.passingHistory.find((p) => p.year === 2026)?.value).toBeNull();
+    expect(ai.paidPassingHistory?.find((p) => p.year === 2025)?.value).toBe(
+      229,
+    );
+    expect(ai.paidPassingHistory?.find((p) => p.year === 2026)?.value).toBe(
+      238,
+    );
   });
 
   it("keeps the combined 2025 Perm competition separate from the two 2026 programmes", () => {

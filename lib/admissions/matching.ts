@@ -41,6 +41,17 @@ const validScore = (value: unknown): value is number =>
   value >= 0 &&
   value <= 100;
 
+// A confirmed absence of a general round (e.g. all places taken at the
+// priority stage) differs from an unpublished score. Keep the original plan.
+export function noGeneralCompetition(program: MatchProgramInput, year: number) {
+  return (
+    noIntake(program.quotas?.general, year) ||
+    !!program.passingHistory?.some(
+      (point) => point.year === year && point.status === "not_applicable",
+    )
+  );
+}
+
 type Candidate = { subject: string; score: number; minimum: number };
 
 // Maximize a complete assignment without counting the same subject twice.
@@ -69,6 +80,25 @@ function bestAssignment(groups: Candidate[][]): Candidate[] | null {
   return visit(0, new Set());
 }
 
+// A reviewed link alone does not survive a change of exams. Compare the
+// choices within each group independently of the order used in the document.
+function sameEgeGroups(program: MatchProgramInput, rules: NextIntake) {
+  const key = (groups: string[][]) =>
+    JSON.stringify(
+      groups.map((group) => JSON.stringify([...group].sort())).sort(),
+    );
+  return (
+    program.dviValue.status === "not_applicable" &&
+    program.dviValue.year === program.trust.dataYear &&
+    !getAdditionalExams(program, rules.funding).length &&
+    program.examRequirements.every(
+      (group) => group.required && !group.foreignLanguages?.length,
+    ) &&
+    key(program.examRequirements.map((group) => group.subjects)) ===
+      key(rules.requirements.map((group) => group.map((exam) => exam.subject)))
+  );
+}
+
 function intakeInput(
   program: MatchProgramInput,
   year: number,
@@ -93,6 +123,8 @@ function intakeInput(
     link.form === program.form &&
     link.campus === program.campus &&
     link.funding === funding &&
+    rules &&
+    sameEgeGroups(program, rules) &&
     link.section.trim();
   const history = comparable
     ? (funding === "paid"
@@ -107,10 +139,21 @@ function intakeInput(
     value: null,
     sourceUrl: rules?.source.url ?? "",
   };
+  const places =
+    rules?.places === undefined
+      ? unknown
+      : {
+          ...unknown,
+          value: rules.places,
+          status: "verified" as const,
+        };
   return {
     slug: program.slug,
     universityShort: program.universityShort,
     trust: { dataYear: year },
+    ...(funding === "paid"
+      ? { paidPlacesValue: places }
+      : { budgetPlacesValue: places }),
     examRequirements:
       rules?.requirements.map((options) => {
         const minimums = Object.fromEntries(
@@ -155,6 +198,7 @@ export function matchProgram<T extends MatchProgramInput>(
       : intakeInput(program, year, funding),
     scoreSet,
     funding,
+    year !== program.trust.dataYear,
   );
 }
 
@@ -162,6 +206,7 @@ function evaluate(
   program: MatchProgramInput,
   scoreSet: ScoreSet,
   funding: Funding,
+  checkingIntake: boolean,
 ): MatchResult {
   const year = program.trust.dataYear;
   const blockers: string[] = [];
@@ -231,6 +276,10 @@ function evaluate(
         `не введён предмет: ${requirement.subjects.join(" или ")}`,
       );
     else if (!eligible.length) {
+      if (checkingIntake && entered.length < requirement.subjects.length)
+        unknown.push(
+          `осталось проверить: ${requirement.subjects.filter((s) => !entered.includes(s)).join(" или ")}`,
+        );
       if (needsLanguage) unknown.push("выбери иностранный язык ЕГЭ");
       if (unknown.length) requirementsMissing.push(...unknown);
       else blockers.push(...failed);
@@ -387,17 +436,14 @@ function evaluate(
     comparisonMissing.push(
       `шкала проходного балла не сопоставима с набором испытаний ${year} года или не проверена`,
     );
-  if (
-    funding === "budget" &&
-    isCurrentFact(program.quotas?.general, year) &&
-    program.quotas.general.value === 0
-  )
+  if (funding === "budget" && noGeneralCompetition(program, year))
     comparisonMissing.push(
-      `в плане ${year} года нет основных конкурсных мест на бюджете`,
+      `в ${year} году нет основных конкурсных мест на бюджете`,
     );
   if (
-    places?.year === year &&
-    places.status === "not_published" &&
+    (!isCurrentFact(places, year) ||
+      !Number.isInteger(places.value) ||
+      places.value <= 0) &&
     passingScore !== null
   )
     comparisonMissing.push(

@@ -9,6 +9,8 @@ import {
 } from "./university-directory-details";
 import { universityFactProfiles } from "./university-facts";
 import originalProfiles from "@/data-sources/moscow/profiles.json";
+import licenseRegistry from "@/data-sources/russia/license-registry-2026-12-30.json";
+import { attachLicenseRegistry } from "./directory/license-registry";
 import moscowOctober20 from "@/data-sources/russia/moscow-enrichment-2026-10-20.json";
 import catalogFillNovember25 from "@/data-sources/russia/fill-2026-11-25.json";
 import {
@@ -38,6 +40,46 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("uses each branch's own licensed activity and keeps the historical intake", () => {
+    const rgsu = getDirectoryDetails("rgsu")!;
+    const sochi = getDirectoryDetails("russia-10000787")!;
+    expect(rgsu.licenseRegistry.value).toBe("verified");
+    expect(sochi.licenseRegistry.value).toBe("inactive");
+    expect(sochi.licenseExtract).toMatchObject({
+      number: rgsu.licenseExtract!.number,
+      sourceUrl: "https://islod.obrnadzor.gov.ru/view/298825",
+      statusAsPublished: "Не действует",
+      asOf: "2026-12-30",
+    });
+    expect(sochi.admissionFacts?.some((fact) => fact.year === 2026)).toBe(true);
+    expect(getDirectoryDetails("russia-10006954")?.licenseRegistry.value).toBe(
+      "verified",
+    );
+    expect(getDirectoryDetails("shaninka")?.licenseRegistry.value).toBe(
+      "suspended",
+    );
+    expect(getDirectoryDetails("nes")?.licenseExtract?.sourceKind).toBe("html");
+  });
+
+  it("rejects mismatched registry names, monitoring links and branch decisions", () => {
+    const data = structuredClone(licenseRegistry);
+    const row = data.licenses
+      .flatMap((license) => license.entries)
+      .find((entry) => entry.universitySlug === "russia-10000787")!;
+    for (const change of [
+      { monitoringName: "Другая организация" },
+      { monitoring: { ...row.monitoring, url: row.parentMonitoringUrl } },
+      { parentMonitoringUrl: row.monitoring.url },
+      { activity: "Действует" },
+      { branchDecision: undefined },
+    ]) {
+      const original = { ...row };
+      Object.assign(row, change);
+      expect(() => attachLicenseRegistry(directoryDetails, data)).toThrow();
+      Object.assign(row, original);
+    }
+  });
+
   it("keeps Bauman campus plans distinct and imports merged rows only once", () => {
     const moscow = programs.find((p) => p.slug === "bmstu-09-03-02")!;
     const kaluga = programs.find((p) => p.slug === "russia-10000479-09-03-02")!;
@@ -50,7 +92,7 @@ describe("official university profile evidence", () => {
     );
     expect(kaluga.budgetPlaces).toBe(22);
     expect(kaluga.subjects[0]).toBe("Физика / Информатика");
-    expect(kaluga.tuition).toBeNull();
+    expect(kaluga.tuition).toBe(249000);
     const mytishchi = programs.find(
       (p) => p.slug === "russia-14014199-18-03-01",
     )!;
@@ -1333,6 +1375,35 @@ describe("/sveden/ directory facts dated by the check (owner decision 25.11.2026
       for (const field of Object.values(profile.fields))
         expect(field.sourceYear).toBe(2026);
     }
+  });
+});
+
+describe("catalog fill on 30 December 2026", () => {
+  it("uses the registered NES economics degree code for the joint bachelor program", () => {
+    const nes = getDirectoryDetails("nes")!;
+    expect(nes.faculties).toHaveLength(3);
+    expect(nes.offerings).toHaveLength(11);
+    expect(nes.offerings.filter((row) => row.level === "бакалавриат")).toEqual([
+      expect.objectContaining({
+        code: "38.03.01",
+        profile: "Бакалавр экономики",
+        sourceUrl: "https://www.nes.ru/sveden/education/eduaccred/",
+      }),
+    ]);
+  });
+
+  it("keeps all three doctoral specialties of Sretenskaya separate from theology degrees", () => {
+    const academy = getDirectoryDetails("sretenskaya")!;
+    expect(academy.faculties).toHaveLength(5);
+    expect(academy.offerings.map((row) => row.code).sort()).toEqual([
+      "48.03.01",
+      "48.04.01",
+      "48.04.01",
+      "48.04.01",
+      "5.11.1",
+      "5.11.2",
+      "5.11.3",
+    ]);
   });
 });
 

@@ -59,16 +59,68 @@ describe("детерминированный подбор", () => {
       },
     };
     expect(check(linked)).toMatchObject({
+      consideredScore: 228,
+      margin: null,
+    });
+    const confirmed = {
+      ...linked,
+      nextIntake: { ...linked.nextIntake, places: 12 },
+    };
+    expect(check(confirmed)).toMatchObject({
       eligibility: "eligible",
       consideredScore: 228,
       margin: 18,
       referenceYear: 2026,
     });
+    const changed = {
+      ...confirmed,
+      nextIntake: {
+        ...confirmed.nextIntake,
+        requirements: [
+          ...confirmed.nextIntake.requirements.slice(0, 2),
+          [{ subject: "Физика" as const, minimum: 36 }],
+        ],
+      },
+    };
     expect(
-      check({ ...linked, paidPassingHistory: [{ ...history, examScale: 400 }] })
-        .margin,
+      matchProgram(
+        changed,
+        profile({ ...scores.scores, Физика: 81 }),
+        "paid",
+        2027,
+      ),
+    ).toMatchObject({
+      consideredScore: 229,
+      margin: null,
+    });
+    expect(
+      check({
+        ...confirmed,
+        dviValue: { ...confirmed.dviValue, status: "pending_review" },
+      }).margin,
     ).toBeNull();
-    expect(check({ ...linked, campus: "Другая площадка" }).margin).toBeNull();
+    expect(
+      matchProgram(
+        gps,
+        profile({ "Русский язык": 73, Обществознание: 75, История: 20 }),
+        "paid",
+        2027,
+      ).eligibility,
+    ).toBe("unknown");
+    expect(
+      check({
+        ...confirmed,
+        paidPassingHistory: [{ ...history, examScale: 400 }],
+      }).margin,
+    ).toBeNull();
+    expect(
+      check({ ...confirmed, campus: "Другая площадка" }).margin,
+    ).toBeNull();
+    expect(check({ ...confirmed, form: "Заочная" }).margin).toBeNull();
+    expect(
+      check({ ...linked, nextIntake: { ...linked.nextIntake, places: 0 } })
+        .consideredScore,
+    ).toBeNull();
     expect(
       matchProgram(linked, scores, "budget", 2027).consideredScore,
     ).toBeNull();
@@ -87,6 +139,29 @@ describe("детерминированный подбор", () => {
         "budget",
       ).consideredScore,
     ).toBeNull();
+  });
+  it("оставляет сумму без запаса при неподтверждённых местах", () => {
+    const math = programs.find((program) => program.slug === "hse-math")!;
+    const fact = math.budgetPlacesValue;
+    for (const budgetPlacesValue of [
+      undefined,
+      { ...fact, year: 2025 },
+      { ...fact, status: "pending_review" as const },
+      { ...fact, status: "conflicting_sources" as const },
+      { ...fact, value: null },
+    ]) {
+      expect(
+        matchProgram(
+          { ...math, budgetPlacesValue },
+          profile({
+            Математика: 75,
+            "Русский язык": 65,
+            Физика: 69,
+            Информатика: 70,
+          }),
+        ),
+      ).toMatchObject({ consideredScore: 210, margin: null });
+    }
   });
   it("checks HSE alternatives without treating the paid archive as a current minimum", () => {
     const math = programs.find((program) => program.slug === "hse-math")!;

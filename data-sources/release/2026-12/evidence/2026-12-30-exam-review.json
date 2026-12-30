@@ -1,0 +1,387 @@
+{
+  "year": 2026,
+  "referenceYear": 2025,
+  "form": "Очная",
+  "campus": "Москва",
+  "language": "Русский",
+  "status": "verified",
+  "maximumPerExam": 100,
+  "scope": "Состав групп испытаний на базе среднего общего образования и максимумы в приложениях 2 совпадают. Минимумы только для 2026 года. По Сеченовскому университету итоги за 2025 год не выделяют общий конкурс. В Академии для бюджета взят основной этап приказа № 179-с от 07.08.2025 по пп. 99 и 118 правил. Дополнительный этап хранится отдельно. Не включены иностранные группы, Бакинский и Уральский филиалы, профиль «Моделирование здоровья». В Академии один комплексный творческий экзамен учитывается один раз.",
+  "sources": {
+    "glazunov": {
+      "previous": {
+        "url": "https://glazunov-academy.ru/sveden/files/Pravila_priema_2025_a.pdf",
+        "sha256": "f028143faf5a68fd4ea67202073fe0f0e803fb0181868b02563852f9f70d243f",
+        "checkedAt": "2026-12-30T14:38:52.570Z",
+        "hashScope": "исходные байты ответа"
+      },
+      "current": {
+        "url": "https://glazunov-academy.ru/sveden/files/Pravila_priema_2026_070526_c.pdf",
+        "sha256": "5bd9dd617bea6947ee6568f3093536c8805992941680a0636bab2ac6b7737222",
+        "checkedAt": "2026-12-30T14:38:53.072Z",
+        "hashScope": "исходные байты ответа"
+      },
+      "maximum": "п. 26, стр. 20 и 23"
+    },
+    "sechenov": {
+      "previous": {
+        "url": "https://www.sechenov.ru/upload/iblock/d22/ld8r3d78tg8f0r3bnsjlnp1aiqhhxq2t/BS-Perechen-vstupitelnykh-ispytaniy.pdf",
+        "checkedAt": "2026-12-30",
+        "hashScope": "UTF-8 JSON.stringify(extract), ручная сверка таблиц приложения 2 за 2025/26",
+        "sha256": "d620e3f40b2575b6b3b8cbbf9a153a7008e7d30244bfb075d35ade92087188be",
+        "extract": [
+          {
+            "code": "31.05.01",
+            "title": "Лечебное дело",
+            "subjects": [["Химия"], ["Биология"], ["Русский язык"]],
+            "maximum": 100
+          },
+          {
+            "code": "31.05.03",
+            "title": "Стоматология",
+            "subjects": [["Химия"], ["Биология"], ["Русский язык"]],
+            "maximum": 100
+          },
+          {
+            "code": "33.05.01",
+            "title": "Фармация",
+            "subjects": [["Химия"], ["Биология"], ["Русский язык"]],
+            "maximum": 100
+          },
+          {
+            "code": "30.05.01",
+            "title": "Медицинская биохимия",
+            "subjects": [
+              ["Химия"],
+              ["Биология", "Физика", "Математика"],
+              ["Русский язык"]
+            ],
+            "maximum": 100
+          },
+          {
+            "code": "34.03.01",
+            "title": "Сестринское дело",
+            "subjects": [["Биология"], ["Химия"], ["Русский язык"]],
+            "maximum": 100
+          },
+          {
+            "code": "19.03.01",
+            "title": "Биотехнология",
+            "subjects": [
+              ["Биология"],
+              ["Математика", "Физика", "Химия", "Информатика"],
+              ["Русский язык"]
+            ],
+            "maximum": 100
+          },
+          {
+            "code": "09.03.02",
+            "title": "Информационные системы и технологии",
+            "subjects": [
+              ["Математика"],
+              ["Информатика", "Физика"],
+              ["Русский язык"]
+            ],
+            "maximum": 100
+          }
+        ]
+      },
+      "current": {
+        "url": "https://priem.sechenov.ru/undergraduate/pravila-priema/Pravila-priema_2026_2027_BS_pril2_Perechen-VI.pdf",
+        "sha256": "972ec284509abbccdac7af28c51fd7070e355690f5501bd8abb1d473d30b53f9",
+        "checkedAt": "2026-12-30T14:38:13.227Z",
+        "hashScope": "исходные байты ответа"
+      },
+      "scores": {
+        "url": "https://priem.sechenov.ru/undergraduate/prokhodnye-bally-za-2025-god/",
+        "sha256": "db977ee4b9bc2646a6c211aba691db56831bc5a0da7c9b15d522ba1c652b0399",
+        "checkedAt": "2026-12-30T14:38:13.372Z",
+        "hashScope": "исходные байты ответа"
+      }
+    }
+  },
+  "rows": [
+    {
+      "university": "glazunov",
+      "slug": "glazunov-architecture",
+      "code": "07.03.01",
+      "title": "Архитектура",
+      "pages2025": [95, 96],
+      "pages2026": [105, 106],
+      "ege2026": [
+        {
+          "Математика": 40
+        },
+        {
+          "Русский язык": 40
+        }
+      ],
+      "dvi": [
+        "Живопись, рисунок: архитектор",
+        "История мировой художественной культуры",
+        "Общая профессиональная подготовка архитекторов"
+      ],
+      "paidScore2025": 240,
+      "scoreSource": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_dogovor_Mos_2025_08_15.pdf",
+      "generalScore2025": 425,
+      "generalSource": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_budzhet_Mos_2025_08_07.pdf"
+    },
+    {
+      "university": "glazunov",
+      "slug": "glazunov-art-history",
+      "code": "50.03.04",
+      "title": "Теория и история искусств",
+      "pages2025": [101],
+      "pages2026": [111],
+      "ege2026": [
+        {
+          "История": 40
+        },
+        {
+          "Литература": 40
+        },
+        {
+          "Русский язык": 40
+        }
+      ],
+      "dvi": [],
+      "paidScore2025": 167,
+      "scoreSource": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_dogovor_Mos_2025_08_15.pdf",
+      "generalScore2025": 207,
+      "generalSource": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_budzhet_Mos_2025_08_07.pdf"
+    },
+    {
+      "university": "glazunov",
+      "slug": "glazunov-painting",
+      "code": "54.05.02",
+      "title": "Живопись · художник-живописец",
+      "pages2025": [89, 90],
+      "pages2026": [99, 100],
+      "ege2026": [
+        {
+          "Литература": 40
+        },
+        {
+          "Русский язык": 40
+        }
+      ],
+      "dvi": [
+        "Живопись, рисунок, композиция: художник-живописец",
+        "Коллоквиум: художник-живописец",
+        "Общая профессиональная подготовка художников-живописцев"
+      ],
+      "paidScore2025": 294,
+      "scoreSource": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_dogovor_Mos_2025_08_15.pdf",
+      "generalScore2025": 423,
+      "generalSource": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_budzhet_Mos_2025_08_07.pdf"
+    },
+    {
+      "university": "glazunov",
+      "slug": "glazunov-painting-restoration",
+      "code": "54.05.02",
+      "title": "Живопись · художник-реставратор",
+      "pages2025": [91, 92],
+      "pages2026": [101, 102],
+      "ege2026": [
+        {
+          "Литература": 40
+        },
+        {
+          "Русский язык": 40
+        }
+      ],
+      "dvi": [
+        "Живопись, рисунок: художник-реставратор",
+        "Коллоквиум: художник-реставратор",
+        "Общая профессиональная подготовка художников-реставраторов"
+      ],
+      "paidScore2025": 362,
+      "scoreSource": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_dogovor_Mos_2025_08_15.pdf",
+      "generalScore2025": 417,
+      "generalSource": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_budzhet_Mos_2025_08_07.pdf"
+    },
+    {
+      "university": "glazunov",
+      "slug": "glazunov-sculpture",
+      "code": "54.05.04",
+      "title": "Скульптура",
+      "pages2025": [93, 94],
+      "pages2026": [103, 104],
+      "ege2026": [
+        {
+          "Литература": 40
+        },
+        {
+          "Русский язык": 40
+        }
+      ],
+      "dvi": [
+        "Скульптура, рисунок, композиция: художник-скульптор",
+        "Коллоквиум: художник-скульптор",
+        "Общая профессиональная подготовка художников-скульпторов"
+      ],
+      "generalScore2025": 415,
+      "generalSource": "https://glazunov-academy.ru/abitur/files/priem/priem2025/Prikaz_budzhet_Mos_2025_08_07.pdf"
+    },
+    {
+      "university": "sechenov",
+      "slug": "sechenov-31-05-01-1",
+      "code": "31.05.01",
+      "title": "Лечебное дело",
+      "pages2026": [5],
+      "ege2026": [
+        {
+          "Химия": 55
+        },
+        {
+          "Биология": 55
+        },
+        {
+          "Русский язык": 55
+        }
+      ],
+      "dvi": [],
+      "paidScore2025": 168,
+      "scoreSource": "https://priem.sechenov.ru/undergraduate/prokhodnye-bally-za-2025-god/",
+      "section2025": "Приложение 2, 31.05.01 Лечебное дело, общеобразовательные предметы"
+    },
+    {
+      "university": "sechenov",
+      "slug": "sechenov-31-05-03-2",
+      "code": "31.05.03",
+      "title": "Стоматология",
+      "pages2026": [6],
+      "ege2026": [
+        {
+          "Химия": 55
+        },
+        {
+          "Биология": 55
+        },
+        {
+          "Русский язык": 55
+        }
+      ],
+      "dvi": [],
+      "paidScore2025": 166,
+      "scoreSource": "https://priem.sechenov.ru/undergraduate/prokhodnye-bally-za-2025-god/",
+      "section2025": "Приложение 2, 31.05.03 Стоматология, общеобразовательные предметы"
+    },
+    {
+      "university": "sechenov",
+      "slug": "sechenov-33-05-01-3",
+      "code": "33.05.01",
+      "title": "Фармация",
+      "pages2026": [6],
+      "ege2026": [
+        {
+          "Химия": 45
+        },
+        {
+          "Биология": 45
+        },
+        {
+          "Русский язык": 45
+        }
+      ],
+      "dvi": [],
+      "paidScore2025": 151,
+      "scoreSource": "https://priem.sechenov.ru/undergraduate/prokhodnye-bally-za-2025-god/",
+      "section2025": "Приложение 2, 33.05.01 Фармация, общеобразовательные предметы"
+    },
+    {
+      "university": "sechenov",
+      "slug": "sechenov-30-05-01-4",
+      "code": "30.05.01",
+      "title": "Медицинская биохимия",
+      "pages2026": [5],
+      "ege2026": [
+        {
+          "Химия": 54
+        },
+        {
+          "Биология": 54,
+          "Физика": 40,
+          "Математика": 30
+        },
+        {
+          "Русский язык": 54
+        }
+      ],
+      "dvi": [],
+      "paidScore2025": 191,
+      "scoreSource": "https://priem.sechenov.ru/undergraduate/prokhodnye-bally-za-2025-god/",
+      "section2025": "Приложение 2, 30.05.01 Медицинская биохимия, общеобразовательные предметы"
+    },
+    {
+      "university": "sechenov",
+      "slug": "sechenov-34-03-01-5",
+      "code": "34.03.01",
+      "title": "Сестринское дело",
+      "pages2026": [3],
+      "ege2026": [
+        {
+          "Биология": 40
+        },
+        {
+          "Химия": 40
+        },
+        {
+          "Русский язык": 40
+        }
+      ],
+      "dvi": [],
+      "paidScore2025": 122,
+      "scoreSource": "https://priem.sechenov.ru/undergraduate/prokhodnye-bally-za-2025-god/",
+      "section2025": "Приложение 2, 34.03.01 Сестринское дело, общеобразовательные предметы"
+    },
+    {
+      "university": "sechenov",
+      "slug": "sechenov-19-03-01-6",
+      "code": "19.03.01",
+      "title": "Биотехнология",
+      "pages2026": [2],
+      "ege2026": [
+        {
+          "Биология": 50
+        },
+        {
+          "Математика": 40,
+          "Физика": 40,
+          "Химия": 50,
+          "Информатика": 40
+        },
+        {
+          "Русский язык": 50
+        }
+      ],
+      "dvi": [],
+      "paidScore2025": 190,
+      "scoreSource": "https://priem.sechenov.ru/undergraduate/prokhodnye-bally-za-2025-god/",
+      "section2025": "Приложение 2, 19.03.01 Биотехнология, общеобразовательные предметы"
+    },
+    {
+      "university": "sechenov",
+      "slug": "sechenov-09-03-02-8",
+      "code": "09.03.02",
+      "title": "Информационные системы и технологии",
+      "pages2026": [1, 2],
+      "ege2026": [
+        {
+          "Математика": 30
+        },
+        {
+          "Информатика": 40,
+          "Физика": 40
+        },
+        {
+          "Русский язык": 40
+        }
+      ],
+      "dvi": [],
+      "paidScore2025": 120,
+      "scoreSource": "https://priem.sechenov.ru/undergraduate/prokhodnye-bally-za-2025-god/",
+      "section2025": "Приложение 2, 09.03.02 Информационные системы и технологии, общеобразовательные предметы"
+    }
+  ]
+}

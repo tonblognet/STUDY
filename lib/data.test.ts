@@ -85,7 +85,7 @@ describe("официальное наполнение каталога", () => {
         program.universitySlug === "bmstu" &&
         program.trust.status === "verified",
     );
-    expect(reviewed).toHaveLength(6);
+    expect(reviewed).toHaveLength(73);
     expect(reviewed.every((program) => !seedIds.has(program.id))).toBe(true);
     expect(expanded.length).toBeGreaterThanOrEqual(75);
     expect(

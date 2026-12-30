@@ -1,4 +1,5 @@
 import { calculateCompleteness } from "./completeness";
+import { applyReviewedExams } from "./reviewed-exams";
 import type { Program } from "../data";
 import type { HistoricalPoint } from "./types";
 import type { AdmissionFact } from "./facts";
@@ -47,7 +48,7 @@ export function applyProgramFacts(
 ): Program {
   const fields = reviewed[program.slug];
   if (!fields) return program;
-  const result = { ...program, quotas: { ...program.quotas } };
+  let result = { ...program, quotas: { ...program.quotas } };
   let reference: HistoricalPoint | undefined;
   for (const [field, ids] of Object.entries(fields) as [Field, string[]][]) {
     for (const id of ids) {
@@ -168,6 +169,7 @@ export function applyProgramFacts(
         };
     }
   }
+  result = applyReviewedExams(result);
   result.trust = {
     ...result.trust,
     completeness: calculateCompleteness(result).percent,

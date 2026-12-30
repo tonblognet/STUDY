@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
+import review from "@/data-sources/release/2026-12/evidence/2026-12-30-exam-review.json";
+import { applyReviewedExams } from "./reviewed-exams";
+import { additionalExamKey } from "./exams";
 import { baselineCatalog } from "@/lib/catalog/baseline";
 import { programListItem } from "@/lib/catalog/program-list";
 import { matchProgram } from "./matching";
@@ -147,6 +151,61 @@ describe("reviewed contest groups", () => {
     };
     expect(matchProgram(fpmi, below, "paid").eligibility).not.toBe("eligible");
     expect(matchProgram(fpmi, allExams, "paid").referenceYear).toBe(2025);
+  });
+  it("сверяет 11 договорных и 5 общих конкурсов по испытаниям двух лет, не подменяя общий конкурс бюджетной сводкой", () => {
+    const { extract, sha256 } = review.sources.sechenov.previous;
+    expect(
+      createHash("sha256").update(JSON.stringify(extract)).digest("hex"),
+    ).toBe(sha256);
+    expect(review.rows).toHaveLength(12);
+    for (const row of review.rows) {
+      const p = get(row.slug);
+      if (row.university === "sechenov") {
+        expect(
+          extract.find((r) => r.code === p.code && r.title === p.title),
+        ).toMatchObject({
+          subjects: p.examRequirements.map((r) => r.subjects),
+          maximum: 100,
+        });
+      }
+      const inputs = {
+        ...allExams,
+        additionalExamScores: Object.fromEntries(
+          (p.additionalExams ?? []).map((exam) => [
+            additionalExamKey(p, exam),
+            100,
+          ]),
+        ),
+      };
+      const maximum = 100 * (row.ege2026.length + row.dvi.length);
+      for (const card of [p, programListItem(p)]) {
+        expect(matchProgram(card, inputs, "paid", 2026), p.slug).toMatchObject({
+          consideredScore: maximum,
+          margin:
+            row.paidScore2025 !== undefined
+              ? maximum - row.paidScore2025
+              : null,
+        });
+        expect(matchProgram(card, inputs, "budget", 2026).margin).toBe(
+          row.generalScore2025 !== undefined
+            ? maximum - row.generalScore2025
+            : null,
+        );
+        expect(matchProgram(card, inputs, "paid", 2027).margin).toBeNull();
+      }
+      expect(() => applyReviewedExams({ ...p, campus: "Другой" })).toThrow();
+    }
+    const bio = get("sechenov-30-05-01-4");
+    const scores = {
+      "Русский язык": 54,
+      Химия: 54,
+      Биология: 53,
+      Математика: 30,
+    };
+    expect(
+      matchProgram(bio, { ...allExams, scores }, "paid").consideredScore,
+    ).toBe(138);
+    expect(get("sechenov-06-03-01-7").examRequirements).toHaveLength(0);
   });
   it("keeps the Moscow full-time medicine profile and domestic tuition", () => {
     const p = get("sechenov-31-05-01-1");

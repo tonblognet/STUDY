@@ -39,7 +39,8 @@ export function matchesAdmissionFilters(
   if (
     future &&
     (program.nextIntake?.year !== year ||
-      program.nextIntake.funding !== filters.referenceFunding)
+      program.nextIntake.funding !== filters.referenceFunding ||
+      program.nextIntake.places === 0)
   )
     return false;
   const positive = (fact: SourcedValue<number>) =>
@@ -59,11 +60,14 @@ export function matchesAdmissionFilters(
     (!filters.campus || program.campus === filters.campus) &&
     (filters.form === "all" || program.form === filters.form) &&
     (filters.funding === "all" ||
-      positive(
-        filters.funding === "budget"
-          ? program.budgetPlacesValue
-          : program.paidPlacesValue,
-      )) &&
+      (future
+        ? program.nextIntake?.funding === filters.funding &&
+          (program.nextIntake.places ?? 0) > 0
+        : positive(
+            filters.funding === "budget"
+              ? program.budgetPlacesValue
+              : program.paidPlacesValue,
+          ))) &&
     (filters.maxPrice === "" ||
       (Number.isFinite(price) &&
         price >= 0 &&

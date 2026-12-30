@@ -58,10 +58,20 @@ export function programListItem(program: Program): ProgramListItem {
     passingScore: program.passingScore,
     passingScoreValue: fact(program.passingScoreValue),
     passingScoreExamScale: program.passingScoreExamScale,
-    ...(program.nextIntake?.comparableWith
+    ...(program.nextIntake?.comparableWith ||
+    program.passingHistory?.some(
+      (point) =>
+        point.year === program.trust.dataYear &&
+        point.status === "not_applicable",
+    )
       ? {
           passingHistory: program.passingHistory
-            .filter((point) => point.year === program.nextIntake!.year - 1)
+            .filter(
+              (point) =>
+                point.year === program.trust.dataYear ||
+                (program.nextIntake?.comparableWith &&
+                  point.year === program.nextIntake.year - 1),
+            )
             .map((point) => ({ ...fact(point), examScale: point.examScale })),
         }
       : {}),

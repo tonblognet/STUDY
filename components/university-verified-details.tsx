@@ -89,8 +89,14 @@ export function UniversityVerifiedDetails({
               <dd className="spec__val stack stack--tight">
                 <strong>{details.licenseExtract.number}</strong>
                 <span>
-                  Статус в выписке: {details.licenseExtract.statusAsPublished}.
-                  Дата выписки: {formatDate(details.licenseExtract.asOf)}.
+                  {details.licenseExtract.sourceKind === "html"
+                    ? "Статус в реестре"
+                    : "Статус в выписке"}
+                  : {details.licenseExtract.statusAsPublished}.{" "}
+                  {details.licenseExtract.sourceKind === "html"
+                    ? "Проверено"
+                    : "Дата выписки"}
+                  : {formatDate(details.licenseExtract.asOf)}.
                 </span>
                 <span className="src">
                   <a
@@ -98,7 +104,9 @@ export function UniversityVerifiedDetails({
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Выписка из реестра
+                    {details.licenseExtract.sourceKind === "html"
+                      ? "Реестр Рособрнадзора"
+                      : "Выписка из реестра"}
                   </a>
                   . {details.licenseRegistry.note}
                 </span>

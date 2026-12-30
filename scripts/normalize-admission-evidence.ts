@@ -399,7 +399,27 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
         }),
       );
     }
-    for (const row of pkg.scores)
+    const review = pkg.stageReview;
+    const rules = sourceOf(pkg, review.source);
+    if (!rules.sha256 || pkg.sources[review.source].year !== review.year)
+      throw new Error("Проверь правила приёма Академии Глазунова");
+    for (const row of pkg.scores) {
+      let note =
+        "Минимум баллов зачисленных по этому приказу. Максимум шкалы в приказе не указан.";
+      if (row.year === review.year && row.funding === "budget") {
+        const main = row.source === review.main.source;
+        const order = main ? review.main : review.additional;
+        if (
+          row.source !== order.source ||
+          row.stage !== (main ? "основной этап" : "дополнительный этап") ||
+          row.competition !==
+            (main ? "общий конкурс" : "незаполненные основные бюджетные места")
+        )
+          throw new Error(
+            `Проверь этап зачисления Академии Глазунова: ${row.source}`,
+          );
+        note = `Минимум баллов зачисленных по этому приказу. ${order.note}`;
+      }
       out.push(
         base({
           year: row.year,
@@ -414,9 +434,10 @@ const readers: Record<string, (pkg: Json) => Draft[]> = {
           value: Math.min(...row.ratings),
           sourceId: row.source,
           section: row.section,
-          note: "Минимум баллов зачисленных по этому приказу. Максимум шкалы в приказе не указан.",
+          note,
         }),
       );
+    }
     return out;
   },
   "academy-gps"(pkg) {
@@ -1501,6 +1522,12 @@ const COMMON_PACKAGES: [string, string][] = [
   ]),
   ["stroganov", "2026-12-29-stroganov-admissions.json"],
   ["miit", "2026-12-29-miit-admissions.json"],
+  ["nes", "2026-12-30-nes-admissions.json"],
+  ["sretenskaya", "2026-12-30-sretenskaya-admissions.json"],
+  ["centraluniversity", "2026-12-30-centraluniversity-admissions.json"],
+  ["mhatschool", "2026-12-30-mhatschool-admissions.json"],
+  ["mipt", "2026-12-30-mipt-tuition.json"],
+  ["russia-1738", "2026-12-30-russia-1738-admissions.json"],
 ];
 
 async function main() {

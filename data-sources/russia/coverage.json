@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-29T05:37:25.712Z",
+  "generatedAt": "2026-12-30T18:50:55.524Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
-    "universitiesWithFields": 878,
-    "sourcedFields": 5582,
-    "universitiesWithFaculties": 513,
-    "faculties": 3627,
-    "universitiesWithEducationalListings": 668,
-    "educationalListings": 76755,
+    "universitiesWithFields": 881,
+    "sourcedFields": 5616,
+    "universitiesWithFaculties": 517,
+    "faculties": 3641,
+    "universitiesWithEducationalListings": 672,
+    "educationalListings": 76826,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 1250,
-    "verifiedAdmissionPrograms": 1120,
-    "universitiesWithoutFaculties": 712,
-    "universitiesWithoutAdmissionPrograms": 1158
+    "admissionPrograms": 1352,
+    "verifiedAdmissionPrograms": 1223,
+    "universitiesWithoutFaculties": 708,
+    "universitiesWithoutAdmissionPrograms": 1157
   },
   "cities": [
     {
@@ -640,7 +640,7 @@
       "city": "Калуга",
       "universities": 9,
       "universitiesWithFaculties": 2,
-      "admissionPrograms": 11
+      "admissionPrograms": 18
     },
     {
       "city": "Каменск-Уральский",
@@ -957,8 +957,8 @@
     {
       "city": "Москва",
       "universities": 160,
-      "universitiesWithFaculties": 107,
-      "admissionPrograms": 932
+      "universitiesWithFaculties": 110,
+      "admissionPrograms": 999
     },
     {
       "city": "Мурманск",
@@ -982,7 +982,7 @@
       "city": "Мытищи",
       "universities": 3,
       "universitiesWithFaculties": 2,
-      "admissionPrograms": 1
+      "admissionPrograms": 3
     },
     {
       "city": "Набережные Челны",
@@ -1503,8 +1503,8 @@
     {
       "city": "Санкт-Петербург",
       "universities": 61,
-      "universitiesWithFaculties": 32,
-      "admissionPrograms": 146
+      "universitiesWithFaculties": 33,
+      "admissionPrograms": 172
     },
     {
       "city": "Саранск",
@@ -1941,50 +1941,6 @@
   ],
   "nextExistingBatch": [
     {
-      "slug": "shaninka",
-      "name": "Московская высшая школа социальных и экономических наук",
-      "city": "Москва",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "https://bitrix390.timeweb.ru/noactive/?ref=msses.ru"
-    },
-    {
-      "slug": "mguu",
-      "name": "Московский городской университет управления Правительства Москвы имени Ю.М.Лужкова",
-      "city": "Москва",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "http://www.mguu.ru"
-    },
-    {
       "slug": "mvoku",
       "name": "Московское высшее общевойсковое командное училище",
       "city": "Москва",
@@ -2196,27 +2152,6 @@
       "officialWebsite": "https://univerproc.ru/"
     },
     {
-      "slug": "centraluniversity",
-      "name": "Центральный университет",
-      "city": "Москва",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ],
-      "officialWebsite": "https://centraluniversity.ru"
-    },
-    {
       "slug": "avr",
       "name": "Академия внешней разведки",
       "city": "Москва",
@@ -2275,6 +2210,24 @@
       "officialWebsite": "http://www.uuait.ru"
     },
     {
+      "slug": "shaninka",
+      "name": "Московская высшая школа социальных и экономических наук",
+      "city": "Москва",
+      "missing": [
+        "regDate",
+        "telephone",
+        "email",
+        "admissionsUrl",
+        "admissionsPhone",
+        "admissionsEmail",
+        "hostelInfo",
+        "faculties",
+        "educationalListings",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "https://bitrix390.timeweb.ru/noactive/?ref=msses.ru"
+    },
+    {
       "slug": "muiv",
       "name": "Московский университет им. С.Ю. Витте",
       "city": "Москва",
@@ -2326,6 +2279,22 @@
         "admissionPrograms"
       ],
       "officialWebsite": "https://mpi.fsb.ru/"
+    },
+    {
+      "slug": "mguu",
+      "name": "Московский городской университет управления Правительства Москвы имени Ю.М.Лужкова",
+      "city": "Москва",
+      "missing": [
+        "regDate",
+        "admissionsUrl",
+        "admissionsPhone",
+        "admissionsEmail",
+        "hostelInfo",
+        "faculties",
+        "educationalListings",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "http://www.mguu.ru"
     },
     {
       "slug": "academy-fsb",
@@ -2484,6 +2453,20 @@
         "admissionPrograms"
       ],
       "officialWebsite": "https://www.miu-edu.ru/"
+    },
+    {
+      "slug": "moscow-1881",
+      "name": "Московский институт экономики, политики и права",
+      "city": "Москва",
+      "missing": [
+        "admissionsPhone",
+        "admissionsEmail",
+        "hostelInfo",
+        "overview",
+        "faculties",
+        "admissionPrograms"
+      ],
+      "officialWebsite": "http://www.miepl.ru"
     }
   ],
   "universities": [
@@ -2502,8 +2485,8 @@
       "educationalListings": 1490,
       "historicalEducationAreas": 26,
       "admissionPrograms": 121,
-      "verifiedAdmissionPrograms": 114,
-      "currentLicenseStatus": "not_checked",
+      "verifiedAdmissionPrograms": 116,
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2522,7 +2505,7 @@
       "historicalEducationAreas": 19,
       "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["telephone"]
     },
     {
@@ -2541,7 +2524,7 @@
       "historicalEducationAreas": 14,
       "admissionPrograms": 18,
       "verifiedAdmissionPrograms": 18,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2560,7 +2543,7 @@
       "historicalEducationAreas": 16,
       "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 1,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2579,7 +2562,7 @@
       "historicalEducationAreas": 14,
       "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2598,7 +2581,7 @@
       "historicalEducationAreas": 18,
       "admissionPrograms": 12,
       "verifiedAdmissionPrograms": 11,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2617,7 +2600,7 @@
       "historicalEducationAreas": 34,
       "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2636,7 +2619,7 @@
       "historicalEducationAreas": 14,
       "admissionPrograms": 67,
       "verifiedAdmissionPrograms": 67,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2655,7 +2638,7 @@
       "historicalEducationAreas": 26,
       "admissionPrograms": 85,
       "verifiedAdmissionPrograms": 80,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["email", "overview"]
     },
     {
@@ -2674,7 +2657,7 @@
       "historicalEducationAreas": 17,
       "admissionPrograms": 26,
       "verifiedAdmissionPrograms": 25,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["admissionsEmail", "overview"]
     },
     {
@@ -2691,9 +2674,9 @@
       "faculties": 17,
       "educationalListings": 197,
       "historicalEducationAreas": 24,
-      "admissionPrograms": 14,
-      "verifiedAdmissionPrograms": 6,
-      "currentLicenseStatus": "not_checked",
+      "admissionPrograms": 81,
+      "verifiedAdmissionPrograms": 73,
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2712,7 +2695,7 @@
       "historicalEducationAreas": 9,
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["telephone", "email"]
     },
     {
@@ -2750,7 +2733,7 @@
       "historicalEducationAreas": 17,
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2769,7 +2752,7 @@
       "historicalEducationAreas": 14,
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["hostelInfo"]
     },
     {
@@ -2788,7 +2771,7 @@
       "historicalEducationAreas": 2,
       "admissionPrograms": 4,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2807,7 +2790,7 @@
       "historicalEducationAreas": 14,
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2826,7 +2809,7 @@
       "historicalEducationAreas": 19,
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2845,7 +2828,7 @@
       "historicalEducationAreas": 16,
       "admissionPrograms": 73,
       "verifiedAdmissionPrograms": 68,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2864,7 +2847,7 @@
       "historicalEducationAreas": 19,
       "admissionPrograms": 10,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2955,7 +2938,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 3,
       "verifiedAdmissionPrograms": 3,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -2974,7 +2957,7 @@
       "historicalEducationAreas": 5,
       "admissionPrograms": 15,
       "verifiedAdmissionPrograms": 9,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -3151,7 +3134,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 5,
       "verifiedAdmissionPrograms": 5,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -3195,7 +3178,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 9,
       "verifiedAdmissionPrograms": 9,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["admissionsEmail", "educationalListings"]
     },
     {
@@ -3524,28 +3507,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=666671171",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://centraluniversity.ru",
-      "sourcedFields": 1,
+      "sourcedFields": 10,
       "faculties": 0,
-      "educationalListings": 0,
+      "educationalListings": 6,
       "historicalEducationAreas": 2,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "currentLicenseStatus": "verified",
+      "missing": ["admissionsPhone", "faculties", "admissionPrograms"]
     },
     {
       "slug": "igumo",
@@ -3614,7 +3583,7 @@
       "historicalEducationAreas": 6,
       "admissionPrograms": 18,
       "verifiedAdmissionPrograms": 18,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -3707,7 +3676,7 @@
       "historicalEducationAreas": 7,
       "admissionPrograms": 44,
       "verifiedAdmissionPrograms": 44,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -3739,25 +3708,19 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=110313",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "http://www.mguu.ru",
-      "sourcedFields": 0,
+      "sourcedFields": 6,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 3,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
-        "fullName",
-        "shortName",
         "regDate",
-        "address",
-        "telephone",
-        "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
-        "overview",
         "faculties",
         "educationalListings",
         "admissionPrograms"
@@ -3916,19 +3879,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=2078",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "http://www.nes.ru",
-      "sourcedFields": 10,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 3,
+      "educationalListings": 11,
       "historicalEducationAreas": 1,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
-      "missing": [
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "currentLicenseStatus": "verified",
+      "missing": ["admissionPrograms"]
     },
     {
       "slug": "moscow-2003",
@@ -3946,7 +3904,7 @@
       "historicalEducationAreas": 4,
       "admissionPrograms": 16,
       "verifiedAdmissionPrograms": 8,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["admissionsEmail"]
     },
     {
@@ -4136,7 +4094,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 9,
       "verifiedAdmissionPrograms": 9,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -4193,25 +4151,21 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1967",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://bitrix390.timeweb.ru/noactive/?ref=msses.ru",
-      "sourcedFields": 0,
+      "sourcedFields": 4,
       "faculties": 0,
       "educationalListings": 0,
       "historicalEducationAreas": 7,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "suspended",
       "missing": [
-        "fullName",
-        "shortName",
         "regDate",
-        "address",
         "telephone",
         "email",
         "admissionsUrl",
         "admissionsPhone",
         "admissionsEmail",
         "hostelInfo",
-        "overview",
         "faculties",
         "educationalListings",
         "admissionPrograms"
@@ -4332,7 +4286,7 @@
       "historicalEducationAreas": 9,
       "admissionPrograms": 35,
       "verifiedAdmissionPrograms": 35,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -4440,20 +4394,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=120296",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "http://sdamp.ru",
-      "sourcedFields": 9,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 5,
+      "educationalListings": 7,
       "historicalEducationAreas": 1,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
-      "missing": [
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "currentLicenseStatus": "verified",
+      "missing": ["admissionPrograms"]
     },
     {
       "slug": "ppds",
@@ -4629,7 +4577,7 @@
       "historicalEducationAreas": 20,
       "admissionPrograms": 70,
       "verifiedAdmissionPrograms": 70,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -4648,7 +4596,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 1,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
@@ -4697,7 +4645,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 3,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["admissionsEmail", "overview"]
     },
     {
@@ -4829,7 +4777,7 @@
       "historicalEducationAreas": 9,
       "admissionPrograms": 30,
       "verifiedAdmissionPrograms": 28,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -4961,7 +4909,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 5,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
@@ -5138,20 +5086,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1791",
       "organizationCheckedAt": "2026-09-15T00:00:00.000Z",
       "officialWebsite": "https://mhatschool.ru/",
-      "sourcedFields": 8,
-      "faculties": 0,
-      "educationalListings": 7,
+      "sourcedFields": 9,
+      "faculties": 3,
+      "educationalListings": 8,
       "historicalEducationAreas": 2,
       "admissionPrograms": 0,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
-      "missing": [
-        "admissionsPhone",
-        "admissionsEmail",
-        "overview",
-        "faculties",
-        "admissionPrograms"
-      ]
+      "currentLicenseStatus": "verified",
+      "missing": ["admissionsPhone", "admissionsEmail", "admissionPrograms"]
     },
     {
       "slug": "vgik",
@@ -5169,7 +5111,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 23,
       "verifiedAdmissionPrograms": 23,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -5340,7 +5282,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 6,
       "verifiedAdmissionPrograms": 6,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -5495,7 +5437,7 @@
       "historicalEducationAreas": 23,
       "admissionPrograms": 94,
       "verifiedAdmissionPrograms": 94,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["regDate"]
     },
     {
@@ -5539,7 +5481,7 @@
       "historicalEducationAreas": 2,
       "admissionPrograms": 21,
       "verifiedAdmissionPrograms": 21,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -5558,7 +5500,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 29,
       "verifiedAdmissionPrograms": 29,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": []
     },
     {
@@ -5622,7 +5564,7 @@
       "historicalEducationAreas": 6,
       "admissionPrograms": 5,
       "verifiedAdmissionPrograms": 0,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["hostelInfo", "overview", "faculties"]
     },
     {
@@ -6623,7 +6565,7 @@
       "historicalEducationAreas": 5,
       "admissionPrograms": 7,
       "verifiedAdmissionPrograms": 7,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": ["telephone", "admissionsEmail", "hostelInfo", "overview"]
     },
     {
@@ -7830,7 +7772,7 @@
       "historicalEducationAreas": 2,
       "admissionPrograms": 7,
       "verifiedAdmissionPrograms": 7,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",
@@ -9444,7 +9386,7 @@
       "historicalEducationAreas": 2,
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 8,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsUrl",
         "admissionsPhone",
@@ -9698,7 +9640,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 5,
       "verifiedAdmissionPrograms": 5,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsUrl",
         "admissionsPhone",
@@ -15416,9 +15358,9 @@
       "faculties": 0,
       "educationalListings": 32,
       "historicalEducationAreas": 9,
-      "admissionPrograms": 5,
-      "verifiedAdmissionPrograms": 5,
-      "currentLicenseStatus": "not_checked",
+      "admissionPrograms": 12,
+      "verifiedAdmissionPrograms": 12,
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsUrl",
         "admissionsPhone",
@@ -15504,7 +15446,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 6,
       "verifiedAdmissionPrograms": 6,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",
@@ -16450,7 +16392,7 @@
       "historicalEducationAreas": 5,
       "admissionPrograms": 6,
       "verifiedAdmissionPrograms": 6,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "telephone",
         "admissionsEmail",
@@ -17011,7 +16953,7 @@
       "historicalEducationAreas": 2,
       "admissionPrograms": 10,
       "verifiedAdmissionPrograms": 10,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsUrl",
         "admissionsPhone",
@@ -17950,7 +17892,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 9,
       "verifiedAdmissionPrograms": 9,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsUrl",
         "admissionsPhone",
@@ -18402,7 +18344,7 @@
       "historicalEducationAreas": 2,
       "admissionPrograms": 8,
       "verifiedAdmissionPrograms": 8,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",
@@ -19705,9 +19647,9 @@
       "faculties": 2,
       "educationalListings": 0,
       "historicalEducationAreas": 13,
-      "admissionPrograms": 1,
-      "verifiedAdmissionPrograms": 1,
-      "currentLicenseStatus": "not_checked",
+      "admissionPrograms": 3,
+      "verifiedAdmissionPrograms": 3,
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
@@ -21423,7 +21365,7 @@
       "historicalEducationAreas": 5,
       "admissionPrograms": 9,
       "verifiedAdmissionPrograms": 9,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",
@@ -22643,7 +22585,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 7,
       "verifiedAdmissionPrograms": 7,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",
@@ -23585,7 +23527,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 3,
       "verifiedAdmissionPrograms": 3,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "address",
         "telephone",
@@ -23766,7 +23708,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 5,
       "verifiedAdmissionPrograms": 5,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",
@@ -26946,7 +26888,7 @@
       "historicalEducationAreas": 23,
       "admissionPrograms": 22,
       "verifiedAdmissionPrograms": 20,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
@@ -27391,29 +27333,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1738",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.gikit.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 11,
+      "faculties": 3,
+      "educationalListings": 46,
       "historicalEducationAreas": 8,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 26,
+      "verifiedAdmissionPrograms": 25,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": []
     },
     {
       "slug": "russia-1720",
@@ -27579,7 +27506,7 @@
       "historicalEducationAreas": 32,
       "admissionPrograms": 117,
       "verifiedAdmissionPrograms": 117,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsPhone",
         "admissionsEmail",
@@ -28097,7 +28024,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 7,
       "verifiedAdmissionPrograms": 7,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsUrl",
         "admissionsPhone",
@@ -29871,7 +29798,7 @@
       "historicalEducationAreas": 2,
       "admissionPrograms": 10,
       "verifiedAdmissionPrograms": 10,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",
@@ -30162,7 +30089,7 @@
       "historicalEducationAreas": 6,
       "admissionPrograms": 11,
       "verifiedAdmissionPrograms": 11,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "inactive",
       "missing": [
         "fullName",
         "regDate",
@@ -32487,7 +32414,7 @@
       "historicalEducationAreas": 1,
       "admissionPrograms": 3,
       "verifiedAdmissionPrograms": 3,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",
@@ -33655,7 +33582,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 9,
       "verifiedAdmissionPrograms": 9,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "admissionsUrl",
         "admissionsPhone",
@@ -34653,7 +34580,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 7,
       "verifiedAdmissionPrograms": 7,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",
@@ -36215,7 +36142,7 @@
       "historicalEducationAreas": 3,
       "admissionPrograms": 10,
       "verifiedAdmissionPrograms": 10,
-      "currentLicenseStatus": "not_checked",
+      "currentLicenseStatus": "verified",
       "missing": [
         "fullName",
         "shortName",

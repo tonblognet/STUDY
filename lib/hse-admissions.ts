@@ -122,9 +122,19 @@ export const hseProgramInputs: ProgramInput[] = snapshot.programs.map((row) => {
       note: "Подтверждённый проходной для этой конкурсной группы уточняется.",
     });
   const placesNote = "План бюджетных мест включает места в пределах квот.";
-  const budget = fact(row.budget, row.placesSource, row.placesLocator, {
-    note: placesNote,
-  });
+  const paidOnly = passingHistory.find(
+    (point) =>
+      point.year === snapshot.year &&
+      point.status === "not_applicable" &&
+      point.note ===
+        "В итоговой сводке программа прямо обозначена полностью платной.",
+  );
+  const budget =
+    row.budget === null && paidOnly
+      ? paidOnly
+      : fact(row.budget, row.placesSource, row.placesLocator, {
+          note: placesNote,
+        });
   const paid = fact(row.paid, row.placesSource, row.placesLocator, {
     note: "Основной договор. Отдельные места для иностранных граждан учтены в источнике отдельно.",
   });
