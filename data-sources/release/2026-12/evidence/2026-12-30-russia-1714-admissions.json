@@ -1,0 +1,2401 @@
+{
+  "schemaVersion": 2,
+  "universitySlug": "russia-1714",
+  "year": 2026,
+  "checkedAt": "2026-12-30T20:52:18.137Z",
+  "sourceName": "СПбГУВМ",
+  "admissionsUrl": "https://spbguvm.ru/%d0%b1%d0%b0%d0%ba%d0%b0%d0%bb%d0%b0%d0%b2%d1%80%d0%b8%d0%b0%d1%82/",
+  "documentTitle": "СПбГУВМ. Приём 2026 года, места, испытания, цены и бюджетные проходные",
+  "scope": "Санкт-Петербург. Бакалавриат и специалитет после школы. Отдельно указаны заочная ветеринария после СПО, магистратура и приём после 11 классов в колледж.",
+  "sources": {
+    "vb": {
+      "title": "СПбГУВМ. Приём на бакалавриат и специалитет",
+      "sourceYear": 2026,
+      "hashScope": "Байты тела ответа HTML",
+      "url": "https://spbguvm.ru/%d0%b1%d0%b0%d0%ba%d0%b0%d0%bb%d0%b0%d0%b2%d1%80%d0%b8%d0%b0%d1%82/",
+      "retrievedAt": "2026-12-30T20:36:18.004Z",
+      "sha256": "e70db758f8e3b1b9bbf08f82d0bd4a6f1485401a0142c559b2b67ab65315f3af",
+      "kind": "html"
+    },
+    "vrules": {
+      "title": "Правила приёма в СПбГУВМ на 2026/27 учебный год, утверждены приказом от 06.05.2026 № 275",
+      "sourceYear": 2026,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/05/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0-2026-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5.pdf",
+      "retrievedAt": "2026-12-30T20:36:51.352Z",
+      "sha256": "506e4abbd4a4125b410f7a14599e5f0a783db14a1cb165cbb6f314fc9125157e",
+      "kind": "pdf"
+    },
+    "vr25": {
+      "title": "Правила приёма в СПбГУВМ на 2025/26 учебный год, приказ от 12.05.2025 № 185",
+      "sourceYear": 2025,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/wp-content/uploads/2025/05/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0-25.pdf",
+      "retrievedAt": "2026-12-30T20:41:52.897Z",
+      "sha256": "f24155a773611424894ea8794090f7a41d74e497d079c57a1e97ffa86400c073",
+      "kind": "pdf"
+    },
+    "vplan": {
+      "title": "СПбГУВМ. Места приёма на 2026/27 учебный год по условиям поступления",
+      "sourceYear": 2026,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/04/%D0%9A%D0%A6%D0%9F-26.pdf",
+      "retrievedAt": "2026-12-30T20:36:54.356Z",
+      "sha256": "1c7b221817722bfc38ea099045080d4b4426fc8963b0842243db2f1bd3e1aa32",
+      "kind": "pdf"
+    },
+    "vp": {
+      "title": "СПбГУВМ. Проходной балл на бюджетные места по направлениям и формам обучения, 2021–2026 годы",
+      "sourceYear": 2026,
+      "hashScope": "Байты тела ответа HTML",
+      "url": "https://spbguvm.ru/%d0%bf%d1%80%d0%be%d1%85%d0%be%d0%b4%d0%bd%d0%be%d0%b9-%d0%b1%d0%b0%d0%bb%d0%bb/",
+      "retrievedAt": "2026-12-30T20:36:21.837Z",
+      "sha256": "d3c98e8df0a830a1f0d2fbe1a975b2a340aded3c250c30bfc81e86a92bccce96",
+      "kind": "html"
+    },
+    "vfaq": {
+      "title": "СПбГУВМ. Ответы приёмной комиссии о минимальных баллах, выборе предмета ЕГЭ и дополнительных испытаниях в 2026 году",
+      "sourceYear": 2026,
+      "hashScope": "Байты тела ответа HTML",
+      "url": "https://spbguvm.ru/faq/",
+      "retrievedAt": "2026-12-30T20:41:58.498Z",
+      "sha256": "45867b6229eac5278fd4159ccaab514791ae4c3ed2b0a13d3dc5013df11963ac",
+      "kind": "html"
+    },
+    "vdates": {
+      "title": "Приложение 4. Сроки проведения приёма в СПбГУВМ в 2026 году",
+      "sourceYear": 2026,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/05/%D1%81%D1%80%D0%BE%D0%BA%D0%B8-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0-2026.pdf",
+      "retrievedAt": "2026-12-30T20:36:53.051Z",
+      "sha256": "87055c2c1d762e7e89ce7642e9d4e81bfb25cdbc95148ad853ea82f59e135248",
+      "kind": "pdf"
+    },
+    "vprice": {
+      "title": "Приказ СПбГУВМ от 24.04.2026 № 262. Размер платы за обучение для поступающих в 2026/27 учебном году",
+      "sourceYear": 2026,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/04/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7-262-%D0%A1%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F-26.pdf",
+      "retrievedAt": "2026-12-30T20:41:12.515Z",
+      "sha256": "1f9a2067dc0011f8b6d235e9acb6e2abe19c320b3d67cab53327e8a6e1b95713",
+      "kind": "pdf"
+    },
+    "vprice25": {
+      "title": "Приказ СПбГУВМ от 02.06.2025 № 222. Размер платы за обучение для набора 2025/26 учебного года",
+      "sourceYear": 2025,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/sveden/files/rie/Prikaz_222.pdf",
+      "retrievedAt": "2026-12-30T20:49:15.964Z",
+      "sha256": "3c253ac428d1415bb90f527cb8f77af8be0b7df337be72591f19ac040a5deabf",
+      "kind": "pdf"
+    },
+    "vedu": {
+      "title": "СПбГУВМ. Образовательные программы, формы и нормативный срок обучения",
+      "sourceYear": null,
+      "hashScope": "Байты тела ответа HTML",
+      "url": "https://spbguvm.ru/sveden/education/eduaccred/",
+      "retrievedAt": "2026-12-30T20:20:40.536Z",
+      "sha256": "05034b2af53d3de49f3c3bed0acbb13a01abd705b42ec60b3e5a10693d3f6de5",
+      "kind": "html"
+    },
+    "vlang": {
+      "title": "СПбГУВМ. Информация о языках образования",
+      "sourceYear": null,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/sveden/files/rir/Informaciya_o_yazykax_obrazovaniya.pdf",
+      "retrievedAt": "2026-12-30T20:50:11.621Z",
+      "sha256": "0fb5cc59c98f1db0d3b9ef60b9e77ffa04dae93669e32f5ad30948895e6a34ba",
+      "kind": "pdf"
+    },
+    "vcollege": {
+      "title": "СПбГУВМ. Приём на среднее профессиональное образование в 2026 году",
+      "sourceYear": 2026,
+      "hashScope": "Байты тела ответа HTML",
+      "url": "https://spbguvm.ru/%d1%81%d0%bf%d0%be/",
+      "retrievedAt": "2026-12-30T20:40:45.554Z",
+      "sha256": "089f4965ce55e4f8f74f35ab84c6dbdf377271a52bd76a28ad5ff2b9d9e2fe6c",
+      "kind": "html"
+    },
+    "vcrules": {
+      "title": "СПбГУВМ. Правила приёма на программы СПО в 2026/27 учебном году",
+      "sourceYear": 2026,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/03/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0-%D0%9A%D0%9E%D0%9B%D0%9B%D0%95%D0%94%D0%96-2026.pdf",
+      "retrievedAt": "2026-12-30T20:41:18.625Z",
+      "sha256": "93b028a7cf1d4822000f331dcf078718ec39cf6f1c50b5916a8737369c3193b8",
+      "kind": "pdf"
+    },
+    "vpricelist": {
+      "title": "Приказ СПбГУВМ от 16.03.2026 № 181 об оплате обучения по программе СПО в 2026/27 учебном году",
+      "sourceYear": 2026,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/sveden/files/vir/prikaz-181-1.pdf",
+      "retrievedAt": "2026-12-30T20:40:37.440Z",
+      "sha256": "acf0676616f3ea5e4ecabebc6699676dd7936f0390508e6dc3f5d09cf590fd04",
+      "kind": "pdf"
+    },
+    "vpoints": {
+      "title": "Приложение 6. Перечень и порядок учёта индивидуальных достижений в СПбГУВМ в 2026 году",
+      "sourceYear": 2026,
+      "hashScope": "Байты исходного файла",
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/01/%D0%98%D0%94-2026.pdf",
+      "retrievedAt": "2026-12-30T20:37:01.069Z",
+      "sha256": "9b864d17d5e413d27d83459afb141f46dc2c98e1360040ab12d2db3f8ac57a65",
+      "kind": "pdf"
+    }
+  },
+  "programs": [
+    {
+      "slug": "spbguvm-060301-o",
+      "code": "06.03.01",
+      "title": "Биология",
+      "level": "Бакалавриат",
+      "form": "Очная",
+      "campus": "Санкт-Петербург",
+      "faculty": null,
+      "language": "Русский",
+      "duration": "4 года",
+      "durationSource": "vedu",
+      "durationLocator": "Таблица 2, строки 2, 3, 06.03.01, очная форма",
+      "exams": [
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 06.03.01, очная форма, приоритет 1, ЕГЭ",
+          "subjects": ["Биология"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 06.03.01, очная форма, приоритет 2, ЕГЭ",
+          "subjects": ["Русский язык"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 06.03.01, очная форма, приоритет 3, ЕГЭ",
+          "subjects": ["Математика", "Химия"],
+          "minima": [27, 36],
+          "paidMinima": [27, 36]
+        }
+      ],
+      "budgetPlaces": {
+        "value": 25,
+        "source": "vplan",
+        "locator": "С. 1, 06.03.01, очная форма, контрольные цифры приёма"
+      },
+      "paidPlaces": {
+        "value": 40,
+        "source": "vplan",
+        "locator": "С. 1, 06.03.01, очная форма, места по договорам"
+      },
+      "quotas": {
+        "special": {
+          "value": 3,
+          "source": "vplan",
+          "locator": "С. 1, 06.03.01, очная форма, особая квота"
+        },
+        "separate": {
+          "value": 3,
+          "source": "vplan",
+          "locator": "С. 1, 06.03.01, очная форма, отдельная квота"
+        },
+        "general": {
+          "value": 19,
+          "source": "vplan",
+          "locator": "С. 1, 06.03.01, очная форма, основные места"
+        }
+      },
+      "tuition": {
+        "value": 300000,
+        "source": "vprice",
+        "locator": "Приложение 1, с. 2, раздел 1, 06.03.01, очная форма, за один год"
+      },
+      "achievementsMax": {
+        "value": 10,
+        "source": "vrules",
+        "locator": "П. 54, с. 17, предел за общие индивидуальные достижения."
+      },
+      "passing": [
+        {
+          "year": 2025,
+          "funding": "budget",
+          "value": 218,
+          "source": "vp",
+          "locator": "Таблица, строка 6, 06.03.01, очная форма, 2025 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется.",
+          "examScale": 300
+        },
+        {
+          "year": 2026,
+          "funding": "budget",
+          "value": 230,
+          "source": "vp",
+          "locator": "Таблица, строка 6, 06.03.01, очная форма, 2026 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "note": "По коду и форме проверены места, квоты, испытания и годовая стоимость. Указанная вузом минимальная сумма на бюджет не применяется к квотам."
+      },
+      "tags": ["Биология"]
+    },
+    {
+      "slug": "spbguvm-350308-o",
+      "code": "35.03.08",
+      "title": "Водные биоресурсы и аквакультура",
+      "level": "Бакалавриат",
+      "form": "Очная",
+      "campus": "Санкт-Петербург",
+      "faculty": null,
+      "language": "Русский",
+      "duration": "4 года",
+      "durationSource": "vedu",
+      "durationLocator": "Таблица 2, строки 4, 5, 35.03.08, очная форма",
+      "exams": [
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 35.03.08, очная форма, приоритет 1, ЕГЭ",
+          "subjects": ["Биология"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 35.03.08, очная форма, приоритет 2, ЕГЭ",
+          "subjects": ["Русский язык"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 35.03.08, очная форма, приоритет 3, ЕГЭ",
+          "subjects": ["Математика", "Химия"],
+          "minima": [27, 36],
+          "paidMinima": [27, 36]
+        }
+      ],
+      "budgetPlaces": {
+        "value": 30,
+        "source": "vplan",
+        "locator": "С. 1, 35.03.08, очная форма, контрольные цифры приёма"
+      },
+      "paidPlaces": {
+        "value": 50,
+        "source": "vplan",
+        "locator": "С. 1, 35.03.08, очная форма, места по договорам"
+      },
+      "quotas": {
+        "special": {
+          "value": 3,
+          "source": "vplan",
+          "locator": "С. 1, 35.03.08, очная форма, особая квота"
+        },
+        "separate": {
+          "value": 3,
+          "source": "vplan",
+          "locator": "С. 1, 35.03.08, очная форма, отдельная квота"
+        },
+        "general": {
+          "value": 24,
+          "source": "vplan",
+          "locator": "С. 1, 35.03.08, очная форма, основные места"
+        }
+      },
+      "tuition": {
+        "value": 300000,
+        "source": "vprice",
+        "locator": "Приложение 1, с. 2, раздел 1, 35.03.08, очная форма, за один год"
+      },
+      "achievementsMax": {
+        "value": 10,
+        "source": "vrules",
+        "locator": "П. 54, с. 17, предел за общие индивидуальные достижения."
+      },
+      "passing": [
+        {
+          "year": 2025,
+          "funding": "budget",
+          "value": 189,
+          "source": "vp",
+          "locator": "Таблица, строка 5, 35.03.08, очная форма, 2025 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется.",
+          "examScale": 300
+        },
+        {
+          "year": 2026,
+          "funding": "budget",
+          "value": 197,
+          "source": "vp",
+          "locator": "Таблица, строка 5, 35.03.08, очная форма, 2026 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "note": "По коду и форме проверены места, квоты, испытания и годовая стоимость. Указанная вузом минимальная сумма на бюджет не применяется к квотам."
+      },
+      "tags": ["Водные биоресурсы и аквакультура"]
+    },
+    {
+      "slug": "spbguvm-360301-o",
+      "code": "36.03.01",
+      "title": "Ветеринарно-санитарная экспертиза",
+      "level": "Бакалавриат",
+      "form": "Очная",
+      "campus": "Санкт-Петербург",
+      "faculty": null,
+      "language": "Русский",
+      "duration": "4 года",
+      "durationSource": "vedu",
+      "durationLocator": "Таблица 2, строки 6, 36.03.01, очная форма",
+      "exams": [
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.03.01, очная форма, приоритет 1, ЕГЭ",
+          "subjects": ["Биология"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.03.01, очная форма, приоритет 2, ЕГЭ",
+          "subjects": ["Русский язык"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.03.01, очная форма, приоритет 3, ЕГЭ",
+          "subjects": ["Математика", "Химия"],
+          "minima": [27, 36],
+          "paidMinima": [27, 36]
+        }
+      ],
+      "budgetPlaces": {
+        "value": 30,
+        "source": "vplan",
+        "locator": "С. 1, 36.03.01, очная форма, контрольные цифры приёма"
+      },
+      "paidPlaces": {
+        "value": 30,
+        "source": "vplan",
+        "locator": "С. 1, 36.03.01, очная форма, места по договорам"
+      },
+      "quotas": {
+        "special": {
+          "value": 3,
+          "source": "vplan",
+          "locator": "С. 1, 36.03.01, очная форма, особая квота"
+        },
+        "separate": {
+          "value": 3,
+          "source": "vplan",
+          "locator": "С. 1, 36.03.01, очная форма, отдельная квота"
+        },
+        "target": {
+          "value": 3,
+          "source": "vplan",
+          "locator": "С. 1, 36.03.01, очная форма, целевая квота"
+        },
+        "general": {
+          "value": 21,
+          "source": "vplan",
+          "locator": "С. 1, 36.03.01, очная форма, основные места"
+        }
+      },
+      "tuition": {
+        "value": 300000,
+        "source": "vprice",
+        "locator": "Приложение 1, с. 2, раздел 1, 36.03.01, очная форма, за один год"
+      },
+      "achievementsMax": {
+        "value": 10,
+        "source": "vrules",
+        "locator": "П. 54, с. 17, предел за общие индивидуальные достижения."
+      },
+      "passing": [
+        {
+          "year": 2025,
+          "funding": "budget",
+          "value": 199,
+          "source": "vp",
+          "locator": "Таблица, строка 4, 36.03.01, очная форма, 2025 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется.",
+          "examScale": 300
+        },
+        {
+          "year": 2026,
+          "funding": "budget",
+          "value": 211,
+          "source": "vp",
+          "locator": "Таблица, строка 4, 36.03.01, очная форма, 2026 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "note": "По коду и форме проверены места, квоты, испытания и годовая стоимость. Указанная вузом минимальная сумма на бюджет не применяется к квотам."
+      },
+      "tags": ["Ветеринарно-санитарная экспертиза"]
+    },
+    {
+      "slug": "spbguvm-360301-oz",
+      "code": "36.03.01",
+      "title": "Ветеринарно-санитарная экспертиза",
+      "level": "Бакалавриат",
+      "form": "Очно-заочная",
+      "campus": "Санкт-Петербург",
+      "faculty": null,
+      "language": "Русский",
+      "duration": "5 лет",
+      "durationSource": "vedu",
+      "durationLocator": "Таблица 2, строки 7, 36.03.01, очно-заочная форма",
+      "exams": [
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.03.01, очно-заочная форма, приоритет 1, ЕГЭ",
+          "subjects": ["Биология"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.03.01, очно-заочная форма, приоритет 2, ЕГЭ",
+          "subjects": ["Русский язык"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.03.01, очно-заочная форма, приоритет 3, ЕГЭ",
+          "subjects": ["Математика", "Химия"],
+          "minima": [27, 36],
+          "paidMinima": [27, 36]
+        }
+      ],
+      "budgetPlaces": {
+        "value": null,
+        "source": "vplan",
+        "locator": "С. 1, 36.03.01, очно-заочная форма, контрольные цифры приёма",
+        "note": "В плане только договор, отсутствие бюджетного набора подтверждает сноска в таблице проходных баллов за 2026 год.",
+        "notApplicable": true
+      },
+      "paidPlaces": {
+        "value": 20,
+        "source": "vplan",
+        "locator": "С. 1, 36.03.01, очно-заочная форма, места по договорам"
+      },
+      "quotas": {},
+      "tuition": {
+        "value": 185000,
+        "source": "vprice",
+        "locator": "Приложение 1, с. 2, раздел 1, 36.03.01, очно-заочная форма, за один год"
+      },
+      "achievementsMax": {
+        "value": 10,
+        "source": "vrules",
+        "locator": "П. 54, с. 17, предел за общие индивидуальные достижения."
+      },
+      "passing": [],
+      "review": {
+        "status": "verified",
+        "note": "В плане предусмотрены платные места. Подтверждены экзамены, отсутствие бюджетного набора и годовая стоимость."
+      },
+      "tags": ["Ветеринарно-санитарная экспертиза"]
+    },
+    {
+      "slug": "spbguvm-360301-z",
+      "code": "36.03.01",
+      "title": "Ветеринарно-санитарная экспертиза",
+      "level": "Бакалавриат",
+      "form": "Заочная",
+      "campus": "Санкт-Петербург",
+      "faculty": null,
+      "language": "Русский",
+      "duration": "5 лет",
+      "durationSource": "vedu",
+      "durationLocator": "Таблица 2, строки 8, 36.03.01, заочная форма",
+      "exams": [
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.03.01, заочная форма, приоритет 1, ЕГЭ",
+          "subjects": ["Биология"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.03.01, заочная форма, приоритет 2, ЕГЭ",
+          "subjects": ["Русский язык"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.03.01, заочная форма, приоритет 3, ЕГЭ",
+          "subjects": ["Математика", "Химия"],
+          "minima": [27, 36],
+          "paidMinima": [27, 36]
+        }
+      ],
+      "budgetPlaces": {
+        "value": 20,
+        "source": "vplan",
+        "locator": "С. 1, 36.03.01, заочная форма, контрольные цифры приёма"
+      },
+      "paidPlaces": {
+        "value": 50,
+        "source": "vplan",
+        "locator": "С. 1, 36.03.01, заочная форма, места по договорам"
+      },
+      "quotas": {
+        "special": {
+          "value": 2,
+          "source": "vplan",
+          "locator": "С. 1, 36.03.01, заочная форма, особая квота"
+        },
+        "separate": {
+          "value": 2,
+          "source": "vplan",
+          "locator": "С. 1, 36.03.01, заочная форма, отдельная квота"
+        },
+        "general": {
+          "value": 16,
+          "source": "vplan",
+          "locator": "С. 1, 36.03.01, заочная форма, основные места"
+        }
+      },
+      "tuition": {
+        "value": 90000,
+        "source": "vprice",
+        "locator": "Приложение 1, с. 2, раздел 1, 36.03.01, заочная форма, за один год"
+      },
+      "achievementsMax": {
+        "value": 10,
+        "source": "vrules",
+        "locator": "П. 54, с. 17, предел за общие индивидуальные достижения."
+      },
+      "passing": [
+        {
+          "year": 2025,
+          "funding": "budget",
+          "value": 203,
+          "source": "vp",
+          "locator": "Таблица, строка 12, 36.03.01, заочная форма, 2025 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется.",
+          "examScale": 300
+        },
+        {
+          "year": 2026,
+          "funding": "budget",
+          "value": 214,
+          "source": "vp",
+          "locator": "Таблица, строка 12, 36.03.01, заочная форма, 2026 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "note": "По коду и форме проверены места, квоты, испытания и годовая стоимость. Указанная вузом минимальная сумма на бюджет не применяется к квотам."
+      },
+      "tags": ["Ветеринарно-санитарная экспертиза"]
+    },
+    {
+      "slug": "spbguvm-360501-o",
+      "code": "36.05.01",
+      "title": "Ветеринария",
+      "level": "Специалитет",
+      "form": "Очная",
+      "campus": "Санкт-Петербург",
+      "faculty": null,
+      "language": "Русский",
+      "duration": "5 лет",
+      "durationSource": "vedu",
+      "durationLocator": "Таблица 3, строки 2, 5, 36.05.01, очная форма",
+      "exams": [
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.05.01, очная форма, приоритет 1, ЕГЭ",
+          "subjects": ["Биология"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.05.01, очная форма, приоритет 2, ЕГЭ",
+          "subjects": ["Русский язык"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.05.01, очная форма, приоритет 3, ЕГЭ",
+          "subjects": ["Математика", "Химия"],
+          "minima": [27, 36],
+          "paidMinima": [27, 36]
+        }
+      ],
+      "budgetPlaces": {
+        "value": 386,
+        "source": "vplan",
+        "locator": "С. 1, 36.05.01, очная форма, контрольные цифры приёма"
+      },
+      "paidPlaces": {
+        "value": null,
+        "source": "vplan",
+        "locator": "С. 1, 36.05.01, очная форма, две строки договора",
+        "note": "Для очной ветеринарии указаны 300 и 200 мест. В плане не названо основание разделения."
+      },
+      "quotas": {
+        "special": {
+          "value": 39,
+          "source": "vplan",
+          "locator": "С. 1, 36.05.01, очная форма, особая квота"
+        },
+        "separate": {
+          "value": 39,
+          "source": "vplan",
+          "locator": "С. 1, 36.05.01, очная форма, отдельная квота"
+        },
+        "target": {
+          "value": 149,
+          "source": "vplan",
+          "locator": "С. 1, 36.05.01, очная форма, целевая квота"
+        },
+        "general": {
+          "value": 159,
+          "source": "vplan",
+          "locator": "С. 1, 36.05.01, очная форма, основные места"
+        }
+      },
+      "tuition": {
+        "value": 300000,
+        "source": "vprice",
+        "locator": "Приложение 1, с. 2, раздел 3, 36.05.01, очная форма, за один год"
+      },
+      "achievementsMax": {
+        "value": 10,
+        "source": "vrules",
+        "locator": "П. 54, с. 17, предел за общие индивидуальные достижения."
+      },
+      "passing": [
+        {
+          "year": 2025,
+          "funding": "budget",
+          "value": 220,
+          "source": "vp",
+          "locator": "Таблица, строка 3, 36.05.01, очная форма, 2025 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется.",
+          "examScale": 300
+        },
+        {
+          "year": 2026,
+          "funding": "budget",
+          "value": 229,
+          "source": "vp",
+          "locator": "Таблица, строка 3, 36.05.01, очная форма, 2026 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+        }
+      ],
+      "review": {
+        "status": "pending_review",
+        "note": "Бюджетный конкурс и общий годовой тариф сверены. Не установлено, как разделены две строки очного договора."
+      },
+      "tags": ["Ветеринария"]
+    },
+    {
+      "slug": "spbguvm-360501-oz",
+      "code": "36.05.01",
+      "title": "Ветеринария",
+      "level": "Специалитет",
+      "form": "Очно-заочная",
+      "campus": "Санкт-Петербург",
+      "faculty": null,
+      "language": "Русский",
+      "duration": "6 лет",
+      "durationSource": "vedu",
+      "durationLocator": "Таблица 3, строки 3, 36.05.01, очно-заочная форма",
+      "exams": [
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.05.01, очно-заочная форма, приоритет 1, ЕГЭ",
+          "subjects": ["Биология"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.05.01, очно-заочная форма, приоритет 2, ЕГЭ",
+          "subjects": ["Русский язык"],
+          "minima": [36],
+          "paidMinima": [36]
+        },
+        {
+          "source": "vrules",
+          "locator": "Приложение 2.1, с. 58, 36.05.01, очно-заочная форма, приоритет 3, ЕГЭ",
+          "subjects": ["Математика", "Химия"],
+          "minima": [27, 36],
+          "paidMinima": [27, 36]
+        }
+      ],
+      "budgetPlaces": {
+        "value": 29,
+        "source": "vplan",
+        "locator": "С. 1, 36.05.01, очно-заочная форма, контрольные цифры приёма"
+      },
+      "paidPlaces": {
+        "value": 100,
+        "source": "vplan",
+        "locator": "С. 1, 36.05.01, очно-заочная форма, места по договорам"
+      },
+      "quotas": {
+        "special": {
+          "value": 3,
+          "source": "vplan",
+          "locator": "С. 1, 36.05.01, очно-заочная форма, особая квота"
+        },
+        "separate": {
+          "value": 3,
+          "source": "vplan",
+          "locator": "С. 1, 36.05.01, очно-заочная форма, отдельная квота"
+        },
+        "target": {
+          "value": 2,
+          "source": "vplan",
+          "locator": "С. 1, 36.05.01, очно-заочная форма, целевая квота"
+        },
+        "general": {
+          "value": 21,
+          "source": "vplan",
+          "locator": "С. 1, 36.05.01, очно-заочная форма, основные места"
+        }
+      },
+      "tuition": {
+        "value": 185000,
+        "source": "vprice",
+        "locator": "Приложение 1, с. 2, раздел 3, 36.05.01, очно-заочная форма, за один год"
+      },
+      "achievementsMax": {
+        "value": 10,
+        "source": "vrules",
+        "locator": "П. 54, с. 17, предел за общие индивидуальные достижения."
+      },
+      "passing": [
+        {
+          "year": 2025,
+          "funding": "budget",
+          "value": 207,
+          "source": "vp",
+          "locator": "Таблица, строка 8, 36.05.01, очно-заочная форма, 2025 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется.",
+          "examScale": 300
+        },
+        {
+          "year": 2026,
+          "funding": "budget",
+          "value": 223,
+          "source": "vp",
+          "locator": "Таблица, строка 8, 36.05.01, очно-заочная форма, 2026 год",
+          "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "note": "По коду и форме проверены места, квоты, испытания и годовая стоимость. Указанная вузом минимальная сумма на бюджет не применяется к квотам."
+      },
+      "tags": ["Ветеринария"]
+    }
+  ],
+  "additionalRows": [
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 06.03.01, очная форма",
+      "code": "06.03.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "budget",
+      "kind": "places",
+      "value": 20,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 06.03.01, очная форма",
+      "code": "06.03.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 40,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 1, 06.03.01, очная форма, за один год",
+      "code": "06.03.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 300000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 35.03.08, очная форма",
+      "code": "35.03.08",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "budget",
+      "kind": "places",
+      "value": 25,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 35.03.08, очная форма",
+      "code": "35.03.08",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 50,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 1, 35.03.08, очная форма, за один год",
+      "code": "35.03.08",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 300000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.03.01, очная форма",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "budget",
+      "kind": "places",
+      "value": 23,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.03.01, очная форма",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 30,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 1, 36.03.01, очная форма, за один год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 300000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.03.01, очно-заочная форма",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 20,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 1, 36.03.01, очно-заочная форма, за один год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 150000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.03.01, заочная форма",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2025,
+      "funding": "budget",
+      "kind": "places",
+      "value": 20,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.03.01, заочная форма",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 50,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 1, 36.03.01, заочная форма, за один год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 55000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.05.01, очная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "budget",
+      "kind": "places",
+      "value": 361,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.05.01, очная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 300,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 3, 36.05.01, очная форма, за один год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 300000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.05.01, очно-заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2025,
+      "funding": "budget",
+      "kind": "places",
+      "value": 25,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.05.01, очно-заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 100,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 3, 36.05.01, очно-заочная форма, за один год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 150000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.05.01, заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2025,
+      "funding": "budget",
+      "kind": "places",
+      "value": 25,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.05.01, заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 200,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 3, 36.05.01, заочная форма, за один год",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 55000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 06.04.01, очная форма",
+      "code": "06.04.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 10,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 2, 06.04.01, очная форма, за один год",
+      "code": "06.04.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 305000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 2.1, с. 49, 06.04.01, очная форма",
+      "code": "06.04.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": null,
+      "kind": "minimum_to_apply",
+      "value": 40,
+      "competition": null,
+      "stage": null,
+      "note": "Комплексный экзамен по направлению, максимум 100 баллов."
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 35.04.07, очная форма",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "budget",
+      "kind": "places",
+      "value": 5,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 35.04.07, очная форма",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 10,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 2, 35.04.07, очная форма, за один год",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 305000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 2.1, с. 49, 35.04.07, очная форма",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": null,
+      "kind": "minimum_to_apply",
+      "value": 40,
+      "competition": null,
+      "stage": null,
+      "note": "Комплексный экзамен по направлению, максимум 100 баллов."
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 3, с. 52, 36.04.01, очная форма",
+      "code": "36.04.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "places",
+      "value": 10,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 1, с. 2, раздел 2, 36.04.01, очная форма, за один год",
+      "code": "36.04.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 305000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vr25",
+      "section": "Приложение 2.1, с. 49, 36.04.01, очная форма",
+      "code": "36.04.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": null,
+      "kind": "minimum_to_apply",
+      "value": 40,
+      "competition": null,
+      "stage": null,
+      "note": "Комплексный экзамен по направлению, максимум 100 баллов."
+    },
+    {
+      "sourceId": "vprice",
+      "section": "Приложение 2, с. 4, 36.05.01, очная форма, за один год",
+      "code": "36.05.01",
+      "label": "Ветеринария на английском языке",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 450000,
+      "competition": "иностранные граждане",
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vprice25",
+      "section": "Приложение 2, с. 4, 36.05.01, очная форма, за один год",
+      "code": "36.05.01",
+      "label": "Ветеринария на английском языке",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2025,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 390000,
+      "competition": "иностранные граждане",
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 6, 06.03.01, очная форма, 2021 год",
+      "code": "06.03.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2021,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 226,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 6, 06.03.01, очная форма, 2023 год",
+      "code": "06.03.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2023,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 217,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 6, 06.03.01, очная форма, 2024 год",
+      "code": "06.03.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2024,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 216,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 5, 35.03.08, очная форма, 2021 год",
+      "code": "35.03.08",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2021,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 209,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 5, 35.03.08, очная форма, 2022 год",
+      "code": "35.03.08",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2022,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 126,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 5, 35.03.08, очная форма, 2023 год",
+      "code": "35.03.08",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2023,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 165,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 5, 35.03.08, очная форма, 2024 год",
+      "code": "35.03.08",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2024,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 172,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 4, 36.03.01, очная форма, 2021 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2021,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 207,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 4, 36.03.01, очная форма, 2022 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2022,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 137,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 4, 36.03.01, очная форма, 2023 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2023,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 150,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 4, 36.03.01, очная форма, 2024 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2024,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 171,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 9, 36.03.01, очно-заочная форма, 2021 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2021,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 166,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 9, 36.03.01, очно-заочная форма, 2022 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2022,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 135,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 9, 36.03.01, очно-заочная форма, 2023 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2023,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 127,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 9, 36.03.01, очно-заочная форма, 2024 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2024,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 138,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 12, 36.03.01, заочная форма, 2021 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2021,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 162,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 12, 36.03.01, заочная форма, 2022 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2022,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 140,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 12, 36.03.01, заочная форма, 2023 год",
+      "code": "36.03.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2023,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 150,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 3, 36.05.01, очная форма, 2021 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2021,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 222,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 3, 36.05.01, очная форма, 2022 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2022,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 188,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 3, 36.05.01, очная форма, 2023 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2023,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 190,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 3, 36.05.01, очная форма, 2024 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2024,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 198,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.05.01, очная форма, строка 1 из двух",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "places",
+      "value": 300,
+      "competition": null,
+      "stage": null,
+      "note": "Две очные строки в плане, основание разделения не названо. Не объединены и не присвоены языковым группам."
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.05.01, очная форма, строка 2 из двух",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "places",
+      "value": 200,
+      "competition": null,
+      "stage": null,
+      "note": "Две очные строки в плане, основание разделения не названо. Не объединены и не присвоены языковым группам."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 8, 36.05.01, очно-заочная форма, 2023 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2023,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 165,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 8, 36.05.01, очно-заочная форма, 2024 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Очно-заочная",
+      "year": 2024,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 197,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 11, 36.05.01, заочная форма, 2021 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2021,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 241,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 11, 36.05.01, заочная форма, 2022 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2022,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 161,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 11, 36.05.01, заочная форма, 2023 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2023,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 265,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 11, 36.05.01, заочная форма, 2024 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2024,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 209,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 11, 36.05.01, заочная форма, 2025 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2025,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 221,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vp",
+      "section": "Таблица, строка 11, 36.05.01, заочная форма, 2026 год",
+      "code": "36.05.01",
+      "label": "Ветеринария",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "budget",
+      "kind": "passing_score",
+      "value": 269,
+      "competition": null,
+      "stage": null,
+      "note": "Проходной на бюджет по направлению и форме. Этап не указан. Для отдельных квот не используется."
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.05.01, заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "budget",
+      "kind": "places",
+      "value": 3,
+      "competition": "особая квота",
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.05.01, заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "budget",
+      "kind": "places",
+      "value": 3,
+      "competition": "отдельная квота",
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.05.01, заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "budget",
+      "kind": "places",
+      "value": 13,
+      "competition": "целевая квота",
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.05.01, заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "budget",
+      "kind": "places",
+      "value": 6,
+      "competition": "основные места",
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.05.01, заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "budget",
+      "kind": "places",
+      "value": 25,
+      "competition": null,
+      "stage": null,
+      "note": "Приложение 1 к правилам, с. 57. Нужен диплом СПО 36.02.01."
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.05.01, заочная форма",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "places",
+      "value": 200,
+      "competition": null,
+      "stage": null,
+      "note": "Приложение 1 к правилам, с. 57. Нужен диплом СПО 36.02.01."
+    },
+    {
+      "sourceId": "vprice",
+      "section": "Приложение 1, с. 2, раздел 3, 36.05.01, заочная форма, за один год",
+      "code": "36.05.01",
+      "label": "Ветеринария (только после СПО 36.02.01)",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 90000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 06.04.01, очная форма",
+      "code": "06.04.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "places",
+      "value": 10,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice",
+      "section": "Приложение 1, с. 2, раздел 2, 06.04.01, очная форма, за один год",
+      "code": "06.04.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 335000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vrules",
+      "section": "Приложение 2.1, с. 58, 06.04.01, очная форма",
+      "code": "06.04.01",
+      "label": "Биология",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": null,
+      "kind": "minimum_to_apply",
+      "value": 40,
+      "competition": null,
+      "stage": null,
+      "note": "Комплексный экзамен по направлению, максимум 100 баллов."
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 35.04.07, очная форма",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "budget",
+      "kind": "places",
+      "value": 15,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 35.04.07, очная форма",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "budget",
+      "kind": "places",
+      "value": 15,
+      "competition": "основные места",
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 35.04.07, очная форма",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "places",
+      "value": 10,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice",
+      "section": "Приложение 1, с. 2, раздел 2, 35.04.07, очная форма, за один год",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 335000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vrules",
+      "section": "Приложение 2.1, с. 58, 35.04.07, очная форма",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": null,
+      "kind": "minimum_to_apply",
+      "value": 40,
+      "competition": null,
+      "stage": null,
+      "note": "Комплексный экзамен по направлению, максимум 100 баллов."
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 35.04.07, заочная форма",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "places",
+      "value": 10,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice",
+      "section": "Приложение 1, с. 2, раздел 2, 35.04.07, заочная форма, за один год",
+      "code": "35.04.07",
+      "label": "Водные биоресурсы и аквакультура",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 105000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.04.01, очная форма",
+      "code": "36.04.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "places",
+      "value": 10,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice",
+      "section": "Приложение 1, с. 2, раздел 2, 36.04.01, очная форма, за один год",
+      "code": "36.04.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 335000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vrules",
+      "section": "Приложение 2.1, с. 58, 36.04.01, очная форма",
+      "code": "36.04.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": null,
+      "kind": "minimum_to_apply",
+      "value": 40,
+      "competition": null,
+      "stage": null,
+      "note": "Комплексный экзамен по направлению, максимум 100 баллов."
+    },
+    {
+      "sourceId": "vplan",
+      "section": "С. 1, 36.04.01, заочная форма",
+      "code": "36.04.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "places",
+      "value": 10,
+      "competition": null,
+      "stage": null,
+      "note": null
+    },
+    {
+      "sourceId": "vprice",
+      "section": "Приложение 1, с. 2, раздел 2, 36.04.01, заочная форма, за один год",
+      "code": "36.04.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 105000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    },
+    {
+      "sourceId": "vrules",
+      "section": "Приложение 2.1, с. 58, 36.04.01, заочная форма",
+      "code": "36.04.01",
+      "label": "Ветеринарно-санитарная экспертиза",
+      "campus": "Санкт-Петербург",
+      "form": "Заочная",
+      "year": 2026,
+      "funding": null,
+      "kind": "minimum_to_apply",
+      "value": 40,
+      "competition": null,
+      "stage": null,
+      "note": "Комплексный экзамен по направлению, максимум 100 баллов."
+    },
+    {
+      "sourceId": "vcollege",
+      "section": "Приём 2026, 36.02.01, раздел «Количество мест для приема»",
+      "code": "36.02.01",
+      "label": "Ветеринария (после 11 классов)",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "places",
+      "value": 50,
+      "competition": null,
+      "stage": null,
+      "note": "Очное обучение после 11 классов. Набор только по договору."
+    },
+    {
+      "sourceId": "vpricelist",
+      "section": "Приложение 1, с. 2, СПО 36.02.01. Плата за один год",
+      "code": "36.02.01",
+      "label": "Ветеринария (после 11 классов)",
+      "campus": "Санкт-Петербург",
+      "form": "Очная",
+      "year": 2026,
+      "funding": "paid",
+      "kind": "tuition",
+      "value": 250000,
+      "competition": null,
+      "stage": null,
+      "note": null,
+      "period": "year"
+    }
+  ],
+  "sourceChecks": {
+    "plan": {
+      "source": "vplan",
+      "locator": "С. 1. Сверены все строки и общий итог высшего образования, включая магистратуру и две очные строки 36.05.01, с приложением 3 к правилам.",
+      "reference": "vrules",
+      "referenceLocator": "Приложение 3, с. 61",
+      "budget": 560,
+      "special": 56,
+      "separate": 56,
+      "target": 167,
+      "general": 281,
+      "paid": 1040
+    },
+    "plan25": {
+      "source": "vr25",
+      "locator": "Приложение 3, с. 52. Все строки высшего образования. Пустые графы отдельных квот не заполнены.",
+      "budget": 504,
+      "paid": 820
+    },
+    "exams": {
+      "source": "vrules",
+      "locator": "Пп. 11–12, 54 и приложения 1–3, с. 8–9, 17, 57–61. Для школьников использовано только приложение 2.1, приоритет 3 на выбор. Внутренние испытания после СПО и условия для иностранных граждан в расчёт по ЕГЭ не входят.",
+      "maximumPerExam": 100,
+      "achievementsMax": 10,
+      "additionalExams": {
+        "source": "vfaq",
+        "locator": "Ответы о трёх предметах ЕГЭ в 2026 году и об отсутствии дополнительных испытаний.",
+        "required": false
+      }
+    },
+    "languages": {
+      "source": "vlang",
+      "locator": "С. 1, строки 2–5. Для 36.05.01 русский и английский языки. Англоязычный тариф для иностранных граждан сохранён отдельно по приложению 2, с. 4 каждого из двух приказов."
+    },
+    "limited": {
+      "source": "vrules",
+      "locator": "Примечание к приложению 1, с. 57. Заочная 36.05.01 только для окончивших СПО 36.02.01. Ограничение также есть в приложении 1 к правилам 2025, с. 48.",
+      "code": "36.05.01",
+      "form": "Заочная",
+      "requires": "36.02.01"
+    },
+    "noBudget": {
+      "source": "vp",
+      "locator": "Строка 9, 36.03.01, очно-заочная форма. Сноска подтверждает отсутствие бюджета в 2025 и 2026 годах."
+    },
+    "comparisonReview": {
+      "source": "vr25",
+      "locator": "Пп. 11–12 и 54, с. 7–8, 14. Сверены код, форма, условия бюджета, сумма трёх ЕГЭ и индивидуальных достижений. В обеих редакциях один бюджетный набор по данной специальности или направлению и форме. Сопоставлен общий показатель бюджета из таблицы вуза. Этап не назван, отдельные квоты не сопоставляются.",
+      "subjects": [["Биология"], ["Русский язык"], ["Математика", "Химия"]],
+      "maxima": [100, 100, 100],
+      "rows": [
+        {
+          "slug": "spbguvm-060301-o",
+          "code": "06.03.01",
+          "form": "Очная",
+          "year": 2025,
+          "funding": "budget",
+          "source": "vr25",
+          "locator": "Приложения 1, 2.1 и 3, с. 48, 49 и 52, 06.03.01, очная форма",
+          "archiveSource": "vp",
+          "archiveLocator": "Таблица, строка 6, 06.03.01, очная форма, 2025 год",
+          "stage": null,
+          "maximumPerExam": 100,
+          "achievementsMax": 10,
+          "status": "verified"
+        },
+        {
+          "slug": "spbguvm-350308-o",
+          "code": "35.03.08",
+          "form": "Очная",
+          "year": 2025,
+          "funding": "budget",
+          "source": "vr25",
+          "locator": "Приложения 1, 2.1 и 3, с. 48, 49 и 52, 35.03.08, очная форма",
+          "archiveSource": "vp",
+          "archiveLocator": "Таблица, строка 5, 35.03.08, очная форма, 2025 год",
+          "stage": null,
+          "maximumPerExam": 100,
+          "achievementsMax": 10,
+          "status": "verified"
+        },
+        {
+          "slug": "spbguvm-360301-o",
+          "code": "36.03.01",
+          "form": "Очная",
+          "year": 2025,
+          "funding": "budget",
+          "source": "vr25",
+          "locator": "Приложения 1, 2.1 и 3, с. 48, 49 и 52, 36.03.01, очная форма",
+          "archiveSource": "vp",
+          "archiveLocator": "Таблица, строка 4, 36.03.01, очная форма, 2025 год",
+          "stage": null,
+          "maximumPerExam": 100,
+          "achievementsMax": 10,
+          "status": "verified"
+        },
+        {
+          "slug": "spbguvm-360301-z",
+          "code": "36.03.01",
+          "form": "Заочная",
+          "year": 2025,
+          "funding": "budget",
+          "source": "vr25",
+          "locator": "Приложения 1, 2.1 и 3, с. 48, 49 и 52, 36.03.01, заочная форма",
+          "archiveSource": "vp",
+          "archiveLocator": "Таблица, строка 12, 36.03.01, заочная форма, 2025 год",
+          "stage": null,
+          "maximumPerExam": 100,
+          "achievementsMax": 10,
+          "status": "verified"
+        },
+        {
+          "slug": "spbguvm-360501-o",
+          "code": "36.05.01",
+          "form": "Очная",
+          "year": 2025,
+          "funding": "budget",
+          "source": "vr25",
+          "locator": "Приложения 1, 2.1 и 3, с. 48, 49 и 52, 36.05.01, очная форма",
+          "archiveSource": "vp",
+          "archiveLocator": "Таблица, строка 3, 36.05.01, очная форма, 2025 год",
+          "stage": null,
+          "maximumPerExam": 100,
+          "achievementsMax": 10,
+          "status": "verified"
+        },
+        {
+          "slug": "spbguvm-360501-oz",
+          "code": "36.05.01",
+          "form": "Очно-заочная",
+          "year": 2025,
+          "funding": "budget",
+          "source": "vr25",
+          "locator": "Приложения 1, 2.1 и 3, с. 48, 49 и 52, 36.05.01, очно-заочная форма",
+          "archiveSource": "vp",
+          "archiveLocator": "Таблица, строка 8, 36.05.01, очно-заочная форма, 2025 год",
+          "stage": null,
+          "maximumPerExam": 100,
+          "achievementsMax": 10,
+          "status": "verified"
+        }
+      ]
+    },
+    "dates": {
+      "source": "vdates",
+      "locator": "Приложение 4, с. 1, бакалавриат и специалитет, все формы обучения.",
+      "start": "2026-06-20",
+      "budget": {
+        "ege": "2026-07-25",
+        "internal": "2026-07-20",
+        "generalConsent": "2026-08-05T12:00:00+03:00",
+        "generalOrder": "2026-08-07"
+      },
+      "paid": {
+        "ege": "2026-08-22",
+        "internal": "2026-08-21",
+        "contract": "2026-08-25",
+        "order": "2026-08-27"
+      }
+    },
+    "achievements": {
+      "source": "vpoints",
+      "locator": "Приложение 6, с. 1–3, строки 1–34. Бакалавриат и специалитет. Золотой, серебряный и бронзовый знаки ГТО соответственно.",
+      "gto": [4, 3, 2]
+    },
+    "spo": {
+      "source": "vcollege",
+      "locator": "Разделы о наборе, сроках, общежитии и испытаниях. Квалификация ветеринарного фельдшера, только 11 классов. Конкурс по среднему арифметическому баллу аттестата, без вступительных испытаний.",
+      "rulesSource": "vcrules",
+      "rulesLocator": "С. 11, специальность 36.02.01 и порядок конкурса аттестатов.",
+      "base": 11,
+      "durationMonths": 34,
+      "exams": false,
+      "hostel": false,
+      "start": "2026-06-20",
+      "finish": "2026-08-15",
+      "originalBy": "2026-08-26T17:00:00+03:00",
+      "order": "2026-08-28"
+    }
+  },
+  "issues": [
+    "В двух строках очной 36.05.01 указаны 300 и 200 платных мест. Приказ о стоимости различает общий тариф и тариф для иностранных граждан на английском языке, но план не раскрывает распределение мест. В карточку количество платных мест не перенесено.",
+    "Заочная 36.05.01 требует диплома СПО 36.02.01. Сведения о местах, стоимости и проходных сохранены отдельно от подбора после школы.",
+    "В вузовском архиве бюджетных проходных не назван этап. Для отдельных квот цифры не используются. Платные проходные не найдены. Итоги 2021–2024 годов оставлены на уровне вуза.",
+    "В приложении 2.1 к правилам 2026 года для 35.04.07 указана только очная форма, хотя в плане есть заочная. Для 36.04.01 указана и очно-заочная форма, которой в плане нет. Для несовпадающих форм минимум не переносился.",
+    "Приём на 2027/28 учебный год проверенные материалы не подтверждают. Восстановление и перевод не считаются набором на первый курс."
+  ]
+}

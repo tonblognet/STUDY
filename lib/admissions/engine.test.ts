@@ -292,7 +292,9 @@ describe("layer 02 admission engine boundaries", () => {
 
 describe("strict admission filters", () => {
   it("различает площадки и не подставляет прежнюю цену в новый набор", () => {
-    const gps = programs.find((p) => p.nextIntake?.year === 2027)!;
+    const gps = programs.find(
+      (p) => p.universitySlug === "academy-gps" && p.nextIntake?.year === 2027,
+    )!;
     const filters = {
       ...DEFAULT_ADMISSION_FILTERS,
       year: 2027,

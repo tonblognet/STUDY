@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "universitySlug": "ranepa",
+  "year": 2027,
+  "sourceName": "РАНХиГС",
+  "admissionsUrl": "https://www.ranepa.ru/bakalavriat/",
+  "scope": "Бакалавриат и специалитет, все формы обучения в Академии и её филиалах. Сроки действуют по объявленным условиям приёма. Перечень мест приёма документов не подтверждает наличие конкурса в филиале.",
+  "timeZone": "Europe/Moscow",
+  "sources": {
+    "dates": {
+      "sourceUrl": "https://www.ranepa.ru/upload/doc/pk/2027/sroki_bak_spec-2027.pdf",
+      "sourceYear": 2027,
+      "locator": "С. 1–3, пп. 124–129. Извлечение из Правил приёма, приказ от 24.12.2026 № 02-02661/001",
+      "checkedAt": "2026-12-30T20:21:26.245723Z",
+      "sourceSha256Basis": "raw PDF bytes",
+      "sourceSha256": "99d7bdf61d1b9fee6f98915819319cc090423824ecc3a38cdf8c147b8d144197"
+    },
+    "admissions": {
+      "sourceUrl": "https://www.ranepa.ru/bakalavriat/",
+      "sourceYear": 2027,
+      "locator": "Сроки приемной кампании. Примечание о заочной форме в Москве. Вопрос о стоимости обучения на 2027/28 год",
+      "checkedAt": "2026-12-30T20:21:07.996764Z",
+      "sourceSha256Basis": "raw HTML bytes",
+      "sourceSha256": "4ceb5af3b9025f956920ed7ba576c258e099fe4f6105fe82affef36d10ca7ade"
+    },
+    "branches": {
+      "sourceUrl": "https://www.ranepa.ru/upload/doc/pk/2027/Kontakty_filialov_bak_2027.pdf",
+      "sourceYear": 2027,
+      "locator": "С. 1–5, строки 1–37. Места приёма документов на бакалавриат и специалитет. Ссылка из раздела «Контакты приемной комиссии»",
+      "checkedAt": "2026-12-30T20:24:47.296568Z",
+      "sourceSha256Basis": "raw PDF bytes",
+      "sourceSha256": "01bfbec4f30c5c8f399b27d5801298f02efa77cefb39b4e70bfd89bacea6d17f"
+    },
+    "scope": {
+      "sourceUrl": "https://orn.ranepa.ru/upload/orn/pk/2027/Pravila_priema_bac_spec_2027.pdf",
+      "sourceYear": 2027,
+      "locator": "С. 2 PDF, раздел I, п. 1. Область действия Правил приёма",
+      "checkedAt": "2026-12-30T20:26:13Z",
+      "sourceSha256Basis": "extract-only (UTF-8, поле extract без переноса строки)",
+      "sourceSha256": "c47d8e9f75f78b06661c4aeaf54b7dcc5d522b09dc5c20503486961ae364495f",
+      "extract": "программы) в Академию, включая филиалы Академии."
+    }
+  },
+  "deadlines": [
+    {
+      "source": "dates",
+      "locator": "С. 1–2, п. 125",
+      "year": 2027,
+      "funding": "budget",
+      "stage": "Основной приём",
+      "start": "2027-06-20",
+      "internalAndAdditionalExams": "2027-07-10",
+      "egeOnly": "2027-07-25",
+      "applicationsCloseTime": "17:00",
+      "exams": ["2027-07-12", "2027-07-25"],
+      "lists": "2027-07-27",
+      "priorityConsent": "2027-08-01",
+      "priorityOrder": "2027-08-03",
+      "mainConsent": "2027-08-05",
+      "mainOrder": "2027-08-07",
+      "additionalConsent": "2027-08-09",
+      "additionalOrder": "2027-08-11",
+      "consentCloseTime": "12:00",
+      "status": "verified"
+    },
+    {
+      "source": "dates",
+      "locator": "С. 2–3, пп. 127–129",
+      "year": 2027,
+      "funding": "paid",
+      "stage": "Основной приём",
+      "start": "2027-06-20",
+      "internalAndAdditionalExams": "2027-07-30",
+      "egeOnly": "2027-08-13",
+      "applicationsCloseTime": "17:00",
+      "exams": ["2027-08-02", "2027-08-13"],
+      "additionalExams": ["2027-07-12", "2027-08-13"],
+      "lists": "2027-08-17",
+      "contract": "2027-08-23",
+      "mainOrder": "2027-08-24",
+      "additionalContract": "2027-09-03",
+      "additionalOrder": "2027-09-06",
+      "status": "verified"
+    },
+    {
+      "source": "dates",
+      "locator": "С. 2, пп. 125.4 и 126",
+      "year": 2027,
+      "funding": "budget",
+      "stage": "Дополнительный приём",
+      "conditional": true,
+      "placesDecisionBy": "2027-08-12",
+      "start": "2027-08-13",
+      "internalAndAdditionalExams": "2027-08-16",
+      "egeOnly": "2027-08-21",
+      "applicationsCloseTime": "17:00",
+      "exams": ["2027-08-16", "2027-08-21"],
+      "lists": "2027-08-22",
+      "priorityConsent": "2027-08-25",
+      "priorityOrder": "2027-08-26",
+      "mainConsent": "2027-08-28",
+      "mainOrder": "2027-08-29",
+      "consentCloseTime": "12:00",
+      "status": "verified"
+    }
+  ],
+  "exceptions": [
+    {
+      "source": "admissions",
+      "year": 2027,
+      "campus": "Москва",
+      "form": "Заочная",
+      "funding": "budget",
+      "intake": false,
+      "status": "verified"
+    },
+    {
+      "source": "dates",
+      "locator": "С. 3, п. 128",
+      "year": 2027,
+      "stage": "Дополнительный приём",
+      "funding": "paid",
+      "foreignEducationDocument": true,
+      "intake": false,
+      "status": "verified"
+    }
+  ],
+  "tuitionPublicationBy": {
+    "year": 2027,
+    "source": "admissions",
+    "date": "2027-04-15",
+    "status": "verified"
+  },
+  "branchDirectory": {
+    "source": "branches",
+    "rows": [
+      {
+        "row": 1,
+        "universitySlug": "russia-10006721",
+        "city": "Барнаул"
+      },
+      {
+        "row": 2,
+        "universitySlug": "russia-10006723",
+        "city": "Астрахань"
+      },
+      {
+        "row": 3,
+        "universitySlug": "russia-10006726",
+        "city": "Брянск"
+      },
+      {
+        "row": 4,
+        "universitySlug": "russia-10006727",
+        "city": "Владимир"
+      },
+      {
+        "row": 5,
+        "universitySlug": "russia-10001849",
+        "city": "Волгоград"
+      },
+      {
+        "row": 6,
+        "universitySlug": "russia-10006728",
+        "city": "Вологда"
+      },
+      {
+        "row": 7,
+        "universitySlug": "russia-10006729",
+        "city": "Воронеж"
+      },
+      {
+        "row": 8,
+        "universitySlug": "russia-10006731",
+        "city": "Хабаровск"
+      },
+      {
+        "row": 10,
+        "universitySlug": "russia-10006736",
+        "city": "Калининград"
+      },
+      {
+        "row": 11,
+        "universitySlug": "russia-10006733",
+        "city": "Иваново"
+      },
+      {
+        "row": 12,
+        "universitySlug": "russia-14014332",
+        "city": "Казань"
+      },
+      {
+        "row": 13,
+        "universitySlug": "russia-10006738",
+        "city": "Калуга"
+      },
+      {
+        "row": 14,
+        "universitySlug": "russia-10006739",
+        "city": "Петрозаводск"
+      },
+      {
+        "row": 15,
+        "universitySlug": "russia-10006740",
+        "city": "Киров"
+      },
+      {
+        "row": 16,
+        "universitySlug": "russia-10006742",
+        "city": "Курган"
+      },
+      {
+        "row": 17,
+        "universitySlug": "russia-1809",
+        "city": "Липецк"
+      },
+      {
+        "row": 18,
+        "universitySlug": "russia-10006741",
+        "city": "Красногорск"
+      },
+      {
+        "row": 19,
+        "universitySlug": "russia-1813",
+        "city": "Нижний Новгород"
+      },
+      {
+        "row": 20,
+        "universitySlug": "russia-10006746",
+        "city": "Великий Новгород"
+      },
+      {
+        "row": 21,
+        "universitySlug": "russia-14014333",
+        "city": "Омск"
+      },
+      {
+        "row": 22,
+        "universitySlug": "russia-10001818",
+        "city": "Оренбург"
+      },
+      {
+        "row": 23,
+        "universitySlug": "russia-10001820",
+        "city": "Пермь"
+      },
+      {
+        "row": 24,
+        "universitySlug": "russia-10001822",
+        "city": "Саратов"
+      },
+      {
+        "row": 25,
+        "universitySlug": "russia-10001828",
+        "city": "Санкт-Петербург"
+      },
+      {
+        "row": 26,
+        "universitySlug": "russia-10001829",
+        "city": "Пятигорск"
+      },
+      {
+        "row": 27,
+        "universitySlug": "russia-10001830",
+        "city": "Новосибирск"
+      },
+      {
+        "row": 28,
+        "universitySlug": "russia-10001831",
+        "city": "Смоленск"
+      },
+      {
+        "row": 29,
+        "universitySlug": "russia-10001819",
+        "city": "Орел"
+      },
+      {
+        "row": 30,
+        "universitySlug": "russia-10001833",
+        "city": "Ставрополь"
+      },
+      {
+        "row": 31,
+        "universitySlug": "russia-10001834",
+        "city": "Тамбов"
+      },
+      {
+        "row": 32,
+        "universitySlug": "russia-10001836",
+        "city": "Тверь"
+      },
+      {
+        "row": 33,
+        "universitySlug": "russia-10001841",
+        "city": "Ульяновск"
+      },
+      {
+        "row": 34,
+        "universitySlug": "russia-10001842",
+        "city": "Екатеринбург"
+      },
+      {
+        "row": 35,
+        "universitySlug": "russia-10001844",
+        "city": "Чебоксары"
+      },
+      {
+        "row": 36,
+        "universitySlug": "russia-10001845",
+        "city": "Челябинск"
+      },
+      {
+        "row": 37,
+        "universitySlug": "russia-10001847",
+        "city": "Ростов-на-Дону"
+      }
+    ],
+    "unmatched": [
+      {
+        "row": 9,
+        "city": "Донецк"
+      }
+    ]
+  },
+  "issues": [
+    "В разделе для поступающих ссылки на перечень мест и минимальные баллы ведут к документам 2026 года.",
+    "Область действия Правил приёма сверена по текстовому извлечению п. 1. Все даты сверены по PDF Академии."
+  ]
+}

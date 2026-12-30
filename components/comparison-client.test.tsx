@@ -12,6 +12,17 @@ vi.mock("@/components/user-state-provider", () => ({
 }));
 
 describe("Сравнение кампаний", () => {
+  it("скрывает неизвестный срок обучения в сравнении ГУАП", () => {
+    const current = programs.find(
+      (p) =>
+        p.universitySlug === "russia-243" && p.duration === "Срок уточняется",
+    )!;
+    saved.comparisonIds = [current.id];
+    const html = renderToStaticMarkup(<ComparisonClient programs={programs} />);
+    expect(html).toContain(current.form);
+    expect(html).not.toContain("Срок уточняется");
+  });
+
   it("оставляет в 2027 только опубликованные условия, сохраняя исходный выбор", () => {
     const current = programs.find((p) => p.nextIntake?.year === 2027)!;
     const other = programs.find((p) => !p.nextIntake && p.tuition)!;

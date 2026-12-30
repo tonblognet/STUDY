@@ -545,12 +545,70 @@ def row_values(nodes):
     return values
 
 
+def duration_columns(table, section):
+    """Two published layouts with a dedicated column per form, without itemprop."""
+    directions = False
+    forms = []
+    code = title = ""
+    for row in table.xpath("./tr|./thead/tr|./tbody/tr"):
+        cells = row.xpath("./td|./th")
+        labels = [node_text(cell) for cell in cells]
+        if len(labels) >= 3 and labels[1].startswith("Код специальности/направления") and \
+                labels[2].startswith("Форма обучения, сроки обучения"):
+            directions, forms, code = True, None, ""
+            continue
+        if len(labels) >= 4 and labels[0].startswith(("Код ", "Шифр ")) and \
+                labels[1].startswith("Наименование ") and labels[2:4] == ["Уровень образования", "Нормативный срок обучения"]:
+            directions, forms, code = False, None, ""
+            continue
+        if forms is None:
+            forms = [label.removesuffix(" форма обучения") for label in labels]
+            if len(forms) != 3 or {f.casefold() for f in forms} != STUDY_FORMS:
+                forms = []
+            continue
+        if not forms:
+            continue
+        if directions and len(cells) == 1:
+            code = ""
+            headings = cells[0].xpath('./div[starts-with(@id, "direction_")]')
+            if len(headings) == 1:
+                raw = node_text(headings[0])
+                match = CODE.match(raw)
+                if match and headings[0].get("id") == "direction_" + match[1]:
+                    code, title = match[1], raw[match.end():].strip()
+            continue
+        if row.xpath("./th") or not labels:
+            forms = []
+            continue
+        if directions:
+            if len(cells) != 5 or not re.fullmatch(r"\d+\.?", labels[0]):
+                code = ""
+                continue
+            if not code:
+                continue
+            level, profile, offset = section, labels[1], 2
+        else:
+            if len(cells) < 6 or not CODE.match(labels[0]):
+                continue
+            code, title, level = labels[:3]
+            profile, offset = "", 3
+        family, ambiguous = level_family(level)
+        if ambiguous or code_family(code.rstrip(".")) not in family:
+            continue
+        for form, cell in zip(forms, cells[offset:offset + 3]):
+            # Ignore document links and years below the duration in grouped tables.
+            duration = node_text(cell.xpath("./div")[0]) if directions and cell.xpath("./div") else node_text(cell)
+            if not re.fullmatch(r"\d{1,2} (?:год[а]?|лет)(?: \d{1,2} (?:мес\.?|месяц(?:а|ев)?))?", duration):
+                continue
+            values = {"eduCode": code, "eduName": title, "eduProf": profile, "eduLevel": level,
+                      "eduForm": form, "learningTerm": duration}
+            yield values, section, cell.getroottree().getpath(cell)
+
+
 def education_rows(doc, page_url, issues):
     """Program rows of implemented-program tables on one page."""
     candidates = []
     for table_index, table in enumerate(doc.xpath("//table")):
-        if not table.xpath('.//*[@itemprop="eduCode"]'):
-            continue
         first_row = table.xpath(".//tr[1]")
         header = clean(" ".join(node_text(th) for th in table.xpath(".//th"))) or (node_text(first_row[0]) if first_row else "")
         section = heading(table, "Сведения об образовательной организации — Образование")
@@ -559,6 +617,9 @@ def education_rows(doc, page_url, issues):
             continue
         if STATS_HEADER.search(header) or STATS_HEADER.search(section):
             issues.append({"kind": "statistics_table_skipped", "sourceUrl": page_url, "tableIndex": table_index, "section": section})
+            continue
+        if not table.xpath('.//*[@itemprop="eduCode"]'):
+            candidates.extend(duration_columns(table, section))
             continue
         for row_index, row, cells in layout_rows(table):
             if (row.get("itemprop") or "") in STATS_ROW_PROPS or not row.xpath("./td"):
@@ -596,6 +657,8 @@ def education_rows(doc, page_url, issues):
         if duration and not re.search(r"год|лет|месяц|мес\.|недел", duration, re.I):
             duration = None
         profile = values.get("eduProf", "")
+        # Cohort years date study documents, not intakes or distinct profiles.
+        profile = re.sub(r"\s*\((?:ЗФО, )?год начала подготовки [–—-] 20\d{2}(?:, 20\d{2})*\)$", "", profile)
         # A profile cell that only repeats the direction («31.02.03, Лабораторная
         # диагностика», «Финансы» for Финансы) names no separate profile.
         if usable(profile) and (profile.casefold().startswith(code) or profile.casefold() == title.casefold()):

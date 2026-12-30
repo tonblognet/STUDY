@@ -1,3 +1,4 @@
+import { nextIntakeSchema } from "./next-intake";
 import type { Program } from "@/lib/data";
 import type {
   DataStatus,
@@ -33,6 +34,11 @@ import { rgsuBranchPackages } from "@/data-sources/universities/rgsu/branch-pack
 import mma from "@/data-sources/release/2026-12/evidence/2026-12-29-mma-admissions.json";
 import rgsu from "@/data-sources/release/2026-12/evidence/2026-12-29-rgsu-admissions.json";
 import stroganov from "@/data-sources/release/2026-12/evidence/2026-12-29-stroganov-admissions.json";
+import tech from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-242-admissions.json";
+import kiu from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-2064-admissions.json";
+import guap from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-243-admissions.json";
+import bgpu from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-21-admissions.json";
+import vet from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-1714-admissions.json";
 import forest from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-232-admissions.json";
 import kino from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-1738-admissions.json";
 import miit from "@/data-sources/release/2026-12/evidence/2026-12-29-miit-admissions.json";
@@ -117,6 +123,7 @@ export type PackageProgram = {
   tuition: PackageValue<number>;
   achievementsMax?: PackageValue<number>;
   passing: PackagePassing[];
+  nextIntake?: unknown;
   review: { status: string; note: string };
   tags: string[];
   /** Slugs of earlier, less complete cards of the same competition group. */
@@ -172,6 +179,11 @@ export const programPackages: ProgramsPackage[] = [
   stroganov,
   miit,
   kino,
+  tech,
+  kiu,
+  guap,
+  bgpu,
+  vet,
   forest,
 ];
 
@@ -225,6 +237,22 @@ export function packagePrograms(pkg: ProgramsPackage): ProgramInput[] {
     });
 
   return pkg.programs.map((row) => {
+    const nextIntake =
+      row.nextIntake === undefined
+        ? undefined
+        : nextIntakeSchema.parse(row.nextIntake);
+    if (
+      nextIntake &&
+      (nextIntake.year <= pkg.year ||
+        !Object.values(pkg.sources).some(
+          (src) =>
+            src.url === nextIntake.source.url &&
+            src.sha256 === nextIntake.source.sha256 &&
+            src.retrievedAt === nextIntake.source.checkedAt,
+        ))
+    ) {
+      throw new Error("Не подтверждён источник следующей кампании " + row.slug);
+    }
     const passing = (funding: "budget" | "paid"): HistoricalPoint[] =>
       row.passing
         .filter((point) => point.funding === funding)
@@ -354,6 +382,7 @@ export function packagePrograms(pkg: ProgramsPackage): ProgramInput[] {
     const scale = reference?.examScale ?? null;
     return {
       id: row.slug,
+      ...(nextIntake && { nextIntake }),
       slug: row.slug,
       universitySlug: pkg.universitySlug,
       code: row.code,

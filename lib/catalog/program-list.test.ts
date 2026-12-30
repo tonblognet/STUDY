@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { EXAM_SUBJECTS } from "../admissions/constants";
 import { getAdditionalExams } from "../admissions/exams";
 import { groupMatches, matchProgram } from "../admissions/matching";
 import type { ScoreSet } from "../admissions/types";
@@ -51,20 +52,19 @@ describe("program list projection", () => {
         const applicant = {
           ...profile,
           individualAchievements: 0,
-          scores: {
-            ...profile.scores,
-            Обществознание: 85,
-            История: 85,
-            Физика: 85,
-          },
+          scores: Object.fromEntries(
+            EXAM_SUBJECTS.map((subject) => [subject, 85]),
+          ),
+          foreignLanguage: "Английский",
         };
         const { funding, year } = program.nextIntake;
         const full = matchProgram(program, applicant, funding, year);
         expect(full.consideredScore).not.toBeNull();
         expect(matchProgram(list[i], applicant, funding, year)).toEqual(full);
-        const unconfirmed = matchProgram(list[i], profile, funding, year);
+        const incomplete = { ...applicant, scores: { "Русский язык": 85 } };
+        const unconfirmed = matchProgram(list[i], incomplete, funding, year);
         expect(unconfirmed).toEqual(
-          matchProgram(program, profile, funding, year),
+          matchProgram(program, incomplete, funding, year),
         );
         expect(unconfirmed.consideredScore).toBeNull();
       }

@@ -1,0 +1,3835 @@
+{
+  "schemaVersion": 1,
+  "universitySlug": "russia-26",
+  "year": 2027,
+  "sourceName": "Брянский государственный университет имени академика И.Г. Петровского",
+  "documentStatus": "draft",
+  "status": "pending_review",
+  "reviewedAtUtc": "2026-12-30T20:46:25.868128Z",
+  "scope": "Бакалавриат и специалитет в Брянске и Новозыбкове. Подготовка к повторной сверке. До утверждения правил данные исключены из публичного подбора и расчёта.",
+  "sources": {
+    "admission": {
+      "sourceUrl": "https://brgu.ru/Abitur/bachelor/",
+      "sourceYear": 2027,
+      "locator": "Бакалавриат и специалитет, приёмная комиссия 2027, разделы 1–5.1. Год комплекта установлен по разделу 2027/28 и ссылкам на файлы кампании.",
+      "checkedAt": "2026-12-30T20:23:50.004117Z",
+      "sourceSha256Basis": "raw HTML bytes",
+      "sourceSha256": "67d0ed6ee0be6f50cffc60e949a342afca1a819b68b55d0ebee92672e18e7464"
+    },
+    "rules": {
+      "sourceUrl": "https://brgu.ru/Abitur/bank/2027/doc/bachelor/1.pdf",
+      "sourceYear": 2027,
+      "locator": "С. 1. Проект правил, номер и дата приказа не заполнены. С. 30, п. 6.22.1, сроки в рамках КЦП.",
+      "checkedAt": "2026-12-30T20:24:20.637850Z",
+      "sourceSha256Basis": "raw PDF bytes",
+      "sourceSha256": "87f15eac100ab34f593455bbb7364ac470b0976d3f780e4a91e7eddf085d850f"
+    },
+    "dates": {
+      "sourceUrl": "https://brgu.ru/Abitur/bank/2027/doc/bachelor/2.pdf",
+      "sourceYear": 2027,
+      "locator": "С. 1, колонка «Бакалавриат».",
+      "checkedAt": "2026-12-30T20:24:21.970016Z",
+      "sourceSha256Basis": "raw PDF bytes",
+      "sourceSha256": "2313ed17d61829af8f819652f52e880ca18472ebc55a9a8b16920ebccefb2fd8"
+    },
+    "profiles": {
+      "sourceUrl": "https://brgu.ru/Abitur/bank/2027/doc/bachelor/4.pdf",
+      "sourceYear": 2027,
+      "locator": "С. 1–3, профили, формы и продолжительность. Новозыбков с с. 3 после заголовка филиала.",
+      "checkedAt": "2026-12-30T20:24:24.629533Z",
+      "sourceSha256Basis": "raw PDF bytes",
+      "sourceSha256": "6ecfb6ba2801a3d500ee8e49182d91fdb163c42ffa6b83e22caa04ad38fa640b"
+    },
+    "exams": {
+      "sourceUrl": "https://brgu.ru/Abitur/bank/2027/doc/bachelor/5.pdf",
+      "sourceYear": 2027,
+      "locator": "С. 1–7, правый столбец для поступающих на базе ЕГЭ. С. 7, максимум за испытание.",
+      "checkedAt": "2026-12-30T20:24:26.070985Z",
+      "sourceSha256Basis": "raw PDF bytes",
+      "sourceSha256": "aeac5df8680df6971fd123f20bba4b0c27fa9e4cc6e0a2921fc63b5745b39c66"
+    },
+    "minimums": {
+      "sourceUrl": "https://brgu.ru/Abitur/bank/2027/doc/bachelor/5_1.pdf",
+      "sourceYear": 2027,
+      "locator": "Утверждено 11.12.2026. С. 1, первая таблица для ЕГЭ. С. 2, дополнительные испытания.",
+      "checkedAt": "2026-12-30T20:24:27.504592Z",
+      "sourceSha256Basis": "raw PDF bytes",
+      "sourceSha256": "2e4970114803693e6989cba07c56c3bee0f0419abc41097f8e9158b76e734540"
+    }
+  },
+  "minimums": {
+    "ege": {
+      "Биология": 40,
+      "География": 40,
+      "Иностранный язык": 40,
+      "Информатика": 46,
+      "История": 40,
+      "Литература": 40,
+      "Математика": 40,
+      "Обществознание": 45,
+      "Русский язык": 40,
+      "Физика": 41,
+      "Химия": 40
+    },
+    "additional": {
+      "Академический рисунок": 40,
+      "Основы таможенного дела": 50,
+      "Профессионально-ориентированное испытание": 50,
+      "Специальное (дефектологическое) образование": 50,
+      "Физическая культура": 50
+    },
+    "source": "minimums"
+  },
+  "groups": [
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "42.03.01",
+      "profile": "Реклама и связи с общественностью в медиаиндустрии",
+      "examsLocator": "С. 1, 42.03.01, Реклама и связи с общественностью в медиаиндустрии. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Реклама и связи с общественностью",
+      "duration": "4 года",
+      "profileLocator": "С. 1, 42.03.01, Реклама и связи с общественностью в медиаиндустрии, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "42.03.02",
+      "profile": "Медиажурналистика и реклама",
+      "examsLocator": "С. 1, 42.03.02, Медиажурналистика и реклама. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Журналистика (с дополнительной квалификацией 42.03.01 Реклама и связи с общественностью)",
+      "duration": "4 года",
+      "profileLocator": "С. 1, 42.03.02, Медиажурналистика и реклама, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Профессионально-ориентированное испытание (Соб.)",
+              "kind": "additional",
+              "minimum": 50,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Русский язык, Литература",
+      "examsLocator": "С. 1, 44.03.05, Русский язык, Литература. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 1, 44.03.05, Русский язык, Литература, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "45.03.02",
+      "profile": "Перевод и переводоведение",
+      "examsLocator": "С. 1, 45.03.02, Перевод и переводоведение. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Лингвистика",
+      "duration": "4 года",
+      "profileLocator": "С. 1, 45.03.02, Перевод и переводоведение, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Английский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "45.03.02",
+      "profile": "Теория и практика межкультурной коммуникации (немецкий язык / английский язык / испанский язык)",
+      "examsLocator": "С. 1, 45.03.02, Теория и практика межкультурной коммуникации (немецкий язык / английский язык / испанский язык. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Лингвистика",
+      "duration": "4 года",
+      "profileLocator": "С. 1, 45.03.02, Теория и практика межкультурной коммуникации (немецкий язык / английский язык / испанский язык), очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "02.03.02",
+      "profile": "Сетевые технологии",
+      "examsLocator": "С. 2, 02.03.02, Сетевые технологии. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Фундаментальная информатика и информационные технологии",
+      "duration": "4 года",
+      "profileLocator": "С. 1, 02.03.02, Сетевые технологии, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "03.03.02",
+      "profile": "Медицинская физика",
+      "examsLocator": "С. 2, 03.03.02, Медицинская физика. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Физика",
+      "duration": "4 года",
+      "profileLocator": "С. 1, 03.03.02, Медицинская физика, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.01",
+      "profile": "Математика",
+      "examsLocator": "С. 2, 44.03.01, Математика. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "4 года",
+      "profileLocator": "С. 1, 44.03.01, Математика, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Информатика, Иностранный язык (английский)",
+      "examsLocator": "С. 2, 44.03.05, Информатика, Иностранный язык (английский). Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 44.03.05, Информатика, Иностранный язык (английский), очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Физика, Информатика",
+      "examsLocator": "С. 2, 44.03.05, Физика, Информатика. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 44.03.05, Физика, Информатика, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "04.03.01",
+      "profile": "Аналитическая химия",
+      "examsLocator": "С. 2, 04.03.01, Аналитическая химия. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Химия",
+      "duration": "4 года",
+      "profileLocator": "С. 2, 04.03.01, Аналитическая химия, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "06.03.01",
+      "profile": "Общая биология",
+      "examsLocator": "С. 2, 06.03.01, Общая биология. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Биология",
+      "duration": "4 года",
+      "profileLocator": "С. 2, 06.03.01, Общая биология, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "04.05.01",
+      "profile": "Экспертиза и аналитические методы контроля качества продукции",
+      "examsLocator": "С. 2, 04.05.01, Экспертиза и аналитические методы контроля качества продукции. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Химик. Преподаватель химии",
+      "direction": "Фундаментальная и прикладная химия",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 04.05.01, Экспертиза и аналитические методы контроля качества продукции, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "05.03.02",
+      "profile": "Рекреационная география и туризм",
+      "examsLocator": "С. 2, 05.03.02, Рекреационная география и туризм. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "География",
+      "duration": "4 года",
+      "profileLocator": "С. 2, 05.03.02, Рекреационная география и туризм, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "21.03.02",
+      "profile": "Управление земельными ресурсами",
+      "examsLocator": "С. 2, 21.03.02, Управление земельными ресурсами. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Землеустройство и кадастры",
+      "duration": "4 года",
+      "profileLocator": "С. 2, 21.03.02, Управление земельными ресурсами, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "05.03.06",
+      "profile": "Природопользование и экологическая безопасность",
+      "examsLocator": "С. 2, 05.03.06, Природопользование и экологическая безопасность. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Экология и природопользование",
+      "duration": "4 года",
+      "profileLocator": "С. 2, 05.03.06, Природопользование и экологическая безопасность, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Биология, Химия",
+      "examsLocator": "С. 2, 44.03.05, Биология, Химия. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 44.03.05, Биология, Химия, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "География, Биология",
+      "examsLocator": "С. 2, 44.03.05, География, Биология. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 44.03.05, География, Биология, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Физическая культура, Дополнительное образование (Адаптивное физическое воспитание)",
+      "examsLocator": "С. 3, 44.03.05, Физическая культура, Дополнительное образование (Адаптивное физи-ческое воспитание). Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 44.03.05, Физическая культура, Дополнительное образование (Адаптивное физическое воспитание), очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Физическая культура (комплексный экзамен)",
+              "kind": "additional",
+              "minimum": 50,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "41.03.05",
+      "profile": "Международные отношения и внешняя политика",
+      "examsLocator": "С. 3, 41.03.05, Международные отношения и внешняя политика. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Международные отношения",
+      "duration": "4 года",
+      "profileLocator": "С. 2, 41.03.05, Международные отношения и внешняя политика, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "История, Обществознание",
+      "examsLocator": "С. 3, 44.03.05, История, Обществознание. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 44.03.05, История, Обществознание, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "46.03.01",
+      "profile": "Исторические исследования",
+      "examsLocator": "С. 3, 46.03.01, Исторические исследования. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "История",
+      "duration": "4 года",
+      "profileLocator": "С. 2, 46.03.01, Исторические исследования, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "48.03.01",
+      "profile": "Государственно-конфессиональные отношения в православной традиции",
+      "examsLocator": "С. 3, 48.03.01, Государственно-конфессиональные отношения в православной традиции. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Теология",
+      "duration": "4 года",
+      "profileLocator": "С. 2, 48.03.01, Государственно-конфессиональные отношения в православной традиции, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "39.03.03",
+      "profile": "Технологии реализации молодежной политики",
+      "examsLocator": "С. 3, 39.03.03, Технологии реализации молодежной политики. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Организация работы с молодежью",
+      "duration": "4 года",
+      "profileLocator": "С. 2, 39.03.03, Технологии реализации молодежной политики, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.02",
+      "profile": "Психология образования",
+      "examsLocator": "С. 3, 44.03.02, Психология образования. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Психолого-педагогическое образование",
+      "duration": "4 года",
+      "profileLocator": "С. 3, 44.03.02, Психология образования, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.03",
+      "profile": "Логопедия",
+      "examsLocator": "С. 3, 44.03.03, Логопедия. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Специальное (дефектологическое) образование",
+      "duration": "4 года",
+      "profileLocator": "С. 3, 44.03.03, Логопедия, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Специальное (дефектологическое) образование (Соб.)",
+              "kind": "additional",
+              "minimum": 50,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Дошкольное образование, Дополнительное образование",
+      "examsLocator": "С. 3, 44.03.05, Дошкольное образование, Дополнительное образование. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.05, Дошкольное образование, Дополнительное образование, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Начальное образование, Иностранный язык (английский)",
+      "examsLocator": "С. 3, 44.03.05, Начальное образование, Иностранный язык (английский). Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.05, Начальное образование, Иностранный язык (английский), очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "38.05.01",
+      "profile": "Финансово-экономическое обеспечение безопасности хозяйствующих субъектов",
+      "examsLocator": "С. 4, 38.05.01, Финансово-экономическое обеспечение безопасности хозяйствующих субъектов. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Экономист",
+      "direction": "Экономическая безопасность",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 38.05.01, Финансово-экономическое обеспечение безопасности хозяйствующих субъектов, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "38.05.02",
+      "profile": "Таможенные платежи",
+      "examsLocator": "С. 4, 38.05.02, Таможенные платежи. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Специалист таможенного дела",
+      "direction": "Таможенное дело",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 38.05.02, Таможенные платежи, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Основы таможенного дела (Тест)",
+              "kind": "additional",
+              "minimum": 50,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "38.03.01",
+      "profile": "Стратегические финансы и бухгалтерский учет в предпринимательской деятельности",
+      "examsLocator": "С. 4, 38.03.01, Стратегические финансы и бухгалтерский учет в предпринимательско й деятельности. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Экономика",
+      "duration": "4 года",
+      "profileLocator": "С. 3, 38.03.01, Стратегические финансы и бухгалтерский учет в предпринимательской деятельности, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "38.03.02",
+      "profile": "Управление проектами",
+      "examsLocator": "С. 4, 38.03.02, Управление проектами. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Менеджмент",
+      "duration": "4 года",
+      "profileLocator": "С. 3, 38.03.02, Управление проектами, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "43.03.01",
+      "profile": "Сервис недвижимости",
+      "examsLocator": "С. 4, 43.03.01, Сервис недвижимости. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Сервис",
+      "duration": "4 года",
+      "profileLocator": "С. 3, 43.03.01, Сервис недвижимости, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "20.03.01",
+      "profile": "Защита в чрезвычайных ситуациях",
+      "examsLocator": "С. 4, 20.03.01, Защита в чрезвычайных ситуациях. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Техносферная безопасность",
+      "duration": "4 года",
+      "profileLocator": "С. 3, 20.03.01, Защита в чрезвычайных ситуациях, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.04",
+      "profile": "Декоративно-прикладное искусство и дизайн",
+      "examsLocator": "С. 4, 44.03.04, Декоративно-прикладное искусство и дизайн. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Профессиональное обучение",
+      "duration": "4 года",
+      "profileLocator": "С. 3, 44.03.04, Декоративно-прикладное искусство и дизайн, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Академический рисунок (Рис.)",
+              "kind": "additional",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Труд (технология), Основы безопасности и защиты Родины",
+      "examsLocator": "С. 4, 44.03.05, Труд (технология), Основы безопасности и защиты Родины. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.05, Труд (технология), Основы безопасности и защиты Родины, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-10000068",
+      "campus": "Новозыбков",
+      "form": "Очная",
+      "code": "44.03.01",
+      "profile": "Информатика",
+      "examsLocator": "С. 4, 44.03.01, Информатика. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "4 года",
+      "profileLocator": "С. 3, 44.03.01, Информатика, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-10000068",
+      "campus": "Новозыбков",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "История. Обществознание",
+      "examsLocator": "С. 4, 44.03.05, История, Обществознание. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.05, История. Обществознание, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-10000068",
+      "campus": "Новозыбков",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Математика. Физика",
+      "examsLocator": "С. 4, 44.03.05, Математика, Физика. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.05, Математика. Физика, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-10000068",
+      "campus": "Новозыбков",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "Русский язык. Литература",
+      "examsLocator": "С. 4, 44.03.05, Русский язык, Литература. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.05, Русский язык. Литература, очная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "42.03.01",
+      "profile": "Реклама и связи с общественностью в медиаиндустрии",
+      "examsLocator": "С. 5, 42.03.01, Реклама и связи с общественностью в медиаиндустрии. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Реклама и связи с общественностью",
+      "duration": "5 лет",
+      "profileLocator": "С. 1, 42.03.01, Реклама и связи с общественностью в медиаиндустрии, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.05",
+      "profile": "Русский язык, Литература",
+      "examsLocator": "С. 5, 44.03.05, Русский язык, Литература. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "6 лет",
+      "profileLocator": "С. 1, 44.03.05, Русский язык, Литература, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.01",
+      "profile": "Иностранный язык (английский)",
+      "examsLocator": "С. 5, 44.03.01, Иностранный язык (английский). Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 1, 44.03.01, Иностранный язык (английский), заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Английский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.01",
+      "profile": "Математика",
+      "examsLocator": "С. 5, 44.03.01, Математика. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 1, 44.03.01, Математика, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "21.03.02",
+      "profile": "Управление земельными ресурсами",
+      "examsLocator": "С. 5, 21.03.02, Управление земельными ресурсами. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Землеустройство и кадастры",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 21.03.02, Управление земельными ресурсами, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.01",
+      "profile": "Биология",
+      "examsLocator": "С. 5, 44.03.01, Биология. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 44.03.01, Биология, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.01",
+      "profile": "История",
+      "examsLocator": "С. 5, 44.03.01, История. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 44.03.01, История, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.01",
+      "profile": "Дошкольное образование",
+      "examsLocator": "С. 6, 44.03.01, Дошкольное образование. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 44.03.01, Дошкольное образование, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.01",
+      "profile": "Начальное образование",
+      "examsLocator": "С. 6, 44.03.01, Начальное образование. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.01, Начальное образование, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Литература",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.02",
+      "profile": "Психология образования",
+      "examsLocator": "С. 6, 44.03.02, Психология образования. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Психолого-педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.02, Психология образования, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.03",
+      "profile": "Дошкольная дефектология",
+      "examsLocator": "С. 6, 44.03.03, Дошкольная дефектология. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Специальное (дефектологическое) образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.03, Дошкольная дефектология, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Специальное (дефектологическое) образование (Соб.)",
+              "kind": "additional",
+              "minimum": 50,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.03",
+      "profile": "Логопедия",
+      "examsLocator": "С. 6, 44.03.03, Логопедия. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Специальное (дефектологическое) образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.03, Логопедия, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Специальное (дефектологическое) образование (Соб.)",
+              "kind": "additional",
+              "minimum": 50,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "38.05.01",
+      "profile": "Финансово-экономическое обеспечение безопасности хозяйствующих субъектов",
+      "examsLocator": "С. 6, 38.05.01, Финансово-экономическое обеспечение безопасности хозяйствующих субъектов. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Экономист",
+      "direction": "Экономическая безопасность",
+      "duration": "6 лет",
+      "profileLocator": "С. 3, 38.05.01, Финансово-экономическое обеспечение безопасности хозяйствующих субъектов, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "43.03.01",
+      "profile": "Сервис недвижимости",
+      "examsLocator": "С. 6, 43.03.01, Сервис недвижимости. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Сервис",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 43.03.01, Сервис недвижимости, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "География",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.01",
+      "profile": "Изобразительное искусство",
+      "examsLocator": "С. 6, 44.03.01, Изобразительное искусство. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.01, Изобразительное искусство, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Академический рисунок (Рис.)",
+              "kind": "additional",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.04",
+      "profile": "Информатика и вычислительная техника",
+      "examsLocator": "С. 6, 44.03.04, Информатика и вычислительная техника. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Профессиональное обучение",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 44.03.04, Информатика и вычислительная техника, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.05",
+      "profile": "Труд (технология), Основы безопасности и защиты Родины",
+      "examsLocator": "С. 6, 44.03.05, Труд (технология), Основы безопасности и защиты Родины. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Педагогическое образование (с двумя профилями подготовки)",
+      "duration": "6 лет",
+      "profileLocator": "С. 3, 44.03.05, Труд (технология), Основы безопасности и защиты Родины, заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очно-заочная",
+      "code": "04.03.01",
+      "profile": "Аналитическая химия",
+      "examsLocator": "С. 7, 04.03.01, Аналитическая химия. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Химия",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 04.03.01, Аналитическая химия, очно-заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очно-заочная",
+      "code": "06.03.01",
+      "profile": "Физиология",
+      "examsLocator": "С. 7, 06.03.01, Физиология. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Биология",
+      "duration": "5 лет",
+      "profileLocator": "С. 2, 06.03.01, Физиология, очно-заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Биология",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очно-заочная",
+      "code": "38.03.02",
+      "profile": "Управление проектами",
+      "examsLocator": "С. 7, 38.03.02, Управление проектами. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Менеджмент",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 38.03.02, Управление проектами, очно-заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Обществознание",
+              "kind": "ege",
+              "minimum": 45,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            },
+            {
+              "subject": "История",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Иностранный язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очно-заочная",
+      "code": "20.03.01",
+      "profile": "Защита в чрезвычайных ситуациях",
+      "examsLocator": "С. 7, 20.03.01, Защита в чрезвычайных ситуациях. Столбец ЕГЭ",
+      "status": "pending_review",
+      "qualification": "Бакалавр",
+      "direction": "Техносферная безопасность",
+      "duration": "5 лет",
+      "profileLocator": "С. 3, 20.03.01, Защита в чрезвычайных ситуациях, очно-заочная форма",
+      "requirements": [
+        {
+          "priority": 1,
+          "choices": [
+            {
+              "subject": "Русский язык",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 2,
+          "choices": [
+            {
+              "subject": "Математика (проф.)",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            }
+          ]
+        },
+        {
+          "priority": 3,
+          "choices": [
+            {
+              "subject": "Физика",
+              "kind": "ege",
+              "minimum": 41,
+              "maximum": 100
+            },
+            {
+              "subject": "Химия",
+              "kind": "ege",
+              "minimum": 40,
+              "maximum": 100
+            },
+            {
+              "subject": "Информатика",
+              "kind": "ege",
+              "minimum": 46,
+              "maximum": 100
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unmatchedRows": [
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "44.03.05",
+      "profile": "1. Иностранный язык (английский), Иностранный язык (немецкий) 2. Иностранный язык (немецкий), Иностранный язык (английский) 3. Иностранный язык (французский), Иностранный язык (английский)",
+      "examsLocator": "С. 1, 44.03.05, 1. Иностранный язык (английский), Иностранный язык (немецкий) 2. Иностранный язык (немецкий), Иностранный язык (английский) 3. Иностранный язык (французский), Иностранный язык (английский). Столбец ЕГЭ",
+      "status": "pending_review",
+      "reason": "Нужна ручная сверка нескольких профилей в строке, ограничений по базе или формы обучения."
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "01.03.02",
+      "profile": "1.Системное программирование и компьютерные технологии 2. Системы искусственного интеллекта",
+      "examsLocator": "С. 2, 01.03.02, 1.Системное программирование и компьютерные технологии 2. Системы искусственного интеллекта. Столбец ЕГЭ",
+      "status": "pending_review",
+      "reason": "Нужна ручная сверка нескольких профилей в строке, ограничений по базе или формы обучения."
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очная",
+      "code": "40.03.01",
+      "profile": "1.Уголовно-правовой 2.Гражданско-правовой 3.Государственно-правовой",
+      "examsLocator": "С. 3, 40.03.01, 1.Уголовно-правовой 2.Гражданско-правовой 3.Государственно-правовой. Столбец ЕГЭ",
+      "status": "pending_review",
+      "reason": "Нужна ручная сверка нескольких профилей в строке, ограничений по базе или формы обучения."
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "44.03.01 44.03.05",
+      "profile": "Физическая культура Физическая культура, Дополнительное образование (Адаптивное физическое воспитание)",
+      "examsLocator": "С. 5, 44.03.01 44.03.05, Физическая культура Физическая культура, Дополнительное образование (Адаптивное физическое воспитание). Столбец ЕГЭ",
+      "status": "pending_review",
+      "reason": "Нужна ручная сверка нескольких профилей в строке, ограничений по базе или формы обучения."
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "40.03.01",
+      "profile": "Юрист в социальной сфере",
+      "examsLocator": "С. 6, 40.03.01, Юрист в социальной сфере. Столбец ЕГЭ",
+      "status": "pending_review",
+      "reason": "Нужна ручная сверка нескольких профилей в строке, ограничений по базе или формы обучения."
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Заочная",
+      "code": "38.05.02",
+      "profile": "Таможенные платежи",
+      "examsLocator": "С. 6, 38.05.02, Таможенные платежи. Столбец ЕГЭ",
+      "status": "pending_review",
+      "reason": "Нужна ручная сверка нескольких профилей в строке, ограничений по базе или формы обучения."
+    },
+    {
+      "year": 2027,
+      "universitySlug": "russia-26",
+      "campus": "Брянск",
+      "form": "Очно-заочная",
+      "code": "40.03.01",
+      "profile": "1. Гражданско-правовой 2. Уголовно-правовой",
+      "examsLocator": "С. 7, 40.03.01, 1. Гражданско-правовой 2. Уголовно-правовой. Столбец ЕГЭ",
+      "status": "pending_review",
+      "reason": "Нужна ручная сверка нескольких профилей в строке, ограничений по базе или формы обучения."
+    }
+  ],
+  "unavailable": [
+    {
+      "sourceUrl": "https://brgu.ru/Abitur/bank/2027/doc/bachelor/3.pdf",
+      "checkedAt": "2026-12-30T20:24:23.364357Z",
+      "responseSha256": "0769ee6762bdba2929b320869748b1609386c6f12eacd3902a34957f861c8e31",
+      "responseSha256Basis": "raw HTML bytes",
+      "status": "pending_review",
+      "reason": "Вместо PDF с контрольными цифрами сервер вернул HTML со списком новостей приёмной комиссии."
+    }
+  ],
+  "issues": [
+    "Год установлен по странице кампании и путям файлов в разделе 2027. В названиях таблиц испытаний, профилей и минимумов год приёма не напечатан.",
+    "В проекте на с. 30 крайняя дата для внутренних испытаний 7 июля, в отдельной таблице 13 июля. Срок для ДВИ указан 19 июля.",
+    "Колонка для поступающих на базе СПО исключена. В таблице минимумов отдельно проверены ЕГЭ и дополнительные испытания. Для ЕГЭ по английскому языку применён минимум для иностранного языка.",
+    "Сопоставление профилей и ЕГЭ не устанавливает число конкурсов, доступность бюджета и договора, места, стоимость или сопоставимость с прошлым годом. По публикации утверждённых правил требуется повторно сверить все строки."
+  ]
+}

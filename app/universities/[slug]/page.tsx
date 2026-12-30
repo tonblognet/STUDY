@@ -1,3 +1,5 @@
+import { RanepaDeadlines } from "@/components/ranepa-deadlines";
+import { ranepaLocations } from "@/lib/admissions/ranepa-2027";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -143,11 +145,13 @@ export default async function UniversityPage({
       website,
   );
 
+  const ranepa = ranepaLocations.find((r) => r.universitySlug === slug);
   const nav = [
     related.length > 0 && (isMgu || hseResources)
       ? ["#programs", "Программы"]
       : null,
     hseResources?.pathways?.length ? ["#levels", "Условия по уровням"] : null,
+    ranepa ? ["#admission-2027", "Сроки 2027"] : null,
     campaign ? ["#campaign", `Приём ${campaign.year}`] : null,
     facts.length > 0 ? ["#admission-results", "Баллы и цены"] : null,
     hasDirections ? ["#directions", "Направления"] : null,
@@ -373,6 +377,7 @@ export default async function UniversityPage({
           <UniversityLevelConditions pathways={hseResources.pathways} />
         )}
 
+        {ranepa && <RanepaDeadlines moscow={ranepa.city === "Москва"} />}
         {campaign && <UniversityAdmissionCampaign campaign={campaign} />}
 
         {facts.length > 0 && (

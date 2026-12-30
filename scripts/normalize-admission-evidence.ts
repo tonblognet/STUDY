@@ -1528,6 +1528,11 @@ const COMMON_PACKAGES: [string, string][] = [
   ["mhatschool", "2026-12-30-mhatschool-admissions.json"],
   ["mipt", "2026-12-30-mipt-tuition.json"],
   ["russia-1738", "2026-12-30-russia-1738-admissions.json"],
+  ["russia-242", "2026-12-30-russia-242-admissions.json"],
+  ["russia-2064", "2026-12-30-russia-2064-admissions.json"],
+  ["russia-243", "2026-12-30-russia-243-admissions.json"],
+  ["russia-21", "2026-12-30-russia-21-admissions.json"],
+  ["russia-1714", "2026-12-30-russia-1714-admissions.json"],
   ["russia-232", "2026-12-30-russia-232-admissions.json"],
 ];
 

@@ -1,3 +1,4 @@
+import bgpu from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-21-admissions.json";
 import aup from "./moscow-110186/adapter";
 import andriaka from "./andriaka/adapter";
 import glazunov from "./glazunov/adapter";
@@ -47,7 +48,15 @@ const baumanBranchDocuments = [
 
 // Only exact documents of the parent institution reviewed for that branch.
 // Neither the parent's whole domain nor other branches inherit this exception.
-const branchDocuments = new Map<string, string[]>();
+const reviewedDocuments = new Map<string, string[]>();
+// The registry lists www.bgpu.ru. The published admission documents are
+// served on the apex host. Keep this limited to the inspected pages and PDFs.
+reviewedDocuments.set(
+  "russia-21",
+  Object.values(bgpu.sources)
+    .map((s) => s.url)
+    .filter((url) => new URL(url).origin === "https://bgpu.ru"),
+);
 for (const [host, packages] of [
   ["www.fa.ru", faBranchPackages],
   ["rgsu.net", rgsuBranchPackages],
@@ -57,7 +66,7 @@ for (const [host, packages] of [
       pkg.admissionsUrl,
       ...Object.values(pkg.sources).map((source) => source.url),
     ];
-    branchDocuments.set(
+    reviewedDocuments.set(
       pkg.universitySlug,
       urls.filter((url) => new URL(url).origin === "https://" + host),
     );
@@ -142,7 +151,7 @@ export const universityAdapters = [
             : entry.slug === "russia-14014199" ||
                 entry.slug === "russia-10000479"
               ? baumanBranchDocuments
-              : branchDocuments.get(entry.slug),
+              : reviewedDocuments.get(entry.slug),
         officialDomains: [
           ...new Set(
             [

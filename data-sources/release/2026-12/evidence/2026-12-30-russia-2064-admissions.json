@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 2,
+  "universitySlug": "russia-2064",
+  "year": 2026,
+  "checkedAt": "2026-12-30T20:35:45.809515Z",
+  "sourceName": "Калининградский институт управления",
+  "admissionsUrl": "https://org.kiu39.ru/abitur/",
+  "documentTitle": "Приём на бакалавриат КИУ в 2026 и 2027 годах",
+  "scope": "Калининград, очно-заочное обучение на договоре после 11 классов. Срок и цена 2026 года, условия ЕГЭ и места на каждый год из отдельных публикаций.",
+  "sources": {
+    "kiu26": {
+      "url": "https://org.kiu39.ru/abitur/archive/priemnaya-kampaniya-na-2026-2027-uchebnyy-god/bachelor/",
+      "retrievedAt": "2026-12-30T20:27:46.266922Z",
+      "sha256": "2c3a3a849b12fd1ccdad1ae442e45b41cc290388c9bf518b6b84474a42cc2298",
+      "kind": "html",
+      "title": "КИУ. Архив приёма 2026/27. План, сроки, испытания и приказы о зачислении",
+      "sha256Basis": "response-bytes"
+    },
+    "kiur26": {
+      "url": "https://org.kiu39.ru/abitur/files/riy/Prikaz_ob_utv._Pravil_priema_-_bakalavriat_i_magistratura_2026-2027_No_8_(s_prilogheniem)_12.01.2026_(2).pdf",
+      "retrievedAt": "2026-12-30T20:28:02.517874Z",
+      "sha256": "b4f0d54d81dddf70c3f733c994fa9f86c5904d3862ea23196d89f02417f414a7",
+      "kind": "pdf",
+      "title": "КИУ. Правила приёма 2026/27, приказ № 8 от 12.01.2026",
+      "sha256Basis": "response-bytes"
+    },
+    "kiue26": {
+      "url": "https://org.kiu39.ru/abitur/files/eij/Prikaz_ob_utv._perechnya_VI_No_12_(s_prilogheniyami)_14.01.2026_(2).pdf",
+      "retrievedAt": "2026-12-30T20:28:00.392070Z",
+      "sha256": "5f2a417b8b59617ec16ab8cb91ae40dc6969bde686e9a37d577ec188a0f79ffe",
+      "kind": "pdf",
+      "title": "КИУ. Испытания и места 2026 года, приказ № 12 от 14.01.2026",
+      "sha256Basis": "response-bytes"
+    },
+    "kiut26": {
+      "url": "https://org.kiu39.ru/sveden/files/ziy/Prikaz_O_stoimosti_obrazovatelynyx_uslug_VO_No_51_(s_prilogheniem)_22.05.2026.pdf",
+      "retrievedAt": "2026-12-30T20:27:59.086118Z",
+      "sha256": "1a208c26905d21957617404787a3d29650f651e88f063b7fe5f978194b995765",
+      "kind": "pdf",
+      "title": "КИУ. Стоимость обучения для поступивших в 2026 году, приказ № 51 от 22.05.2026",
+      "sha256Basis": "response-bytes"
+    },
+    "kiul": {
+      "url": "https://org.kiu39.ru/sveden/files/Prikaz_o_Pologhenii_o_yazyke_obrazovaniya_(s_prilogheniem)_No_66_05.05.2023.pdf",
+      "retrievedAt": "2026-12-30T20:27:57.781316Z",
+      "sha256": "2303d050b5ba8e39b42e695d9e3c2732e37dee53b7eb13ceca6a9eea050b6afe",
+      "kind": "pdf",
+      "title": "КИУ. Положение о языке образования, приказ № 66 от 05.05.2023, п. 5.1, с. 4",
+      "sha256Basis": "response-bytes"
+    },
+    "kiuc": {
+      "url": "https://org.kiu39.ru/abitur/",
+      "retrievedAt": "2026-12-30T20:27:09.023595Z",
+      "sha256": "298bd7324e8eb0427cc8b2eff7f0d8c4840c36461422dffa8d57abaa377ec6d1",
+      "kind": "html",
+      "title": "КИУ. Приёмная кампания на 2027/2028 учебный год, ссылка на бакалавриат",
+      "sha256Basis": "response-bytes"
+    },
+    "kiu27": {
+      "url": "https://org.kiu39.ru/abitur/bachelor/",
+      "retrievedAt": "2026-12-30T20:23:50.017363Z",
+      "sha256": "2ff12db1730fa5f9f023bec63f4e00a4f903fec04be8cefe94e24ac6a93b77c3",
+      "kind": "html",
+      "title": "КИУ. Поступление на бакалавриат в 2027 году. План, сроки и испытания",
+      "sha256Basis": "response-bytes"
+    },
+    "kiur27": {
+      "url": "https://org.kiu39.ru/abitur/files/aia/Prikaz_ob_utv._Pravil_priema_-_bakalavriat_i_magistratura_2027-2028_No_123_(s_prilogheniem)_22.12.2026(2).pdf",
+      "retrievedAt": "2026-12-30T20:24:24.944710Z",
+      "sha256": "71ce25163ed4f164abd4c95a275708a5d61c9364c9c3278f95e40d8c5d485f80",
+      "kind": "pdf",
+      "title": "КИУ. Правила приёма 2027/28, приказ № 123 от 22.12.2026",
+      "sha256Basis": "response-bytes"
+    },
+    "kiue27": {
+      "url": "https://org.kiu39.ru/abitur/files/kek/Prikaz_ob_utv._perechnya_VI_No_128_(s_prilogheniyami)_22.12.2026(2).pdf",
+      "retrievedAt": "2026-12-30T20:27:05.456166Z",
+      "sha256": "6d0861d9478ed47af2c9f9eeea33e7fdfe3eeb2221c550b6106788a78f268c36",
+      "kind": "pdf",
+      "title": "КИУ. Перечень вступительных испытаний 2027 года, приказ № 128 от 22.12.2026",
+      "sha256Basis": "response-bytes"
+    },
+    "kiutuition": {
+      "url": "https://org.kiu39.ru/sveden/paid_edu/",
+      "retrievedAt": "2026-12-30T20:27:10.236553Z",
+      "sha256": "09ac481dfc274701a774c888bd741a9c687c6c47744d71901b21e3b651e65e6f",
+      "kind": "html",
+      "title": "КИУ. Документы об утверждении стоимости обучения по учебным годам",
+      "sha256Basis": "response-bytes"
+    },
+    "kiu90": {
+      "url": "https://org.kiu39.ru/abitur/files/vif/Prikaz_No90_o_zachislenii_v_gruppu_26VGBOZ_21.09.2026.pdf",
+      "retrievedAt": "2026-12-30T20:31:25.086666Z",
+      "kind": "pdf",
+      "title": "КИУ. Приказ о зачислении в группу 26ВГБОЗ № 90, 2026 год",
+      "sha256": "aed9f14853aba0c6c74b17a766d7b9abb41780581ce1472bc8fd10cd14945b9d",
+      "sha256Basis": "response-bytes"
+    },
+    "kiu91": {
+      "url": "https://org.kiu39.ru/abitur/files/kek/Prikaz_No91_o_zachislenii_v_gruppu_26VGBOZ-2_21.09.2026.pdf",
+      "retrievedAt": "2026-12-30T20:31:26.777150Z",
+      "kind": "pdf",
+      "title": "КИУ. Приказ о зачислении в группу 26ВГБОЗ-2 № 91, 2026 год",
+      "sha256": "4bdbcd73c3983b77356d5d18de2927d75e301e6a030e52c86898d413335a1a7d",
+      "sha256Basis": "response-bytes"
+    },
+    "kiu92": {
+      "url": "https://org.kiu39.ru/abitur/files/vie/Prikaz_No92_o_zachislenii_v_gruppu_26VMBOZ_21.09.2026.pdf",
+      "retrievedAt": "2026-12-30T20:31:23.255866Z",
+      "kind": "pdf",
+      "title": "КИУ. Приказ о зачислении в группу 26ВМБОЗ № 92, 2026 год",
+      "sha256": "0f0ca7580460d91cfa00674380e9591e810bdbc6290c5583d049c8a8f7e1de3a",
+      "sha256Basis": "response-bytes"
+    },
+    "kiuresults": {
+      "url": "https://org.kiu39.ru/sveden/files/ail/Informaciya_o_rezulytatax_priema_2026-2027_01.12.2026.pdf",
+      "retrievedAt": "2026-12-30T20:34:01.568922Z",
+      "sha256": "a8e4f5b4640abba81dac066770715c7090889623beceaa757befad313741b111",
+      "kind": "pdf",
+      "title": "КИУ. Результаты приёма за 2026/27 учебный год, сводка от 03.12.2026",
+      "sha256Basis": "response-bytes"
+    },
+    "kiuadmitted": {
+      "url": "https://org.kiu39.ru/sveden/education/priem/",
+      "retrievedAt": "2026-12-30T20:33:49.369343Z",
+      "sha256": "64828f6f77c236ef7acef7b34dfa69d99987fac7310e6d11c91d401e254865b4",
+      "kind": "html",
+      "title": "КИУ. Приказы и сводка за 2026/27 учебный год",
+      "sha256Basis": "response-bytes"
+    },
+    "kiustudy": {
+      "url": "https://org.kiu39.ru/sveden/files/vis/Informaciya_o_chislennosti_obuchayuschixsya_20.11.2026(1).pdf",
+      "retrievedAt": "2026-12-30T20:34:02.994080Z",
+      "sha256": "111b52893c61a1ea57b6a57b13db72fbea873695393e571f983ed033bb378e70",
+      "kind": "pdf",
+      "title": "КИУ. Численность обучающихся, 20.11.2026",
+      "sha256Basis": "response-bytes"
+    },
+    "kiuactivity": {
+      "url": "https://org.kiu39.ru/sveden/files/vid/Informaciya_o_rezulytatax_perevoda,_vosstanovleniya_i_otchisleniya_20.11.2026.pdf",
+      "retrievedAt": "2026-12-30T20:34:04.476884Z",
+      "sha256": "6952b23df93523640c68220ea60d3d60230f6bb067b7572bbaef5e4ff790940d",
+      "kind": "pdf",
+      "title": "КИУ. Переводы, восстановление и отчисления, 20.11.2026",
+      "sha256Basis": "response-bytes"
+    },
+    "kiu90copy": {
+      "url": "https://org.kiu39.ru/sveden/files/vif/Prikaz_No90_o_zachislenii_v_gruppu_26VGBOZ_21.09.2026.pdf",
+      "retrievedAt": "2026-12-30T20:34:45.911250Z",
+      "kind": "pdf",
+      "title": "КИУ. Приказ № 90 в разделе результатов приёма 2026/27",
+      "sha256": "8f17f8b1494488877313ab73ea05c2e1501364f24c311fa59b1a2af5a2db61d7",
+      "sha256Basis": "response-bytes"
+    },
+    "kiu91copy": {
+      "url": "https://org.kiu39.ru/sveden/files/kek/Prikaz_No91_o_zachislenii_v_gruppu_26VGBOZ-2_21.09.2026.pdf",
+      "retrievedAt": "2026-12-30T20:34:47.757499Z",
+      "kind": "pdf",
+      "title": "КИУ. Приказ № 91 в разделе результатов приёма 2026/27",
+      "sha256": "c32e7d1f19cea6f33c1c260e284119326bdf013ea7e6c0e8c251838f5894e26e",
+      "sha256Basis": "response-bytes"
+    },
+    "kiu92copy": {
+      "url": "https://org.kiu39.ru/sveden/files/vie/Prikaz_No92_o_zachislenii_v_gruppu_26VMBOZ_21.09.2026.pdf",
+      "retrievedAt": "2026-12-30T20:34:44.042328Z",
+      "kind": "pdf",
+      "title": "КИУ. Приказ № 92 в разделе результатов приёма 2026/27",
+      "sha256": "58dddd7d1fc674b3c620a97090a9f56ef4cffc1036ac255711639749b7c3dec4",
+      "sha256Basis": "response-bytes"
+    },
+    "kiulist02": {
+      "url": "https://org.kiu39.ru/abitur/archive/priemnaya-kampaniya-na-2026-2027-uchebnyy-god/bachelor/competition/38.03.02-menedghment.-profily-menedghment-organizacii-trebovaniya-k-urovnyu-obrazovaniya-srednee-obschee-11-kl_56.html",
+      "retrievedAt": "2026-12-30T20:33:09.914840Z",
+      "kind": "html",
+      "title": "КИУ. Конкурсный список по 38.03.02, 2026 год",
+      "sha256": "31df08854321d42922298cb3514ead04ebd8240aaa64e9a9aa4e05350b3b51e0",
+      "sha256Basis": "response-bytes"
+    },
+    "kiulist04": {
+      "url": "https://org.kiu39.ru/abitur/archive/priemnaya-kampaniya-na-2026-2027-uchebnyy-god/bachelor/competition/38.03.04-gosudarstvennoe-i-municipalynoe-upravlenie.-profily-regionalynoe-i-municipalynoe-upravlenie-trebovani_54.html",
+      "retrievedAt": "2026-12-30T20:33:11.235604Z",
+      "kind": "html",
+      "title": "КИУ. Конкурсный список по 38.03.04, 2026 год",
+      "sha256": "6235603f6a860e3b87fb62899d6623af9adb97da546d44c83518c079dd49c732",
+      "sha256Basis": "response-bytes"
+    }
+  },
+  "programs": [
+    {
+      "code": "38.03.04",
+      "title": "Региональное и муниципальное управление",
+      "level": "Бакалавриат",
+      "form": "Очно-заочная",
+      "campus": "Калининград",
+      "duration": "4 года 6 месяцев",
+      "slug": "kiu-38-03-04-evening",
+      "faculty": null,
+      "language": "Русский",
+      "programUrl": "https://org.kiu39.ru/abitur/archive/priemnaya-kampaniya-na-2026-2027-uchebnyy-god/bachelor/",
+      "exams": [
+        {
+          "subjects": ["Русский язык"],
+          "minima": [55],
+          "paidMinima": [55],
+          "source": "kiue26",
+          "locator": "Приложение 1, с. 2. 38.03.04, очно-заочная форма, после школы, приоритет 1",
+          "note": "ЕГЭ на договор после 11 классов. Максимум за каждый экзамен — 100 баллов."
+        },
+        {
+          "subjects": ["Обществознание"],
+          "minima": [55],
+          "paidMinima": [55],
+          "source": "kiue26",
+          "locator": "Приложение 1, с. 2. 38.03.04, очно-заочная форма, после школы, приоритет 2",
+          "note": "ЕГЭ на договор после 11 классов. Максимум за каждый экзамен — 100 баллов."
+        },
+        {
+          "subjects": ["История", "Математика"],
+          "minima": [55, 55],
+          "paidMinima": [55, 55],
+          "source": "kiue26",
+          "locator": "Приложение 1, с. 2. 38.03.04, очно-заочная форма, после школы, приоритет 3",
+          "note": "ЕГЭ на договор после 11 классов. Максимум за каждый экзамен — 100 баллов."
+        }
+      ],
+      "budgetPlaces": {
+        "value": 0,
+        "source": "kiu26",
+        "locator": "План приёма, строка 1, 26ВГБОЗ, «Всего по КЦП»"
+      },
+      "paidPlaces": {
+        "value": 39,
+        "source": "kiue26",
+        "locator": "Приложение 1, с. 2. 38.03.04, очно-заочная форма, «Количество мест для приёма»"
+      },
+      "tuition": {
+        "value": 70000,
+        "source": "kiut26",
+        "locator": "Приложение 1, с. 2. Очно-заочный бакалавриат, строка 2, первый курс"
+      },
+      "achievementsMax": {
+        "value": 10,
+        "source": "kiur26",
+        "locator": "С. 10–11, п. 47.1. Общие индивидуальные достижения"
+      },
+      "passing": [],
+      "review": {
+        "status": "verified",
+        "note": "Сверены очно-заочная форма, профиль, места по договору, три ЕГЭ и стоимость первого курса. Исторический проходной требует дополнительной проверки."
+      },
+      "tags": [
+        "Государственное и муниципальное управление",
+        "Региональное и муниципальное управление"
+      ],
+      "nextIntake": {
+        "year": 2027,
+        "status": "verified",
+        "funding": "paid",
+        "places": 39,
+        "path": "ege",
+        "applicationsOpen": "2027-06-20",
+        "applicationsClose": "2027-09-20",
+        "requirements": [
+          [
+            {
+              "subject": "Русский язык",
+              "minimum": 55
+            }
+          ],
+          [
+            {
+              "subject": "Обществознание",
+              "minimum": 55
+            }
+          ],
+          [
+            {
+              "subject": "История",
+              "minimum": 55
+            },
+            {
+              "subject": "Математика",
+              "minimum": 55
+            }
+          ]
+        ],
+        "source": {
+          "url": "https://org.kiu39.ru/abitur/bachelor/",
+          "section": "План приёма, строка 1 (27ВГБОЗ). ЕГЭ после 11 классов, строки 3, 5, 7, 9 таблицы вступительных испытаний с учётом шапки. Раздел «Сроки проведения приема на обучение», договор без внутренних испытаний до 16:00 мск. Правила приёма, п. 94.",
+          "sha256": "2ff12db1730fa5f9f023bec63f4e00a4f903fec04be8cefe94e24ac6a93b77c3",
+          "checkedAt": "2026-12-30T20:23:50.017363Z"
+        }
+      }
+    },
+    {
+      "code": "38.03.02",
+      "title": "Менеджмент организации",
+      "level": "Бакалавриат",
+      "form": "Очно-заочная",
+      "campus": "Калининград",
+      "duration": "4 года 6 месяцев",
+      "slug": "kiu-38-03-02-evening",
+      "faculty": null,
+      "language": "Русский",
+      "programUrl": "https://org.kiu39.ru/abitur/archive/priemnaya-kampaniya-na-2026-2027-uchebnyy-god/bachelor/",
+      "exams": [
+        {
+          "subjects": ["Русский язык"],
+          "minima": [55],
+          "paidMinima": [55],
+          "source": "kiue26",
+          "locator": "Приложение 1, с. 2. 38.03.02, очно-заочная форма, после школы, приоритет 1",
+          "note": "ЕГЭ на договор после 11 классов. Максимум за каждый экзамен — 100 баллов."
+        },
+        {
+          "subjects": ["Математика"],
+          "minima": [55],
+          "paidMinima": [55],
+          "source": "kiue26",
+          "locator": "Приложение 1, с. 2. 38.03.02, очно-заочная форма, после школы, приоритет 2",
+          "note": "ЕГЭ на договор после 11 классов. Максимум за каждый экзамен — 100 баллов."
+        },
+        {
+          "subjects": ["Обществознание", "Информатика"],
+          "minima": [55, 55],
+          "paidMinima": [55, 55],
+          "source": "kiue26",
+          "locator": "Приложение 1, с. 2. 38.03.02, очно-заочная форма, после школы, приоритет 3",
+          "note": "ЕГЭ на договор после 11 классов. Максимум за каждый экзамен — 100 баллов."
+        }
+      ],
+      "budgetPlaces": {
+        "value": 0,
+        "source": "kiu26",
+        "locator": "План приёма, строка 3, 26ВМБОЗ, «Всего по КЦП»"
+      },
+      "paidPlaces": {
+        "value": 25,
+        "source": "kiue26",
+        "locator": "Приложение 1, с. 2. 38.03.02, очно-заочная форма, «Количество мест для приёма»"
+      },
+      "tuition": {
+        "value": 70000,
+        "source": "kiut26",
+        "locator": "Приложение 1, с. 2. Очно-заочный бакалавриат, строка 1, первый курс"
+      },
+      "achievementsMax": {
+        "value": 10,
+        "source": "kiur26",
+        "locator": "С. 10–11, п. 47.1. Общие индивидуальные достижения"
+      },
+      "passing": [],
+      "review": {
+        "status": "verified",
+        "note": "Сверены очно-заочная форма, профиль, места по договору, три ЕГЭ и стоимость первого курса. Исторический проходной требует дополнительной проверки."
+      },
+      "tags": ["Менеджмент", "Менеджмент организации"],
+      "nextIntake": {
+        "year": 2027,
+        "status": "verified",
+        "funding": "paid",
+        "places": 25,
+        "path": "ege",
+        "applicationsOpen": "2027-06-20",
+        "applicationsClose": "2027-09-20",
+        "requirements": [
+          [
+            {
+              "subject": "Русский язык",
+              "minimum": 55
+            }
+          ],
+          [
+            {
+              "subject": "Математика",
+              "minimum": 55
+            }
+          ],
+          [
+            {
+              "subject": "Обществознание",
+              "minimum": 55
+            },
+            {
+              "subject": "Информатика",
+              "minimum": 55
+            }
+          ]
+        ],
+        "source": {
+          "url": "https://org.kiu39.ru/abitur/bachelor/",
+          "section": "План приёма, строка 3 (27ВМБОЗ). ЕГЭ после 11 классов, строки 41, 43, 45, 47 таблицы вступительных испытаний с учётом шапки. Раздел «Сроки проведения приема на обучение», договор без внутренних испытаний до 16:00 мск. Правила приёма, п. 94.",
+          "sha256": "2ff12db1730fa5f9f023bec63f4e00a4f903fec04be8cefe94e24ac6a93b77c3",
+          "checkedAt": "2026-12-30T20:23:50.017363Z"
+        }
+      }
+    }
+  ],
+  "additionalRows": [
+    {
+      "year": 2027,
+      "kind": "places",
+      "funding": "budget",
+      "label": "Региональное и муниципальное управление",
+      "code": "38.03.04",
+      "form": "Очно-заочная",
+      "campus": "Калининград",
+      "value": 0,
+      "sourceId": "kiu27",
+      "section": "План приёма, строка 1, 27ВГБОЗ, всего по КЦП"
+    },
+    {
+      "year": 2027,
+      "kind": "places",
+      "funding": "paid",
+      "label": "Региональное и муниципальное управление",
+      "code": "38.03.04",
+      "form": "Очно-заочная",
+      "campus": "Калининград",
+      "value": 39,
+      "sourceId": "kiu27",
+      "section": "План приёма, строка 1, 27ВГБОЗ, с оплатой обучения"
+    },
+    {
+      "year": 2027,
+      "kind": "places",
+      "funding": "budget",
+      "label": "Менеджмент организации",
+      "code": "38.03.02",
+      "form": "Очно-заочная",
+      "campus": "Калининград",
+      "value": 0,
+      "sourceId": "kiu27",
+      "section": "План приёма, строка 3, 27ВМБОЗ, всего по КЦП"
+    },
+    {
+      "year": 2027,
+      "kind": "places",
+      "funding": "paid",
+      "label": "Менеджмент организации",
+      "code": "38.03.02",
+      "form": "Очно-заочная",
+      "campus": "Калининград",
+      "value": 25,
+      "sourceId": "kiu27",
+      "section": "План приёма, строка 3, 27ВМБОЗ, с оплатой обучения"
+    }
+  ],
+  "deadlines": [
+    {
+      "source": "kiur26",
+      "locator": "С. 23, п. 92",
+      "year": 2026,
+      "funding": "paid",
+      "start": "2026-06-20",
+      "internalExams": "2026-09-10",
+      "egeOnly": "2026-09-20",
+      "applicationsCloseTime": "16:00",
+      "timeZone": "Europe/Moscow",
+      "contract": "2026-09-29T16:00:00+03:00",
+      "enrolmentBy": "2026-09-30",
+      "status": "verified"
+    },
+    {
+      "source": "kiur27",
+      "locator": "С. 25, п. 94",
+      "year": 2027,
+      "funding": "paid",
+      "start": "2027-06-20",
+      "internalExams": "2027-09-10",
+      "egeOnly": "2027-09-20",
+      "applicationsCloseTime": "16:00",
+      "timeZone": "Europe/Moscow",
+      "contract": "2027-09-29T16:00:00+03:00",
+      "enrolmentBy": "2027-09-30",
+      "status": "verified"
+    }
+  ],
+  "verification": {
+    "placesAndExams": "Приём 2027/28, ссылка «Высшее образование — бакалавриат». В каждом году «План приёма» и «Вступительные испытания» сверены по группе, форме и основанию поступления.",
+    "exams2027": "Приказ № 128, приложение 1, с. 2–3. Для менеджмента вариант «Информатика» продолжает таблицу на с. 3.",
+    "language": "Положение о языке образования, с. 4, п. 5.1.",
+    "results2026": [
+      {
+        "source": "kiu90",
+        "locator": "С. 1–2. Договор, первый курс, очно-заочная форма, сумма конкурсных баллов.",
+        "enrolments": 25
+      },
+      {
+        "source": "kiu91",
+        "locator": "С. 1–2. Договор, первый курс, очно-заочная форма, сумма конкурсных баллов.",
+        "enrolments": 14
+      },
+      {
+        "source": "kiu92",
+        "locator": "С. 1–2. Договор, первый курс, очно-заочная форма, сумма конкурсных баллов.",
+        "enrolments": 25
+      }
+    ],
+    "historicalReview": {
+      "year": 2026,
+      "status": "pending_review",
+      "funding": "paid",
+      "form": "Очно-заочная",
+      "scope": "Минимальная опубликованная сумма по приказам о зачислении. Не использовать как проходной до устранения расхождений в сводке результатов и проверки состава конкурса.",
+      "method": "В архиве бакалавриата и в разделе результатов указаны одни и те же четыре приказа. Приказ № 88 относится к другому направлению. У двух копий каждого из трёх оставшихся приказов разные хеши, совпадают количество зачисленных и минимумы по страницам. Взяты суммы конкурсных баллов с достижениями. Для сверки со сводкой отдельно пересчитаны средние по столбцу ЕГЭ/ВИ без достижений. Все 64 строки проверены, одна арифметическая ошибка в приказе № 90 не влияет на минимум. На дату проверки в этих разделах нет иных приказов о зачислении, отмене или дополнительном приёме по этим двум направлениям.",
+      "groups": [
+        {
+          "code": "38.03.04",
+          "group": "26ВГБОЗ",
+          "orders": ["kiu90", "kiu91"],
+          "admitted": 39,
+          "minimumInOrders": 203,
+          "minimumLocator": "Приказ № 91, с. 2, последняя строка",
+          "summarySource": "kiuresults",
+          "summaryLocator": "С. 1, строка 1",
+          "summaryAdmitted": 39,
+          "summaryExamAverage": 240.08,
+          "examTotalInOrders": 11007,
+          "calculatedExamAverage": 282.23
+        },
+        {
+          "code": "38.03.02",
+          "group": "26ВМБОЗ",
+          "orders": ["kiu92"],
+          "admitted": 25,
+          "minimumInOrders": 191,
+          "minimumLocator": "Приказ № 92, с. 2, последняя строка",
+          "summarySource": "kiuresults",
+          "summaryLocator": "С. 2, строка 2",
+          "summaryAdmitted": 25,
+          "summaryExamAverage": 247.08,
+          "examTotalInOrders": 6192,
+          "calculatedExamAverage": 247.68
+        }
+      ],
+      "scopeReview": [
+        "Правила 2026 года, пп. 8–12, 19, 34, 80–86, 100, 107. Конкурсный балл включает достижения. Разрешены отдельные конкурсы на базе профессионального образования и для иностранцев. Дополнительный приём при наличии свободных мест возможен с иностранным документом об образовании.",
+        "По плану и страницам конкурсных списков 26ВГБОЗ и 26ВМБОЗ объединяют выпускников школы, СПО и высшего образования. Для всех баз в таблицах три испытания до 100 баллов, для профильного СПО есть иные предметы. Приказы не указывают основание поступления каждого зачисленного.",
+        "Сводки за 20.11.2026, строки 1 и 2. Численность иностранцев и отчислений приведена по всем курсам. Отделить приём 2026 года и установить отсутствие последующих изменений по этим сводкам нельзя."
+      ]
+    }
+  },
+  "issues": [
+    "В обоих планах для заочной юриспруденции 40.03.01 указано требование СПО или высшего образования. Несмотря на столбец ЕГЭ в приказе, поступление после школы не подтверждено.",
+    "В приказе № 90, с. 2, одна указанная сумма расходится с суммой составляющих. Оба значения выше минимального результата по приказу № 91. Индивидуальные строки не сохранялись.",
+    "Веб-страница КИУ воспроизводит сроки под прежним номером пункта. Даты совпадают с п. 94 утверждённых Правил приёма 2027/28.",
+    "На странице платных услуг последний опубликованный приказ для первого курса относится к поступлению в 2026 году. Сведения о стоимости и индивидуальных достижениях не перенесены в следующую кампанию.",
+    "На 03.12.2026 численность совпадает с приказами, средние по вступительным испытаниям расходятся с ними по обоим направлениям. Проходные 2026 и сравнения с 2027 исключены."
+  ]
+}

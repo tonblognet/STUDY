@@ -410,6 +410,39 @@ class FakeNetworkTests(unittest.TestCase):
 
 
 class HelperTests(unittest.TestCase):
+    def test_grouped_directions_reset_before_broken_heading_and_keep_forms(self):
+        markup = """<h4>Высшее образование. Программы бакалавриата</h4>
+        <table><tr><th></th><th>Код специальности/направления, наименование профессии, профиль подготовки</th>
+        <th>Форма обучения, сроки обучения, документы образовательных программ</th></tr>
+        <tr><th>Заочная</th><th>Очно-заочная</th><th>Очная</th></tr>
+        <tr><td colspan="5"><div id="direction_01.03.02">01.03.02 Прикладная математика и информатика</div></td></tr>
+        <tr><td>1.</td><td>Анализ данных</td><td><div>5 лет</div><div>2024</div></td><td></td><td><div>4 года</div></td></tr>
+        <tr><td colspan="5">Код пропущен</td></tr>
+        <tr><td>2.</td><td>Другой профиль</td><td><div>5 лет</div></td><td></td><td></td></tr></table>"""
+        rows = reader.education_rows(lxml_html.fromstring(markup), SITE, [])
+        self.assertEqual([(r["forms"], r["duration"]) for r, _ in rows], [("Заочная", "5 лет"), ("Очная", "4 года")])
+        self.assertEqual(rows[1][0]["profile"], "Анализ данных")
+        self.assertFalse(reader.education_rows(lxml_html.fromstring(markup.replace("Очно-заочная", "Очная")), SITE, []))
+
+    def test_duration_table_stops_when_headers_change_and_ignores_statistics(self):
+        markup = """<h2>Образование</h2><table>
+        <tr><th>Код специальности</th><th>Наименование специальности</th><th>Уровень образования</th><th>Нормативный срок обучения</th></tr>
+        <tr><th>Очная форма обучения</th><th>Очно-заочная форма обучения</th><th>Заочная форма обучения</th></tr>
+        <tr><td>01.03.04</td><td>Прикладная математика</td><td>Высшее образование – бакалавриат</td><td>4 года</td><td>–</td><td>4 года 6 мес</td></tr>
+        <tr><th>Код</th><th>Другая таблица</th></tr>
+        <tr><td>09.03.02</td><td>Другое</td><td>Бакалавриат</td><td>4 года</td><td>–</td><td>–</td></tr></table>"""
+        rows = reader.education_rows(lxml_html.fromstring(markup), SITE, [])
+        self.assertEqual([(r["code"], r["forms"]) for r, _ in rows], [("01.03.04", "Очная"), ("01.03.04", "Заочная")])
+        self.assertFalse(reader.education_rows(lxml_html.fromstring(markup.replace("<h2>Образование", "<h2>Результаты приёма")), SITE, []))
+
+    def test_cohorts_are_not_different_profiles(self):
+        markup = """<table><tr><td itemprop="eduCode">18.03.01</td><td itemprop="eduName">Химическая технология</td>
+        <td itemprop="eduLevel">Бакалавриат</td><td itemprop="eduProf">Полимеры (год начала подготовки – 2024, 2025)</td></tr></table>"""
+        rows = reader.education_rows(lxml_html.fromstring(markup + markup.replace("2024, 2025", "2026")), SITE, [])
+        self.assertEqual([r["profile"] for r, _ in reader.deduplicate(rows, [])], ["Полимеры"])
+        unchanged = markup.replace("год начала подготовки", "набор")
+        self.assertIn("набор", reader.education_rows(lxml_html.fromstring(unchanged), SITE, [])[0][0]["profile"])
+
     def test_college_region_skips_withdrawn_websites_before_fetch(self):
         catalog = reader.colleges()
         for slug in ("college-101039", "college-107204", "college-110820", "college-102716"):

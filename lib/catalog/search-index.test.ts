@@ -287,7 +287,12 @@ describe("search rows", () => {
   });
 
   it("отбирает программы по году условий без старых мест, цен и результатов", () => {
-    const program = catalog.programs.find((p) => p.nextIntake?.year === 2027)!;
+    const program = catalog.programs.find(
+      (p) =>
+        p.nextIntake?.year === 2027 &&
+        p.nextIntake.funding === "paid" &&
+        p.nextIntake.places === undefined,
+    )!;
     const source = buildSearchRows(
       { ...catalog, programs: [program], directoryDetails: [] },
       [],
@@ -321,6 +326,16 @@ describe("search rows", () => {
       );
     expect(withPlaces(0)).toBeNull();
     expect(withPlaces(11)?.paid).toEqual({ places: { year: 2027, value: 11 } });
+    const kaliningrad = catalog.programs.find(
+      (p) => p.slug === "kiu-38-03-04-evening",
+    )!;
+    const [published] = buildSearchRows(
+      { ...catalog, programs: [kaliningrad], directoryDetails: [] },
+      [],
+    );
+    expect(campaignRow({ ...row, ...published }, "2027")?.paid).toEqual({
+      places: { year: 2027, value: 39 },
+    });
     expect(campaignRow(row, "2028")).toBeNull();
     expect(campaignRow({ ...row, kind: "listing" }, "2026")).toBeNull();
     expect(

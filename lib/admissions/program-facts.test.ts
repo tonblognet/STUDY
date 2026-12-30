@@ -255,7 +255,10 @@ describe("reviewed contest groups", () => {
     });
     expect(partTime.nextIntake?.source.section).toContain("Таблица 8");
     expect(
-      catalog.programs.filter((p) => p.nextIntake?.year === 2027),
+      catalog.programs.filter(
+        (p) =>
+          p.universitySlug === "academy-gps" && p.nextIntake?.year === 2027,
+      ),
     ).toHaveLength(6);
     expect(
       catalog.directoryDetails.find((d) => d.universitySlug === "mdab")

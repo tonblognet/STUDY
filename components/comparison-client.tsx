@@ -49,7 +49,9 @@ const rows: Row[] = [
     render: (p) => (
       <>
         {p.form}
-        <small>{p.duration}</small>
+        {p.duration && p.duration !== "Срок уточняется" && (
+          <small>{p.duration}</small>
+        )}
       </>
     ),
     difference: (p) => `${p.form}-${p.duration}`,

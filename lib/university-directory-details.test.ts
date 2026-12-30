@@ -40,6 +40,28 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("keeps new Petersburg listings distinct from admissions and cohort years", () => {
+    for (const [slug, count] of [
+      ["russia-242", 150],
+      ["russia-243", 214],
+      ["russia-1735", 42],
+    ] as const) {
+      const row = getDirectoryDetails(slug)!;
+      expect(row.offerings).toHaveLength(count);
+      expect(
+        row.offerings?.every(
+          (o) =>
+            o.sourceYear === null && o.admissionsStatus === "pending_review",
+        ),
+      ).toBe(true);
+    }
+    const tech = getDirectoryDetails("russia-242")!;
+    expect(tech.fields.hostelInfo?.value).toContain("жилых помещений");
+    expect(tech.faculties).toHaveLength(6);
+    expect(
+      tech.offerings?.some((o) => o.profile?.includes("год начала подготовки")),
+    ).toBe(false);
+  });
   it("keeps the forestry university's 2026 listings separate from branch and admissions data", () => {
     const profile = getDirectoryDetails("russia-232")!;
     expect(profile.faculties).toHaveLength(6);
