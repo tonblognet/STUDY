@@ -536,12 +536,35 @@ def code_family(code):
     return "postgraduate" if re.fullmatch(r"\d\.\d{1,2}\.\d{1,2}", code) else None
 
 
-def row_values(nodes):
+def term_columns(table):
+    """Recognize the separate study-form labels under a shared duration header."""
+    for row in table.xpath("./thead/tr|./tr|./tbody/tr")[:3]:
+        labels = []
+        for cell in row.xpath("./td|./th"):
+            label = node_text(cell).casefold().removesuffix(" форма обучения")
+            label = re.sub(r"^очн(?:ая|о)\s*-\s*заочная$", "очно-заочная", label)
+            if label in STUDY_FORMS:
+                labels.append(label)
+        if len(labels) == len(STUDY_FORMS) and set(labels) == STUDY_FORMS:
+            return labels
+    return []
+
+
+def row_values(nodes, columns=()):
     values = {}
+    terms = []
     for node in nodes:
         prop = node.get("itemprop")
+        if prop == "learningTerm":
+            terms.append(node_text(node))
         if prop in EDU_PROPS and prop not in values:
             values[prop] = node_text(node)
+    if len(terms) > 1:
+        forms = {part.strip() for part in re.split("[,;]", values.get("eduForm", "").casefold())}
+        # A single displayed duration must apply to every named form.
+        by_form = dict(zip(columns, terms)) if len(columns) == len(terms) else {}
+        selected = {by_form.get(form) for form in forms}
+        values["learningTerm"] = (selected.pop() or "") if len(selected) == 1 else ""
     return values
 
 
@@ -612,7 +635,7 @@ def education_rows(doc, page_url, issues):
         first_row = table.xpath(".//tr[1]")
         header = clean(" ".join(node_text(th) for th in table.xpath(".//th"))) or (node_text(first_row[0]) if first_row else "")
         section = heading(table, "Сведения об образовательной организации — Образование")
-        if re.search(r"общественн\w* аккредитац", section, re.I):
+        if re.search(r"общественн\w* аккредитац", section + " " + header, re.I):
             issues.append({"kind": "public_accreditation_table_skipped", "sourceUrl": page_url, "tableIndex": table_index, "section": section})
             continue
         if STATS_HEADER.search(header) or STATS_HEADER.search(section):
@@ -621,6 +644,7 @@ def education_rows(doc, page_url, issues):
         if not table.xpath('.//*[@itemprop="eduCode"]'):
             candidates.extend(duration_columns(table, section))
             continue
+        columns = term_columns(table)
         for row_index, row, cells in layout_rows(table):
             if (row.get("itemprop") or "") in STATS_ROW_PROPS or not row.xpath("./td"):
                 continue
@@ -629,7 +653,7 @@ def education_rows(doc, page_url, issues):
                 nodes += [cell] + cell.xpath(".//*[@itemprop]")
             if any((node.get("itemprop") or "").startswith("number") for node in nodes):
                 continue
-            candidates.append((row_values(nodes), section, row.getroottree().getpath(row)))
+            candidates.append((row_values(nodes, columns), section, row.getroottree().getpath(row)))
     for container in doc.xpath('//*[(@itemprop="eduAccred" or @itemprop="eduOp") and not(self::tr) and not(ancestor::table)]'):
         nodes = [container] + container.xpath(".//*[@itemprop]")
         candidates.append((row_values(nodes), heading(container, "Сведения об образовательной организации — Образование"), container.getroottree().getpath(container)))
@@ -654,7 +678,7 @@ def education_rows(doc, page_url, issues):
             issues.append({"kind": "offering_code_level_conflict_excluded", **locator})
             continue
         duration = next((values[key] for key in DURATION_PROPS if usable(values.get(key, ""))), None)
-        if duration and not re.search(r"год|лет|месяц|мес\.|недел", duration, re.I):
+        if duration and not re.search(r"\b(?:год(?:а|ов)?|лет)\b|месяц|мес\.|недел", duration, re.I):
             duration = None
         profile = values.get("eduProf", "")
         # Cohort years date study documents, not intakes or distinct profiles.

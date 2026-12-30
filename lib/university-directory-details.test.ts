@@ -40,6 +40,49 @@ import moscowHseNovember10 from "@/data-sources/russia/moscow-hse-enrichment-202
 import overviewSourceReview from "@/data-sources/release/2026-12/evidence/2026-11-10-source-review.json";
 
 describe("official university profile evidence", () => {
+  it("uses the implemented-program register at SFedU, excluding accreditation and vocational training", () => {
+    const row = getDirectoryDetails("russia-337")!;
+    expect(row.faculties).toHaveLength(18);
+    expect(row.offerings).toHaveLength(430);
+    const law = row.offerings?.filter((o) => o.code === "40.03.01");
+    expect(law).toHaveLength(1);
+    expect(law![0].duration).toBeNull();
+    expect(
+      row.offerings?.every(
+        (o) =>
+          o.sourceUrl ===
+            "https://sfedu.ru/www/stat_pages22.show?p=GOV/N13190/P" &&
+          o.admissionsStatus === "pending_review" &&
+          o.level !== "профессиональное обучение",
+      ),
+    ).toBe(true);
+    expect(
+      row.offerings?.filter((o) => o.level === "базовое высшее образование"),
+    ).toHaveLength(23);
+    expect(
+      row.offerings?.filter(
+        (o) => o.level === "специализированное высшее образование",
+      ),
+    ).toHaveLength(12);
+  });
+
+  it("distinguishes settlement capacity from residence capacity and keeps branch programs separate", () => {
+    const profile = getDirectoryDetails("russia-1794")!;
+    expect(profile.fields.hostelInfo?.value).toContain("для вселения — 350");
+    expect(profile.faculties).toHaveLength(5);
+    expect(profile.offerings).toHaveLength(84);
+    expect(
+      profile.offerings
+        ?.filter((o) => o.title === "Продюсерство")
+        .map((o) => o.code),
+    ).toEqual(["55.05.04", "55.05.04"]);
+    const transport = getDirectoryDetails("russia-1678")!;
+    expect(transport.faculties).toHaveLength(8);
+    expect(transport.offerings).toHaveLength(101);
+    expect(getDirectoryDetails("russia-1582")!.offerings).toHaveLength(78);
+    expect(getDirectoryDetails("russia-1932")!.offerings).toHaveLength(26);
+  });
+
   it("keeps new Petersburg listings distinct from admissions and cohort years", () => {
     for (const [slug, count] of [
       ["russia-242", 150],

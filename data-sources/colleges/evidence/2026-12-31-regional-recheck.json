@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "targetYear": 2027,
+  "hashScope": "Байты исходных ответов HTML до декодирования текста. Внешние файлы по ссылкам не хешировались.",
+  "sample": [
+    {
+      "region": "Ростовская область",
+      "requested": 50,
+      "atLeastOneHtml": 41,
+      "atLeastOneNameMatch": 38,
+      "distinctPages": 106
+    },
+    {
+      "region": "Воронежская область",
+      "requested": 10,
+      "atLeastOneHtml": 8,
+      "atLeastOneNameMatch": 7,
+      "distinctPages": 20
+    },
+    {
+      "region": "Волгоградская область",
+      "requested": 20,
+      "atLeastOneHtml": 18,
+      "atLeastOneNameMatch": 18,
+      "distinctPages": 46
+    },
+    {
+      "region": "Краснодарский край",
+      "requested": 22,
+      "atLeastOneHtml": 7,
+      "atLeastOneNameMatch": 6,
+      "distinctPages": 15
+    },
+    {
+      "region": "Ставропольский край",
+      "requested": 28,
+      "atLeastOneHtml": 26,
+      "atLeastOneNameMatch": 25,
+      "distinctPages": 62
+    },
+    {
+      "region": "Республика Калмыкия",
+      "requested": 5,
+      "atLeastOneHtml": 4,
+      "atLeastOneNameMatch": 4,
+      "distinctPages": 14
+    }
+  ],
+  "sources": [
+    {
+      "slug": null,
+      "issuer": "Министерство образования Ростовской области",
+      "url": "https://minobr.donland.ru/activity/15885/",
+      "checkedAt": "2026-12-30T21:09:34.038543Z",
+      "sha256": "c0d0f1e863d9728a3f1f8ea103b995684114f70aab9158ba81bd8c41f3d210f5",
+      "bytes": 249250,
+      "locators": ["/html/body/div[7]/div/div[1]/main/div[3]/p"],
+      "sourceYear": 2026,
+      "campaign": 2027,
+      "status": "pending_review",
+      "reason": "Раздел КЦП по программам СПО. Сообщение о состоявшемся 5 марта 2026 года конкурсе относится к 2026/27 учебному году."
+    },
+    {
+      "slug": null,
+      "issuer": "Министерство образования Ростовской области",
+      "url": "https://minobr.donland.ru/documents/active/500137/",
+      "checkedAt": "2026-12-30T21:11:35.862301Z",
+      "sha256": "b8f077ac341876e646ec54bc87d991c078f8a63bf21ca9070bd4616521be7cb1",
+      "bytes": 206542,
+      "locators": ["/html/body/div[7]/div/div[1]/main/h1"],
+      "sourceYear": 2026,
+      "campaign": 2027,
+      "status": "pending_review",
+      "reason": "Приказ от 5 марта 2026 года № 224 устанавливает цифры на 2026/27 год."
+    },
+    {
+      "slug": "college-106140",
+      "issuer": "Ростовский базовый медицинский колледж",
+      "url": "https://www.rbmk-rnd.ru/priemnaya-komissiya/",
+      "checkedAt": "2026-12-30T21:09:07.461031Z",
+      "sha256": "6ac0d3594f8d486b79b4c5705cdc58a21fdf0b8e8561dc6f54451e4346b50113",
+      "bytes": 267144,
+      "locators": ["/html/body/div[3]/div[3]/div/main/div[3]/div[2]/p"],
+      "sourceYear": 2027,
+      "campaign": 2027,
+      "status": "pending_review",
+      "reason": "Колледж сообщает, что информацию о приёмной комиссии разместит после 1 марта 2027 года.",
+      "reviewAfter": "2027-03-01"
+    },
+    {
+      "slug": "college-106140",
+      "issuer": "Ростовский базовый медицинский колледж",
+      "url": "https://www.rbmk-rnd.ru/abiturientu/",
+      "checkedAt": "2026-12-30T21:09:04.494560Z",
+      "sha256": "23c4127c418508dccdfb69e3d373864f26b88deb01edda859e3fdab8ffebf82d",
+      "bytes": 341424,
+      "locators": [
+        "/html/body/div[3]/div[3]/div/main/div[4]/div[2]/a/p",
+        "/html/body/div[3]/div[3]/div/main/div[4]/div[12]/a[2]/p",
+        "/html/body/div[3]/div[3]/div/main/div[4]/div[12]/a[3]/p"
+      ],
+      "sourceYear": 2026,
+      "campaign": 2027,
+      "status": "pending_review",
+      "reason": "Анонс 2027 года соседствует с двумя ссылками на бюджетные места и договоры 2026/27 года.",
+      "reviewAfter": "2027-03-01"
+    },
+    {
+      "slug": "college-106148",
+      "issuer": "Ростовский-на-Дону автодорожный колледж",
+      "url": "https://radk61.ru/abitur/kontrnumber/",
+      "checkedAt": "2026-12-30T21:08:37.329483Z",
+      "sha256": "edeb1e6b167381b45a12ff5938f2fc41c912f2c20290e11bb0a908553d3f33e6",
+      "bytes": 286530,
+      "locators": [
+        "/html/body/div[1]/div[1]/div/div/main/article/div/div/div/section[2]/div/div/div/div[1]/div/div/h5[1]"
+      ],
+      "sourceYear": 2026,
+      "campaign": 2027,
+      "status": "pending_review",
+      "reason": "Заголовок таблицы указывает на бюджетный набор 2026/27 года."
+    },
+    {
+      "slug": "college-106136",
+      "issuer": "Новочеркасский медицинский колледж",
+      "url": "https://novmedkol.ru/applicants/kontrolnye-tsifry-priema.php",
+      "checkedAt": "2026-12-30T21:08:55.173170Z",
+      "sha256": "4ea821a9421be8ba8a7d8243debacecad9d17c731b509df23311bcb5577e0865",
+      "bytes": 84566,
+      "locators": ["/html[1]/body/div/section/div/div/div/div[2]/div/h3[1]"],
+      "sourceYear": 2026,
+      "campaign": 2027,
+      "status": "pending_review",
+      "reason": "Общий заголовок таблицы бюджетных и платных мест указывает на приём 2026/27 года."
+    },
+    {
+      "slug": "college-103704",
+      "issuer": "Воронежская специальная музыкальная школа (колледж)",
+      "url": "https://vsmh.edu-sites.ru/postupayushim",
+      "checkedAt": "2026-12-30T21:10:51.981209Z",
+      "sha256": "581654290df5246e8ab0d8d88a32d312c481462191bb81374b916903f07154be",
+      "bytes": 57165,
+      "locators": ["/html/body/div[1]/div[3]/main/div/div/article/div[2]/p[5]"],
+      "sourceYear": 2027,
+      "campaign": 2027,
+      "status": "pending_review",
+      "reason": "В абзаце о количестве мест СПО на 2027 год после заголовка указан прочерк без числа и без ссылок. Соседние сведения касаются приёма в 1 и 5 классы."
+    },
+    {
+      "slug": "college-103707",
+      "issuer": "Воронежское художественное училище (техникум) имени Николая Николаевича Ге",
+      "url": "https://vhu-vrn.ru/abiturientam/pravila-priema-74856.html",
+      "checkedAt": "2026-12-30T21:08:40.948962Z",
+      "sha256": "120ef105ab40ee3208a4a20952befe63f9d7d6acb5c180a7e48f839b6b9db9c2",
+      "bytes": 30326,
+      "locators": [
+        "/html/body/div[1]/div[4]/div/div/div[2]/div/div[1]/div/p[1]",
+        "/html/body/div[1]/div[4]/div/div/div[2]/div/div[1]/div/p[2]"
+      ],
+      "sourceYear": 2026,
+      "campaign": 2027,
+      "status": "pending_review",
+      "reason": "На странице правил приёма опубликованы ссылки на правила 2027 и приказ Минкультуры №112-ОД от 20 февраля 2026 года о местах на 2026/27. Распределение на 2027/28 страница не подтверждает."
+    }
+  ],
+  "approvedAdmissions": []
+}

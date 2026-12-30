@@ -479,6 +479,48 @@ class HelperTests(unittest.TestCase):
         links = reader.education_links(page, "https://x.ru/sveden/education/", "x.ru")
         self.assertEqual(links, ["https://x.ru/sveden/education/eduop", "https://x.ru/sveden/education/eduaccred"])
 
+    def test_skip_professional_accreditation_in_columns_under_generic_heading(self):
+        page = lxml_html.fromstring("""<html><body>
+          <h1>Образование</h1>
+          <table><tr><th>Код, шифр</th><th>Наименование</th><th>Уровень образования</th>
+          <th>Свидетельство о профессионально-общественной аккредитации</th></tr>
+          <tr><td itemprop="eduCode">01.03.01</td><td itemprop="eduName">Математика</td>
+          <td itemprop="eduLevel">бакалавриат</td><td>12</td></tr></table>
+          <table><tr><th>Код, шифр</th><th>Наименование</th><th>Уровень образования</th>
+          <th>Срок действия общественной аккредитации</th></tr>
+          <tr><td itemprop="eduCode">01.03.01</td><td itemprop="eduName">Математика</td>
+          <td itemprop="eduLevel">бакалавриат</td><td>2028</td></tr></table>
+          <table><tr><th>Код</th><th>Наименование</th><th>Уровень образования</th>
+          <th>Срок действия государственной аккредитации</th></tr>
+          <tr><td itemprop="eduCode">01.03.02</td><td itemprop="eduName">Прикладная математика</td>
+          <td itemprop="eduLevel">бакалавриат</td><td>Бессрочно</td></tr></table>
+          </body></html>""")
+        issues = []
+        rows = list(reader.education_rows(page, "https://x.ru/sveden/education/", issues))
+        self.assertEqual([row["code"] for row, _ in rows], ["01.03.02"])
+        self.assertEqual([i["tableIndex"] for i in issues
+                          if i["kind"] == "public_accreditation_table_skipped"], [0, 1])
+
+    def test_repeated_duration_cells_must_cover_the_selected_forms_and_agree(self):
+        def read(forms, *terms):
+            cells = "".join(f'<td itemprop="learningTerm">{term}</td>' for term in terms)
+            page = lxml_html.fromstring(f"""<main><table>
+              <tr><th>Код</th><th>Наименование</th><th>Уровень</th><th>Формы</th>
+              <th colspan="3">Нормативный срок обучения</th></tr>
+              <tr><td>Очная форма обучения</td><td>Очная- заочная форма обучения</td><td>Заочная форма обучения</td></tr>
+              <tr><td itemprop="eduCode">40.03.01</td><td itemprop="eduName">Юриспруденция</td>
+              <td itemprop="eduLevel">бакалавриат</td><td itemprop="eduForm">{forms}</td>{cells}</tr>
+              </table></main>""")
+            rows = reader.education_rows(page, "https://x.ru/sveden/education/", [])
+            return rows[0][0]["duration"]
+
+        self.assertIsNone(read("очная, заочная", "4 года", "-", "5 лет"))
+        self.assertIsNone(read("очная, заочная", "4 года", "-", "-"))
+        self.assertIsNone(read("очная, заочная", "4 года", "4 года", "-"))
+        self.assertEqual(read("очная, заочная", "4 года", "-", "4 года"), "4 года")
+        self.assertEqual(read("заочная", "-", "-", "5 лет"), "5 лет")
+        self.assertIsNone(read("очная", "2 годв", "-", "-"))
+
     def test_thin_duplicates_and_repeated_profiles_are_dropped(self):
         page = lxml_html.fromstring(f"""<html><body>
           <h2>Информация о реализуемых образовательных программах</h2>

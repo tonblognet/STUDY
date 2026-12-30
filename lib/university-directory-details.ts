@@ -54,6 +54,7 @@ import catalogFillDecember16 from "@/data-sources/russia/fill-2026-12-16.json";
 import catalogFillDecember17 from "@/data-sources/russia/fill-2026-12-17.json";
 import catalogFillDecember29 from "@/data-sources/russia/fill-2026-12-29.json";
 import catalogFillDecember30 from "@/data-sources/russia/fill-2026-12-30.json";
+import catalogFillDecember31 from "@/data-sources/russia/fill-2026-12-31.json";
 import licenseRegistry from "@/data-sources/russia/license-registry-2026-12-30.json";
 import { attachLicenseRegistry } from "@/lib/directory/license-registry";
 import admissionFactsData from "@/data-sources/admissions/facts.json";
@@ -135,6 +136,7 @@ const enrichedProfiles = mergeDirectoryEnrichment(
     ...catalogFillDecember17.profiles,
     ...catalogFillDecember29.profiles,
     ...catalogFillDecember30.profiles,
+    ...catalogFillDecember31.profiles,
   ] as DirectoryEnrichment[],
 );
 

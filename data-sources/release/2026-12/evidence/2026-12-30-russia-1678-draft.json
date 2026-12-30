@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "status": "pending_review",
+  "universitySlug": "russia-1678",
+  "year": 2026,
+  "checkedAt": "2026-12-30T21:13:28.785907Z",
+  "sourceName": "РГУПС",
+  "admissionsUrl": "https://www.rgups.ru/abitur/vo/",
+  "documentTitle": "Контрольные цифры приёма в Ростове-на-Дону в 2026 году",
+  "scope": "Головная площадка Ростов-на-Дону",
+  "sources": {
+    "venue": {
+      "url": "https://www.rgups.ru/abitur/vo/",
+      "retrievedAt": "2026-12-30T21:07:53.622539Z",
+      "sha256": "69ff3dfc1dfc616c440ee49f78aa7cd7c4ec1185121e1f7e786fbe16da1331fe",
+      "sha256Basis": "response-bytes",
+      "kind": "html",
+      "title": "РГУПС. Высшее образование, приём 2026"
+    },
+    "rules": {
+      "url": "https://www.rgups.ru/site/assets/files/93923/pravila_priema_vo_2026_podpisan.pdf",
+      "retrievedAt": "2026-12-30T21:08:54.711128Z",
+      "sha256": "e0bd483744e88e40d9361a73499e7ad6892a57f186f4242e4333492742149e7c",
+      "sha256Basis": "response-bytes",
+      "kind": "pdf",
+      "title": "РГУПС. Правила приёма в 2026 году"
+    },
+    "plan": {
+      "url": "https://www.rgups.ru/site/assets/files/93923/ktcp_vo_s_kvotami_rostov.pdf",
+      "retrievedAt": "2026-12-30T21:11:30.280013Z",
+      "sha256": "a3979adb88e168830c22bf237891f50de26902fe80e72a31340a83466303924d",
+      "sha256Basis": "response-bytes",
+      "kind": "pdf",
+      "title": "РГУПС. Контрольные цифры приёма в Ростове-на-Дону в 2026 году"
+    },
+    "license": {
+      "url": "https://www.rgups.ru/site/assets/files/30719/reestrovaia_vypiska_23_03_26.pdf",
+      "retrievedAt": "2026-12-30T21:11:36.946583Z",
+      "sha256": "401314b82d56cb7af8d02bd83fa8d2b5c2b6f0911aa026f2f7a703917c0cdd02",
+      "sha256Basis": "response-bytes",
+      "kind": "pdf",
+      "title": "РГУПС. Выписка из реестра лицензий"
+    },
+    "accreditation": {
+      "url": "https://www.rgups.ru/site/assets/files/204662/akkreditatciia_27_10_26.pdf",
+      "retrievedAt": "2026-12-30T21:11:38.656912Z",
+      "sha256": "29a84b89173f969d20a2509f93da1a67cd26d4e52dceec3289fa5dacc10b5a4d",
+      "sha256Basis": "response-bytes",
+      "kind": "pdf",
+      "title": "РГУПС. Выписка из реестра государственной аккредитации"
+    },
+    "hostel": {
+      "url": "https://www.rgups.ru/university/structure/structural-units/studgorodok/",
+      "retrievedAt": "2026-12-30T21:08:42.865861Z",
+      "sha256": "31d766daa7f3b8883eb896a67a06ff6c70bf5075ba0df04c190b63cb8adabc1f",
+      "sha256Basis": "response-bytes",
+      "kind": "html",
+      "title": "РГУПС. Общежития"
+    },
+    "military": {
+      "url": "https://www.rgups.ru/university/structure/academic-units/vuc/",
+      "retrievedAt": "2026-12-30T21:10:19.790056Z",
+      "sha256": "86eddfbe5776f5eb654c175290d0f7fcb0b635f9d2c1db462a9a802fec7456d9",
+      "sha256Basis": "response-bytes",
+      "kind": "html",
+      "title": "РГУПС. Военный учебный центр"
+    },
+    "dates": {
+      "url": "https://www.rgups.ru/abitur/vo/sroki-priema-dokumentov/",
+      "retrievedAt": "2026-12-30T21:09:30.601295Z",
+      "sha256": "598dd3497e3a35b4b33be8b3907bb894581b54daac16db4843b755b6112f3c59",
+      "sha256Basis": "response-bytes",
+      "kind": "html",
+      "title": "РГУПС. Сроки приёма документов на высшее образование в 2026 году"
+    },
+    "cost": {
+      "url": "https://www.rgups.ru/sved-obr/stoimost-oplaty-za-obuchenie-645/",
+      "retrievedAt": "2026-12-30T21:11:35.471195Z",
+      "sha256": "d244cbfb42b82b8b2ee333255f20e80b6d46c67674044d25d60423bb7610e4de",
+      "sha256Basis": "response-bytes",
+      "kind": "html",
+      "title": "РГУПС. Стоимость обучения"
+    }
+  },
+  "programs": [],
+  "additionalRows": [],
+  "verification": {
+    "license": {
+      "number": "Л035-00115-61/00119916",
+      "asOf": "2026-03-23",
+      "locator": "С. 1, пункты 1–2. Действующая на дату выписки"
+    },
+    "accreditation": {
+      "number": "А007-00115-61/01091249",
+      "asOf": "2026-10-27",
+      "locator": "Пункты 1, 8 и 9, срок и перечень программ"
+    },
+    "hostel": "Количество мест в общежитиях для иногородних, поступающих для обучения по программам высшего образования – 1244."
+  },
+  "issues": [
+    "Сведения в реестровых выписках действуют на дату выписки. Аккредитация требует проверки состава конкретных программ.",
+    "Утверждённые условия 2027/28 в проверенных разделах не найдены. Год набора 2026 нельзя заменять вторым годом учебного периода.",
+    "Учитывать только головной вуз в Ростове-на-Дону. Планы филиалов и техникумов опубликованы отдельно. Перечень направлений без явной привязки года и прошлогоднего проходного нельзя связывать с конкретным годом по умолчанию."
+  ]
+}
