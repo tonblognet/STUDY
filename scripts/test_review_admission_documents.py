@@ -2,6 +2,7 @@
 
 from io import BytesIO
 from unittest import TestCase
+from unittest.mock import patch
 from openpyxl import Workbook
 from docx import Document
 from review_admission_documents import extract, review, digest
@@ -25,6 +26,59 @@ def html(*rows):
 
 
 class DocumentTest(TestCase):
+    def split_plan(self, reverse=False, year=2027, merged=False):
+        book = Workbook()
+        sheet = book.active
+        sheet.title = "Форма"
+        sheet.append(["Специальность", "Форма", f"КЦП на {year} год", None, "Заявления"])
+        sheet.merge_cells("C1:D1")
+        labels = ["Бюджет 9 класс", "Бюджет 11 класс"]
+        counts = [35, 15]
+        if reverse:
+            labels.reverse()
+            counts.reverse()
+        sheet.append([None, None, *labels, "Подано на бюджет"])
+        sheet.append(["31.02.01 Лечебное дело", "Очная", *counts, 234])
+        sheet.append(["31.02.01 Лечебное дело", "Заочная", "=5+1", 0, 58])
+        if merged:
+            sheet.merge_cells("C3:C4")
+        book.create_sheet("Данные").append(["31.02.01 Тест", "Очная", 999, 999])
+        stream = BytesIO()
+        book.save(stream)
+        config = source(format="xlsx", columns={}, xlsxPlan={
+            "sheet": "Форма", "referenceSheets": ["Данные"], "headerRows": [1, 2],
+            "group": "Специальность", "form": "Форма", "heading": "КЦП на 2027 год",
+            "budgetPlaces": {"9": "Бюджет 9 класс", "11": "Бюджет 11 класс"},
+        })
+        return config, stream.getvalue()
+
+    def test_split_plan_tracks_grade_and_form_and_excludes_reference_rows(self):
+        for reverse in (False, True):
+            report = extract(*self.split_plan(reverse))
+            self.assertEqual(len(report["locations"]), 2)
+            self.assertEqual(report["referenceSheets"], ["Данные"])
+            self.assertEqual([(r["grade"], r["form"], r["value"]) for r in report["candidates"]],
+                             [(9, "очная", 35), (11, "очная", 15),
+                              (9 if reverse else 11, "заочная", 0)])
+            self.assertTrue(all(r["locator"].startswith("Форма, row ") for r in report["candidates"]))
+            self.assertEqual(len(review([report, report])["sources"]), 1)
+
+    def test_plan_rejects_mismatched_year_merged_seats_and_application_counts(self):
+        self.assertFalse(extract(*self.split_plan(year=2026))["candidates"])
+        self.assertEqual([r["value"] for r in extract(*self.split_plan(merged=True))["candidates"]], [15, 0])
+        src, raw = self.split_plan()
+        src["xlsxPlan"]["budgetPlaces"]["9"] = "Подано на бюджет"
+        self.assertFalse(extract(src, raw)["candidates"])
+
+    def test_scanned_rows_never_produce_automatic_values(self):
+        with patch("review_admission_documents.sections", return_value=[
+            ("page 5", [HEADER, ROW], True), ("page 6", [], True)
+        ]):
+            report = extract(source(format="pdf", ocr=True), b"fixture")
+        self.assertFalse(report["candidates"])
+        self.assertTrue(report["locations"][0]["ocr"])
+        self.assertIn(["page 6", "empty_ocr"], report["issues"])
+
     def test_exact_column_mapping_survives_reordering(self):
         raw = html(HEADER, ROW, [*ROW[:2], "Заочная", "0", "2027"],
                    [*ROW[:3], "40", "2026/27"], [*ROW[:3], "-", "2027"])

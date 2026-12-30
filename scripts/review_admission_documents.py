@@ -89,7 +89,82 @@ async def windows_ocr(page):
         bitmap.close()
 
 
-def sections(src, raw):
+def plan_rows(sheet, plan, raw, year, issues):
+    """Match two named header levels. Only actual Excel merges establish a common parent."""
+    from openpyxl.utils import get_column_letter, range_boundaries
+    from xml.etree import ElementTree
+
+    top, bottom = plan["headerRows"]
+    grades = plan["budgetPlaces"]
+    if (not all(type(n) is int for n in (top, bottom)) or not 1 <= top < bottom <= 100 or
+            not grades or set(grades) - {"9", "11"} or
+            len(set(map(clean, grades.values()))) != len(grades)):
+        raise ValueError("Invalid plan header or grades")
+    title = sheet.title
+    header = list(sheet.iter_rows(min_row=1, max_row=bottom, values_only=True))
+    if len(header) < bottom:
+        issues.append([title, "missing_header"])
+        return
+    upper, lower = [list(map(clean, header[n - 1])) for n in (top, bottom)]
+    heading = clean(plan["heading"])
+    if (YEAR.findall(heading) != [str(year)] or
+            not re.search(r"кцп|контрольные цифры|план приема", heading) or
+            any(re.search(r"заявлен|зачислен|итог", clean(h)) for h in [heading, *grades.values()])):
+        issues.append([title, "ambiguous_plan"])
+        return
+    def unique(fields, key):
+        return fields.index(key) if key and fields.count(key) == 1 else None
+    group = unique(upper, clean(plan["group"]))
+    form = unique(upper, clean(plan["form"]))
+    parent = unique(upper, heading)
+    columns = {grade: unique(lower, clean(label)) for grade, label in grades.items()}
+    if None in [group, form, parent, *columns.values()] or group == form:
+        issues.append([title, "missing_header"])
+        return
+    # Read-only worksheets don't expose merge ranges. Inspect their XML without
+    # expanding the worksheet or evaluating cached formulas and external links.
+    spans = []
+    with ZipFile(BytesIO(raw)) as archive, archive.open(sheet._worksheet_path) as xml:
+        for _, element in ElementTree.iterparse(xml):
+            if element.tag.endswith("}mergeCell"):
+                spans.append(range_boundaries(element.attrib["ref"]))
+                if len(spans) > MAX_ROWS:
+                    raise ValueError("Too many merged ranges")
+            element.clear()
+    right = next((x2 for x1, y1, x2, y2 in spans
+                  if x1 == parent + 1 and y1 == top and y2 < bottom), parent + 1)
+    for grade, col in columns.items():
+        if (not parent <= col < right or col in (group, form) or
+                not re.search(rf"(?<!\d){grade}\s*класс", lower[col]) or "бюджет" not in lower[col] or
+                "внебюджет" in lower[col]):
+            issues.append([title, "ambiguous_grade"])
+            return
+    # Reject every part of a merged seat count, including its top-left cell.
+    merged = set()
+    for x1, y1, x2, y2 in sorted(spans, key=lambda span: span[1]):
+        if y2 > MAX_ROWS or x2 > MAX_FIELDS:
+            raise ValueError("Merged range exceeds limits")
+        for col in columns.values():
+            if x1 <= col + 1 <= x2 and y2 >= bottom:
+                if y1 <= bottom:
+                    issues.append([title, "ambiguous_header"])
+                    return
+                for row in range(y1, y2 + 1):
+                    if (row, col) in merged:
+                        raise ValueError("Overlapping merged ranges")
+                    merged.add((row, col))
+    for number, row in enumerate(sheet.iter_rows(min_row=bottom + 1, values_only=True), bottom + 1):
+        if number > MAX_ROWS or len(row) > MAX_FIELDS:
+            raise ValueError("Sheet exceeds size limit")
+        if not CODE.search(clean(row[group])):
+            continue
+        for grade, col in sorted(columns.items(), key=lambda item: int(item[0])):
+            count = None if (number, col) in merged else row[col]
+            yield (f"{title}, row {number}", f"{get_column_letter(col + 1)}{number}",
+                   [row[group], row[form], grade, count])
+
+
+def sections(src, raw, report):
     kind = src["format"]
     if kind == "html":
         from lxml import html
@@ -121,12 +196,26 @@ def sections(src, raw):
             from openpyxl import load_workbook
             book = load_workbook(BytesIO(raw), read_only=True, data_only=False, keep_links=False)
             try:
+                plan = src.get("xlsxPlan")
+                if plan:
+                    references = plan.get("referenceSheets", [])
+                    if (plan["sheet"] in references or not set(references) <= set(book.sheetnames)
+                            or plan["sheet"] not in book.sheetnames or book[plan["sheet"]].sheet_state != "visible"):
+                        raise ValueError("Invalid plan sheet selection")
+                    report["referenceSheets"] = references
                 for index, sheet in enumerate(book, 1):
                     if sheet.sheet_state != "visible":
                         continue
+                    if plan and sheet.title != plan["sheet"]:
+                        if sheet.title not in references:
+                            report["issues"].append([f"sheet {index}", "unreviewed_sheet"])
+                        continue
                     if (sheet.max_column or 0) > MAX_FIELDS or (sheet.max_row or 0) > MAX_ROWS:
                         raise ValueError("Sheet exceeds size limit")
-                    yield f"sheet {index}", sheet.values, False
+                    if plan:
+                        yield sheet.title, plan_rows(sheet, plan, raw, src["year"], report["issues"]), False
+                    else:
+                        yield f"sheet {index}", sheet.values, False
             finally:
                 book.close()
     elif kind == "pdf":
@@ -177,20 +266,29 @@ def extract(src, raw):
                      selected.keys() - METRICS - {"code", "group", "form", "year", "campus", "grade"} or
                      not METRICS.intersection(selected) or len(set(map(clean, selected.values()))) != len(selected)):
         raise ValueError("Invalid or ambiguous column mapping")
+    plan = src.get("xlsxPlan")
+    if plan and (src["format"] != "xlsx" or selected or src.get("sections")):
+        raise ValueError("Use xlsxPlan only with a dedicated workbook selection")
+    report["issues"] = issues
     total = 0
-    for section, rows, scanned in sections(src, raw):
+    for section, rows, scanned in sections(src, raw, report):
         if src.get("sections") and section not in src["sections"]:
             continue
         header = None
         found = False
+        has_text = False
         if scanned:
             issues.append([section, "check_ocr" if src.get("ocr") else "needs_ocr"])
         for number, values in enumerate(rows, 1):
             total += 1
             if total > MAX_ROWS or len(values) > MAX_FIELDS:
                 raise ValueError("Document exceeds review limits")
-            fields = list(map(clean, values))
             locator = f"{section}, row {number}"
+            if plan:
+                locator, cell, values = values
+                header = {"code": 0, "group": 0, "form": 1, "grade": 2, "budgetPlaces": 3}
+            fields = list(map(clean, values))
+            has_text |= any(fields)
             if selected and all(clean(v) in fields for v in selected.values()):
                 header = None
                 if any(fields.count(clean(v)) != 1 for v in selected.values()):
@@ -204,8 +302,11 @@ def extract(src, raw):
             if not codes:
                 continue
             years = sorted(set(int(y) for y in YEAR.findall(text)))
-            locations.append({"locator": locator, "codes": codes, "years": years, "ocr": scanned})
-            if not selected or not header or scanned:
+            if not plan or not locations or locations[-1]["locator"] != locator:
+                locations.append({"locator": locator, "codes": codes, "years": years, "ocr": scanned})
+            if plan:
+                locator += f", {cell}"
+            if not header or scanned:
                 continue
             if max(header.values()) >= len(fields):
                 issues.append([locator, "short_row"])
@@ -223,7 +324,7 @@ def extract(src, raw):
             if "grade" in data and data["grade"] not in ("9", "11"):
                 issues.append([locator, "ambiguous_grade"])
                 continue
-            for metric in sorted(METRICS.intersection(selected)):
+            for metric in sorted(METRICS.intersection(header)):
                 value = data[metric].replace(" ", "")
                 if not re.fullmatch(r"[0-9]{1,8}", value) or (
                         metric.endswith("Passing") and not 1 <= int(value) <= 1010):
@@ -232,8 +333,11 @@ def extract(src, raw):
                 # Never store free-form cell contents (potential personal data).
                 identity = [data["group"], data.get("campus"), data.get("grade")]
                 candidates.append({"locator": locator, "code": code[0], "form": form,
+                                   **({"grade": int(data["grade"])} if "grade" in data else {}),
                                    "groupSha256": digest(json.dumps(identity).encode()),
                                    "metric": metric, "value": int(value)})
+        if scanned and src.get("ocr") and not has_text:
+            issues.append([section, "empty_ocr"])
         if selected and not found and section.startswith(("sheet ", "table ")):
             issues.append([section, "missing_header"])
     if not locations:
