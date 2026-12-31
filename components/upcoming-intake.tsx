@@ -9,6 +9,7 @@ import type { Program } from "@/lib/data";
 import { useUserState } from "./user-state-provider";
 import { formatDate } from "@/lib/ui/format";
 import { Hint } from "./hint";
+import { SourceLine } from "./source-line";
 
 export function UpcomingIntake({
   intake,
@@ -19,8 +20,14 @@ export function UpcomingIntake({
 }) {
   const { deviceScope } = useUserState();
   const [values, setValues] = useState<Record<string, string>>({});
-  const { source, year, applicationsOpen, applicationsClose, requirements } =
-    intake;
+  const {
+    source,
+    year,
+    applicationsOpen,
+    applicationsClose,
+    requirements,
+    achievements,
+  } = intake;
   const scores = Object.fromEntries(
     Object.entries(values)
       .filter(([, raw]) => /^\d{1,3}$/.test(raw) && Number(raw) <= 100)
@@ -156,6 +163,35 @@ export function UpcomingIntake({
             <p role="status">
               Сумма ЕГЭ · <strong>{match.consideredScore}</strong>
             </p>
+          )}
+          {achievements && intake.places !== 0 && (
+            <div>
+              <div className="with-hint">
+                <p>
+                  Общие достижения ·{" "}
+                  <strong>
+                    {achievements.maximum > 0 && "до "}
+                    {achievements.maximum}{" "}
+                    {achievements.maximum === 1 ? "балла" : "баллов"}
+                  </strong>
+                </p>
+                <Hint label="Как учесть общие достижения">
+                  {achievements.maximum > 0
+                    ? "В подборе укажи баллы для этого вуза и вида финансирования. Они входят в конкурсную сумму."
+                    : "В этом конкурсе вуз не добавляет баллы за общие достижения."}{" "}
+                  Минимумы ЕГЭ проверяются отдельно.
+                  <br />
+                  {achievements.source.section}
+                  <br />
+                  Проверено {formatDate(achievements.source.checkedAt)}.
+                </Hint>
+              </div>
+              <SourceLine
+                year={year}
+                url={achievements.source.url}
+                label="Правила учёта достижений"
+              />
+            </div>
           )}
           {intake.places !== 0 && !invalid && (
             <Link

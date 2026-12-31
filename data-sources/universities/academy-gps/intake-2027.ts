@@ -83,6 +83,17 @@ export function gpsPaidIntake(code: string, form: string) {
     status: "verified",
     funding: "paid",
     path: "ege",
+    achievements: {
+      year: 2027,
+      status: "verified",
+      maximum: 10,
+      source: {
+        ...reviewed,
+        checkedAt: "2026-12-31T00:12:18.607Z",
+        section:
+          "Правила приёма № 849, п. 1.8, с. 5–6, приложение 1, с. 54, примечание 1. Общие индивидуальные достижения.",
+      },
+    },
     applicationsOpen: evidence.campaign2027.dates.paidFullTimeApplicationsOpen,
     applicationsClose: full
       ? evidence.campaign2027.dates.paidFullTimeEgeApplicationsClose

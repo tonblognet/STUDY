@@ -23,6 +23,15 @@ const exam = z.strictObject({
   minimum: z.int().min(0).max(100),
 });
 const examGroup = z.array(exam).min(1).max(10);
+const intakeSource = z.strictObject({
+  url: z.httpUrl().refine((value) => {
+    const parsed = URL.parse(value);
+    return parsed !== null && !parsed.username && !parsed.password;
+  }),
+  section: z.string().trim().min(1),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  checkedAt: z.iso.datetime(),
+});
 
 // A separately published set of rules, never a fallback for the base year's
 // prices, intake, additional exams or outcomes. Each group is one required choice.
@@ -34,6 +43,15 @@ export const nextIntakeSchema = z
     // Only the count for this exact competition in the cited intake document.
     // For budget admissions use the general competition, excluding quotas.
     places: z.int().nonnegative().optional(),
+    // General achievements only. Target quotas and pilot bonuses are separate.
+    achievements: z
+      .strictObject({
+        year: z.int(),
+        status: z.literal("verified"),
+        maximum: z.int().min(0).max(10),
+        source: intakeSource,
+      })
+      .optional(),
     path: z.literal("ege"),
     applicationsOpen: z.iso.date(),
     applicationsClose: z.iso.date(),
@@ -52,15 +70,11 @@ export const nextIntakeSchema = z
         section: z.string().trim().min(1),
       })
       .optional(),
-    source: z.strictObject({
-      url: z.httpUrl(),
-      section: z.string().min(1),
-      sha256: z.string().regex(/^[0-9a-f]{64}$/),
-      checkedAt: z.iso.datetime(),
-    }),
+    source: intakeSource,
   })
   .refine(
     (row) =>
+      (!row.achievements || row.achievements.year === row.year) &&
       (!row.comparableWith ||
         (row.comparableWith.year === row.year - 1 &&
           row.comparableWith.funding === row.funding)) &&

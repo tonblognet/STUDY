@@ -70,7 +70,8 @@
       "sha256": "71ce25163ed4f164abd4c95a275708a5d61c9364c9c3278f95e40d8c5d485f80",
       "kind": "pdf",
       "title": "КИУ. Правила приёма 2027/28, приказ № 123 от 22.12.2026",
-      "sha256Basis": "response-bytes"
+      "sha256Basis": "response-bytes",
+      "sourceYear": 2027
     },
     "kiue27": {
       "url": "https://org.kiu39.ru/abitur/files/kek/Prikaz_ob_utv._perechnya_VI_No_128_(s_prilogheniyami)_22.12.2026(2).pdf",
@@ -289,6 +290,17 @@
           "section": "План приёма, строка 1 (27ВГБОЗ). ЕГЭ после 11 классов, строки 3, 5, 7, 9 таблицы вступительных испытаний с учётом шапки. Раздел «Сроки проведения приема на обучение», договор без внутренних испытаний до 16:00 мск. Правила приёма, п. 94.",
           "sha256": "2ff12db1730fa5f9f023bec63f4e00a4f903fec04be8cefe94e24ac6a93b77c3",
           "checkedAt": "2026-12-30T20:23:50.017363Z"
+        },
+        "achievements": {
+          "year": 2027,
+          "status": "verified",
+          "maximum": 10,
+          "source": {
+            "url": "https://org.kiu39.ru/abitur/files/aia/Prikaz_ob_utv._Pravil_priema_-_bakalavriat_i_magistratura_2027-2028_No_123_(s_prilogheniem)_22.12.2026(2).pdf",
+            "sha256": "71ce25163ed4f164abd4c95a275708a5d61c9364c9c3278f95e40d8c5d485f80",
+            "checkedAt": "2026-12-30T20:24:24.944710Z",
+            "section": "Правила приёма, приказ № 123 от 22.12.2026, п. 8, с. 6, п. 46.1, с. 13. Общие индивидуальные достижения."
+          }
         }
       }
     },
@@ -392,6 +404,17 @@
           "section": "План приёма, строка 3 (27ВМБОЗ). ЕГЭ после 11 классов, строки 41, 43, 45, 47 таблицы вступительных испытаний с учётом шапки. Раздел «Сроки проведения приема на обучение», договор без внутренних испытаний до 16:00 мск. Правила приёма, п. 94.",
           "sha256": "2ff12db1730fa5f9f023bec63f4e00a4f903fec04be8cefe94e24ac6a93b77c3",
           "checkedAt": "2026-12-30T20:23:50.017363Z"
+        },
+        "achievements": {
+          "year": 2027,
+          "status": "verified",
+          "maximum": 10,
+          "source": {
+            "url": "https://org.kiu39.ru/abitur/files/aia/Prikaz_ob_utv._Pravil_priema_-_bakalavriat_i_magistratura_2027-2028_No_123_(s_prilogheniem)_22.12.2026(2).pdf",
+            "sha256": "71ce25163ed4f164abd4c95a275708a5d61c9364c9c3278f95e40d8c5d485f80",
+            "checkedAt": "2026-12-30T20:24:24.944710Z",
+            "section": "Правила приёма, приказ № 123 от 22.12.2026, п. 8, с. 6, п. 46.1, с. 13. Общие индивидуальные достижения."
+          }
         }
       }
     }

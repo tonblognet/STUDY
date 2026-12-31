@@ -1,4 +1,4 @@
-import { nextIntakeSchema } from "./next-intake";
+import { nextIntakeSchema, type NextIntake } from "./next-intake";
 import type { Program } from "@/lib/data";
 import type {
   DataStatus,
@@ -56,6 +56,7 @@ import miit from "@/data-sources/release/2026-12/evidence/2026-12-29-miit-admiss
  */
 export type PackageSource = {
   url: string;
+  sourceYear?: number | null;
   kind: string;
   title: string;
   retrievedAt: string;
@@ -249,15 +250,20 @@ export function packagePrograms(pkg: ProgramsPackage): ProgramInput[] {
       row.nextIntake === undefined
         ? undefined
         : nextIntakeSchema.parse(row.nextIntake);
+    const publishedSource = (source: NextIntake["source"], year?: number) =>
+      Object.values(pkg.sources).some(
+        (src) =>
+          (year === undefined || src.sourceYear === year) &&
+          src.url === source.url &&
+          src.sha256 === source.sha256 &&
+          src.retrievedAt === source.checkedAt,
+      );
     if (
       nextIntake &&
       (nextIntake.year <= pkg.year ||
-        !Object.values(pkg.sources).some(
-          (src) =>
-            src.url === nextIntake.source.url &&
-            src.sha256 === nextIntake.source.sha256 &&
-            src.retrievedAt === nextIntake.source.checkedAt,
-        ))
+        !publishedSource(nextIntake.source) ||
+        (nextIntake.achievements &&
+          !publishedSource(nextIntake.achievements.source, nextIntake.year)))
     ) {
       throw new Error("Не подтверждён источник следующей кампании " + row.slug);
     }

@@ -40,6 +40,12 @@ function scopedCatalog(...slugs: string[]): CatalogSnapshot {
 }
 
 describe("catalog publication boundaries", () => {
+  it("checks the university domain for a separate achievement limit source", () => {
+    const snapshot = scopedCatalog("russia-2064");
+    const rules = snapshot.programs[0].nextIntake!.achievements!;
+    rules.source.url = "https://example.org/rules.pdf";
+    expect(() => parseCatalog(snapshot)).toThrow(/Неофициальный источник/);
+  });
   it("validates the full source URL and distinguishes credentials from @ in a path", () => {
     const schema = sourcedSchema(z.number());
     const valid = (sourceUrl: string) =>

@@ -576,6 +576,8 @@ export function parseCatalog(input: unknown): CatalogSnapshot {
       if (row.nextIntake.year <= row.trust.dataYear)
         errors.push(`Неверный год следующего приёма: ${row.slug}`);
       official(row.universitySlug, row.nextIntake.source.url);
+      if (row.nextIntake.achievements)
+        official(row.universitySlug, row.nextIntake.achievements.source.url);
     }
     for (const [value, fact] of [
       [row.budgetPlaces, row.budgetPlacesValue],

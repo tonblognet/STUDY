@@ -176,7 +176,13 @@ function intakeInput(
       status: rules ? "not_applicable" : "not_published",
     },
     dviMax: unknown,
-    individualAchievementsMax: unknown,
+    individualAchievementsMax: rules?.achievements
+      ? {
+          year: rules.achievements.year,
+          status: rules.achievements.status,
+          value: rules.achievements.maximum,
+        }
+      : unknown,
     passingScoreValue:
       funding === "budget" && reference
         ? reference

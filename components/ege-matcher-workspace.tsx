@@ -2,6 +2,8 @@
 import { FundingSelect } from "./funding-select";
 import { ForeignLanguageSelect } from "./foreign-language-select";
 import { Hint } from "@/components/hint";
+import { SourceLine } from "./source-line";
+import { counted, sourceHost } from "@/lib/ui/format";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -60,6 +62,77 @@ type WorkspaceProps = {
   fromScout?: string;
   fromIntake?: string;
 };
+
+type AchievementEntry = { key: string; input: string };
+
+// groupMatches applies one score set to every row. Only a shared, verified
+// rule can be used here, even if a single university is selected.
+export function intakeAchievementField(
+  programs: Program[],
+  { year, university, referenceFunding }: AdmissionFilters,
+  scoreSetId: string,
+  entry: AchievementEntry | null,
+  subjects: readonly string[] = [],
+  foreignLanguage?: string,
+) {
+  if (year !== 2027 || university === "all" || !referenceFunding) return null;
+  const first = programs[0];
+  const rule = first?.nextIntake?.achievements;
+  if (
+    !rule ||
+    !Number.isInteger(rule.maximum) ||
+    rule.maximum <= 0 ||
+    rule.maximum > 10 ||
+    !sourceHost(rule.source.url) ||
+    !/^[0-9a-f]{64}$/.test(rule.source.sha256)
+  )
+    return null;
+  const shared = programs.every((program) => {
+    const intake = program.nextIntake;
+    const limit = intake?.achievements;
+    return (
+      program.universitySlug === university &&
+      program.trust.dataYear !== year &&
+      intake?.year === year &&
+      intake.status === "verified" &&
+      intake.path === "ege" &&
+      intake.funding === referenceFunding &&
+      intake.places !== 0 &&
+      limit?.year === year &&
+      limit.status === "verified" &&
+      limit.maximum === rule.maximum &&
+      limit.source.url === rule.source.url &&
+      limit.source.sha256 === rule.source.sha256
+    );
+  });
+  if (!shared) return null;
+  const key = JSON.stringify([
+    year,
+    university,
+    referenceFunding,
+    scoreSetId,
+    // A single university may credit the same essay only on certain profiles.
+    programs.map((program) => program.slug).sort(),
+    [...subjects].sort(),
+    foreignLanguage,
+    rule.maximum,
+    rule.source.url,
+    rule.source.sha256,
+  ]);
+  const input = entry?.key === key ? entry.input : "";
+  const points = Number(input);
+  return {
+    key,
+    university: first.universityShort,
+    maximum: rule.maximum,
+    url: rule.source.url,
+    input,
+    points:
+      Number.isInteger(points) && points >= 0 && points <= rule.maximum
+        ? points
+        : null,
+  };
+}
 
 const subscribe = () => () => {};
 export function EgeMatcherWorkspace(props: WorkspaceProps) {
@@ -163,15 +236,28 @@ function Workspace({
     [programs, filters, onlySuggested, draft],
   );
 
+  // This input belongs to the current calculation only, never to the saved
+  // profile, public filters, or the draft transferred from another page.
+  const [entry, setEntry] = useState<AchievementEntry | null>(null);
+  const achievements = intakeAchievementField(
+    filteredPrograms,
+    filters,
+    profile.id,
+    entry,
+    selected,
+    profile.foreignLanguage,
+  );
+  if (entry && entry.key !== achievements?.key) setEntry(null);
+  const points = achievements ? achievements.points : 0;
   const ready =
     selected.length > 0 &&
     selected.every((subject) => profile.scores[subject] !== undefined);
   const matches = useMemo(
     () =>
-      ready
+      ready && points !== null
         ? groupMatches(
             filteredPrograms,
-            upcoming ? { ...profile, individualAchievements: 0 } : profile,
+            upcoming ? { ...profile, individualAchievements: points } : profile,
             referenceFunding,
             year,
           ).filter(
@@ -187,12 +273,13 @@ function Workspace({
       ready,
       year,
       upcoming,
+      points,
     ],
   );
   const visible = matches.filter(
     ({ match }) => category === "all" || match.category === category,
   );
-  const resultKey = JSON.stringify([filters, onlySuggested, profile]);
+  const resultKey = JSON.stringify([filters, onlySuggested, profile, points]);
   const [page, setPage] = useState({ key: "", limit: 24 });
   const visibleLimit = page.key === resultKey ? page.limit : 24;
   const counts = useMemo(
@@ -731,7 +818,61 @@ function Workspace({
               Только программы из ответа Скаута
             </label>
           )}
-          {!ready ? (
+          {achievements && (
+            <div className="cluster">
+              <div className="field">
+                <div className="with-hint">
+                  <label
+                    className="field__label"
+                    htmlFor="match-intake-achievements"
+                  >
+                    Общие достижения · {achievements.university}
+                  </label>
+                  <Hint label="Как учесть достижения">
+                    Укажи только баллы, которые вуз засчитывает на всех
+                    выбранных программах. Они действуют только в текущем расчёте
+                    и не сохраняются в наборе.
+                  </Hint>
+                </div>
+                <input
+                  className="input input--num"
+                  id="match-intake-achievements"
+                  aria-describedby="match-achievements-source"
+                  aria-invalid={points === null}
+                  type="number"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  min={0}
+                  max={achievements.maximum}
+                  value={achievements.input}
+                  onChange={(event) =>
+                    setEntry({
+                      key: achievements.key,
+                      input: event.target.value,
+                    })
+                  }
+                />
+              </div>
+              <div id="match-achievements-source">
+                <p className="field__hint">
+                  Максимум{" "}
+                  {counted(achievements.maximum, ["балл", "балла", "баллов"])} ·{" "}
+                  {referenceFunding === "paid" ? "платное обучение" : "бюджет"}
+                </p>
+                <SourceLine
+                  year={year}
+                  url={achievements.url}
+                  label="Правила учёта достижений"
+                />
+                {points === null && (
+                  <p className="field__error" role="alert">
+                    Введи целое число от 0 до {achievements.maximum}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+          {points === null ? null : !ready ? (
             <div className="state" role="status">
               <h2 className="state__title">
                 {selected.length
@@ -776,7 +917,7 @@ function Workspace({
               </div>
             </>
           )}
-          {ready && visible.length === 0 && (
+          {ready && points !== null && visible.length === 0 && (
             <div className="state" role="status">
               <h3 className="state__title">Нет программ по этим условиям</h3>
               {upcoming && (

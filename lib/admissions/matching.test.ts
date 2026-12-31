@@ -18,6 +18,70 @@ const profile = (
 });
 
 describe("детерминированный подбор", () => {
+  it("прибавляет общие достижения только по проверенным правилам выбранной кампании", () => {
+    const contests = programs.filter((p) => p.nextIntake?.year === 2027);
+    expect(contests).toHaveLength(27);
+    for (const program of contests) {
+      const { funding, requirements } = program.nextIntake!;
+      const scores = profile(
+        Object.fromEntries(
+          requirements.flat().map(({ subject }) => [subject, 100]),
+        ),
+        { individualAchievements: 7 },
+      );
+      const result = matchProgram(program, scores, funding, 2027);
+      expect(result.consideredScore, program.slug).toBe(307);
+      expect(result.margin).toBeNull();
+      expect(
+        matchProgram(
+          program,
+          scores,
+          funding === "paid" ? "budget" : "paid",
+          2027,
+        ).consideredScore,
+      ).toBeNull();
+      const withoutLimit = {
+        ...program,
+        individualAchievementsMax: {
+          value: 10,
+          year: 2026,
+          status: "verified" as const,
+        },
+        nextIntake: { ...program.nextIntake!, achievements: undefined },
+      };
+      expect(
+        matchProgram(withoutLimit, scores, funding, 2027).consideredScore,
+      ).toBeNull();
+      expect(
+        matchProgram(
+          withoutLimit,
+          { ...scores, individualAchievements: 0 },
+          funding,
+          2027,
+        ).consideredScore,
+      ).toBe(300);
+      expect(
+        matchProgram(
+          program,
+          { ...scores, individualAchievements: 11 },
+          funding,
+          2027,
+        ).consideredScore,
+      ).toBeNull();
+    }
+  });
+  it("достижения не компенсируют недобор по обязательному предмету в КИУ", () => {
+    const kiu = programs.find((p) => p.slug === "kiu-38-03-04-evening")!;
+    const scores = profile(
+      { "Русский язык": 54, Обществознание: 70, История: 86 },
+      { individualAchievements: 10 },
+    );
+    const result = matchProgram(kiu, scores, "paid", 2027);
+    expect(result.category).toBe("insufficient");
+    expect(result.missing.join(" ")).toContain("минимум 55");
+    expect(result.margin).toBeNull();
+  });
+
   it("считает только выбранный набор, основу и подтверждённую шкалу", () => {
     const gps = programs.find(
       (p) => p.nextIntake?.year === 2027 && p.code === "40.05.03",

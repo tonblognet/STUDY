@@ -49,6 +49,29 @@ describe("Подтверждённый приём 2027", () => {
     altered.programs[0].nextIntake.source.sha256 = "0".repeat(64);
     expect(() => packagePrograms(altered)).toThrow(/источник/);
   });
+  it("сверяет лимит достижений с отдельным приказом нужного года", () => {
+    const intake = evidence.programs[0].nextIntake;
+    expect(intake.achievements.source.url).toBe(evidence.sources.kiur27.url);
+    expect(intake.achievements.source.url).not.toBe(intake.source.url);
+    for (const change of [
+      { year: 2026 },
+      { maximum: 11 },
+      { maximum: -1 },
+      { maximum: 9.5 },
+      { status: "pending_review" },
+      { source: { ...intake.achievements.source, sha256: "0".repeat(64) } },
+      { source: { ...intake.achievements.source, section: " " } },
+    ]) {
+      const copy = structuredClone(evidence);
+      Object.assign(copy.programs[0].nextIntake.achievements, change);
+      expect(() => packagePrograms(copy)).toThrow();
+    }
+    for (const sourceYear of [2026, null, undefined]) {
+      const stale = structuredClone(evidence);
+      Object.assign(stale.sources.kiur27, { sourceYear });
+      expect(() => packagePrograms(stale)).toThrow(/источник/);
+    }
+  });
   it("отделяет сроки приёма от списка мест подачи документов РАНХиГС", () => {
     expect(new Set(ranepaLocations.map((r) => r.universitySlug)).size).toBe(37);
     expect(ranepaDeadlines()).toHaveLength(2);
