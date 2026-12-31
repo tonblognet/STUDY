@@ -23,7 +23,7 @@ import {
 import { formatRoubles } from "@/lib/ui/format";
 import {
   budgetTotal,
-  collegeGroupCity,
+  collegePlanGroupCity,
   isInstitutionTotal,
   collegePlanLink,
   matchesCollegeGroup,
@@ -362,12 +362,12 @@ export function admissionAnswer(
     const results: Answer["results"] = [];
     for (const { college, plan } of collegePlansForYear(campaignYear)) {
       if (intent.region && intent.region !== college.region) continue;
-      if (intent.city && isInstitutionTotal(plan)) continue;
       const selected = plan.groups.filter(
         (group) =>
           (!intent.city ||
-            normalize(collegeGroupCity(college, group.campus) ?? "") ===
-              normalize(intent.city)) &&
+            normalize(
+              collegePlanGroupCity(college, plan, group.campus) ?? "",
+            ) === normalize(intent.city)) &&
           intent.form !== "online" &&
           matchesCollegeGroup(group, filters) &&
           (!intent.topics.length ||

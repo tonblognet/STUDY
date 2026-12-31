@@ -15,6 +15,25 @@ export function locationKey(value: string) {
   return value.trim().toLocaleLowerCase("ru").replaceAll("ё", "е");
 }
 
+/** Only commit a complete place on blur. Registry prefixes can be omitted
+ * when exactly one settlement matches and there is no literal match. */
+export function exactLocation(
+  query: string,
+  cities: string[],
+  regions: string[],
+) {
+  const term = locationKey(query);
+  if (!term) return;
+  const exact = [...cities, ...regions].find(
+    (label) => locationKey(label) === term,
+  );
+  if (exact) return exact;
+  const candidates = cities.filter(
+    (label) => locationKey(label).replace(/^(?:пгт|с|д)\.\s+/u, "") === term,
+  );
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
+
 export function locationChoices(
   query: string,
   cities: string[],

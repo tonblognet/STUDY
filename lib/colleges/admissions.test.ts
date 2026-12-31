@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { branchesByHead } from "./registry";
 import {
   budgetTotal,
   collegeFilters,
+  collegePlanGroupCity,
   filteredCollegeAdmissions,
   hasCollegeIntake,
   collegeAdmissionsSchema,
@@ -15,6 +17,178 @@ const kotlas = getCollegeAdmissions("college-103176")!;
 const spask = getCollegeAdmissions("college-109725")!;
 
 describe("college admission plans", () => {
+  it("сверяет формы и места основного конкурса Минобразования Нижегородской области", () => {
+    const orders = collegePlansForYear(2027).filter(({ plan }) =>
+      plan.source.url.startsWith("https://minobr.nobl.ru/"),
+    );
+    const groups = orders.flatMap(({ plan }) => plan.groups);
+    expect(orders).toHaveLength(38);
+    expect(groups).toHaveLength(270);
+    expect(budgetTotal(groups)).toBe(8864);
+    expect(budgetTotal(groups.filter((g) => g.form === "Заочная"))).toBe(381);
+    expect(
+      groups.every((g) => g.afterGrade === null && g.nonBudgetPlaces === null),
+    ).toBe(true);
+    // Two entries labelled 25.1.1 in the source identify different professions.
+    const industry = getCollegeAdmissions("college-110680", 2027)!.plan;
+    expect(industry.groups.slice(0, 2).map((g) => g.code)).toEqual([
+      "08.01.28",
+      "13.01.10",
+    ]);
+    expect(budgetTotal(industry.groups)).toBe(612);
+    expect(
+      getCollegeAdmissions("college-105266", 2027)!.plan.additionalSources?.[0]
+        .section,
+    ).toContain("переименовании");
+    const sechenovo = getCollegeAdmissions("college-105272", 2027)!.plan;
+    expect(sechenovo.groups.map((g) => g.code)).toEqual([
+      "13.01.10",
+      "43.01.09",
+      "35.02.16",
+    ]);
+    expect(budgetTotal(sechenovo.groups)).toBe(77);
+    expect(getCollegeAdmissions("college-110472", 2027)).toBeUndefined();
+    expect(
+      getCollegeAdmissions("college-105258", 2027)!.plan.groups,
+    ).toMatchObject([
+      { code: "49.02.01", form: "Очная", afterGrade: null, budgetPlaces: 40 },
+    ]);
+  });
+
+  it("не объединяет названные в приказе филиалы между собой или с головной площадкой", () => {
+    let matched = 0;
+    for (const [slug, branch, city, full, distance] of [
+      ["college-105221", "Краснобаковский филиал", "пгт. Красные Баки", 52, 25],
+      ["college-105237", "Гагинский филиал", "с. Гагино", 50, null],
+      ["college-105265", "Вадский филиал", "с. Вад", 77, null],
+      ["college-110470", "Тонкинский филиал", "пгт. Тонкино", 50, 25],
+      ["college-110470", "Шарангский филиал", "пгт. Шаранга", 76, null],
+    ] as const) {
+      const entry = getCollegeAdmissions(slug, 2027)!;
+      const { plan } = entry;
+      const rows = plan.groups.filter((g) => g.campus === branch);
+      expect(
+        branchesByHead.get(slug)?.find((b) => b.name.startsWith(branch))?.city,
+      ).toBe(city);
+      expect(budgetTotal(rows.filter((g) => g.form === "Очная"))).toBe(full);
+      expect(budgetTotal(rows.filter((g) => g.form === "Заочная"))).toBe(
+        distance,
+      );
+      const selected = filteredCollegeAdmissions(entry, { city });
+      expect(selected?.plan.groups).toEqual(rows);
+      matched += selected!.plan.groups.length;
+      for (const grade of [9, 11] as const)
+        expect(hasCollegeIntake(slug, 2027, { city, grade })).toBe(false);
+    }
+    expect(matched).toBe(14);
+    const { plan } = getCollegeAdmissions("college-110470", 2027)!;
+    const head = { slug: "college-110470", city: "Шахунья" };
+    expect(collegePlanGroupCity(head, plan, null)).toBeNull();
+    expect(collegePlanGroupCity(head, plan, "Вадский филиал")).toBeNull();
+    expect(
+      collegePlanGroupCity(head, { ...plan, year: 2026 }, "Тонкинский филиал"),
+    ).toBeNull();
+    expect(
+      hasCollegeIntake("college-110470", 2027, {
+        city: "Шахунья",
+        code: "39.02.01",
+      }),
+    ).toBe(false);
+  });
+
+  it("разделяет бюджет медколледжей Нижегородской области по классам и форме в 2027 году", () => {
+    const nizhny = getCollegeAdmissions("college-105285", 2027)!;
+    const arzamas = getCollegeAdmissions("college-105280", 2027)!;
+    for (const [entry, total, ninth, eleventh, part] of [
+      [nizhny, 690, 375, 315, 125],
+      [arzamas, 325, 225, 100, 50],
+    ] as const) {
+      const { groups } = entry.plan;
+      expect(budgetTotal(groups)).toBe(total);
+      expect(budgetTotal(groups.filter((g) => g.afterGrade === 9))).toBe(ninth);
+      expect(budgetTotal(groups.filter((g) => g.afterGrade === 11))).toBe(
+        eleventh,
+      );
+      expect(groups.filter((g) => g.form === "Очно-заочная")).toMatchObject([
+        { code: "34.02.01", afterGrade: 11, budgetPlaces: part },
+      ]);
+      expect(
+        hasCollegeIntake(entry.slug, 2027, { grade: 9, form: "part" }),
+      ).toBe(false);
+      expect(hasCollegeIntake(entry.slug, 2027, { funding: "paid" })).toBe(
+        false,
+      );
+      expect(
+        hasCollegeIntake(entry.slug, 2027, {
+          city: entry === nizhny ? "Нижний Новгород" : "Арзамас",
+        }),
+      ).toBe(false);
+    }
+    expect(nizhny.plan.groups.find((g) => g.code === "34.02.02")).toMatchObject(
+      {
+        title: expect.stringContaining("по зрению"),
+        afterGrade: 11,
+        budgetPlaces: 15,
+      },
+    );
+  });
+
+  it("учитывает места Минсельхоза в людях и не предполагает класс поступления", () => {
+    const ardatov = getCollegeAdmissions("college-105210", 2027)!;
+    const rabotki = getCollegeAdmissions("college-105268", 2027)!;
+    for (const entry of [ardatov, rabotki]) {
+      expect(budgetTotal(entry.plan.groups)).toBe(175);
+      expect(entry.plan.groups.every((g) => g.afterGrade === null)).toBe(true);
+      expect(
+        budgetTotal(entry.plan.groups.filter((g) => g.form === "Заочная")),
+      ).toBe(entry === ardatov ? 25 : 50);
+      expect(
+        hasCollegeIntake(entry.slug, 2027, { code: "35.02.05", form: "full" }),
+      ).toBe(entry === rabotki);
+    }
+    expect(
+      rabotki.plan.groups.filter((g) => g.code === "38.02.01"),
+    ).toMatchObject([
+      { form: "Очная", budgetPlaces: 25 },
+      { form: "Заочная", budgetPlaces: 25 },
+    ]);
+  });
+
+  it("привязывает приказы Нижегородской области к организации, году и проверенным строкам", () => {
+    for (const slug of ["college-105285", "college-105268"]) {
+      const entry = getCollegeAdmissions(slug, 2027)!;
+      const { plan } = entry;
+      const accepts = (row: unknown) =>
+        collegeAdmissionsSchema.safeParse({ schemaVersion: 1, colleges: [row] })
+          .success;
+      expect(accepts(entry)).toBe(true);
+      expect(accepts({ ...entry, slug: "college-105280" })).toBe(false);
+      for (const change of [
+        { year: 2026 },
+        { source: { ...plan.source, sha256: "0".repeat(64) } },
+        {
+          source: {
+            ...plan.source,
+            url: plan.source.url.replace(/#page=\d/, "#page=4"),
+          },
+        },
+        { additionalSources: [plan.source] },
+      ]) {
+        expect(accepts({ ...entry, plan: { ...plan, ...change } })).toBe(false);
+      }
+      for (const change of [
+        { afterGrade: 9 },
+        { campus: "Нижний Новгород" },
+        { budgetPlaces: 1 },
+        { nonBudgetPlaces: 1 },
+      ]) {
+        const row = structuredClone(entry);
+        Object.assign(row.plan.groups[0], change);
+        expect(accepts(row)).toBe(false);
+      }
+    }
+  });
+
   it("сохраняет город из справочника без плана при открытии чужой карточки", () => {
     const filters = collegeFilters({ city: "Томск" });
     expect(filters.city).toBe("Томск");

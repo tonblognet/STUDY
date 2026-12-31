@@ -17,6 +17,7 @@ import {
   budgetTotal,
   collegePlansForYear,
   isInstitutionTotal,
+  type CollegeAdmissions,
 } from "@/lib/colleges/admissions";
 import { vocationalPlansForYear } from "@/lib/colleges/vocational-training";
 import { gpsMasters } from "@/data-sources/universities/academy-gps/intake-2027";
@@ -32,6 +33,27 @@ function duration(minutes: number) {
   return [hours && hours + " ч", minutes % 60 && (minutes % 60) + " мин"]
     .filter(Boolean)
     .join(" ");
+}
+
+function CollegeBudget({
+  groups,
+}: {
+  groups: CollegeAdmissions["plan"]["groups"];
+}) {
+  return ([9, 11, null] as const).map((grade) => {
+    const count = budgetTotal(
+      groups.filter((g) => g.afterGrade === grade && g.budgetPlaces !== null),
+    );
+    if (count === null) return null;
+    const label = grade
+      ? "После " + grade + " класса"
+      : "Без деления по классам";
+    return (
+      <p key={grade ?? "unspecified"} className="ledger__sub">
+        {label} · мест на бюджете {formatNumber(count)} по проверенным группам
+      </p>
+    );
+  });
 }
 
 export default async function AdmissionYear({
@@ -373,25 +395,7 @@ export default async function AdmissionYear({
                         ])}
                       </Link>
                     </h3>
-                    {([9, 11, null] as const).map((grade) => {
-                      const count = budgetTotal(
-                        plans.filter(
-                          (g) =>
-                            g.afterGrade === grade && g.budgetPlaces !== null,
-                        ),
-                      );
-                      return (
-                        count !== null && (
-                          <p key={grade ?? "all"} className="ledger__sub">
-                            {grade
-                              ? "После " + grade + " класса"
-                              : "Без деления по классам и площадкам"}{" "}
-                            · мест на бюджете {formatNumber(count)} по
-                            проверенным группам
-                          </p>
-                        )
-                      );
-                    })}
+                    <CollegeBudget groups={plans} />
                   </div>
                   <div className="ledger__side">
                     {sources.map((url) => (
@@ -427,29 +431,14 @@ export default async function AdmissionYear({
                         {college.name}
                       </Link>
                     </h3>
-                    {([9, 11] as const).map((grade) => {
-                      const count = budgetTotal(
-                        plan.groups.filter(
-                          (group) =>
-                            group.afterGrade === grade &&
-                            group.budgetPlaces !== null,
-                        ),
-                      );
-                      return (
-                        count !== null && (
-                          <p className="ledger__sub" key={grade}>
-                            После {grade} класса · мест на бюджете {count} по
-                            проверенным группам
-                          </p>
-                        )
-                      );
-                    })}
+                    <CollegeBudget groups={plan.groups} />
                   </div>
                   <div className="ledger__side">
                     <span>
                       {college.slug === "college-110820"
                         ? "Москва и Московская область"
-                        : plan.groups.some((g) => g.campus)
+                        : isInstitutionTotal(plan) ||
+                            plan.groups.some((g) => g.campus)
                           ? college.region
                           : (college.city ?? college.region)}
                     </span>

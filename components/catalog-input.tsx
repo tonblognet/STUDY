@@ -5,7 +5,12 @@ import { useContext, useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { FilterActions } from "@/components/filter-form";
 import { Icon } from "@/components/icon";
-import { locationChoices, locationKey } from "@/lib/catalog/locations";
+import {
+  exactLocation,
+  locationChoices,
+  locationKey,
+} from "@/lib/catalog/locations";
+import { collegeSuggestionHref } from "@/lib/colleges/navigation";
 import type { Suggestion } from "@/lib/catalog/suggestions";
 
 type Places = {
@@ -122,14 +127,12 @@ export function CatalogInput({
 
   function finishPlace(cancel = false) {
     const exact =
-      !cancel && draft !== null
-        ? options.find(
-            (option) => locationKey(option.label) === locationKey(term),
-          )
+      !cancel && draft !== null && places
+        ? exactLocation(term, places.cities, places.regions)
         : undefined;
     // Discard incomplete prefixes. A pending text query still needs to run
     // against the previous location if the user cancelled the edit.
-    if (exact || pausedSearch.current) apply(exact?.label ?? null);
+    if (exact || pausedSearch.current) apply(exact ?? null);
     else {
       close();
       setDraft(null);
@@ -140,8 +143,12 @@ export function CatalogInput({
     if ("slug" in item) {
       filters?.cancelSearch();
       close();
-      const path = item.kind === "Вуз" ? "universities" : "colleges";
-      router.push(`/${path}/${encodeURIComponent(item.slug)}`);
+      const form = input.current?.form;
+      router.push(
+        item.kind === "Колледж"
+          ? collegeSuggestionHref(item, form ? new FormData(form) : undefined)
+          : "/universities/" + encodeURIComponent(item.slug),
+      );
     } else apply(item.kind === "Направление" ? item.query : item.label);
   }
 

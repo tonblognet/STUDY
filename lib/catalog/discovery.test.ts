@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/api/catalog/suggest/route";
-import { locationChoices, universityRegion } from "./locations";
+import { exactLocation, locationChoices, universityRegion } from "./locations";
 import {
   filterSearchIndex,
   parseSearchQuery,
@@ -91,6 +91,16 @@ describe("поиск направления и места обучения", () 
     ]);
     expect(locationChoices("оре", ["Орёл"], [])[0].label).toBe("Орёл");
     expect(locationChoices("  ", ["Москва"], [])).toEqual([]);
+  });
+
+  it("распознаёт название без типа поселения только при однозначном совпадении", () => {
+    expect(exactLocation(" тонкино ", ["пгт. Тонкино"], [])).toBe(
+      "пгт. Тонкино",
+    );
+    expect(exactLocation("Тонки", ["пгт. Тонкино"], [])).toBeUndefined();
+    expect(exactLocation("Орёл", ["с. Орел", "д. Орёл"], [])).toBeUndefined();
+    expect(exactLocation("Орел", ["с. Орел", "Орёл"], [])).toBe("Орёл");
+    expect(exactLocation("г.Москва", [], ["г.Москва"])).toBe("г.Москва");
   });
 
   it("берёт область из явного адреса, если её нет в справочнике", () => {

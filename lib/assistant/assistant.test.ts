@@ -2,6 +2,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { IndexedRow } from "@/lib/catalog/search";
 import type { Program } from "@/lib/data";
 import type { DirectoryDetails } from "@/lib/directory/model";
+import {
+  collegeFilters,
+  filteredCollegeAdmissions,
+  getCollegeAdmissions,
+} from "@/lib/colleges/admissions";
 import { gpsPaidIntake } from "@/data-sources/universities/academy-gps/intake-2027";
 import { questionSchema, answerSchema, historySchema } from "./contract";
 import { parseIntent, type Index } from "./intent";
@@ -258,6 +263,38 @@ describe("Подбор со Скаутом", () => {
       answer("СПО в Солнечногорске 2027 после 9 класса на бюджет").results,
     ).toEqual([]);
     expect(answer("А в Воскресенске?", [query]).results).toEqual([]);
+  });
+  it("переносит в карточку филиала СПО город, год, форму и бюджет из вопроса", () => {
+    const question = "СПО в Тонкине 2027 на бюджет заочно";
+    const { results } = answer(question);
+    expect(results).toHaveLength(1);
+    const [result] = results;
+    expect(result.city).toBe("пгт. Тонкино");
+    expect(result.facts[0].label).toContain("25 · 2027");
+    const url = new URL(result.href, "https://example.org");
+    expect(url.pathname).toBe("/colleges/college-110470");
+    expect(url.hash).toBe("#admissions");
+    const params = Object.fromEntries(url.searchParams);
+    const entry = getCollegeAdmissions("college-110470", Number(params.year))!;
+    const filters = collegeFilters(params);
+    expect(filters).toMatchObject({
+      city: result.city,
+      form: "distance",
+      funding: "budget",
+    });
+    expect(
+      filteredCollegeAdmissions(entry, filters)?.plan.groups,
+    ).toMatchObject([
+      { campus: "Тонкинский филиал", code: "08.02.14", budgetPlaces: 25 },
+    ]);
+    expect(answer("А после 9 класса?", [question]).results).toEqual([]);
+    const baki = answer("СПО в Красных Баках 2027 на бюджет").results;
+    expect(baki).toHaveLength(1);
+    expect(baki[0].city).toBe("пгт. Красные Баки");
+    expect(baki[0].facts[0].label).toContain("77 · 2027");
+    expect(answer("СПО в Ваде 2027 на бюджет 08.02.08 заочно").results).toEqual(
+      [],
+    );
   });
   it("разделяет бюджет СПО 2027 по классам, городу и коду", () => {
     const first = "Колледжи 2027 в СПб после 9 класса";

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { officialWebsite } from "@/lib/website-health";
 import {
+  branchesByHead,
   collegeEntries,
   getCollege,
   isOfficialCollegeSource,
@@ -363,7 +364,197 @@ const moscowRegionRows = new Map<string, [string, string]>([
 ]);
 
 const medicalOrder = "https://mz.mosreg.ru/download/document/18468013";
-const regionalOrders = new Set([moscowRegionOrder, sportsOrder, medicalOrder]);
+const nizhnyEducationOrder = encodeURI(
+  "https://minobr.nobl.ru/upload/uf/bf0/rj9pr37l1kxb83vtpxnt2y7awuxitcoq/Приказ _КЦП_2027_основной конкурс_21635497_(файл отображения).pdf",
+);
+const nizhnyOrders = new Set([
+  encodeURI(
+    "https://mcx-nnov.ru/deiatelnost_MCX/kadr_ob/Контрольные цифры приема/на 2027/Приказ Об установлении КЦП на 2027 год.pdf",
+  ),
+  nizhnyEducationOrder,
+  "https://sport.nobl.ru/upload/uf/05d/i8nqs7sywl6qgf4ak1ps0p5q1lc878bu/Scan_161126.pdf",
+  "https://www.zdrav-nnov.ru/downloads/2026/pr31082026_obr.pdf",
+]);
+const nizhnyRows = new Map([
+  [
+    "college-105285",
+    "67114b4149c57b650b78cababa1093ac4dabe34c43032a534353fe28f8e0f36e",
+  ],
+  [
+    "college-105280",
+    "3e14b2a232a0cbc59e59bf3689acfcf9480e9dbffbc2ac5d7435c97bd22ec573",
+  ],
+  [
+    "college-105210",
+    "0d43a645bf42f502187a4153991d69f24797ab97e2b3640b8ed8957f5a75ff45",
+  ],
+  [
+    "college-105268",
+    "982ce75c14be3767c08a929aebc161d98ceb32e455b285f1ad19060c58c76fc2",
+  ],
+  [
+    "college-105258",
+    "c2531bdd0217cbb5e51e836a3c71bc89de01c50e3c50dec461fedc6d2ff8bdee",
+  ],
+  [
+    "college-105214",
+    "21db1a978065a55a447d9a32363a72e0cac0cd884727cef8e3061744a90b7eab",
+  ],
+  [
+    "college-105212",
+    "5f10c29c2bb96966b18e600ac883ebe85e8ff81e1c988061f3340c468da72e5d",
+  ],
+  [
+    "college-105217",
+    "4a4230ac0148dd2ea2313d2d41c2f2214b5314d20621e194f332ea1cf2082fb7",
+  ],
+  [
+    "college-105215",
+    "f9119ca6fab9da1e8017d40cb006bb42e0a115ad8f5f8e1e7665d1c4725cf176",
+  ],
+  [
+    "college-105225",
+    "436a70f566a6240ff1e254c287fe262f85e6fdbb877a05d6b1ae26708ccdf283",
+  ],
+  [
+    "college-105221",
+    "dad32fa0e0adbffe94137311f65a050d767f7709daab0b4ef248b3b46370840d",
+  ],
+  [
+    "college-111165",
+    "7c25d5db79f36ee8ec7466dd12438ad49d24151ce7511b90261ce0c43b5a20dd",
+  ],
+  [
+    "college-105226",
+    "bc59ca85b72b686d4a8dde5d94bc8f157662b18841e381f2d01b067b08172ee9",
+  ],
+  [
+    "college-105229",
+    "10984bec336573d518ac6aff03ee40e0be044564ab80cf965d66192f3c2d42f2",
+  ],
+  [
+    "college-105232",
+    "bb3c8fb3955f6643478f45af0ebfc5e8a73b523f35f1e13e41c3c041c7833544",
+  ],
+  [
+    "college-105231",
+    "6bdbc298ee9a757cf3e578192d0e7e2718faaf048b4fe0c204f97dd688b0fcc0",
+  ],
+  [
+    "college-110728",
+    "d1f520cb8af5e61d1899b1b1771059452cb4207155ce24355b9c1fb6ea584f50",
+  ],
+  [
+    "college-105238",
+    "10c98ea10223e1ebc6c7dd12235014b1c715d7bebd3d0b81a4848f2462e5fd5e",
+  ],
+  [
+    "college-105237",
+    "1702cb52c64d6dda786b34ad0b602a0483f7ffde59542b74ab5ca9f2d360ac05",
+  ],
+  [
+    "college-105236",
+    "d984b62f6e0a5196ec954e2a06ebf609f14c5fd9428f8f7b2d0e60d60b59094f",
+  ],
+  [
+    "college-105241",
+    "280599b810d14672a7db99882902c5197ed904c4843c733fc45f56ffd8c2dc01",
+  ],
+  [
+    "college-105242",
+    "36191bc5eb0bf9df1904f8e9836494aff2f84f1e998db57a2556afef75beba7b",
+  ],
+  [
+    "college-105240",
+    "4afdd41087e0e23e88645e98c40f5905a9fddbb724e7064c711a49e751414cbc",
+  ],
+  [
+    "college-112627",
+    "5c2791f2a86d8042f3280bdbb99222a9cbb8e10fa00874009b71ee7b30368f3b",
+  ],
+  [
+    "college-111065",
+    "3174cfce01c746645120e5215812da72887f08a6d9c5f2c0900b97f8670361be",
+  ],
+  [
+    "college-105251",
+    "4607dea9b293ae510648a9c2762374a3fa73d3bf5e4f1c356ba9e04e20b6f62f",
+  ],
+  [
+    "college-105250",
+    "d64aa656343ccaadca24c18e90e4faf45d653344f962035b1d3dfe5e13820217",
+  ],
+  [
+    "college-105252",
+    "72cc1b210179cba8a098b27bf5ccdb81b9149a652ad2beb1d29511437ea40cff",
+  ],
+  [
+    "college-110680",
+    "6f3f49dc37e9d718ccd2f4b0c17053d9e20b6c860cc278f941d6ae1cb25211f3",
+  ],
+  [
+    "college-105211",
+    "bd1192261dd3105aa471d61e980169ce35d1d7598a6a43fae5b8b3fe9a827141",
+  ],
+  [
+    "college-105261",
+    "603a41f2bfe6b65a58b05a2c3f0fe5735d71d35061e298a88a4a263ef5e3e427",
+  ],
+  [
+    "college-105266",
+    "6c5ad5ccc1c11e4aaf0675d657b49524079fceebb9f3ff9da960a5046333f84a",
+  ],
+  [
+    "college-105267",
+    "bbd60b9119dff507312554817ce8248d6dd8c508bad50c72551209e884c1a291",
+  ],
+  [
+    "college-105264",
+    "6c8199cb8dca1057702d9ad519f9d7113403110d2fbbf65e287d49b075c66885",
+  ],
+  [
+    "college-105265",
+    "d54859c433e2349de1ae9b0146b2cd8fbf8be7543615b3e11b4c8ca392cce913",
+  ],
+  [
+    "college-105271",
+    "ada6e1a85d6588aa0a8dedcccd09e6c0fe4d52ded08f67e97249a35b2e5bad7a",
+  ],
+  [
+    "college-105272",
+    "507e27ddd18a25fd66ac947ba9d41d133a559e949a609531ba8543de5b56d0f1",
+  ],
+  [
+    "college-110629",
+    "064abb61d8ab0c7a6f800acac348faea60759e932c0ef25b07a322fe4ff16cb4",
+  ],
+  [
+    "college-105275",
+    "e05382889beb9f4b0bafc7a35794cef825618112c29eb5c2ea529af8d13e6179",
+  ],
+  [
+    "college-110533",
+    "e382caa80cde425cf79d2a19836c844280088777bbf1aa85c9304fd8bd94505c",
+  ],
+  [
+    "college-110485",
+    "1bf92c666620122eed076fa25518bae2f99e3e1943a2215fa4922b76524ee15f",
+  ],
+  [
+    "college-110587",
+    "79ac2ab67470c09f1e139c8ff08f790defd0a644db4fb783d9bd1d8b8f894fde",
+  ],
+  [
+    "college-110470",
+    "9b5560f7e87afe771316c74e3d7585fab80d36372dcc587753d8f225eea501f5",
+  ],
+]);
+const regionalOrders = new Set([
+  moscowRegionOrder,
+  sportsOrder,
+  medicalOrder,
+  ...nizhnyOrders,
+]);
 export function isInstitutionTotal(plan: { source: { url: string } }) {
   return (
     regionalOrders.has(plan.source.url.split("#")[0]) ||
@@ -557,6 +748,22 @@ const college = z
           )
           .digest("hex") ===
           "5eee8c6c926f9735d09d5576137423e4c20a1c7a11717914a91841ffde2d1eac"
+      );
+    }
+    if (nizhnyOrders.has(plan.source.url.split("#")[0])) {
+      // Bind each institution to its exact order, page, raw PDF hash and
+      // validated groups. A fresh check of the same bytes can change checkedAt.
+      const evidence = [plan.source, ...(plan.additionalSources ?? [])].map(
+        ({ kind, url, section, sha256 }) => [kind, url, section, sha256],
+      );
+      return (
+        !history &&
+        entry?.region === "Нижегородская область" &&
+        plan.year === 2027 &&
+        plan.nonBudgetKind === "contract" &&
+        createHash("sha256")
+          .update(JSON.stringify([evidence, plan.note, plan.groups]))
+          .digest("hex") === nizhnyRows.get(slug)
       );
     }
     if (regionalOrders.has(plan.source.url.split("#")[0])) {
@@ -759,8 +966,10 @@ function matchesPlanGroup(
   const college = getCollege(entry.slug);
   return (
     !!college &&
-    !isInstitutionTotal(entry.plan) &&
-    sameCollegeCity(collegeGroupCity(college, group.campus), filters.city)
+    sameCollegeCity(
+      collegePlanGroupCity(college, entry.plan, group.campus),
+      filters.city,
+    )
   );
 }
 
@@ -850,17 +1059,42 @@ export function collegeGroupCity(
   return /^[А-ЯЁ][а-яё]+(?:[- ][А-ЯЁ][а-яё]+)*$/u.test(town) ? town : null;
 }
 
+// The regional order names these branches on pages 6, 10, 17 and 21.
+// The registry supplies their localities only after checking the parent.
+const nizhnyBranches = new Map([
+  ["Краснобаковский филиал", "college-14013812"],
+  ["Гагинский филиал", "college-14013813"],
+  ["Вадский филиал", "college-14013815"],
+  ["Тонкинский филиал", "college-14013913"],
+  ["Шарангский филиал", "college-14013914"],
+]);
+
+export function collegePlanGroupCity(
+  college: { slug: string; city: string | null },
+  plan: CollegeAdmissions["plan"],
+  campus: string | null,
+): string | null {
+  if (!isInstitutionTotal(plan)) return collegeGroupCity(college, campus);
+  if (
+    !campus ||
+    plan.year !== 2027 ||
+    plan.source.url.split("#")[0] !== nizhnyEducationOrder
+  )
+    return null;
+  const slug = nizhnyBranches.get(campus);
+  const branch = branchesByHead.get(college.slug)?.find((b) => b.slug === slug);
+  return branch?.name.startsWith(campus + " ") ? branch.city : null;
+}
+
 export function collegeTeachingCities(region: string) {
   return [
     ...new Set(
       colleges
         .flatMap(({ slug, plan }) => {
           const college = getCollege(slug);
-          return college &&
-            (!region || college.region === region) &&
-            !isInstitutionTotal(plan)
+          return college && (!region || college.region === region)
             ? plan.groups.map((group) =>
-                collegeGroupCity(college, group.campus),
+                collegePlanGroupCity(college, plan, group.campus),
               )
             : [];
         })
@@ -870,9 +1104,11 @@ export function collegeTeachingCities(region: string) {
 }
 export const collegePlanCities = collegeTeachingCities("");
 function collegeCityKey(value: string) {
-  // The monitoring register adds the village prefix to this campus.
+  // Accept both the registry spelling and the name without its settlement type.
   return value
     .replace(/^д\. Долгое Ледово$/u, "Долгое Ледово")
+    .replace(/^пгт\. (Красные Баки|Тонкино|Шаранга)$/u, "$1")
+    .replace(/^с\. (Гагино|Вад)$/u, "$1")
     .replaceAll("ё", "е");
 }
 

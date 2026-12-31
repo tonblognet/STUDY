@@ -12,9 +12,49 @@ import {
   unresolved,
 } from "./directory";
 import { collegeProfiles, getCollegeProfile } from "./profiles";
+import { collegeResetYear, collegeSuggestionHref } from "./navigation";
 import { officialWebsite } from "@/lib/website-health";
 
 describe("college directory", () => {
+  it("проверяет подсказку по действующим фильтрам и не меняет год при сбросе", () => {
+    const slug = "college-110470";
+    const item = { slug, label: getCollege(slug)!.name };
+    const form = new FormData();
+    expect(collegeSuggestionHref(item, form)).toBe("/colleges/" + slug);
+    form.set("city", "пгт. Тонкино");
+    form.set("year", "2026");
+    form.set("form", "distance");
+    form.set("funding", "budget");
+    form.set("page", "3");
+    form.set("scores", "100");
+    const result = () => {
+      const url = new URL(
+        collegeSuggestionHref(item, form),
+        "https://example.org",
+      );
+      expect(url.pathname).toBe("/colleges");
+      expect([...url.searchParams.keys()].sort()).toEqual([
+        "city",
+        "form",
+        "funding",
+        "q",
+        ...(form.has("region") ? ["region"] : []),
+        "year",
+      ]);
+      return searchColleges(Object.fromEntries(url.searchParams));
+    };
+    expect(result().total).toBe(0);
+    form.set("year", "2027");
+    expect(result().entries.map((row) => row.slug)).toEqual([slug]);
+    form.set("region", "Московская область");
+    expect(result().total).toBe(0);
+    expect(collegeResetYear("2026", undefined, [2027])).toBeUndefined();
+    expect(
+      collegeResetYear(["2026", "2027"], undefined, [2027]),
+    ).toBeUndefined();
+    expect(collegeResetYear("2026", undefined, [2027, 2026])).toBe(2026);
+    expect(collegeResetYear(undefined, 2026, [2027, 2026])).toBe(2026);
+  });
   it("accounts for every historical entry and keeps branches off independent routes", () => {
     expect(collegeEntries).toHaveLength(3097);
     expect(collegeDirectoryEntries).toHaveLength(4155);
@@ -141,6 +181,41 @@ describe("college directory", () => {
     });
     expect(result.entries.map((c) => c.slug)).toEqual(["college-111197"]);
     expect(result.city).toBe("Козино");
+  });
+
+  it("находит пять филиалов Нижегородской области с местами по приказу 2027 года", () => {
+    const query = {
+      region: "Нижегородская область",
+      year: "2027",
+      funding: "budget",
+    };
+    for (const [site, slug] of [
+      ["пгт. Красные Баки", "college-105221"],
+      ["с. Гагино", "college-105237"],
+      ["с. Вад", "college-105265"],
+      ["пгт. Тонкино", "college-110470"],
+      ["пгт. Шаранга", "college-110470"],
+    ]) {
+      for (const city of [site, site.split(". ")[1]]) {
+        const found = searchColleges({ ...query, city });
+        expect(found.cities).toContain(site);
+        expect(found.city).toBe(site);
+        expect(found.entries.map((c) => c.slug)).toEqual([slug]);
+      }
+    }
+    // В филиале есть только очные места. У заочной строки нет площадки.
+    const vad = { ...query, city: "Вад", q: "08.02.08", form: "full" };
+    expect(searchColleges(vad).total).toBe(1);
+    for (const change of [
+      { form: "distance" },
+      { funding: "paid" },
+      { grade: "9" },
+      { grade: "11" },
+      { year: "2026" },
+      { city: "Перевоз" },
+    ]) {
+      expect(searchColleges({ ...vad, ...change }).total).toBe(0);
+    }
   });
 
   it("searches the teaching site instead of assigning the whole order to the legal address", () => {

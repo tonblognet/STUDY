@@ -18,6 +18,7 @@ import {
   type CollegeAdmissions,
 } from "@/lib/colleges/admissions";
 import { getCollegeProfile } from "@/lib/colleges/profiles";
+import { collegeResetYear } from "@/lib/colleges/navigation";
 import { getCollegeVocationalTraining } from "@/lib/colleges/vocational-training";
 import { officialWebsite } from "@/lib/website-health";
 import {
@@ -243,6 +244,9 @@ export default async function CollegePage({ params, searchParams }: Props) {
   );
   const selected =
     year === undefined ? years[0] : years.find((y) => String(y) === year);
+  const resetYear = filtered
+    ? collegeResetYear(year, selected, availableYears)
+    : undefined;
   const entry =
     selected === undefined
       ? undefined
@@ -456,7 +460,7 @@ export default async function CollegePage({ params, searchParams }: Props) {
 
         {(years.length > 1 ||
           (years.length > 0 && !admissions) ||
-          (filtered && availableYears.length > 0)) && (
+          resetYear !== undefined) && (
           <nav className="chips" aria-label="Год приёма">
             {years.map((y) => (
               <Link
@@ -468,16 +472,10 @@ export default async function CollegePage({ params, searchParams }: Props) {
                 {y}
               </Link>
             ))}
-            {filtered && (
+            {resetYear !== undefined && (
               <Link
                 className="chip"
-                href={collegePlanLink(
-                  college.slug,
-                  selected ??
-                    availableYears.find((y) => String(y) === year) ??
-                    availableYears[0],
-                  {},
-                )}
+                href={collegePlanLink(college.slug, resetYear, {})}
               >
                 {filters.grade &&
                 !filters.city &&
