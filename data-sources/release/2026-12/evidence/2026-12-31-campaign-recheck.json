@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T21:38:14.495Z",
+  "checkedAt": "2026-12-30T23:03:15.409Z",
   "hashBasis": "Байты файлов HTML, XML и PDF после распаковки HTTP. Сравнение с SHA-256 исходных документов в пакетах на 30.12.2026.",
   "scope": "Повторная сверка приёма 2026 и публикаций на 2027/28 год. Время проверки по UTC. Статус относится к оставшимся расхождениям.",
   "results": [
@@ -106,6 +106,49 @@
             "kiu92copy"
           ],
           "finding": "В КИУ подтверждены 39 и 25 платных мест в двух очно-заочных группах на 2027 год. По итогам 2026 года средние баллы в сводке расходятся с приказами. Минимальные суммы 203 и 191 не включены в историю проходных."
+        }
+      ]
+    },
+    {
+      "university": "mipt",
+      "checks": [
+        {
+          "refs": ["mipt-doc", "mipt-rules"],
+          "finding": "В разделе документов МФТИ ссылка на правила приёма ведёт к приказу от 20.01.2026 № 85-1. Файл совпадает с проверенным для приёма 2026 года. Новые испытания и места на 2027 год по нему не подтверждены."
+        },
+        {
+          "refs": ["mipt-paid", "mipt-6469", "mipt-6839", "mipt-7334"],
+          "finding": "В разделе 2027/2028 учебного года совпали байты приказа от 23.11.2026 № 6469-1 и изменений от 08.12.2026 № 6839-1 и от 22.12.2026 № 7334-1. Это тарифы на обучение."
+        },
+        {
+          "refs": ["mipt-paid", "mipt-7550"],
+          "finding": "Приказ от 29.12.2026 № 7550-1, с. 1, п. 1.1. Изменён приказ от 04.06.2026 № 2737-1 по договорам 2020/21–2025/26 учебных годов. К новому приёму 2027 года поправка не относится."
+        }
+      ]
+    },
+    {
+      "university": "russia-234",
+      "checks": [
+        {
+          "refs": ["itmo-rules", "itmo-rules-pdf"],
+          "finding": "Байты страницы правил ИТМО изменились. В заголовке указан приём 2026 года. На титульном листе связанного файла указана версия 2.0, ПКУ-СМК-600-2026."
+        },
+        {
+          "refs": ["itmo-places", "itmo-min"],
+          "finding": "На страницах мест и минимумов изменились байты HTML. В заголовках таблиц мест и минимальных баллов ЕГЭ, включая отдельную таблицу 01.03.02, указан 2026 год. Условия на 2027 год по ним не подтверждены."
+        }
+      ]
+    },
+    {
+      "university": "mephi",
+      "checks": [
+        {
+          "refs": ["mephi-doc", "mephi-main", "mephi-rules", "mephi-order"],
+          "finding": "В НИЯУ МИФИ различается охват документов. На с. 1 правил приёмной комиссии указаны бакалавриат и специалитет, на с. 1 приложения к приказу от 20.01.2026 № 20/6 также базовое высшее образование. Оба документа относятся к 2026/27 учебному году. Байты страницы документов комиссии изменились, файл правил совпал."
+        },
+        {
+          "refs": ["mephi-doc", "mephi-list", "mephi-moscow", "mephi-osp"],
+          "finding": "В перечне испытаний и минимумов указан 2026 год. Для Москвы это очная форма, решение приёмной комиссии от 16.01.2026, с. 1. Для обособленных подразделений формы приведены в отдельной таблице, с. 1–13. Данных о минимумах приёма 2027 года в этих таблицах нет."
         }
       ]
     }
@@ -674,6 +717,114 @@
       "hashScope": "Байты исходного файла",
       "retrievedAt": "2026-12-30T21:32:45.469632Z",
       "sameBytes": true
+    },
+    "mipt-doc": {
+      "url": "https://mipt.ru/vikon/sveden/document/",
+      "retrievedAt": "2026-12-30T22:59:35.475Z",
+      "sha256": "76c517a3d30b0c465ca60b090ac556fc23e43475aab5efd8bc4d31d4c366bd4e",
+      "compared": "new"
+    },
+    "mipt-rules": {
+      "url": "https://mipt.ru/vikon/sveden/files/auf/Pravila_priema_(bak_i_mag).pdf",
+      "retrievedAt": "2026-12-30T22:59:56.633Z",
+      "sha256": "4d640ac39ff813b0dd8411bc76c76a1dca8ef8a3777651b66a4fcc944ffa4f9d",
+      "compared": "same"
+    },
+    "mipt-paid": {
+      "url": "https://mipt.ru/vikon/sveden/paid_edu/",
+      "retrievedAt": "2026-12-30T22:57:55.553Z",
+      "sha256": "478be9653c2d6c7387b93b9bf180179a1cddef2e2c888482c55f045f1cc30d7c",
+      "compared": "new"
+    },
+    "mipt-6469": {
+      "url": "https://mipt.ru/vikon/sveden/files/rim/Prikaz_No_6469-1_ot_23.11.2026-1-3(1).pdf",
+      "retrievedAt": "2026-12-30T22:58:27.777Z",
+      "sha256": "ecfbce9f2e29fd5e7008d74b1b76ef159491f841e7b857f96268a4b1cfd4bb80",
+      "compared": "same"
+    },
+    "mipt-6839": {
+      "url": "https://mipt.ru/vikon/sveden/files/eik/Prikaz_No_6839-1_ot_08.12.2026_(1)(1)(1).pdf",
+      "retrievedAt": "2026-12-30T22:58:28.308Z",
+      "sha256": "2cc0f91bde7c64e75dfda29fe739fbfaf703ccc6a31852d4307a8d4a2366cb58",
+      "compared": "same"
+    },
+    "mipt-7334": {
+      "url": "https://mipt.ru/vikon/sveden/files/eid/Prikaz_No_7334-1_ot_22.12.2026.pdf",
+      "retrievedAt": "2026-12-30T22:58:28.821Z",
+      "sha256": "bf3c173d4ab7e4701cd9e760c104f5a6ad81e3086253b565f8b3dfe0352c4c5e",
+      "compared": "same"
+    },
+    "mipt-7550": {
+      "url": "https://mipt.ru/vikon/sveden/files/eij/Prikaz_N_7550-1_ot_29.12.2026.pdf",
+      "retrievedAt": "2026-12-30T22:59:20.224Z",
+      "sha256": "d3e06761a2b077b80a5b32cfb4ec0059602fa1b0c426f05b9ff3535e3018ccc8",
+      "compared": "new"
+    },
+    "itmo-rules": {
+      "url": "https://abit.itmo.ru/page/66",
+      "retrievedAt": "2026-12-30T22:57:08.555Z",
+      "sha256": "804938deb49b3f3a6136edd0db54f6545680924d6abd51dd814ba41fb9fea333",
+      "compared": "changed"
+    },
+    "itmo-rules-pdf": {
+      "url": "https://abit.itmo.ru/file_storage/file/pages/80/pravila_bac1.pdf",
+      "retrievedAt": "2026-12-30T22:59:28.992Z",
+      "sha256": "ceb605a3d7ffb9768a2e47e90c2456846780a6e4797b12864d5d5a851feea3a4",
+      "compared": "new"
+    },
+    "itmo-places": {
+      "url": "https://abit.itmo.ru/page/71",
+      "retrievedAt": "2026-12-30T22:57:55.368Z",
+      "sha256": "bcb37dd3596a13dbb366321174eb9d60ead5e4f6cc999c21f98b10011278d04e",
+      "compared": "changed"
+    },
+    "itmo-min": {
+      "url": "https://abit.itmo.ru/page/73",
+      "retrievedAt": "2026-12-30T22:57:55.889Z",
+      "sha256": "78c93f040e6911d21ff43b72e19e9facfd9399c1056f0b6b37cce1124e137bf0",
+      "compared": "changed"
+    },
+    "mephi-doc": {
+      "url": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/documents",
+      "retrievedAt": "2026-12-30T22:57:55.946Z",
+      "sha256": "689a446b9f0d44cf59c6f75d0068e69840fd6f7cb0b9e970f42ee42ec96d72ce",
+      "compared": "changed"
+    },
+    "mephi-main": {
+      "url": "https://mephi.ru/sveden/document",
+      "retrievedAt": "2026-12-30T22:59:39.451Z",
+      "sha256": "fbc4c17fc2ce5a28dd21bf1cf5925d2b9e9463f9c3d094864adbf88e68f3f293",
+      "compared": "new"
+    },
+    "mephi-rules": {
+      "url": "https://admission.mephi.ru/content/public/uploads/documents/2026/main_doc/pravila_priema_2026_bak_spec_bez_bvo.pdf",
+      "retrievedAt": "2026-12-30T22:59:01.214Z",
+      "sha256": "f256add42abe46a78dd704f4344fb18df7f2896cf74137add2dc1d9be9e925a2",
+      "compared": "same"
+    },
+    "mephi-order": {
+      "url": "https://mephi.ru/content/public/uploads/files/education/docs/Pravila-priema_2026/pravila_priema_vo_bak_spec_2026.pdf",
+      "retrievedAt": "2026-12-30T22:59:57.503Z",
+      "sha256": "19cdb5715964b03c68dc9f9b39776c9ec780c2216fb47bdf3383723e5d3ee27a",
+      "compared": "new"
+    },
+    "mephi-list": {
+      "url": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/exams/list",
+      "retrievedAt": "2026-12-30T22:57:55.323Z",
+      "sha256": "d907a9b5d930ac41a03a91e850c56b4716d344e8fb4504126367c90cff4653f2",
+      "compared": "new"
+    },
+    "mephi-moscow": {
+      "url": "https://admission.mephi.ru/content/public/uploads/documents/2026/main_doc/11._ekzameny_2026_moskva_pravka.pdf",
+      "retrievedAt": "2026-12-30T22:59:21.096Z",
+      "sha256": "ecc71aceb601fd87519a37b4afe4adffb1f3cc076ae432c315e7fc4eedb4f84f",
+      "compared": "same"
+    },
+    "mephi-osp": {
+      "url": "https://admission.mephi.ru/content/public/uploads/documents/12._ekzameny_2026_osp_pravka_itog2.pdf",
+      "retrievedAt": "2026-12-30T22:59:03.255Z",
+      "sha256": "ec0195432745904ee9d47257742d5a372d9750be3aaa070e709cd5403eef59a5",
+      "compared": "new"
     }
   },
   "status": "pending_review"

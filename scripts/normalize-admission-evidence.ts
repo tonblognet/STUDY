@@ -1534,6 +1534,9 @@ const COMMON_PACKAGES: [string, string][] = [
   ["russia-21", "2026-12-30-russia-21-admissions.json"],
   ["russia-1714", "2026-12-30-russia-1714-admissions.json"],
   ["russia-1794", "2026-12-30-russia-1794-admissions.json"],
+  ["russia-170", "2026-12-31-russia-170-admissions.json"],
+  ["russia-1778", "2026-12-31-russia-1778-admissions.json"],
+  ["russia-167", "2026-12-31-russia-167-admissions.json"],
   ["russia-232", "2026-12-30-russia-232-admissions.json"],
 ];
 

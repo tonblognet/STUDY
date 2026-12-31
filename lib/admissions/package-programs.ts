@@ -40,6 +40,9 @@ import guap from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-243-
 import bgpu from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-21-admissions.json";
 import vet from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-1714-admissions.json";
 import rostov from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-1794-admissions.json";
+import nngu from "@/data-sources/release/2026-12/evidence/2026-12-31-russia-170-admissions.json";
+import nnsatu from "@/data-sources/release/2026-12/evidence/2026-12-31-russia-1778-admissions.json";
+import lunn from "@/data-sources/release/2026-12/evidence/2026-12-31-russia-167-admissions.json";
 import forest from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-232-admissions.json";
 import kino from "@/data-sources/release/2026-12/evidence/2026-12-30-russia-1738-admissions.json";
 import miit from "@/data-sources/release/2026-12/evidence/2026-12-29-miit-admissions.json";
@@ -186,6 +189,9 @@ export const programPackages: ProgramsPackage[] = [
   bgpu,
   vet,
   rostov,
+  nngu,
+  nnsatu,
+  lunn,
   forest,
 ];
 

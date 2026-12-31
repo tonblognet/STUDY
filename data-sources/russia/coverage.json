@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-30T21:43:48.894Z",
+  "generatedAt": "2026-12-30T23:11:16.853Z",
   "scope": "repository_candidate",
   "note": "Покрытие файлового кандидата. Исторический мониторинг, образовательные перечни и конкурсные программы учитываются отдельно; список факультетов может быть неполным. Отсутствие поля не означает отсутствие условия у вуза. Публикация БД требует отдельного редакционного решения.",
   "totals": {
     "universities": 1225,
     "cities": 320,
-    "universitiesWithFields": 904,
-    "sourcedFields": 5809,
-    "universitiesWithFaculties": 534,
-    "faculties": 3744,
-    "universitiesWithEducationalListings": 689,
-    "educationalListings": 79090,
+    "universitiesWithFields": 907,
+    "sourcedFields": 5837,
+    "universitiesWithFaculties": 537,
+    "faculties": 3773,
+    "universitiesWithEducationalListings": 692,
+    "educationalListings": 79762,
     "historicalEducationAreas": 8757,
-    "admissionPrograms": 1579,
-    "verifiedAdmissionPrograms": 1439,
-    "universitiesWithoutFaculties": 691,
-    "universitiesWithoutAdmissionPrograms": 1150
+    "admissionPrograms": 1702,
+    "verifiedAdmissionPrograms": 1561,
+    "universitiesWithoutFaculties": 688,
+    "universitiesWithoutAdmissionPrograms": 1147
   },
   "cities": [
     {
@@ -202,7 +202,7 @@
       "city": "Благовещенск",
       "universities": 4,
       "universitiesWithFaculties": 2,
-      "admissionPrograms": 7
+      "admissionPrograms": 19
     },
     {
       "city": "Бокситогорск",
@@ -1041,8 +1041,8 @@
     {
       "city": "Нижний Новгород",
       "universities": 18,
-      "universitiesWithFaculties": 4,
-      "admissionPrograms": 0
+      "universitiesWithFaculties": 7,
+      "admissionPrograms": 111
     },
     {
       "city": "Нижний Тагил",
@@ -8308,8 +8308,8 @@
       "faculties": 6,
       "educationalListings": 93,
       "historicalEducationAreas": 7,
-      "admissionPrograms": 7,
-      "verifiedAdmissionPrograms": 7,
+      "admissionPrograms": 19,
+      "verifiedAdmissionPrograms": 19,
       "currentLicenseStatus": "not_checked",
       "missing": [
         "admissionsUrl",
@@ -20423,29 +20423,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=170",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.unn.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 10,
+      "faculties": 16,
+      "educationalListings": 419,
       "historicalEducationAreas": 27,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 66,
+      "verifiedAdmissionPrograms": 65,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": ["overview"]
     },
     {
       "slug": "russia-1652",
@@ -20483,29 +20468,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=1778",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.nnsatu.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 9,
+      "faculties": 8,
+      "educationalListings": 80,
       "historicalEducationAreas": 7,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 16,
+      "verifiedAdmissionPrograms": 16,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview"]
     },
     {
       "slug": "russia-166",
@@ -20544,29 +20514,14 @@
       "organizationSourceUrl": "https://monitoring.miccedu.ru/iam/2025/_vpo/inst.php?id=167",
       "organizationCheckedAt": "2026-10-09T20:06:26Z",
       "officialWebsite": "http://www.lunn.ru",
-      "sourcedFields": 0,
-      "faculties": 0,
-      "educationalListings": 0,
+      "sourcedFields": 9,
+      "faculties": 5,
+      "educationalListings": 173,
       "historicalEducationAreas": 6,
-      "admissionPrograms": 0,
-      "verifiedAdmissionPrograms": 0,
+      "admissionPrograms": 29,
+      "verifiedAdmissionPrograms": 29,
       "currentLicenseStatus": "not_checked",
-      "missing": [
-        "fullName",
-        "shortName",
-        "regDate",
-        "address",
-        "telephone",
-        "email",
-        "admissionsUrl",
-        "admissionsPhone",
-        "admissionsEmail",
-        "hostelInfo",
-        "overview",
-        "faculties",
-        "educationalListings",
-        "admissionPrograms"
-      ]
+      "missing": ["hostelInfo", "overview"]
     },
     {
       "slug": "russia-168",
